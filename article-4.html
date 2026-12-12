@@ -14,6 +14,12 @@
 <meta property="og:site_name" content="速報特集ニュース">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#C8102E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="速報特集">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -100,10 +106,34 @@ article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
 footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
 footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
 footer p{font-size:13px;color:var(--muted);margin-top:8px}
+/* 页眉工具（搜索/刷新） */
+.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}
+.header-tools a,.header-tools button{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}
+/* 下拉刷新指示 */
+#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}
+/* 搜索页 */
+.search-box{display:flex;gap:10px;margin:26px 0 8px}
+.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.search-box input:focus{outline:2px solid var(--gold)}
+.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.search-empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* 排行 */
+.rank .no.top3{color:var(--red)}
+.rank-note{font-size:11px;color:var(--muted);margin-top:8px}
+.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}
+/* 相关文章卡片 */
+.related{max-width:1180px}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* 评论区 */
+.comments{max-width:760px;margin:26px auto 10px;padding:0 20px}
+.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
 </style>
 </head>
 <body data-lang="ja">
 <header class="site"><div class="wrap">
+<div class="header-tools"><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
 <div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
 <div class="masthead">
   <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
@@ -199,9 +229,9 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
 <button class="copy" data-url="https://scgcnews.com/article-4.html" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
 </div>
 </article><div class="related">
-<h2><span class="ja">関連ニュース</span><span class="zh">相关新闻</span></h2>
-<div class="list-item">
-<a class="thumb" href="article-40.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI投資と利上げ懸念で米株急落、ダウは1500ポイント超安" xmlns="http://www.w3.org/2000/svg">
+<h2><span class="ja">関連記事</span><span class="zh">相关文章</span></h2>
+<div class="grid"><div class="card">
+<a class="art" href="article-40.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI投資と利上げ懸念で米株急落、ダウは1500ポイント超安" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,160 448,878 298,873" fill="#B00D27"/><polygon points="400,160 298,873 152,836" fill="#FFC61A"/><polygon points="400,160 152,836 17,769" fill="#B00D27"/><polygon points="400,160 17,769 -102,676" fill="#FFC61A"/><polygon points="400,160 -102,676 -198,561" fill="#B00D27"/><polygon points="400,160 -198,561 -268,428" fill="#FFC61A"/><polygon points="400,160 -268,428 -309,283" fill="#B00D27"/><polygon points="400,160 -309,283 -319,133" fill="#FFC61A"/><polygon points="400,160 -319,133 -298,-16" fill="#B00D27"/><polygon points="400,160 -298,-16 -246,-158" fill="#FFC61A"/><polygon points="400,160 -246,-158 -166,-285" fill="#B00D27"/><polygon points="400,160 -166,-285 -61,-393" fill="#FFC61A"/><polygon points="400,160 -61,-393 64,-477" fill="#B00D27"/><polygon points="400,160 64,-477 204,-533" fill="#FFC61A"/><polygon points="400,160 204,-533 352,-558" fill="#B00D27"/><polygon points="400,160 352,-558 502,-553" fill="#FFC61A"/><polygon points="400,160 502,-553 648,-516" fill="#B00D27"/><polygon points="400,160 648,-516 783,-449" fill="#FFC61A"/><polygon points="400,160 783,-449 902,-356" fill="#B00D27"/><polygon points="400,160 902,-356 998,-241" fill="#FFC61A"/><polygon points="400,160 998,-241 1068,-108" fill="#B00D27"/><polygon points="400,160 1068,-108 1109,37" fill="#FFC61A"/><polygon points="400,160 1109,37 1119,187" fill="#B00D27"/><polygon points="400,160 1119,187 1098,336" fill="#FFC61A"/><polygon points="400,160 1098,336 1046,478" fill="#B00D27"/><polygon points="400,160 1046,478 966,605" fill="#FFC61A"/><polygon points="400,160 966,605 861,713" fill="#B00D27"/><polygon points="400,160 861,713 736,797" fill="#FFC61A"/><polygon points="400,160 736,797 596,853" fill="#B00D27"/><polygon points="400,160 596,853 448,878" fill="#FFC61A"/>
   <circle cx="308" cy="341" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="294" cy="164" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="469" cy="272" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="575" cy="325" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="478" cy="117" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="462" cy="62" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="382" cy="327" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="337" cy="62" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="559" cy="38" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="420" cy="54" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="429" cy="337" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="227" cy="129" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="270" cy="80" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="80" cy="199" r="7" fill="#FFFFFF" opacity=".55"/>
@@ -230,13 +260,14 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
   <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">AI投資と利上げ懸念で米株急落、ダ</tspan><tspan x="400" dy="40">ウは1500ポイント超安</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
 <h3><a href="article-40.html">AI投資と利上げ懸念で米株急落、ダウは1500ポイント超安</a></h3>
 <div class="zh zh-title">AI投资与加息担忧致美股大跌，道指跌超1500点</div>
+<p class="summary ja">データセンター計画の停滞とFRBの利上げ見通しが重なり、米国株式市場では主要指数が大きく下落する展開となった。</p>
+<p class="summary zh">数据中心计划停滞与美联储加息前景叠加，美国股市主要指数大幅下跌。</p>
 <div class="meta">2026年12月12日 12:53</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-23.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI融資とFRBへの懸念重なり、米株価が再び急落する" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-23.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI融資とFRBへの懸念重なり、米株価が再び急落する" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="470,220 626,923 376,934" fill="#D81F3C"/><polygon points="470,220 376,934 138,859" fill="#E8A100"/><polygon points="470,220 138,859 -61,706" fill="#D81F3C"/><polygon points="470,220 -61,706 -195,496" fill="#E8A100"/><polygon points="470,220 -195,496 -249,251" fill="#D81F3C"/><polygon points="470,220 -249,251 -217,4" fill="#E8A100"/><polygon points="470,220 -217,4 -101,-218" fill="#D81F3C"/><polygon points="470,220 -101,-218 83,-387" fill="#E8A100"/><polygon points="470,220 83,-387 314,-483" fill="#D81F3C"/><polygon points="470,220 314,-483 564,-494" fill="#E8A100"/><polygon points="470,220 564,-494 802,-419" fill="#D81F3C"/><polygon points="470,220 802,-419 1001,-266" fill="#E8A100"/><polygon points="470,220 1001,-266 1135,-56" fill="#D81F3C"/><polygon points="470,220 1135,-56 1189,189" fill="#E8A100"/><polygon points="470,220 1189,189 1157,436" fill="#D81F3C"/><polygon points="470,220 1157,436 1041,658" fill="#E8A100"/><polygon points="470,220 1041,658 857,827" fill="#D81F3C"/><polygon points="470,220 857,827 626,923" fill="#E8A100"/>
   <circle cx="76" cy="92" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="157" cy="247" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="771" cy="295" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="295" cy="85" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="741" cy="146" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="143" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="263" cy="257" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="610" cy="226" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="748" cy="268" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="541" cy="161" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="461" cy="54" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="425" cy="296" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="41" cy="149" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="117" cy="275" r="6" fill="#FFFFFF" opacity=".55"/>
@@ -265,13 +296,14 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
   <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">AI融資とFRBへの懸念重なり、米</tspan><tspan x="400" dy="40">株価が再び急落する</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
 <h3><a href="article-23.html">AI融資とFRBへの懸念重なり、米株価が再び急落する</a></h3>
 <div class="zh zh-title">AI融资与对美联储的担忧叠加，美股再次大跌</div>
+<p class="summary ja">データセンター計画の停滞と金利上昇見通しが重なり、ダウは1500ポイント超、ナスダック100は3％超の下落となった。</p>
+<p class="summary zh">数据中心计划停滞与利率上升前景叠加，道琼斯指数下跌逾1500点，纳斯达克100指数跌幅超过3%。</p>
 <div class="meta">2026年12月12日 12:07</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-22.html"><svg viewBox="0 0 800 500" role="img" aria-label="タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-22.html"><svg viewBox="0 0 800 500" role="img" aria-label="タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="330,200 988,492 913,622" fill="#B00D27"/><polygon points="330,200 913,622 813,734" fill="#FFC61A"/><polygon points="330,200 813,734 691,823" fill="#B00D27"/><polygon points="330,200 691,823 554,884" fill="#FFC61A"/><polygon points="330,200 554,884 407,916" fill="#B00D27"/><polygon points="330,200 407,916 256,916" fill="#FFC61A"/><polygon points="330,200 256,916 109,885" fill="#B00D27"/><polygon points="330,200 109,885 -29,824" fill="#FFC61A"/><polygon points="330,200 -29,824 -151,736" fill="#B00D27"/><polygon points="330,200 -151,736 -252,624" fill="#FFC61A"/><polygon points="330,200 -252,624 -327,494" fill="#B00D27"/><polygon points="330,200 -327,494 -374,351" fill="#FFC61A"/><polygon points="330,200 -374,351 -390,201" fill="#B00D27"/><polygon points="330,200 -390,201 -375,52" fill="#FFC61A"/><polygon points="330,200 -375,52 -328,-92" fill="#B00D27"/><polygon points="330,200 -328,-92 -253,-222" fill="#FFC61A"/><polygon points="330,200 -253,-222 -153,-334" fill="#B00D27"/><polygon points="330,200 -153,-334 -31,-423" fill="#FFC61A"/><polygon points="330,200 -31,-423 106,-484" fill="#B00D27"/><polygon points="330,200 106,-484 253,-516" fill="#FFC61A"/><polygon points="330,200 253,-516 404,-516" fill="#B00D27"/><polygon points="330,200 404,-516 551,-485" fill="#FFC61A"/><polygon points="330,200 551,-485 689,-424" fill="#B00D27"/><polygon points="330,200 689,-424 811,-336" fill="#FFC61A"/><polygon points="330,200 811,-336 912,-224" fill="#B00D27"/><polygon points="330,200 912,-224 987,-94" fill="#FFC61A"/><polygon points="330,200 987,-94 1034,49" fill="#B00D27"/><polygon points="330,200 1034,49 1050,199" fill="#FFC61A"/><polygon points="330,200 1050,199 1035,348" fill="#B00D27"/><polygon points="330,200 1035,348 988,492" fill="#FFC61A"/>
   <circle cx="474" cy="246" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="371" cy="237" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="364" cy="147" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="545" cy="89" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="448" cy="140" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="595" cy="170" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="350" cy="273" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="436" cy="210" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="360" cy="259" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="763" cy="353" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="515" cy="284" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="152" cy="68" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="76" cy="355" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="341" cy="86" r="4" fill="#FFFFFF" opacity=".55"/>
@@ -300,13 +332,14 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
   <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">タカ派FRBとAI投資の変調、年末</tspan><tspan x="400" dy="40">相場揺らす四つのリスク</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
 <h3><a href="article-22.html">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</a></h3>
 <div class="zh zh-title">鹰派美联储与AI投资变调，动摇年末行情的四大风险</div>
+<p class="summary ja">12月の市場はFRBの引き締め姿勢とAI投資の変調が重なって不安定さを増し、円は1ドル161円台後半まで下落している。</p>
+<p class="summary zh">12月市场因美联储的紧缩立场与AI投资变调叠加而愈发不稳，日元已跌至1美元兑161日元后段。</p>
 <div class="meta">2026年12月12日 12:07</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-21.html"><svg viewBox="0 0 800 500" role="img" aria-label="後場の焦点は米株安とAI懸念、日経平均5万8000円割れ" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-21.html"><svg viewBox="0 0 800 500" role="img" aria-label="後場の焦点は米株安とAI懸念、日経平均5万8000円割れ" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="330,200 818,730 697,819" fill="#C8102E"/><polygon points="330,200 697,819 560,882" fill="#F5B301"/><polygon points="330,200 560,882 413,915" fill="#C8102E"/><polygon points="330,200 413,915 263,917" fill="#F5B301"/><polygon points="330,200 263,917 115,887" fill="#C8102E"/><polygon points="330,200 115,887 -23,828" fill="#F5B301"/><polygon points="330,200 -23,828 -146,741" fill="#C8102E"/><polygon points="330,200 -146,741 -248,630" fill="#F5B301"/><polygon points="330,200 -248,630 -324,500" fill="#C8102E"/><polygon points="330,200 -324,500 -373,358" fill="#F5B301"/><polygon points="330,200 -373,358 -390,208" fill="#C8102E"/><polygon points="330,200 -390,208 -376,58" fill="#F5B301"/><polygon points="330,200 -376,58 -331,-85" fill="#C8102E"/><polygon points="330,200 -331,-85 -257,-217" fill="#F5B301"/><polygon points="330,200 -257,-217 -158,-330" fill="#C8102E"/><polygon points="330,200 -158,-330 -37,-419" fill="#F5B301"/><polygon points="330,200 -37,-419 100,-482" fill="#C8102E"/><polygon points="330,200 100,-482 247,-515" fill="#F5B301"/><polygon points="330,200 247,-515 397,-517" fill="#C8102E"/><polygon points="330,200 397,-517 545,-487" fill="#F5B301"/><polygon points="330,200 545,-487 683,-428" fill="#C8102E"/><polygon points="330,200 683,-428 806,-341" fill="#F5B301"/><polygon points="330,200 806,-341 908,-230" fill="#C8102E"/><polygon points="330,200 908,-230 984,-100" fill="#F5B301"/><polygon points="330,200 984,-100 1033,42" fill="#C8102E"/><polygon points="330,200 1033,42 1050,192" fill="#F5B301"/><polygon points="330,200 1050,192 1036,342" fill="#C8102E"/><polygon points="330,200 1036,342 991,485" fill="#F5B301"/><polygon points="330,200 991,485 917,617" fill="#C8102E"/><polygon points="330,200 917,617 818,730" fill="#F5B301"/>
   <circle cx="29" cy="294" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="710" cy="311" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="51" cy="296" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="79" cy="199" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="107" cy="82" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="113" cy="28" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="770" cy="235" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="482" cy="92" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="198" cy="199" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="117" cy="95" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="452" cy="90" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="105" cy="165" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="173" cy="360" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="355" cy="297" r="4" fill="#FFFFFF" opacity=".55"/>
@@ -335,10 +368,11 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
   <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">後場の焦点は米株安とAI懸念、日経</tspan><tspan x="400" dy="40">平均5万8000円割れ</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
 <h3><a href="article-21.html">後場の焦点は米株安とAI懸念、日経平均5万8000円割れ</a></h3>
 <div class="zh zh-title">午后焦点为美股下跌与AI担忧，日经平均跌破58000日元</div>
+<p class="summary ja">11日前場の日経平均は約1900円安で5万8000円を割り込んだ。米株急落や円安牽制、値下がり寄与の大きい銘柄が後場の焦点となる。</p>
+<p class="summary zh">11日上午日经平均下跌约1900日元，跌破58000日元。美股大跌、对日元贬值的牵制以及拖累指数较大的股票成为午后焦点。</p>
 <div class="meta">2026年12月12日 12:07</div>
 </div></div></div></main><footer><div class="wrap">
 <img class="logo" src="logo.jpg" alt="速報特集ニュース">
@@ -365,6 +399,40 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
       else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
     });
   });
+  document.querySelectorAll('.refresh-btn').forEach(function(b){
+    b.addEventListener('click',function(){location.reload();});
+  });
+  // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
+  if('ontouchstart' in window){
+    var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
+    var startY=null,pulling=false,TH=80;
+    function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
+    function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
+    document.addEventListener('touchstart',function(e){
+      if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(startY===null||window.scrollY>0)return;
+      var dy=e.touches[0].clientY-startY;
+      if(dy>10){
+        pulling=true;
+        ptr.style.height=Math.min(dy*0.55,64)+'px';
+        ptr.textContent=dy>TH?ptrText():ptrHint();
+        if(e.cancelable)e.preventDefault();
+      }
+    },{passive:false});
+    document.addEventListener('touchend',function(e){
+      if(pulling&&startY!==null){
+        var dy=e.changedTouches[0].clientY-startY;
+        if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
+      }
+      ptr.style.height='0';startY=null;pulling=false;
+    },{passive:true});
+  }
+  // PWA service worker（网络优先，见 sw.js）
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
 })();
 </script>
 </body>

@@ -14,6 +14,12 @@
 <meta property="og:site_name" content="速報特集ニュース">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#C8102E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="速報特集">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -100,10 +106,34 @@ article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
 footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
 footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
 footer p{font-size:13px;color:var(--muted);margin-top:8px}
+/* 页眉工具（搜索/刷新） */
+.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}
+.header-tools a,.header-tools button{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}
+/* 下拉刷新指示 */
+#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}
+/* 搜索页 */
+.search-box{display:flex;gap:10px;margin:26px 0 8px}
+.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.search-box input:focus{outline:2px solid var(--gold)}
+.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.search-empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* 排行 */
+.rank .no.top3{color:var(--red)}
+.rank-note{font-size:11px;color:var(--muted);margin-top:8px}
+.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}
+/* 相关文章卡片 */
+.related{max-width:1180px}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* 评论区 */
+.comments{max-width:760px;margin:26px auto 10px;padding:0 20px}
+.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
 </style>
 </head>
 <body data-lang="ja">
 <header class="site"><div class="wrap">
+<div class="header-tools"><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
 <div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
 <div class="masthead">
   <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
@@ -201,9 +231,9 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <button class="copy" data-url="https://scgcnews.com/article-2.html" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
 </div>
 </article><div class="related">
-<h2><span class="ja">関連ニュース</span><span class="zh">相关新闻</span></h2>
-<div class="list-item">
-<a class="thumb" href="article-38.html"><svg viewBox="0 0 800 500" role="img" aria-label="福岡県の海外活動で不適正経理、松尾県議の喫煙補償も" xmlns="http://www.w3.org/2000/svg">
+<h2><span class="ja">関連記事</span><span class="zh">相关文章</span></h2>
+<div class="grid"><div class="card">
+<a class="art" href="article-38.html"><svg viewBox="0 0 800 500" role="img" aria-label="福岡県の海外活動で不適正経理、松尾県議の喫煙補償も" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,160 800,759 645,837" fill="#D81F3C"/><polygon points="400,160 645,837 476,876" fill="#E8A100"/><polygon points="400,160 476,876 302,873" fill="#D81F3C"/><polygon points="400,160 302,873 135,829" fill="#E8A100"/><polygon points="400,160 135,829 -18,746" fill="#D81F3C"/><polygon points="400,160 -18,746 -146,629" fill="#E8A100"/><polygon points="400,160 -146,629 -242,485" fill="#D81F3C"/><polygon points="400,160 -242,485 -302,322" fill="#E8A100"/><polygon points="400,160 -302,322 -320,149" fill="#D81F3C"/><polygon points="400,160 -320,149 -296,-23" fill="#E8A100"/><polygon points="400,160 -296,-23 -232,-184" fill="#D81F3C"/><polygon points="400,160 -232,-184 -132,-325" fill="#E8A100"/><polygon points="400,160 -132,-325 -0,-439" fill="#D81F3C"/><polygon points="400,160 -0,-439 155,-517" fill="#E8A100"/><polygon points="400,160 155,-517 324,-556" fill="#D81F3C"/><polygon points="400,160 324,-556 498,-553" fill="#E8A100"/><polygon points="400,160 498,-553 665,-509" fill="#D81F3C"/><polygon points="400,160 665,-509 818,-426" fill="#E8A100"/><polygon points="400,160 818,-426 946,-309" fill="#D81F3C"/><polygon points="400,160 946,-309 1042,-165" fill="#E8A100"/><polygon points="400,160 1042,-165 1102,-2" fill="#D81F3C"/><polygon points="400,160 1102,-2 1120,171" fill="#E8A100"/><polygon points="400,160 1120,171 1096,343" fill="#D81F3C"/><polygon points="400,160 1096,343 1032,504" fill="#E8A100"/><polygon points="400,160 1032,504 932,645" fill="#D81F3C"/><polygon points="400,160 932,645 800,759" fill="#E8A100"/>
   <circle cx="178" cy="269" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="476" cy="220" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="171" cy="55" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="776" cy="324" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="415" cy="326" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="363" cy="107" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="663" cy="251" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="342" cy="79" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="755" cy="48" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="465" cy="21" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="194" cy="349" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="54" cy="284" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="202" cy="264" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="418" cy="24" r="4" fill="#FFFFFF" opacity=".55"/>
@@ -232,13 +262,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">福岡県の海外活動で不適正経理、松尾</tspan><tspan x="400" dy="40">県議の喫煙補償も</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
 <h3><a href="article-38.html">福岡県の海外活動で不適正経理、松尾県議の喫煙補償も</a></h3>
 <div class="zh zh-title">福冈县海外活动会计处理不当，涉及松尾议员吸烟补偿</div>
+<p class="summary ja">福岡県は、知事ら執行部による海外活動4件で、宿泊費や飲食費の計上方法などに不適正な経理処理があったと明らかにした。</p>
+<p class="summary zh">福冈县表示，知事等县执行部门开展的4项海外活动中，住宿费和餐饮费的计入方式等存在不当会计处理。</p>
 <div class="meta">2026年12月12日 12:53</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-36.html"><svg viewBox="0 0 800 500" role="img" aria-label="中露、日本の防衛力強化阻止で一致し日本は反論" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-36.html"><svg viewBox="0 0 800 500" role="img" aria-label="中露、日本の防衛力強化阻止で一致し日本は反論" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="330,200 968,534 815,732" fill="#C8102E"/><polygon points="330,200 815,732 604,866" fill="#F5B301"/><polygon points="330,200 604,866 359,919" fill="#C8102E"/><polygon points="330,200 359,919 112,886" fill="#F5B301"/><polygon points="330,200 112,886 -110,770" fill="#C8102E"/><polygon points="330,200 -110,770 -278,585" fill="#F5B301"/><polygon points="330,200 -278,585 -373,354" fill="#C8102E"/><polygon points="330,200 -373,354 -384,104" fill="#F5B301"/><polygon points="330,200 -384,104 -308,-134" fill="#C8102E"/><polygon points="330,200 -308,-134 -155,-332" fill="#F5B301"/><polygon points="330,200 -155,-332 56,-466" fill="#C8102E"/><polygon points="330,200 56,-466 301,-519" fill="#F5B301"/><polygon points="330,200 301,-519 548,-486" fill="#C8102E"/><polygon points="330,200 548,-486 770,-370" fill="#F5B301"/><polygon points="330,200 770,-370 938,-185" fill="#C8102E"/><polygon points="330,200 938,-185 1033,46" fill="#F5B301"/><polygon points="330,200 1033,46 1044,296" fill="#C8102E"/><polygon points="330,200 1044,296 968,534" fill="#F5B301"/>
   <circle cx="25" cy="226" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="53" cy="62" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="333" cy="111" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="323" cy="238" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="178" cy="181" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="46" cy="93" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="640" cy="158" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="144" cy="269" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="600" cy="125" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="567" cy="146" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="330" cy="288" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="168" cy="117" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="78" cy="77" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="343" cy="220" r="6" fill="#FFFFFF" opacity=".55"/>
@@ -267,13 +298,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">中露、日本の防衛力強化阻止で一致し</tspan><tspan x="400" dy="40">日本は反論</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
 <h3><a href="article-36.html">中露、日本の防衛力強化阻止で一致し日本は反論</a></h3>
 <div class="zh zh-title">中俄一致称要阻止日本强化防卫力，日本予以反驳</div>
+<p class="summary ja">中国の王毅外相とロシアのショイグ安全保障会議書記は北京で会談し、日本の再武装阻止で一致。日本政府は専守防衛は不変だと反論した。</p>
+<p class="summary zh">中国外交部长王毅与俄罗斯安全会议秘书绍伊古在北京会谈，一致表示要阻止日本重新武装。日本政府反驳称专守防卫方针不变。</p>
 <div class="meta">2026年12月12日 12:38</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-19.html"><svg viewBox="0 0 800 500" role="img" aria-label="福岡県の海外活動で不適正経理、宿泊費上乗せなど確認" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-19.html"><svg viewBox="0 0 800 500" role="img" aria-label="福岡県の海外活動で不適正経理、宿泊費上乗せなど確認" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,210 609,899 407,930" fill="#B00D27"/><polygon points="400,210 407,930 203,903" fill="#FFC61A"/><polygon points="400,210 203,903 16,819" fill="#B00D27"/><polygon points="400,210 16,819 -140,686" fill="#FFC61A"/><polygon points="400,210 -140,686 -252,515" fill="#B00D27"/><polygon points="400,210 -252,515 -312,319" fill="#FFC61A"/><polygon points="400,210 -312,319 -314,114" fill="#B00D27"/><polygon points="400,210 -314,114 -258,-83" fill="#FFC61A"/><polygon points="400,210 -258,-83 -148,-257" fill="#B00D27"/><polygon points="400,210 -148,-257 5,-392" fill="#FFC61A"/><polygon points="400,210 5,-392 191,-479" fill="#B00D27"/><polygon points="400,210 191,-479 393,-510" fill="#FFC61A"/><polygon points="400,210 393,-510 597,-483" fill="#B00D27"/><polygon points="400,210 597,-483 784,-399" fill="#FFC61A"/><polygon points="400,210 784,-399 940,-266" fill="#B00D27"/><polygon points="400,210 940,-266 1052,-95" fill="#FFC61A"/><polygon points="400,210 1052,-95 1112,101" fill="#B00D27"/><polygon points="400,210 1112,101 1114,306" fill="#FFC61A"/><polygon points="400,210 1114,306 1058,503" fill="#B00D27"/><polygon points="400,210 1058,503 948,677" fill="#FFC61A"/><polygon points="400,210 948,677 795,812" fill="#B00D27"/><polygon points="400,210 795,812 609,899" fill="#FFC61A"/>
   <circle cx="140" cy="42" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="602" cy="275" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="473" cy="138" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="658" cy="203" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="32" cy="327" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="483" cy="33" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="509" cy="215" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="431" cy="100" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="421" cy="209" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="489" cy="151" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="255" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="413" cy="168" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="654" cy="251" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="660" cy="328" r="4" fill="#FFFFFF" opacity=".55"/>
@@ -302,13 +334,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">福岡県の海外活動で不適正経理、宿泊</tspan><tspan x="400" dy="40">費上乗せなど確認</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
 <h3><a href="article-19.html">福岡県の海外活動で不適正経理、宿泊費上乗せなど確認</a></h3>
 <div class="zh zh-title">福冈县海外活动中发现不当会计处理，住宿费被加算等</div>
+<p class="summary ja">福岡県は、知事ら執行部による4件の海外活動で、宿泊費の上乗せや私的飲食費の委託費計上など不適正な処理を確認した。</p>
+<p class="summary zh">福冈县确认，知事等执行部门开展的4项海外活动中，存在加算住宿费、将私人餐饮费计入委托费等不当处理。</p>
 <div class="meta">2026年12月12日 12:07</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-18.html"><svg viewBox="0 0 800 500" role="img" aria-label="タイ語版「その他のニュース」一覧、更新時刻が並ぶ" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-18.html"><svg viewBox="0 0 800 500" role="img" aria-label="タイ語版「その他のニュース」一覧、更新時刻が並ぶ" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,210 -288,423 -319,252" fill="#C8102E"/><polygon points="400,210 -319,252 -308,79" fill="#F5B301"/><polygon points="400,210 -308,79 -256,-87" fill="#C8102E"/><polygon points="400,210 -256,-87 -166,-235" fill="#F5B301"/><polygon points="400,210 -166,-235 -43,-357" fill="#C8102E"/><polygon points="400,210 -43,-357 106,-447" fill="#F5B301"/><polygon points="400,210 106,-447 271,-498" fill="#C8102E"/><polygon points="400,210 271,-498 445,-509" fill="#F5B301"/><polygon points="400,210 445,-509 615,-477" fill="#C8102E"/><polygon points="400,210 615,-477 773,-406" fill="#F5B301"/><polygon points="400,210 773,-406 910,-298" fill="#C8102E"/><polygon points="400,210 910,-298 1017,-162" fill="#F5B301"/><polygon points="400,210 1017,-162 1088,-3" fill="#C8102E"/><polygon points="400,210 1088,-3 1119,168" fill="#F5B301"/><polygon points="400,210 1119,168 1108,341" fill="#C8102E"/><polygon points="400,210 1108,341 1056,507" fill="#F5B301"/><polygon points="400,210 1056,507 966,655" fill="#C8102E"/><polygon points="400,210 966,655 843,777" fill="#F5B301"/><polygon points="400,210 843,777 694,867" fill="#C8102E"/><polygon points="400,210 694,867 529,918" fill="#F5B301"/><polygon points="400,210 529,918 355,929" fill="#C8102E"/><polygon points="400,210 355,929 185,897" fill="#F5B301"/><polygon points="400,210 185,897 27,826" fill="#C8102E"/><polygon points="400,210 27,826 -110,718" fill="#F5B301"/><polygon points="400,210 -110,718 -217,582" fill="#C8102E"/><polygon points="400,210 -217,582 -288,423" fill="#F5B301"/>
   <circle cx="179" cy="263" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="192" cy="349" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="335" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="202" cy="61" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="347" cy="127" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="606" cy="38" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="104" cy="164" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="526" cy="148" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="446" cy="157" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="558" cy="183" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="668" cy="130" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="249" cy="92" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="673" cy="81" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="597" cy="220" r="5" fill="#FFFFFF" opacity=".55"/>
@@ -337,10 +370,11 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">タイ語版「その他のニュース」一覧、</tspan><tspan x="400" dy="40">更新時刻が並ぶ</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
 <h3><a href="article-18.html">タイ語版「その他のニュース」一覧、更新時刻が並ぶ</a></h3>
 <div class="zh zh-title">泰语版“其他新闻”列表，更新时间相继列出</div>
+<p class="summary ja">その他のニュースを集めたページでは、16時間前などの更新表示や12月10日未明の時刻が並び、個別記事の内容は示されていない。</p>
+<p class="summary zh">汇集其他新闻的页面上列有16小时前等更新提示以及12月10日凌晨的时间，未显示各篇报道的具体内容。</p>
 <div class="meta">2026年12月12日 12:07</div>
 </div></div></div></main><footer><div class="wrap">
 <img class="logo" src="logo.jpg" alt="速報特集ニュース">
@@ -367,6 +401,40 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
     });
   });
+  document.querySelectorAll('.refresh-btn').forEach(function(b){
+    b.addEventListener('click',function(){location.reload();});
+  });
+  // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
+  if('ontouchstart' in window){
+    var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
+    var startY=null,pulling=false,TH=80;
+    function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
+    function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
+    document.addEventListener('touchstart',function(e){
+      if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(startY===null||window.scrollY>0)return;
+      var dy=e.touches[0].clientY-startY;
+      if(dy>10){
+        pulling=true;
+        ptr.style.height=Math.min(dy*0.55,64)+'px';
+        ptr.textContent=dy>TH?ptrText():ptrHint();
+        if(e.cancelable)e.preventDefault();
+      }
+    },{passive:false});
+    document.addEventListener('touchend',function(e){
+      if(pulling&&startY!==null){
+        var dy=e.changedTouches[0].clientY-startY;
+        if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
+      }
+      ptr.style.height='0';startY=null;pulling=false;
+    },{passive:true});
+  }
+  // PWA service worker（网络优先，见 sw.js）
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
 })();
 </script>
 </body>

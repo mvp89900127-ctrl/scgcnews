@@ -14,6 +14,12 @@
 <meta property="og:site_name" content="速報特集ニュース">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#C8102E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="速報特集">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -100,10 +106,34 @@ article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
 footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
 footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
 footer p{font-size:13px;color:var(--muted);margin-top:8px}
+/* 页眉工具（搜索/刷新） */
+.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}
+.header-tools a,.header-tools button{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}
+/* 下拉刷新指示 */
+#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}
+/* 搜索页 */
+.search-box{display:flex;gap:10px;margin:26px 0 8px}
+.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.search-box input:focus{outline:2px solid var(--gold)}
+.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.search-empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* 排行 */
+.rank .no.top3{color:var(--red)}
+.rank-note{font-size:11px;color:var(--muted);margin-top:8px}
+.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}
+/* 相关文章卡片 */
+.related{max-width:1180px}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* 评论区 */
+.comments{max-width:760px;margin:26px auto 10px;padding:0 20px}
+.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
 </style>
 </head>
 <body data-lang="ja">
 <header class="site"><div class="wrap">
+<div class="header-tools"><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
 <div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
 <div class="masthead">
   <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
@@ -201,9 +231,9 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <button class="copy" data-url="https://scgcnews.com/article-1.html" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
 </div>
 </article><div class="related">
-<h2><span class="ja">関連ニュース</span><span class="zh">相关新闻</span></h2>
-<div class="list-item">
-<a class="thumb" href="article-37.html"><svg viewBox="0 0 800 500" role="img" aria-label="高市首相の海外出発とGDPマイナス成長、政局の動き相次ぐ" xmlns="http://www.w3.org/2000/svg">
+<h2><span class="ja">関連記事</span><span class="zh">相关文章</span></h2>
+<div class="grid"><div class="card">
+<a class="art" href="article-37.html"><svg viewBox="0 0 800 500" role="img" aria-label="高市首相の海外出発とGDPマイナス成長、政局の動き相次ぐ" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="470,220 -250,226 -231,54" fill="#B00D27"/><polygon points="470,220 -231,54 -170,-109" fill="#FFC61A"/><polygon points="470,220 -170,-109 -73,-253" fill="#B00D27"/><polygon points="470,220 -73,-253 56,-369" fill="#FFC61A"/><polygon points="470,220 56,-369 209,-451" fill="#B00D27"/><polygon points="470,220 209,-451 377,-494" fill="#FFC61A"/><polygon points="470,220 377,-494 551,-495" fill="#B00D27"/><polygon points="470,220 551,-495 720,-455" fill="#FFC61A"/><polygon points="470,220 720,-455 874,-376" fill="#B00D27"/><polygon points="470,220 874,-376 1005,-262" fill="#FFC61A"/><polygon points="470,220 1005,-262 1105,-120" fill="#B00D27"/><polygon points="470,220 1105,-120 1168,42" fill="#FFC61A"/><polygon points="470,220 1168,42 1190,214" fill="#B00D27"/><polygon points="470,220 1190,214 1171,386" fill="#FFC61A"/><polygon points="470,220 1171,386 1110,549" fill="#B00D27"/><polygon points="470,220 1110,549 1013,693" fill="#FFC61A"/><polygon points="470,220 1013,693 884,809" fill="#B00D27"/><polygon points="470,220 884,809 731,891" fill="#FFC61A"/><polygon points="470,220 731,891 563,934" fill="#B00D27"/><polygon points="470,220 563,934 389,935" fill="#FFC61A"/><polygon points="470,220 389,935 220,895" fill="#B00D27"/><polygon points="470,220 220,895 66,816" fill="#FFC61A"/><polygon points="470,220 66,816 -65,702" fill="#B00D27"/><polygon points="470,220 -65,702 -165,560" fill="#FFC61A"/><polygon points="470,220 -165,560 -228,398" fill="#B00D27"/><polygon points="470,220 -228,398 -250,226" fill="#FFC61A"/>
   <circle cx="699" cy="123" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="436" cy="348" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="473" cy="256" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="423" cy="311" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="597" cy="86" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="764" cy="230" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="467" cy="32" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="611" cy="43" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="698" cy="58" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="210" cy="232" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="421" cy="327" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="746" cy="312" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="543" cy="110" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="132" cy="36" r="6" fill="#FFFFFF" opacity=".55"/>
@@ -232,13 +262,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">高市首相の海外出発とGDPマイナス</tspan><tspan x="400" dy="40">成長、政局の動き相次ぐ</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
 <h3><a href="article-37.html">高市首相の海外出発とGDPマイナス成長、政局の動き相次ぐ</a></h3>
 <div class="zh zh-title">高市首相出访海外、GDP负增长，政局动态接连不断</div>
+<p class="summary ja">高市首相のマニラ・深圳出発や、7～9月期GDPのマイナス成長など、政治・経済・事件をめぐる動きが相次いで伝えられた。</p>
+<p class="summary zh">高市首相前往马尼拉和深圳，7至9月GDP出现负增长，政治、经济和案件等各方面动态接连传出。</p>
 <div class="meta">2026年12月12日 12:53</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-35.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費税減税法案ずれ込み、参院自民の調整力に課題" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-35.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費税減税法案ずれ込み、参院自民の調整力に課題" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,210 939,688 809,803" fill="#D81F3C"/><polygon points="400,210 809,803 655,883" fill="#E8A100"/><polygon points="400,210 655,883 487,925" fill="#D81F3C"/><polygon points="400,210 487,925 313,925" fill="#E8A100"/><polygon points="400,210 313,925 144,883" fill="#D81F3C"/><polygon points="400,210 144,883 -9,802" fill="#E8A100"/><polygon points="400,210 -9,802 -139,687" fill="#D81F3C"/><polygon points="400,210 -139,687 -238,544" fill="#E8A100"/><polygon points="400,210 -238,544 -299,382" fill="#D81F3C"/><polygon points="400,210 -299,382 -320,210" fill="#E8A100"/><polygon points="400,210 -320,210 -299,37" fill="#D81F3C"/><polygon points="400,210 -299,37 -237,-125" fill="#E8A100"/><polygon points="400,210 -237,-125 -139,-268" fill="#D81F3C"/><polygon points="400,210 -139,-268 -9,-383" fill="#E8A100"/><polygon points="400,210 -9,-383 145,-463" fill="#D81F3C"/><polygon points="400,210 145,-463 313,-505" fill="#E8A100"/><polygon points="400,210 313,-505 487,-505" fill="#D81F3C"/><polygon points="400,210 487,-505 656,-463" fill="#E8A100"/><polygon points="400,210 656,-463 809,-382" fill="#D81F3C"/><polygon points="400,210 809,-382 939,-267" fill="#E8A100"/><polygon points="400,210 939,-267 1038,-124" fill="#D81F3C"/><polygon points="400,210 1038,-124 1099,38" fill="#E8A100"/><polygon points="400,210 1099,38 1120,210" fill="#D81F3C"/><polygon points="400,210 1120,210 1099,383" fill="#E8A100"/><polygon points="400,210 1099,383 1037,545" fill="#D81F3C"/><polygon points="400,210 1037,545 939,688" fill="#E8A100"/>
   <circle cx="259" cy="327" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="272" cy="49" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="222" cy="106" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="634" cy="172" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="753" cy="71" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="706" cy="285" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="393" cy="250" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="625" cy="76" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="309" cy="360" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="84" cy="38" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="748" cy="90" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="253" cy="228" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="329" cy="131" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="684" cy="330" r="3" fill="#FFFFFF" opacity=".55"/>
@@ -267,13 +298,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">消費税減税法案ずれ込み、参院自民の</tspan><tspan x="400" dy="40">調整力に課題</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
 <h3><a href="article-35.html">消費税減税法案ずれ込み、参院自民の調整力に課題</a></h3>
 <div class="zh zh-title">消费税减税法案推迟，参院自民党协调能力面临考验</div>
+<p class="summary ja">臨時国会は消費税減税関連法案の成立が12日までに間に合わず会期延長へ。参院自民は官邸と野党の双方との調整に苦戦し、最終盤は野党優位で進んだ。</p>
+<p class="summary zh">临时国会未能在12日前通过消费税减税相关法案，转而延长会期。参议院自民党在与首相官邸和在野党双方协调时陷入苦战，尾声阶段由在野党占优。</p>
 <div class="meta">2026年12月12日 12:38</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-15.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費税減税法案が1票差で否決、公明・国民民主が反対" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-15.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費税減税法案が1票差で否決、公明・国民民主が反対" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="470,220 682,908 534,937" fill="#C8102E"/><polygon points="470,220 534,937 384,935" fill="#F5B301"/><polygon points="470,220 384,935 237,901" fill="#C8102E"/><polygon points="470,220 237,901 100,838" fill="#F5B301"/><polygon points="470,220 100,838 -20,747" fill="#C8102E"/><polygon points="470,220 -20,747 -119,634" fill="#F5B301"/><polygon points="470,220 -119,634 -192,503" fill="#C8102E"/><polygon points="470,220 -192,503 -237,359" fill="#F5B301"/><polygon points="470,220 -237,359 -250,209" fill="#C8102E"/><polygon points="470,220 -250,209 -232,59" fill="#F5B301"/><polygon points="470,220 -232,59 -183,-83" fill="#C8102E"/><polygon points="470,220 -183,-83 -106,-212" fill="#F5B301"/><polygon points="470,220 -106,-212 -3,-323" fill="#C8102E"/><polygon points="470,220 -3,-323 120,-409" fill="#F5B301"/><polygon points="470,220 120,-409 258,-468" fill="#C8102E"/><polygon points="470,220 258,-468 406,-497" fill="#F5B301"/><polygon points="470,220 406,-497 556,-495" fill="#C8102E"/><polygon points="470,220 556,-495 703,-461" fill="#F5B301"/><polygon points="470,220 703,-461 840,-398" fill="#C8102E"/><polygon points="470,220 840,-398 960,-307" fill="#F5B301"/><polygon points="470,220 960,-307 1059,-194" fill="#C8102E"/><polygon points="470,220 1059,-194 1132,-63" fill="#F5B301"/><polygon points="470,220 1132,-63 1177,81" fill="#C8102E"/><polygon points="470,220 1177,81 1190,231" fill="#F5B301"/><polygon points="470,220 1190,231 1172,381" fill="#C8102E"/><polygon points="470,220 1172,381 1123,523" fill="#F5B301"/><polygon points="470,220 1123,523 1046,652" fill="#C8102E"/><polygon points="470,220 1046,652 943,763" fill="#F5B301"/><polygon points="470,220 943,763 820,849" fill="#C8102E"/><polygon points="470,220 820,849 682,908" fill="#F5B301"/>
   <circle cx="506" cy="51" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="734" cy="105" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="682" cy="105" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="199" cy="85" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="68" cy="232" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="354" cy="158" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="592" cy="312" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="379" cy="196" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="763" cy="58" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="184" cy="228" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="215" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="393" cy="264" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="376" cy="320" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="274" cy="285" r="4" fill="#FFFFFF" opacity=".55"/>
@@ -302,13 +334,14 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">消費税減税法案が1票差で否決、公明</tspan><tspan x="400" dy="40">・国民民主が反対</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
 <h3><a href="article-15.html">消費税減税法案が1票差で否決、公明・国民民主が反対</a></h3>
 <div class="zh zh-title">消费税减税法案以一票之差被否决，公明党与国民民主党反对</div>
+<p class="summary ja">参院特別委員会で消費税減税・支援金法案が1票差で否決され、与党の多数派工作は公明・国民民主の反対で実らなかった。</p>
+<p class="summary zh">消费税减税与支援金法案在参院特别委员会以一票之差被否决，执政党的争取多数工作因公明党和国民民主党反对而未能奏效。</p>
 <div class="meta">2026年12月12日 12:07</div>
-</div></div><div class="list-item">
-<a class="thumb" href="article-14.html"><svg viewBox="0 0 800 500" role="img" aria-label="定数削減への賛成多数、背景に議員の姿勢への不信感" xmlns="http://www.w3.org/2000/svg">
+</div><div class="card">
+<a class="art" href="article-14.html"><svg viewBox="0 0 800 500" role="img" aria-label="定数削減への賛成多数、背景に議員の姿勢への不信感" xmlns="http://www.w3.org/2000/svg">
   <rect width="800" height="500" fill="#F5B301"/>
   <polygon points="400,160 -109,670 -252,465" fill="#D81F3C"/><polygon points="400,160 -252,465 -317,224" fill="#E8A100"/><polygon points="400,160 -317,224 -296,-26" fill="#D81F3C"/><polygon points="400,160 -296,-26 -190,-252" fill="#E8A100"/><polygon points="400,160 -190,-252 -14,-429" fill="#D81F3C"/><polygon points="400,160 -14,-429 213,-535" fill="#E8A100"/><polygon points="400,160 213,-535 462,-557" fill="#D81F3C"/><polygon points="400,160 462,-557 704,-493" fill="#E8A100"/><polygon points="400,160 704,-493 909,-350" fill="#D81F3C"/><polygon points="400,160 909,-350 1052,-145" fill="#E8A100"/><polygon points="400,160 1052,-145 1117,96" fill="#D81F3C"/><polygon points="400,160 1117,96 1096,346" fill="#E8A100"/><polygon points="400,160 1096,346 990,572" fill="#D81F3C"/><polygon points="400,160 990,572 814,749" fill="#E8A100"/><polygon points="400,160 814,749 587,855" fill="#D81F3C"/><polygon points="400,160 587,855 338,877" fill="#E8A100"/><polygon points="400,160 338,877 96,813" fill="#D81F3C"/><polygon points="400,160 96,813 -109,670" fill="#E8A100"/>
   <circle cx="146" cy="251" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="332" cy="251" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="42" cy="334" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="578" cy="323" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="419" cy="193" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="383" cy="36" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="193" cy="32" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="181" cy="259" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="494" cy="328" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="40" cy="204" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="488" cy="216" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="225" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="184" cy="86" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="637" cy="183" r="5" fill="#FFFFFF" opacity=".55"/>
@@ -337,10 +370,11 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
   <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">定数削減への賛成多数、背景に議員の</tspan><tspan x="400" dy="40">姿勢への不信感</tspan></text>
 </svg></a>
-<div>
 <div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
 <h3><a href="article-14.html">定数削減への賛成多数、背景に議員の姿勢への不信感</a></h3>
 <div class="zh zh-title">多数人赞成削减议席，背后是对议员姿态的不信任</div>
+<p class="summary ja">世論調査で衆院定数削減への賛成が多い背景には、議員の言動が低レベルに映ることへの国民の不満があるとの指摘が出ている。</p>
+<p class="summary zh">有观点指出，民调中赞成削减众院议席者居多，背后是国民对议员言行显得水平低下的不满。</p>
 <div class="meta">2026年12月12日 12:07</div>
 </div></div></div></main><footer><div class="wrap">
 <img class="logo" src="logo.jpg" alt="速報特集ニュース">
@@ -367,6 +401,40 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
     });
   });
+  document.querySelectorAll('.refresh-btn').forEach(function(b){
+    b.addEventListener('click',function(){location.reload();});
+  });
+  // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
+  if('ontouchstart' in window){
+    var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
+    var startY=null,pulling=false,TH=80;
+    function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
+    function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
+    document.addEventListener('touchstart',function(e){
+      if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(startY===null||window.scrollY>0)return;
+      var dy=e.touches[0].clientY-startY;
+      if(dy>10){
+        pulling=true;
+        ptr.style.height=Math.min(dy*0.55,64)+'px';
+        ptr.textContent=dy>TH?ptrText():ptrHint();
+        if(e.cancelable)e.preventDefault();
+      }
+    },{passive:false});
+    document.addEventListener('touchend',function(e){
+      if(pulling&&startY!==null){
+        var dy=e.changedTouches[0].clientY-startY;
+        if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
+      }
+      ptr.style.height='0';startY=null;pulling=false;
+    },{passive:true});
+  }
+  // PWA service worker（网络优先，见 sw.js）
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
 })();
 </script>
 </body>
