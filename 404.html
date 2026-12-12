@@ -65,6 +65,10 @@ nav.cats a:hover{background:var(--ink);color:#fff}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
 .lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
 .lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}
+img.photo{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:6px;background:#E8E2D2}
+.photo-fig{margin:0}
+.photo-credit{font-size:11px;color:var(--muted);margin-top:5px;text-align:right}
+.photo-credit a{color:var(--muted);text-decoration:underline}
 .kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
 .lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}
 .lead .zh-title,.card .zh-title{color:var(--muted)}
@@ -78,6 +82,9 @@ section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2p
 .list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .list-item .thumb{width:128px;flex:none}
 .list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}
+.list-item .thumb img.photo{border-radius:4px}
+.rank .rthumb{width:64px;flex:none}
+.rank .rthumb svg,.rank .rthumb img.photo{width:100%;height:auto;display:block;border-radius:4px}
 .list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}
 /* 右栏排行 */
 aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}
