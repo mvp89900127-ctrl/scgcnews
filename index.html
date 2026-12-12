@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速報特集ニュース | SCGC NEWS</title>
+<meta name="description" content="日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。">
+<link rel="canonical" href="https://scgcnews.com/">
+<meta property="og:title" content="速報特集ニュース | SCGC NEWS">
+<meta property="og:description" content="日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scgcnews.com/">
+<meta property="og:image" content="https://scgcnews.com/logo.jpg">
+<meta property="og:site_name" content="速報特集ニュース">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141310;--paper:#FBFAF6;--red:#C8102E;--gold:#C9A227;--muted:#6E6A5E;--line:#DDD8C9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+.serif{font-family:'Noto Serif JP','Noto Serif SC',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* 中日切替: body[data-lang] で .ja/.zh を出し分け（标题日文 .keep は常時表示） */
+body[data-lang="ja"] .zh{display:none!important}
+body[data-lang="zh"] .ja{display:none!important}
+/* 刊头 */
+.masthead{text-align:center;padding:34px 0 14px;border-bottom:4px double var(--ink)}
+.masthead .logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(34px,6vw,56px);letter-spacing:.14em;font-weight:900}
+.masthead .sub{letter-spacing:.55em;font-size:12px;color:var(--muted);margin-top:2px}
+.masthead .date{font-size:12px;color:var(--muted);margin-top:8px}
+.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}
+header.site{position:relative}
+/* 速報滚动条 */
+.ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:14px 0 0}
+.ticker .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ticker .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .inner{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:scroll 90s linear infinite}
+.ticker:hover .inner,.ticker:focus-within .inner{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker a{color:#fff;font-size:14px}
+.ticker a:hover{color:#FFC61A}
+.ticker time{color:#C9A227;font-size:12px;margin-right:8px}
+/* 分类导航 */
+nav.cats{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+nav.cats a{padding:5px 14px;font-weight:700;font-size:15px;border-radius:999px}
+nav.cats a:hover{background:var(--ink);color:#fff}
+/* 首页布局 */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:28px 0 10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
+.lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}
+.lead .zh-title,.card .zh-title{color:var(--muted)}
+.summary{color:#3D3A31}
+.meta{font-size:12px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.45;margin:8px 0 4px}
+section.cat{margin:38px 0}
+section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:18px}
+.list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.list-item .thumb{width:128px;flex:none}
+.list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}
+.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}
+/* 右栏排行 */
+aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}
+aside .box h2{font-family:'Noto Serif JP',serif;font-size:19px;margin-bottom:10px}
+.rank li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rank .no{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;min-width:26px}
+.rank a{font-size:14px;line-height:1.5}
+/* 文章页 */
+article.page{max-width:760px;margin:0 auto;padding:30px 20px 10px}
+article.page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.4;margin:10px 0 6px}
+article.page .zh-title{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--muted)}
+article.page .lead-summary{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;font-size:16.5px;color:#33302A}
+article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
+.body-art,.hero-art{margin:22px 0}
+.video{position:relative;aspect-ratio:16/9;margin:24px 0;background:#000;border-radius:6px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 分享行 */
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;font-family:inherit}
+.share .x{background:#000}.share .line{background:#06C755}.share .fb{background:#1877F2}
+.share .hatena{background:#00A4DE}.share .copy{background:#6E6A5E}
+.share a:hover{opacity:.85;color:#fff}
+.related{max-width:760px;margin:10px auto;padding:0 20px 20px}
+.related h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+/* 页脚 */
+footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
+footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
+footer p{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body data-lang="ja">
+<header class="site"><div class="wrap">
+<div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
+<div class="masthead">
+  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
+  <h1><a href="index.html">速報特集ニュース</a></h1>
+  <div class="sub">SCGC NEWS</div>
+  <div class="date">2026年12月12日<span class="ja">（東京）</span><span class="zh">（东京）</span></div>
+</div>
+<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
+<div class="track"><div class="inner"><a href="article-33.html"><time>12:07</time><span class="ja">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</span><span class="zh">冲绳慰灵日、原统一教会解散等话题接连受到关注</span></a><a href="article-32.html"><time>12:07</time><span class="ja">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</span><span class="zh">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</span></a><a href="article-31.html"><time>12:07</time><span class="ja">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</span><span class="zh">回顾12月11日娱乐话题：金田朋子女儿获金牌等</span></a><a href="article-30.html"><time>12:07</time><span class="ja">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</span><span class="zh">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</span></a><a href="article-29.html"><time>12:07</time><span class="ja">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</span><span class="zh">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</span></a><a href="article-28.html"><time>12:07</time><span class="ja">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</span><span class="zh">加藤成亮暂停活动、藤井风特辑重播等音乐动态</span></a><a href="article-27.html"><time>12:07</time><span class="ja">オリックス紅林、背番号6と年俸1億6000万円で新出発</span><span class="zh">欧力士红林改穿6号，年薪1.6亿日元开启新征程</span></a><a href="article-26.html"><time>12:07</time><span class="ja">巨人・横川凱がプエルトリコで好投、若手が海外で躍動</span><span class="zh">巨人横川凯在波多黎各好投，年轻球员海外历练活跃</span></a><a href="article-25.html"><time>12:07</time><span class="ja">パリダービー迫る欧州サッカー、日本勢の動向にも注目</span><span class="zh">巴黎德比临近，欧洲足球与日本球员动向受关注</span></a><a href="article-24.html"><time>12:07</time><span class="ja">西武・金子功児、山村移籍で左の内野枠へ挑む好機</span><span class="zh">西武金子功児迎机遇，山村转会腾出左打内野位置</span></a><a href="article-23.html"><time>12:07</time><span class="ja">AI融資とFRBへの懸念重なり、米株価が再び急落する</span><span class="zh">AI融资与对美联储的担忧叠加，美股再次大跌</span></a><a href="article-22.html"><time>12:07</time><span class="ja">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</span><span class="zh">鹰派美联储与AI投资变调，动摇年末行情的四大风险</span></a><a href="article-33.html"><time>12:07</time><span class="ja">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</span><span class="zh">冲绳慰灵日、原统一教会解散等话题接连受到关注</span></a><a href="article-32.html"><time>12:07</time><span class="ja">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</span><span class="zh">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</span></a><a href="article-31.html"><time>12:07</time><span class="ja">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</span><span class="zh">回顾12月11日娱乐话题：金田朋子女儿获金牌等</span></a><a href="article-30.html"><time>12:07</time><span class="ja">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</span><span class="zh">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</span></a><a href="article-29.html"><time>12:07</time><span class="ja">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</span><span class="zh">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</span></a><a href="article-28.html"><time>12:07</time><span class="ja">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</span><span class="zh">加藤成亮暂停活动、藤井风特辑重播等音乐动态</span></a><a href="article-27.html"><time>12:07</time><span class="ja">オリックス紅林、背番号6と年俸1億6000万円で新出発</span><span class="zh">欧力士红林改穿6号，年薪1.6亿日元开启新征程</span></a><a href="article-26.html"><time>12:07</time><span class="ja">巨人・横川凱がプエルトリコで好投、若手が海外で躍動</span><span class="zh">巨人横川凯在波多黎各好投，年轻球员海外历练活跃</span></a><a href="article-25.html"><time>12:07</time><span class="ja">パリダービー迫る欧州サッカー、日本勢の動向にも注目</span><span class="zh">巴黎德比临近，欧洲足球与日本球员动向受关注</span></a><a href="article-24.html"><time>12:07</time><span class="ja">西武・金子功児、山村移籍で左の内野枠へ挑む好機</span><span class="zh">西武金子功児迎机遇，山村转会腾出左打内野位置</span></a><a href="article-23.html"><time>12:07</time><span class="ja">AI融資とFRBへの懸念重なり、米株価が再び急落する</span><span class="zh">AI融资与对美联储的担忧叠加，美股再次大跌</span></a><a href="article-22.html"><time>12:07</time><span class="ja">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</span><span class="zh">鹰派美联储与AI投资变调，动摇年末行情的四大风险</span></a></div></div></div>
+<nav class="cats"><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a><a href="category-world.html"><span class="ja">海外</span><span class="zh">海外</span></a><a href="category-economy.html"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></a><a href="category-sports.html"><span class="ja">スポーツ</span><span class="zh">体育</span></a><a href="category-entertainment.html"><span class="ja">芸能</span><span class="zh">娱乐</span></a><a href="category-trend.html"><span class="ja">トレンド</span><span class="zh">热门</span></a></nav>
+</div></header>
+<main class="wrap"><div class="layout"><div>
+<div class="lead">
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h2><a href="article-32.html">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</a></h2>
+<div class="zh zh-title serif">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</div>
+<a class="art" href="article-32.html"><svg viewBox="0 0 800 500" role="img" aria-label="ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 198,901 11,816" fill="#D81F3C"/><polygon points="400,210 11,816 -144,682" fill="#E8A100"/><polygon points="400,210 -144,682 -255,510" fill="#D81F3C"/><polygon points="400,210 -255,510 -313,313" fill="#E8A100"/><polygon points="400,210 -313,313 -313,108" fill="#D81F3C"/><polygon points="400,210 -313,108 -255,-89" fill="#E8A100"/><polygon points="400,210 -255,-89 -144,-261" fill="#D81F3C"/><polygon points="400,210 -144,-261 10,-395" fill="#E8A100"/><polygon points="400,210 10,-395 197,-481" fill="#D81F3C"/><polygon points="400,210 197,-481 399,-510" fill="#E8A100"/><polygon points="400,210 399,-510 602,-481" fill="#D81F3C"/><polygon points="400,210 602,-481 789,-396" fill="#E8A100"/><polygon points="400,210 789,-396 944,-262" fill="#D81F3C"/><polygon points="400,210 944,-262 1055,-90" fill="#E8A100"/><polygon points="400,210 1055,-90 1113,107" fill="#D81F3C"/><polygon points="400,210 1113,107 1113,312" fill="#E8A100"/><polygon points="400,210 1113,312 1055,509" fill="#D81F3C"/><polygon points="400,210 1055,509 944,681" fill="#E8A100"/><polygon points="400,210 944,681 790,815" fill="#D81F3C"/><polygon points="400,210 790,815 603,901" fill="#E8A100"/><polygon points="400,210 603,901 401,930" fill="#D81F3C"/><polygon points="400,210 401,930 198,901" fill="#E8A100"/>
+  <circle cx="524" cy="149" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="721" cy="125" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="524" cy="314" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="751" cy="358" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="266" cy="98" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="668" cy="319" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="519" cy="318" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="312" cy="147" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="742" cy="172" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="560" cy="162" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="179" cy="276" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="203" cy="180" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="290" cy="110" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="314" cy="340" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,118) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <circle r="34" fill="#BFE0F2" stroke="#111111" stroke-width="4"/><ellipse rx="15" ry="34" fill="none" stroke="#C75B12" stroke-width="3"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#C75B12" stroke-width="3"/><path d="M-29,-17 Q0,-8 29,-17 M-29,17 Q0,8 29,17" fill="none" stroke="#C75B12" stroke-width="3"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">ホルムズ海峡や大谷第2子など、コメ</tspan><tspan x="400" dy="40">ント集まる話題が並ぶ</tspan></text>
+</svg></a>
+<p class="summary ja">イランの海峡封鎖表明やモスクワのガソリン買い急ぎ、大谷翔平の第2子誕生など、幅広い話題にコメントが集まった。</p>
+<p class="summary zh">伊朗宣布封锁海峡、莫斯科出现汽油抢购、大谷翔平第二个孩子出生等广泛话题引发了大量评论。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div>
+<div class="grid"><div class="card">
+<a class="art" href="article-33.html"><svg viewBox="0 0 800 500" role="img" aria-label="沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1162,418 1053,643" fill="#C8102E"/><polygon points="470,220 1053,643 873,817" fill="#F5B301"/><polygon points="470,220 873,817 645,919" fill="#C8102E"/><polygon points="470,220 645,919 395,936" fill="#F5B301"/><polygon points="470,220 395,936 155,867" fill="#C8102E"/><polygon points="470,220 155,867 -48,720" fill="#F5B301"/><polygon points="470,220 -48,720 -188,513" fill="#C8102E"/><polygon points="470,220 -188,513 -248,271" fill="#F5B301"/><polygon points="470,220 -248,271 -222,22" fill="#C8102E"/><polygon points="470,220 -222,22 -113,-203" fill="#F5B301"/><polygon points="470,220 -113,-203 67,-377" fill="#C8102E"/><polygon points="470,220 67,-377 295,-479" fill="#F5B301"/><polygon points="470,220 295,-479 545,-496" fill="#C8102E"/><polygon points="470,220 545,-496 785,-427" fill="#F5B301"/><polygon points="470,220 785,-427 988,-280" fill="#C8102E"/><polygon points="470,220 988,-280 1128,-73" fill="#F5B301"/><polygon points="470,220 1128,-73 1188,169" fill="#C8102E"/><polygon points="470,220 1188,169 1162,418" fill="#F5B301"/>
+  <circle cx="720" cy="164" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="634" cy="96" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="376" cy="211" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="747" cy="138" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="225" cy="181" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="399" cy="310" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="106" cy="320" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="694" cy="310" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="402" cy="335" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="452" cy="321" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="49" cy="219" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="592" cy="126" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="84" cy="260" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="655" cy="261" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C75B12"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">沖縄慰霊の日や旧統一教会解散など、</tspan><tspan x="400" dy="40">注目話題が相次ぐ</tspan></text>
+</svg></a>
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h3><a href="article-33.html">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</a></h3>
+<div class="zh zh-title">冲绳慰灵日、原统一教会解散等话题接连受到关注</div>
+<p class="summary ja">高市首相へのヤジや旧統一教会の解散命令確定、AKB48の契約解除など、政治・社会・芸能の話題に反響が集まった。</p>
+<p class="summary zh">向高市首相喊话抗议、原统一教会解散命令确定、AKB48解除合同等政治、社会和娱乐话题引发反响。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div><div class="card">
+<a class="art" href="article-31.html"><svg viewBox="0 0 800 500" role="img" aria-label="金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 38,782 -123,655" fill="#B00D27"/><polygon points="400,160 -123,655 -241,488" fill="#FFC61A"/><polygon points="400,160 -241,488 -307,294" fill="#B00D27"/><polygon points="400,160 -307,294 -316,89" fill="#FFC61A"/><polygon points="400,160 -316,89 -267,-110" fill="#B00D27"/><polygon points="400,160 -267,-110 -164,-287" fill="#FFC61A"/><polygon points="400,160 -164,-287 -16,-428" fill="#B00D27"/><polygon points="400,160 -16,-428 167,-521" fill="#FFC61A"/><polygon points="400,160 167,-521 368,-559" fill="#B00D27"/><polygon points="400,160 368,-559 572,-539" fill="#FFC61A"/><polygon points="400,160 572,-539 762,-462" fill="#B00D27"/><polygon points="400,160 762,-462 923,-335" fill="#FFC61A"/><polygon points="400,160 923,-335 1041,-168" fill="#B00D27"/><polygon points="400,160 1041,-168 1107,26" fill="#FFC61A"/><polygon points="400,160 1107,26 1116,231" fill="#B00D27"/><polygon points="400,160 1116,231 1067,430" fill="#FFC61A"/><polygon points="400,160 1067,430 964,607" fill="#B00D27"/><polygon points="400,160 964,607 816,748" fill="#FFC61A"/><polygon points="400,160 816,748 633,841" fill="#B00D27"/><polygon points="400,160 633,841 432,879" fill="#FFC61A"/><polygon points="400,160 432,879 228,859" fill="#B00D27"/><polygon points="400,160 228,859 38,782" fill="#FFC61A"/>
+  <circle cx="367" cy="43" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="689" cy="277" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="579" cy="297" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="192" cy="193" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="314" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="723" cy="250" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="266" cy="199" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="75" cy="313" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="196" cy="297" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="418" cy="257" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="555" cy="80" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="136" cy="216" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="454" cy="197" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="396" cy="224" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="#7A2E6D"/><text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">金田朋子の娘の金メダルなど、12月</tspan><tspan x="400" dy="40">11日の芸能話題を振り返る</tspan></text>
+</svg></a>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-31.html">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</a></h3>
+<div class="zh zh-title">回顾12月11日娱乐话题：金田朋子女儿获金牌等</div>
+<p class="summary ja">金田朋子が娘の金メダルを披露した話題や高畑充希の夫の呼び方など、12月11日に注目された芸能ニュースをまとめた。</p>
+<p class="summary zh">汇总12月11日受到关注的娱乐新闻，包括金田朋子展示女儿金牌、高畑充希对丈夫的称呼等话题。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div><div class="card">
+<a class="art" href="article-30.html"><svg viewBox="0 0 800 500" role="img" aria-label="「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1111,548 1014,692" fill="#C8102E"/><polygon points="470,220 1014,692 885,808" fill="#F5B301"/><polygon points="470,220 885,808 732,890" fill="#C8102E"/><polygon points="470,220 732,890 564,934" fill="#F5B301"/><polygon points="470,220 564,934 391,936" fill="#C8102E"/><polygon points="470,220 391,936 222,896" fill="#F5B301"/><polygon points="470,220 222,896 67,817" fill="#C8102E"/><polygon points="470,220 67,817 -64,703" fill="#F5B301"/><polygon points="470,220 -64,703 -164,561" fill="#C8102E"/><polygon points="470,220 -164,561 -227,400" fill="#F5B301"/><polygon points="470,220 -227,400 -250,228" fill="#C8102E"/><polygon points="470,220 -250,228 -231,55" fill="#F5B301"/><polygon points="470,220 -231,55 -171,-108" fill="#C8102E"/><polygon points="470,220 -171,-108 -74,-252" fill="#F5B301"/><polygon points="470,220 -74,-252 55,-368" fill="#C8102E"/><polygon points="470,220 55,-368 208,-450" fill="#F5B301"/><polygon points="470,220 208,-450 376,-494" fill="#C8102E"/><polygon points="470,220 376,-494 549,-496" fill="#F5B301"/><polygon points="470,220 549,-496 718,-456" fill="#C8102E"/><polygon points="470,220 718,-456 873,-377" fill="#F5B301"/><polygon points="470,220 873,-377 1004,-263" fill="#C8102E"/><polygon points="470,220 1004,-263 1104,-121" fill="#F5B301"/><polygon points="470,220 1104,-121 1167,40" fill="#C8102E"/><polygon points="470,220 1167,40 1190,212" fill="#F5B301"/><polygon points="470,220 1190,212 1171,385" fill="#C8102E"/><polygon points="470,220 1171,385 1111,548" fill="#F5B301"/>
+  <circle cx="74" cy="344" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="36" cy="122" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="289" cy="143" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="656" cy="161" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="77" cy="60" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="628" cy="274" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="290" cy="340" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="426" cy="281" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="218" cy="67" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="92" cy="102" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="624" cy="29" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="202" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="758" cy="358" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="133" cy="28" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,330) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <rect x="-38" y="-34" width="76" height="68" rx="6" fill="#111111"/><rect x="-32" y="-26" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="-9" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="8" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="25" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="-26" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="-9" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="8" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="25" width="8" height="8" fill="#FFFFFF"/><polygon points="-8,-14 16,0 -8,14" fill="#7A2E6D"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">「きみに贈る最強のうた」本編映像と</tspan><tspan x="400" dy="40">カーニー作品再上映を発表</tspan></text>
+</svg></a>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-30.html">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</a></h3>
+<div class="zh zh-title">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</div>
+<p class="summary ja">ポール・ラッドとニック・ジョナス共演作のセッション場面が公開され、著名人の推薦コメントや監督の過去作再上映も明らかになった。</p>
+<p class="summary zh">保罗·鲁德与尼克·乔纳斯共演作品的演奏片段公开，名人推荐语及导演旧作重映消息也随之公布。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div><div class="card">
+<a class="art" href="article-29.html"><svg viewBox="0 0 800 500" role="img" aria-label="年末音楽特番にAdoや大森元貴ら18組、第1弾発表" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 505,939 355,931" fill="#D81F3C"/><polygon points="470,220 355,931 209,891" fill="#E8A100"/><polygon points="470,220 209,891 76,822" fill="#D81F3C"/><polygon points="470,220 76,822 -41,727" fill="#E8A100"/><polygon points="470,220 -41,727 -135,610" fill="#D81F3C"/><polygon points="470,220 -135,610 -203,475" fill="#E8A100"/><polygon points="470,220 -203,475 -242,330" fill="#D81F3C"/><polygon points="470,220 -242,330 -249,180" fill="#E8A100"/><polygon points="470,220 -249,180 -225,31" fill="#D81F3C"/><polygon points="470,220 -225,31 -170,-109" fill="#E8A100"/><polygon points="470,220 -170,-109 -88,-235" fill="#D81F3C"/><polygon points="470,220 -88,-235 19,-341" fill="#E8A100"/><polygon points="470,220 19,-341 146,-423" fill="#D81F3C"/><polygon points="470,220 146,-423 286,-476" fill="#E8A100"/><polygon points="470,220 286,-476 435,-499" fill="#D81F3C"/><polygon points="470,220 435,-499 585,-491" fill="#E8A100"/><polygon points="470,220 585,-491 731,-451" fill="#D81F3C"/><polygon points="470,220 731,-451 864,-382" fill="#E8A100"/><polygon points="470,220 864,-382 981,-287" fill="#D81F3C"/><polygon points="470,220 981,-287 1075,-170" fill="#E8A100"/><polygon points="470,220 1075,-170 1143,-35" fill="#D81F3C"/><polygon points="470,220 1143,-35 1182,110" fill="#E8A100"/><polygon points="470,220 1182,110 1189,260" fill="#D81F3C"/><polygon points="470,220 1189,260 1165,409" fill="#E8A100"/><polygon points="470,220 1165,409 1110,549" fill="#D81F3C"/><polygon points="470,220 1110,549 1028,675" fill="#E8A100"/><polygon points="470,220 1028,675 921,781" fill="#D81F3C"/><polygon points="470,220 921,781 794,863" fill="#E8A100"/><polygon points="470,220 794,863 654,916" fill="#D81F3C"/><polygon points="470,220 654,916 505,939" fill="#E8A100"/>
+  <circle cx="578" cy="193" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="205" cy="259" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="231" cy="21" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="465" cy="222" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="647" cy="180" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="295" cy="27" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="761" cy="208" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="159" cy="206" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="161" cy="327" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="262" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="235" cy="60" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="32" cy="303" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="132" cy="270" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="432" cy="114" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#24425E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#24425E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#C8102E"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="#111111" stroke-width="6"/><ellipse cx="-4" cy="20" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 -4 20)"/><ellipse cx="20" cy="14" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 20 14)"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">年末音楽特番にAdoや大森元貴ら1</tspan><tspan x="400" dy="40">8組、第1弾発表</tspan></text>
+</svg></a>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-29.html">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</a></h3>
+<div class="zh zh-title">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</div>
+<p class="summary ja">12月28日生放送の音楽特番「発表！今年イチバン聴いた歌」の出演者第1弾として、人気アーティスト18組が発表された。</p>
+<p class="summary zh">12月28日直播的音乐特别节目《今年最常听的歌》公布首批18组人气艺人。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div><div class="card">
+<a class="art" href="article-28.html"><svg viewBox="0 0 800 500" role="img" aria-label="加藤シゲアキ活動休止、藤井風特番再放送など音楽話題" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 147,864 21,783" fill="#B00D27"/><polygon points="470,220 21,783 -86,677" fill="#FFC61A"/><polygon points="470,220 -86,677 -169,551" fill="#B00D27"/><polygon points="470,220 -169,551 -224,411" fill="#FFC61A"/><polygon points="470,220 -224,411 -249,263" fill="#B00D27"/><polygon points="470,220 -249,263 -242,112" fill="#FFC61A"/><polygon points="470,220 -242,112 -204,-33" fill="#B00D27"/><polygon points="470,220 -204,-33 -136,-168" fill="#FFC61A"/><polygon points="470,220 -136,-168 -43,-286" fill="#B00D27"/><polygon points="470,220 -43,-286 74,-381" fill="#FFC61A"/><polygon points="470,220 74,-381 207,-450" fill="#B00D27"/><polygon points="470,220 207,-450 353,-490" fill="#FFC61A"/><polygon points="470,220 353,-490 503,-499" fill="#B00D27"/><polygon points="470,220 503,-499 652,-477" fill="#FFC61A"/><polygon points="470,220 652,-477 793,-424" fill="#B00D27"/><polygon points="470,220 793,-424 919,-343" fill="#FFC61A"/><polygon points="470,220 919,-343 1026,-237" fill="#B00D27"/><polygon points="470,220 1026,-237 1109,-111" fill="#FFC61A"/><polygon points="470,220 1109,-111 1164,29" fill="#B00D27"/><polygon points="470,220 1164,29 1189,177" fill="#FFC61A"/><polygon points="470,220 1189,177 1182,328" fill="#B00D27"/><polygon points="470,220 1182,328 1144,473" fill="#FFC61A"/><polygon points="470,220 1144,473 1076,608" fill="#B00D27"/><polygon points="470,220 1076,608 983,726" fill="#FFC61A"/><polygon points="470,220 983,726 866,821" fill="#B00D27"/><polygon points="470,220 866,821 733,890" fill="#FFC61A"/><polygon points="470,220 733,890 587,930" fill="#B00D27"/><polygon points="470,220 587,930 437,939" fill="#FFC61A"/><polygon points="470,220 437,939 288,917" fill="#B00D27"/><polygon points="470,220 288,917 147,864" fill="#FFC61A"/>
+  <circle cx="643" cy="260" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="552" cy="271" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="633" cy="154" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="474" cy="182" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="425" cy="181" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="627" cy="167" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="366" cy="224" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="467" cy="122" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="500" cy="168" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="291" cy="217" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="37" cy="268" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="54" cy="215" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="59" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="160" cy="34" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="#111111" stroke-width="6"/><ellipse cx="-4" cy="20" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 -4 20)"/><ellipse cx="20" cy="14" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 20 14)"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">加藤シゲアキ活動休止、藤井風特番再</tspan><tspan x="400" dy="40">放送など音楽話題</tspan></text>
+</svg></a>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-28.html">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</a></h3>
+<div class="zh zh-title">加藤成亮暂停活动、藤井风特辑重播等音乐动态</div>
+<p class="summary ja">12月11日の音楽界では加藤シゲアキの休養や藤井風の特番再放送、芦田愛菜の紅白初司会への意気込みが話題となった。</p>
+<p class="summary zh">12月11日音乐界话题包括加藤成亮休养、藤井风特辑重播，以及芦田爱菜首次主持红白的抱负。</p>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div>
+<section class="cat" id="cat-domestic">
+<h2><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-15.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費税減税法案が1票差で否決、公明・国民民主が反対" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 682,908 534,937" fill="#C8102E"/><polygon points="470,220 534,937 384,935" fill="#F5B301"/><polygon points="470,220 384,935 237,901" fill="#C8102E"/><polygon points="470,220 237,901 100,838" fill="#F5B301"/><polygon points="470,220 100,838 -20,747" fill="#C8102E"/><polygon points="470,220 -20,747 -119,634" fill="#F5B301"/><polygon points="470,220 -119,634 -192,503" fill="#C8102E"/><polygon points="470,220 -192,503 -237,359" fill="#F5B301"/><polygon points="470,220 -237,359 -250,209" fill="#C8102E"/><polygon points="470,220 -250,209 -232,59" fill="#F5B301"/><polygon points="470,220 -232,59 -183,-83" fill="#C8102E"/><polygon points="470,220 -183,-83 -106,-212" fill="#F5B301"/><polygon points="470,220 -106,-212 -3,-323" fill="#C8102E"/><polygon points="470,220 -3,-323 120,-409" fill="#F5B301"/><polygon points="470,220 120,-409 258,-468" fill="#C8102E"/><polygon points="470,220 258,-468 406,-497" fill="#F5B301"/><polygon points="470,220 406,-497 556,-495" fill="#C8102E"/><polygon points="470,220 556,-495 703,-461" fill="#F5B301"/><polygon points="470,220 703,-461 840,-398" fill="#C8102E"/><polygon points="470,220 840,-398 960,-307" fill="#F5B301"/><polygon points="470,220 960,-307 1059,-194" fill="#C8102E"/><polygon points="470,220 1059,-194 1132,-63" fill="#F5B301"/><polygon points="470,220 1132,-63 1177,81" fill="#C8102E"/><polygon points="470,220 1177,81 1190,231" fill="#F5B301"/><polygon points="470,220 1190,231 1172,381" fill="#C8102E"/><polygon points="470,220 1172,381 1123,523" fill="#F5B301"/><polygon points="470,220 1123,523 1046,652" fill="#C8102E"/><polygon points="470,220 1046,652 943,763" fill="#F5B301"/><polygon points="470,220 943,763 820,849" fill="#C8102E"/><polygon points="470,220 820,849 682,908" fill="#F5B301"/>
+  <circle cx="506" cy="51" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="734" cy="105" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="682" cy="105" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="199" cy="85" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="68" cy="232" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="354" cy="158" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="592" cy="312" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="379" cy="196" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="763" cy="58" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="184" cy="228" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="215" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="393" cy="264" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="376" cy="320" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="274" cy="285" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">国</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#C8102E"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C8102E" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C8102E"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">消費税減税法案が1票差で否決、公明</tspan><tspan x="400" dy="40">・国民民主が反対</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
+<h3><a href="article-15.html">消費税減税法案が1票差で否決、公明・国民民主が反対</a></h3>
+<div class="zh zh-title">消费税减税法案以一票之差被否决，公明党与国民民主党反对</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-14.html"><svg viewBox="0 0 800 500" role="img" aria-label="定数削減への賛成多数、背景に議員の姿勢への不信感" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 -109,670 -252,465" fill="#D81F3C"/><polygon points="400,160 -252,465 -317,224" fill="#E8A100"/><polygon points="400,160 -317,224 -296,-26" fill="#D81F3C"/><polygon points="400,160 -296,-26 -190,-252" fill="#E8A100"/><polygon points="400,160 -190,-252 -14,-429" fill="#D81F3C"/><polygon points="400,160 -14,-429 213,-535" fill="#E8A100"/><polygon points="400,160 213,-535 462,-557" fill="#D81F3C"/><polygon points="400,160 462,-557 704,-493" fill="#E8A100"/><polygon points="400,160 704,-493 909,-350" fill="#D81F3C"/><polygon points="400,160 909,-350 1052,-145" fill="#E8A100"/><polygon points="400,160 1052,-145 1117,96" fill="#D81F3C"/><polygon points="400,160 1117,96 1096,346" fill="#E8A100"/><polygon points="400,160 1096,346 990,572" fill="#D81F3C"/><polygon points="400,160 990,572 814,749" fill="#E8A100"/><polygon points="400,160 814,749 587,855" fill="#D81F3C"/><polygon points="400,160 587,855 338,877" fill="#E8A100"/><polygon points="400,160 338,877 96,813" fill="#D81F3C"/><polygon points="400,160 96,813 -109,670" fill="#E8A100"/>
+  <circle cx="146" cy="251" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="332" cy="251" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="42" cy="334" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="578" cy="323" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="419" cy="193" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="383" cy="36" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="193" cy="32" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="181" cy="259" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="494" cy="328" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="40" cy="204" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="488" cy="216" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="225" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="184" cy="86" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="637" cy="183" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">国</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C8102E" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C8102E"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">定数削減への賛成多数、背景に議員の</tspan><tspan x="400" dy="40">姿勢への不信感</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
+<h3><a href="article-14.html">定数削減への賛成多数、背景に議員の姿勢への不信感</a></h3>
+<div class="zh zh-title">多数人赞成削减议席，背后是对议员姿态的不信任</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-13.html"><svg viewBox="0 0 800 500" role="img" aria-label="復興支援から防衛負担まで、11月中旬の政界の焦点" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 857,690 744,789" fill="#B00D27"/><polygon points="330,200 744,789 612,862" fill="#FFC61A"/><polygon points="330,200 612,862 468,907" fill="#B00D27"/><polygon points="330,200 468,907 318,920" fill="#FFC61A"/><polygon points="330,200 318,920 169,902" fill="#B00D27"/><polygon points="330,200 169,902 26,853" fill="#FFC61A"/><polygon points="330,200 26,853 -103,776" fill="#B00D27"/><polygon points="330,200 -103,776 -213,673" fill="#FFC61A"/><polygon points="330,200 -213,673 -299,550" fill="#B00D27"/><polygon points="330,200 -299,550 -358,411" fill="#FFC61A"/><polygon points="330,200 -358,411 -387,264" fill="#B00D27"/><polygon points="330,200 -387,264 -385,113" fill="#FFC61A"/><polygon points="330,200 -385,113 -351,-34" fill="#B00D27"/><polygon points="330,200 -351,-34 -288,-170" fill="#FFC61A"/><polygon points="330,200 -288,-170 -197,-290" fill="#B00D27"/><polygon points="330,200 -197,-290 -84,-389" fill="#FFC61A"/><polygon points="330,200 -84,-389 48,-462" fill="#B00D27"/><polygon points="330,200 48,-462 192,-507" fill="#FFC61A"/><polygon points="330,200 192,-507 342,-520" fill="#B00D27"/><polygon points="330,200 342,-520 491,-502" fill="#FFC61A"/><polygon points="330,200 491,-502 634,-453" fill="#B00D27"/><polygon points="330,200 634,-453 763,-376" fill="#FFC61A"/><polygon points="330,200 763,-376 873,-273" fill="#B00D27"/><polygon points="330,200 873,-273 959,-150" fill="#FFC61A"/><polygon points="330,200 959,-150 1018,-11" fill="#B00D27"/><polygon points="330,200 1018,-11 1047,136" fill="#FFC61A"/><polygon points="330,200 1047,136 1045,287" fill="#B00D27"/><polygon points="330,200 1045,287 1011,434" fill="#FFC61A"/><polygon points="330,200 1011,434 948,570" fill="#B00D27"/><polygon points="330,200 948,570 857,690" fill="#FFC61A"/>
+  <circle cx="128" cy="175" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="497" cy="217" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="461" cy="123" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="44" cy="115" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="762" cy="225" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="191" cy="350" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="135" cy="147" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="316" cy="152" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="206" cy="180" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="268" cy="349" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="613" cy="117" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="295" cy="290" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="471" cy="252" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="34" cy="132" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">国</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C8102E" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C8102E"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">復興支援から防衛負担まで、11月中</tspan><tspan x="400" dy="40">旬の政界の焦点</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
+<h3><a href="article-13.html">復興支援から防衛負担まで、11月中旬の政界の焦点</a></h3>
+<div class="zh zh-title">从复兴支援到防卫负担，11月中旬政界的焦点</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-12.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費減税法案は参院委で否決、14日本会議で逆転可決狙う" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 908,670 744,792" fill="#C8102E"/><polygon points="400,160 744,792 552,864" fill="#F5B301"/><polygon points="400,160 552,864 347,878" fill="#C8102E"/><polygon points="400,160 347,878 147,834" fill="#F5B301"/><polygon points="400,160 147,834 -32,736" fill="#C8102E"/><polygon points="400,160 -32,736 -177,591" fill="#F5B301"/><polygon points="400,160 -177,591 -275,410" fill="#C8102E"/><polygon points="400,160 -275,410 -318,210" fill="#F5B301"/><polygon points="400,160 -318,210 -303,6" fill="#C8102E"/><polygon points="400,160 -303,6 -231,-186" fill="#F5B301"/><polygon points="400,160 -231,-186 -108,-350" fill="#C8102E"/><polygon points="400,160 -108,-350 56,-472" fill="#F5B301"/><polygon points="400,160 56,-472 248,-544" fill="#C8102E"/><polygon points="400,160 248,-544 453,-558" fill="#F5B301"/><polygon points="400,160 453,-558 653,-514" fill="#C8102E"/><polygon points="400,160 653,-514 832,-416" fill="#F5B301"/><polygon points="400,160 832,-416 977,-271" fill="#C8102E"/><polygon points="400,160 977,-271 1075,-90" fill="#F5B301"/><polygon points="400,160 1075,-90 1118,110" fill="#C8102E"/><polygon points="400,160 1118,110 1103,314" fill="#F5B301"/><polygon points="400,160 1103,314 1031,506" fill="#C8102E"/><polygon points="400,160 1031,506 908,670" fill="#F5B301"/>
+  <circle cx="272" cy="132" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="394" cy="209" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="233" cy="157" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="382" cy="207" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="479" cy="304" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="714" cy="99" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="71" cy="108" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="652" cy="114" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="477" cy="346" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="476" cy="86" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="108" cy="104" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="624" cy="130" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="167" cy="349" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="462" cy="327" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">国</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#24425E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#24425E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,118) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C8102E" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C8102E"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">消費減税法案は参院委で否決、14日</tspan><tspan x="400" dy="40">本会議で逆転可決狙う</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
+<h3><a href="article-12.html">消費減税法案は参院委で否決、14日本会議で逆転可決狙う</a></h3>
+<div class="zh zh-title">消费减税法案在参院委员会被否决，力争14日全体会议逆转通过</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-1.html"><svg viewBox="0 0 800 500" role="img" aria-label="消費減税法案、参院委否決も与党は14日の成立狙う" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 408,916 159,899" fill="#B00D27"/><polygon points="330,200 159,899 -70,799" fill="#FFC61A"/><polygon points="330,200 -70,799 -251,626" fill="#B00D27"/><polygon points="330,200 -251,626 -361,401" fill="#FFC61A"/><polygon points="330,200 -361,401 -388,153" fill="#B00D27"/><polygon points="330,200 -388,153 -329,-90" fill="#FFC61A"/><polygon points="330,200 -329,-90 -190,-298" fill="#B00D27"/><polygon points="330,200 -190,-298 12,-446" fill="#FFC61A"/><polygon points="330,200 12,-446 252,-516" fill="#B00D27"/><polygon points="330,200 252,-516 501,-499" fill="#FFC61A"/><polygon points="330,200 501,-499 730,-399" fill="#B00D27"/><polygon points="330,200 730,-399 911,-226" fill="#FFC61A"/><polygon points="330,200 911,-226 1021,-1" fill="#B00D27"/><polygon points="330,200 1021,-1 1048,247" fill="#FFC61A"/><polygon points="330,200 1048,247 989,490" fill="#B00D27"/><polygon points="330,200 989,490 850,698" fill="#FFC61A"/><polygon points="330,200 850,698 648,846" fill="#B00D27"/><polygon points="330,200 648,846 408,916" fill="#FFC61A"/>
+  <circle cx="438" cy="358" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="215" cy="339" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="44" cy="277" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="485" cy="120" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="241" cy="191" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="230" cy="86" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="568" cy="298" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="301" cy="117" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="138" cy="280" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="576" cy="348" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="165" cy="20" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="509" cy="67" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="602" cy="281" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="241" cy="353" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">国</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C8102E" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C8102E"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C8102E"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">消費減税法案、参院委否決も与党は1</tspan><tspan x="400" dy="40">4日の成立狙う</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C8102E"><span class="ja">国内</span><span class="zh">国内</span></div>
+<h3><a href="article-1.html">消費減税法案、参院委否決も与党は14日の成立狙う</a></h3>
+<div class="zh zh-title">消费减税法案委员会被否，执政党力争14日通过</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section><section class="cat" id="cat-world">
+<h2><a href="category-world.html"><span class="ja">海外</span><span class="zh">海外</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-19.html"><svg viewBox="0 0 800 500" role="img" aria-label="福岡県の海外活動で不適正経理、宿泊費上乗せなど確認" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 609,899 407,930" fill="#B00D27"/><polygon points="400,210 407,930 203,903" fill="#FFC61A"/><polygon points="400,210 203,903 16,819" fill="#B00D27"/><polygon points="400,210 16,819 -140,686" fill="#FFC61A"/><polygon points="400,210 -140,686 -252,515" fill="#B00D27"/><polygon points="400,210 -252,515 -312,319" fill="#FFC61A"/><polygon points="400,210 -312,319 -314,114" fill="#B00D27"/><polygon points="400,210 -314,114 -258,-83" fill="#FFC61A"/><polygon points="400,210 -258,-83 -148,-257" fill="#B00D27"/><polygon points="400,210 -148,-257 5,-392" fill="#FFC61A"/><polygon points="400,210 5,-392 191,-479" fill="#B00D27"/><polygon points="400,210 191,-479 393,-510" fill="#FFC61A"/><polygon points="400,210 393,-510 597,-483" fill="#B00D27"/><polygon points="400,210 597,-483 784,-399" fill="#FFC61A"/><polygon points="400,210 784,-399 940,-266" fill="#B00D27"/><polygon points="400,210 940,-266 1052,-95" fill="#FFC61A"/><polygon points="400,210 1052,-95 1112,101" fill="#B00D27"/><polygon points="400,210 1112,101 1114,306" fill="#FFC61A"/><polygon points="400,210 1114,306 1058,503" fill="#B00D27"/><polygon points="400,210 1058,503 948,677" fill="#FFC61A"/><polygon points="400,210 948,677 795,812" fill="#B00D27"/><polygon points="400,210 795,812 609,899" fill="#FFC61A"/>
+  <circle cx="140" cy="42" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="602" cy="275" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="473" cy="138" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="658" cy="203" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="32" cy="327" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="483" cy="33" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="509" cy="215" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="431" cy="100" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="421" cy="209" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="489" cy="151" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="255" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="413" cy="168" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="654" cy="251" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="660" cy="328" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#8A2A1F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#8A2A1F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <circle r="34" fill="#BFE0F2" stroke="#111111" stroke-width="4"/><ellipse rx="15" ry="34" fill="none" stroke="#1D3A5F" stroke-width="3"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#1D3A5F" stroke-width="3"/><path d="M-29,-17 Q0,-8 29,-17 M-29,17 Q0,8 29,17" fill="none" stroke="#1D3A5F" stroke-width="3"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">福岡県の海外活動で不適正経理、宿泊</tspan><tspan x="400" dy="40">費上乗せなど確認</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-19.html">福岡県の海外活動で不適正経理、宿泊費上乗せなど確認</a></h3>
+<div class="zh zh-title">福冈县海外活动中发现不当会计处理，住宿费被加算等</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-18.html"><svg viewBox="0 0 800 500" role="img" aria-label="タイ語版「その他のニュース」一覧、更新時刻が並ぶ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 -288,423 -319,252" fill="#C8102E"/><polygon points="400,210 -319,252 -308,79" fill="#F5B301"/><polygon points="400,210 -308,79 -256,-87" fill="#C8102E"/><polygon points="400,210 -256,-87 -166,-235" fill="#F5B301"/><polygon points="400,210 -166,-235 -43,-357" fill="#C8102E"/><polygon points="400,210 -43,-357 106,-447" fill="#F5B301"/><polygon points="400,210 106,-447 271,-498" fill="#C8102E"/><polygon points="400,210 271,-498 445,-509" fill="#F5B301"/><polygon points="400,210 445,-509 615,-477" fill="#C8102E"/><polygon points="400,210 615,-477 773,-406" fill="#F5B301"/><polygon points="400,210 773,-406 910,-298" fill="#C8102E"/><polygon points="400,210 910,-298 1017,-162" fill="#F5B301"/><polygon points="400,210 1017,-162 1088,-3" fill="#C8102E"/><polygon points="400,210 1088,-3 1119,168" fill="#F5B301"/><polygon points="400,210 1119,168 1108,341" fill="#C8102E"/><polygon points="400,210 1108,341 1056,507" fill="#F5B301"/><polygon points="400,210 1056,507 966,655" fill="#C8102E"/><polygon points="400,210 966,655 843,777" fill="#F5B301"/><polygon points="400,210 843,777 694,867" fill="#C8102E"/><polygon points="400,210 694,867 529,918" fill="#F5B301"/><polygon points="400,210 529,918 355,929" fill="#C8102E"/><polygon points="400,210 355,929 185,897" fill="#F5B301"/><polygon points="400,210 185,897 27,826" fill="#C8102E"/><polygon points="400,210 27,826 -110,718" fill="#F5B301"/><polygon points="400,210 -110,718 -217,582" fill="#C8102E"/><polygon points="400,210 -217,582 -288,423" fill="#F5B301"/>
+  <circle cx="179" cy="263" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="192" cy="349" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="335" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="202" cy="61" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="347" cy="127" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="606" cy="38" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="104" cy="164" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="526" cy="148" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="446" cy="157" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="558" cy="183" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="668" cy="130" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="249" cy="92" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="673" cy="81" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="597" cy="220" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <circle r="34" fill="#BFE0F2" stroke="#111111" stroke-width="4"/><ellipse rx="15" ry="34" fill="none" stroke="#1D3A5F" stroke-width="3"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#1D3A5F" stroke-width="3"/><path d="M-29,-17 Q0,-8 29,-17 M-29,17 Q0,8 29,17" fill="none" stroke="#1D3A5F" stroke-width="3"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">タイ語版「その他のニュース」一覧、</tspan><tspan x="400" dy="40">更新時刻が並ぶ</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-18.html">タイ語版「その他のニュース」一覧、更新時刻が並ぶ</a></h3>
+<div class="zh zh-title">泰语版“其他新闻”列表，更新时间相继列出</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-17.html"><svg viewBox="0 0 800 500" role="img" aria-label="ロシアで拘束された今井記者、知る元記者の思いとは" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 -320,224 -281,-23" fill="#D81F3C"/><polygon points="400,210 -281,-23 -161,-242" fill="#E8A100"/><polygon points="400,210 -161,-242 28,-406" fill="#D81F3C"/><polygon points="400,210 28,-406 261,-496" fill="#E8A100"/><polygon points="400,210 261,-496 511,-501" fill="#D81F3C"/><polygon points="400,210 511,-501 747,-421" fill="#E8A100"/><polygon points="400,210 747,-421 942,-264" fill="#D81F3C"/><polygon points="400,210 942,-264 1072,-50" fill="#E8A100"/><polygon points="400,210 1072,-50 1120,196" fill="#D81F3C"/><polygon points="400,210 1120,196 1081,443" fill="#E8A100"/><polygon points="400,210 1081,443 961,662" fill="#D81F3C"/><polygon points="400,210 961,662 772,826" fill="#E8A100"/><polygon points="400,210 772,826 539,916" fill="#D81F3C"/><polygon points="400,210 539,916 289,921" fill="#E8A100"/><polygon points="400,210 289,921 53,841" fill="#D81F3C"/><polygon points="400,210 53,841 -142,684" fill="#E8A100"/><polygon points="400,210 -142,684 -272,470" fill="#D81F3C"/><polygon points="400,210 -272,470 -320,224" fill="#E8A100"/>
+  <circle cx="562" cy="89" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="238" cy="256" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="62" cy="199" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="232" cy="183" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="776" cy="223" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="698" cy="110" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="476" cy="98" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="349" cy="78" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="65" cy="170" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="297" cy="290" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="430" cy="165" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="96" cy="245" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="86" cy="50" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="377" cy="38" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#24425E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#24425E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <polygon points="-38,30 -6,-30 14,4 24,-12 40,30" fill="#1D3A5F"/><polygon points="-6,-30 2,-14 -4,-10 -10,-16 -14,-12" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">ロシアで拘束された今井記者、知る元</tspan><tspan x="400" dy="40">記者の思いとは</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-17.html">ロシアで拘束された今井記者、知る元記者の思いとは</a></h3>
+<div class="zh zh-title">在俄罗斯被拘留的今井记者，熟识他的前记者的心声</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-16.html"><svg viewBox="0 0 800 500" role="img" aria-label="湖が消える不安と五輪への懸念、米ソルトレークシティー" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 -318,218 -314,67" fill="#B00D27"/><polygon points="400,160 -314,67 -279,-79" fill="#FFC61A"/><polygon points="400,160 -279,-79 -215,-215" fill="#B00D27"/><polygon points="400,160 -215,-215 -123,-335" fill="#FFC61A"/><polygon points="400,160 -123,-335 -9,-433" fill="#B00D27"/><polygon points="400,160 -9,-433 123,-505" fill="#FFC61A"/><polygon points="400,160 123,-505 268,-548" fill="#B00D27"/><polygon points="400,160 268,-548 418,-560" fill="#FFC61A"/><polygon points="400,160 418,-560 567,-540" fill="#B00D27"/><polygon points="400,160 567,-540 709,-490" fill="#FFC61A"/><polygon points="400,160 709,-490 837,-412" fill="#B00D27"/><polygon points="400,160 837,-412 947,-309" fill="#FFC61A"/><polygon points="400,160 947,-309 1032,-185" fill="#B00D27"/><polygon points="400,160 1032,-185 1090,-46" fill="#FFC61A"/><polygon points="400,160 1090,-46 1118,102" fill="#B00D27"/><polygon points="400,160 1118,102 1114,253" fill="#FFC61A"/><polygon points="400,160 1114,253 1079,399" fill="#B00D27"/><polygon points="400,160 1079,399 1015,535" fill="#FFC61A"/><polygon points="400,160 1015,535 923,655" fill="#B00D27"/><polygon points="400,160 923,655 809,753" fill="#FFC61A"/><polygon points="400,160 809,753 677,825" fill="#B00D27"/><polygon points="400,160 677,825 532,868" fill="#FFC61A"/><polygon points="400,160 532,868 382,880" fill="#B00D27"/><polygon points="400,160 382,880 233,860" fill="#FFC61A"/><polygon points="400,160 233,860 91,810" fill="#B00D27"/><polygon points="400,160 91,810 -37,732" fill="#FFC61A"/><polygon points="400,160 -37,732 -147,629" fill="#B00D27"/><polygon points="400,160 -147,629 -232,505" fill="#FFC61A"/><polygon points="400,160 -232,505 -290,366" fill="#B00D27"/><polygon points="400,160 -290,366 -318,218" fill="#FFC61A"/>
+  <circle cx="77" cy="94" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="425" cy="169" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="766" cy="202" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="386" cy="161" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="52" cy="337" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="437" cy="229" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="705" cy="354" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="753" cy="329" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="429" cy="154" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="509" cy="260" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="695" cy="28" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="542" cy="61" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="716" cy="72" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="757" cy="213" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#8A2A1F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#8A2A1F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <text y="22" text-anchor="middle" font-size="58" font-weight="900" fill="#1D3A5F">海</text>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">湖が消える不安と五輪への懸念、米ソ</tspan><tspan x="400" dy="40">ルトレークシティー</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-16.html">湖が消える不安と五輪への懸念、米ソルトレークシティー</a></h3>
+<div class="zh zh-title">湖泊消失的不安与对奥运会的担忧，美国盐湖城</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-3.html"><svg viewBox="0 0 800 500" role="img" aria-label="北海道へ長射程ミサイル配備、中国が高度の懸念表明" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 139,831 5,762" fill="#C8102E"/><polygon points="400,160 5,762 -111,667" fill="#F5B301"/><polygon points="400,160 -111,667 -205,550" fill="#C8102E"/><polygon points="400,160 -205,550 -273,415" fill="#F5B301"/><polygon points="400,160 -273,415 -312,270" fill="#C8102E"/><polygon points="400,160 -312,270 -319,119" fill="#F5B301"/><polygon points="400,160 -319,119 -295,-29" fill="#C8102E"/><polygon points="400,160 -295,-29 -240,-170" fill="#F5B301"/><polygon points="400,160 -240,-170 -158,-295" fill="#C8102E"/><polygon points="400,160 -158,-295 -51,-401" fill="#F5B301"/><polygon points="400,160 -51,-401 76,-483" fill="#C8102E"/><polygon points="400,160 76,-483 217,-536" fill="#F5B301"/><polygon points="400,160 217,-536 365,-559" fill="#C8102E"/><polygon points="400,160 365,-559 516,-551" fill="#F5B301"/><polygon points="400,160 516,-551 661,-511" fill="#C8102E"/><polygon points="400,160 661,-511 795,-442" fill="#F5B301"/><polygon points="400,160 795,-442 911,-347" fill="#C8102E"/><polygon points="400,160 911,-347 1005,-230" fill="#F5B301"/><polygon points="400,160 1005,-230 1073,-95" fill="#C8102E"/><polygon points="400,160 1073,-95 1112,50" fill="#F5B301"/><polygon points="400,160 1112,50 1119,201" fill="#C8102E"/><polygon points="400,160 1119,201 1095,349" fill="#F5B301"/><polygon points="400,160 1095,349 1040,490" fill="#C8102E"/><polygon points="400,160 1040,490 958,615" fill="#F5B301"/><polygon points="400,160 958,615 851,721" fill="#C8102E"/><polygon points="400,160 851,721 724,803" fill="#F5B301"/><polygon points="400,160 724,803 583,856" fill="#C8102E"/><polygon points="400,160 583,856 435,879" fill="#F5B301"/><polygon points="400,160 435,879 284,871" fill="#C8102E"/><polygon points="400,160 284,871 139,831" fill="#F5B301"/>
+  <circle cx="66" cy="291" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="399" cy="221" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="99" cy="114" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="302" cy="288" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="704" cy="190" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="202" cy="53" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="710" cy="54" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="713" cy="154" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="190" cy="23" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="391" cy="299" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="709" cy="281" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="181" cy="319" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="566" cy="226" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="389" cy="303" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1D4E9E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#1D4E9E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <polygon points="-38,30 -6,-30 14,4 24,-12 40,30" fill="#1D3A5F"/><polygon points="-6,-30 2,-14 -4,-10 -10,-16 -14,-12" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">北海道へ長射程ミサイル配備、中国が</tspan><tspan x="400" dy="40">高度の懸念表明</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-3.html">北海道へ長射程ミサイル配備、中国が高度の懸念表明</a></h3>
+<div class="zh zh-title">日本在北海道部署远程导弹，中国表示高度关切</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section><section class="cat" id="cat-economy">
+<h2><a href="category-economy.html"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-23.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI融資とFRBへの懸念重なり、米株価が再び急落する" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 626,923 376,934" fill="#D81F3C"/><polygon points="470,220 376,934 138,859" fill="#E8A100"/><polygon points="470,220 138,859 -61,706" fill="#D81F3C"/><polygon points="470,220 -61,706 -195,496" fill="#E8A100"/><polygon points="470,220 -195,496 -249,251" fill="#D81F3C"/><polygon points="470,220 -249,251 -217,4" fill="#E8A100"/><polygon points="470,220 -217,4 -101,-218" fill="#D81F3C"/><polygon points="470,220 -101,-218 83,-387" fill="#E8A100"/><polygon points="470,220 83,-387 314,-483" fill="#D81F3C"/><polygon points="470,220 314,-483 564,-494" fill="#E8A100"/><polygon points="470,220 564,-494 802,-419" fill="#D81F3C"/><polygon points="470,220 802,-419 1001,-266" fill="#E8A100"/><polygon points="470,220 1001,-266 1135,-56" fill="#D81F3C"/><polygon points="470,220 1135,-56 1189,189" fill="#E8A100"/><polygon points="470,220 1189,189 1157,436" fill="#D81F3C"/><polygon points="470,220 1157,436 1041,658" fill="#E8A100"/><polygon points="470,220 1041,658 857,827" fill="#D81F3C"/><polygon points="470,220 857,827 626,923" fill="#E8A100"/>
+  <circle cx="76" cy="92" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="157" cy="247" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="771" cy="295" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="295" cy="85" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="741" cy="146" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="143" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="263" cy="257" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="610" cy="226" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="748" cy="268" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="541" cy="161" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="461" cy="54" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="425" cy="296" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="41" cy="149" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="117" cy="275" r="6" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1D4E9E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#1D4E9E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,330) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,22 L14,20 L24,6 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">AI融資とFRBへの懸念重なり、米</tspan><tspan x="400" dy="40">株価が再び急落する</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-23.html">AI融資とFRBへの懸念重なり、米株価が再び急落する</a></h3>
+<div class="zh zh-title">AI融资与对美联储的担忧叠加，美股再次大跌</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-22.html"><svg viewBox="0 0 800 500" role="img" aria-label="タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 988,492 913,622" fill="#B00D27"/><polygon points="330,200 913,622 813,734" fill="#FFC61A"/><polygon points="330,200 813,734 691,823" fill="#B00D27"/><polygon points="330,200 691,823 554,884" fill="#FFC61A"/><polygon points="330,200 554,884 407,916" fill="#B00D27"/><polygon points="330,200 407,916 256,916" fill="#FFC61A"/><polygon points="330,200 256,916 109,885" fill="#B00D27"/><polygon points="330,200 109,885 -29,824" fill="#FFC61A"/><polygon points="330,200 -29,824 -151,736" fill="#B00D27"/><polygon points="330,200 -151,736 -252,624" fill="#FFC61A"/><polygon points="330,200 -252,624 -327,494" fill="#B00D27"/><polygon points="330,200 -327,494 -374,351" fill="#FFC61A"/><polygon points="330,200 -374,351 -390,201" fill="#B00D27"/><polygon points="330,200 -390,201 -375,52" fill="#FFC61A"/><polygon points="330,200 -375,52 -328,-92" fill="#B00D27"/><polygon points="330,200 -328,-92 -253,-222" fill="#FFC61A"/><polygon points="330,200 -253,-222 -153,-334" fill="#B00D27"/><polygon points="330,200 -153,-334 -31,-423" fill="#FFC61A"/><polygon points="330,200 -31,-423 106,-484" fill="#B00D27"/><polygon points="330,200 106,-484 253,-516" fill="#FFC61A"/><polygon points="330,200 253,-516 404,-516" fill="#B00D27"/><polygon points="330,200 404,-516 551,-485" fill="#FFC61A"/><polygon points="330,200 551,-485 689,-424" fill="#B00D27"/><polygon points="330,200 689,-424 811,-336" fill="#FFC61A"/><polygon points="330,200 811,-336 912,-224" fill="#B00D27"/><polygon points="330,200 912,-224 987,-94" fill="#FFC61A"/><polygon points="330,200 987,-94 1034,49" fill="#B00D27"/><polygon points="330,200 1034,49 1050,199" fill="#FFC61A"/><polygon points="330,200 1050,199 1035,348" fill="#B00D27"/><polygon points="330,200 1035,348 988,492" fill="#FFC61A"/>
+  <circle cx="474" cy="246" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="371" cy="237" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="364" cy="147" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="545" cy="89" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="448" cy="140" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="595" cy="170" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="350" cy="273" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="436" cy="210" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="360" cy="259" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="763" cy="353" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="515" cy="284" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="152" cy="68" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="76" cy="355" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="341" cy="86" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(4)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,22 L14,20 L24,6 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">タカ派FRBとAI投資の変調、年末</tspan><tspan x="400" dy="40">相場揺らす四つのリスク</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-22.html">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</a></h3>
+<div class="zh zh-title">鹰派美联储与AI投资变调，动摇年末行情的四大风险</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-21.html"><svg viewBox="0 0 800 500" role="img" aria-label="後場の焦点は米株安とAI懸念、日経平均5万8000円割れ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 818,730 697,819" fill="#C8102E"/><polygon points="330,200 697,819 560,882" fill="#F5B301"/><polygon points="330,200 560,882 413,915" fill="#C8102E"/><polygon points="330,200 413,915 263,917" fill="#F5B301"/><polygon points="330,200 263,917 115,887" fill="#C8102E"/><polygon points="330,200 115,887 -23,828" fill="#F5B301"/><polygon points="330,200 -23,828 -146,741" fill="#C8102E"/><polygon points="330,200 -146,741 -248,630" fill="#F5B301"/><polygon points="330,200 -248,630 -324,500" fill="#C8102E"/><polygon points="330,200 -324,500 -373,358" fill="#F5B301"/><polygon points="330,200 -373,358 -390,208" fill="#C8102E"/><polygon points="330,200 -390,208 -376,58" fill="#F5B301"/><polygon points="330,200 -376,58 -331,-85" fill="#C8102E"/><polygon points="330,200 -331,-85 -257,-217" fill="#F5B301"/><polygon points="330,200 -257,-217 -158,-330" fill="#C8102E"/><polygon points="330,200 -158,-330 -37,-419" fill="#F5B301"/><polygon points="330,200 -37,-419 100,-482" fill="#C8102E"/><polygon points="330,200 100,-482 247,-515" fill="#F5B301"/><polygon points="330,200 247,-515 397,-517" fill="#C8102E"/><polygon points="330,200 397,-517 545,-487" fill="#F5B301"/><polygon points="330,200 545,-487 683,-428" fill="#C8102E"/><polygon points="330,200 683,-428 806,-341" fill="#F5B301"/><polygon points="330,200 806,-341 908,-230" fill="#C8102E"/><polygon points="330,200 908,-230 984,-100" fill="#F5B301"/><polygon points="330,200 984,-100 1033,42" fill="#C8102E"/><polygon points="330,200 1033,42 1050,192" fill="#F5B301"/><polygon points="330,200 1050,192 1036,342" fill="#C8102E"/><polygon points="330,200 1036,342 991,485" fill="#F5B301"/><polygon points="330,200 991,485 917,617" fill="#C8102E"/><polygon points="330,200 917,617 818,730" fill="#F5B301"/>
+  <circle cx="29" cy="294" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="710" cy="311" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="51" cy="296" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="79" cy="199" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="107" cy="82" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="113" cy="28" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="770" cy="235" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="482" cy="92" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="198" cy="199" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="117" cy="95" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="452" cy="90" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="105" cy="165" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="173" cy="360" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="355" cy="297" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(4)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,22 L14,20 L24,6 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#C8102E"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">後場の焦点は米株安とAI懸念、日経</tspan><tspan x="400" dy="40">平均5万8000円割れ</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-21.html">後場の焦点は米株安とAI懸念、日経平均5万8000円割れ</a></h3>
+<div class="zh zh-title">午后焦点为美股下跌与AI担忧，日经平均跌破58000日元</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-20.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI投資減速への警戒でアジア株急落、日経平均約2200円安" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1015,690 861,825" fill="#D81F3C"/><polygon points="470,220 861,825 675,910" fill="#E8A100"/><polygon points="470,220 675,910 472,940" fill="#D81F3C"/><polygon points="470,220 472,940 269,911" fill="#E8A100"/><polygon points="470,220 269,911 82,827" fill="#D81F3C"/><polygon points="470,220 82,827 -73,693" fill="#E8A100"/><polygon points="470,220 -73,693 -184,521" fill="#D81F3C"/><polygon points="470,220 -184,521 -242,324" fill="#E8A100"/><polygon points="470,220 -242,324 -243,119" fill="#D81F3C"/><polygon points="470,220 -243,119 -186,-77" fill="#E8A100"/><polygon points="470,220 -186,-77 -75,-250" fill="#D81F3C"/><polygon points="470,220 -75,-250 79,-385" fill="#E8A100"/><polygon points="470,220 79,-385 265,-470" fill="#D81F3C"/><polygon points="470,220 265,-470 468,-500" fill="#E8A100"/><polygon points="470,220 468,-500 671,-471" fill="#D81F3C"/><polygon points="470,220 671,-471 858,-387" fill="#E8A100"/><polygon points="470,220 858,-387 1013,-253" fill="#D81F3C"/><polygon points="470,220 1013,-253 1124,-81" fill="#E8A100"/><polygon points="470,220 1124,-81 1182,116" fill="#D81F3C"/><polygon points="470,220 1182,116 1183,321" fill="#E8A100"/><polygon points="470,220 1183,321 1126,517" fill="#D81F3C"/><polygon points="470,220 1126,517 1015,690" fill="#E8A100"/>
+  <circle cx="278" cy="220" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="274" cy="304" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="238" cy="337" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="606" cy="64" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="507" cy="338" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="70" cy="86" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="677" cy="231" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="220" cy="284" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="292" cy="252" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="661" cy="181" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="420" cy="104" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="183" cy="111" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="638" cy="29" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="256" cy="246" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,22 L14,20 L24,6 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">AI投資減速への警戒でアジア株急落</tspan><tspan x="400" dy="40">、日経平均約2200円安</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-20.html">AI投資減速への警戒でアジア株急落、日経平均約2200円安</a></h3>
+<div class="zh zh-title">对AI投资放缓的担忧致亚洲股市大跌，日经平均跌约2200日元</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-6.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI関連株が売られ日経平均は5万7000円台へ下落" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 -178,710 -301,547" fill="#C8102E"/><polygon points="330,200 -301,547 -373,355" fill="#F5B301"/><polygon points="330,200 -373,355 -388,151" fill="#C8102E"/><polygon points="330,200 -388,151 -345,-50" fill="#F5B301"/><polygon points="330,200 -345,-50 -248,-230" fill="#C8102E"/><polygon points="330,200 -248,-230 -103,-375" fill="#F5B301"/><polygon points="330,200 -103,-375 77,-474" fill="#C8102E"/><polygon points="330,200 77,-474 277,-518" fill="#F5B301"/><polygon points="330,200 277,-518 481,-504" fill="#C8102E"/><polygon points="330,200 481,-504 673,-433" fill="#F5B301"/><polygon points="330,200 673,-433 838,-310" fill="#C8102E"/><polygon points="330,200 838,-310 961,-147" fill="#F5B301"/><polygon points="330,200 961,-147 1033,45" fill="#C8102E"/><polygon points="330,200 1033,45 1048,249" fill="#F5B301"/><polygon points="330,200 1048,249 1005,450" fill="#C8102E"/><polygon points="330,200 1005,450 908,630" fill="#F5B301"/><polygon points="330,200 908,630 763,775" fill="#C8102E"/><polygon points="330,200 763,775 583,874" fill="#F5B301"/><polygon points="330,200 583,874 383,918" fill="#C8102E"/><polygon points="330,200 383,918 179,904" fill="#F5B301"/><polygon points="330,200 179,904 -13,833" fill="#C8102E"/><polygon points="330,200 -13,833 -178,710" fill="#F5B301"/>
+  <circle cx="100" cy="324" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="605" cy="311" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="696" cy="252" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="550" cy="225" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="638" cy="215" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="184" cy="250" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="731" cy="135" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="687" cy="33" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="496" cy="104" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="715" cy="172" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="210" cy="122" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="639" cy="331" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="59" cy="348" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="695" cy="279" r="6" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,22 L14,20 L24,6 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">AI関連株が売られ日経平均は5万7</tspan><tspan x="400" dy="40">000円台へ下落</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-6.html">AI関連株が売られ日経平均は5万7000円台へ下落</a></h3>
+<div class="zh zh-title">人工智能相关股遭抛售，日经指数跌至57000点区间</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section><section class="cat" id="cat-sports">
+<h2><a href="category-sports.html"><span class="ja">スポーツ</span><span class="zh">体育</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-27.html"><svg viewBox="0 0 800 500" role="img" aria-label="オリックス紅林、背番号6と年俸1億6000万円で新出発" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 104,867 -69,757" fill="#C8102E"/><polygon points="400,210 -69,757 -204,602" fill="#F5B301"/><polygon points="400,210 -204,602 -290,416" fill="#C8102E"/><polygon points="400,210 -290,416 -320,214" fill="#F5B301"/><polygon points="400,210 -320,214 -292,11" fill="#C8102E"/><polygon points="400,210 -292,11 -208,-176" fill="#F5B301"/><polygon points="400,210 -208,-176 -74,-332" fill="#C8102E"/><polygon points="400,210 -74,-332 97,-443" fill="#F5B301"/><polygon points="400,210 97,-443 294,-502" fill="#C8102E"/><polygon points="400,210 294,-502 499,-503" fill="#F5B301"/><polygon points="400,210 499,-503 696,-447" fill="#C8102E"/><polygon points="400,210 696,-447 869,-337" fill="#F5B301"/><polygon points="400,210 869,-337 1004,-182" fill="#C8102E"/><polygon points="400,210 1004,-182 1090,4" fill="#F5B301"/><polygon points="400,210 1090,4 1120,206" fill="#C8102E"/><polygon points="400,210 1120,206 1092,409" fill="#F5B301"/><polygon points="400,210 1092,409 1008,596" fill="#C8102E"/><polygon points="400,210 1008,596 874,752" fill="#F5B301"/><polygon points="400,210 874,752 703,863" fill="#C8102E"/><polygon points="400,210 703,863 506,922" fill="#F5B301"/><polygon points="400,210 506,922 301,923" fill="#C8102E"/><polygon points="400,210 301,923 104,867" fill="#F5B301"/>
+  <circle cx="238" cy="139" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="531" cy="275" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="258" cy="309" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="226" cy="346" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="648" cy="142" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="420" cy="302" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="235" cy="134" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="654" cy="346" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="689" cy="202" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="64" cy="159" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="526" cy="266" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="94" cy="334" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="707" cy="358" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="255" cy="178" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><path d="M-22,-26 Q-6,0 -22,26 M22,-26 Q6,0 22,26" fill="none" stroke="#1E6B4F" stroke-width="4" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">オリックス紅林、背番号6と年俸1億</tspan><tspan x="400" dy="40">6000万円で新出発</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-27.html">オリックス紅林、背番号6と年俸1億6000万円で新出発</a></h3>
+<div class="zh zh-title">欧力士红林改穿6号，年薪1.6亿日元开启新征程</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-26.html"><svg viewBox="0 0 800 500" role="img" aria-label="巨人・横川凱がプエルトリコで好投、若手が海外で躍動" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1190,242 1169,391" fill="#D81F3C"/><polygon points="470,220 1169,391 1119,533" fill="#E8A100"/><polygon points="470,220 1119,533 1039,661" fill="#D81F3C"/><polygon points="470,220 1039,661 935,769" fill="#E8A100"/><polygon points="470,220 935,769 811,854" fill="#D81F3C"/><polygon points="470,220 811,854 672,911" fill="#E8A100"/><polygon points="470,220 672,911 524,938" fill="#D81F3C"/><polygon points="470,220 524,938 373,933" fill="#E8A100"/><polygon points="470,220 373,933 227,898" fill="#D81F3C"/><polygon points="470,220 227,898 91,832" fill="#E8A100"/><polygon points="470,220 91,832 -28,740" fill="#D81F3C"/><polygon points="470,220 -28,740 -125,625" fill="#E8A100"/><polygon points="470,220 -125,625 -196,493" fill="#D81F3C"/><polygon points="470,220 -196,493 -238,348" fill="#E8A100"/><polygon points="470,220 -238,348 -250,198" fill="#D81F3C"/><polygon points="470,220 -250,198 -229,49" fill="#E8A100"/><polygon points="470,220 -229,49 -179,-93" fill="#D81F3C"/><polygon points="470,220 -179,-93 -99,-221" fill="#E8A100"/><polygon points="470,220 -99,-221 5,-329" fill="#D81F3C"/><polygon points="470,220 5,-329 129,-414" fill="#E8A100"/><polygon points="470,220 129,-414 268,-471" fill="#D81F3C"/><polygon points="470,220 268,-471 416,-498" fill="#E8A100"/><polygon points="470,220 416,-498 567,-493" fill="#D81F3C"/><polygon points="470,220 567,-493 713,-458" fill="#E8A100"/><polygon points="470,220 713,-458 849,-392" fill="#D81F3C"/><polygon points="470,220 849,-392 968,-300" fill="#E8A100"/><polygon points="470,220 968,-300 1065,-185" fill="#D81F3C"/><polygon points="470,220 1065,-185 1136,-53" fill="#E8A100"/><polygon points="470,220 1136,-53 1178,92" fill="#D81F3C"/><polygon points="470,220 1178,92 1190,242" fill="#E8A100"/>
+  <circle cx="664" cy="352" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="209" cy="150" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="449" cy="304" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="405" cy="54" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="446" cy="73" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="773" cy="103" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="590" cy="149" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="405" cy="32" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="159" cy="133" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="251" cy="24" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="139" cy="171" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="596" cy="252" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="417" cy="149" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="531" cy="238" r="6" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><path d="M-22,-26 Q-6,0 -22,26 M22,-26 Q6,0 22,26" fill="none" stroke="#1E6B4F" stroke-width="4" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">巨人・横川凱がプエルトリコで好投、</tspan><tspan x="400" dy="40">若手が海外で躍動</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-26.html">巨人・横川凱がプエルトリコで好投、若手が海外で躍動</a></h3>
+<div class="zh zh-title">巨人横川凯在波多黎各好投，年轻球员海外历练活跃</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-25.html"><svg viewBox="0 0 800 500" role="img" aria-label="パリダービー迫る欧州サッカー、日本勢の動向にも注目" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 889,654 700,818" fill="#B00D27"/><polygon points="330,200 700,818 466,907" fill="#FFC61A"/><polygon points="330,200 466,907 216,911" fill="#B00D27"/><polygon points="330,200 216,911 -20,829" fill="#FFC61A"/><polygon points="330,200 -20,829 -214,671" fill="#B00D27"/><polygon points="330,200 -214,671 -343,457" fill="#FFC61A"/><polygon points="330,200 -343,457 -390,211" fill="#B00D27"/><polygon points="330,200 -390,211 -350,-36" fill="#FFC61A"/><polygon points="330,200 -350,-36 -229,-254" fill="#B00D27"/><polygon points="330,200 -229,-254 -40,-418" fill="#FFC61A"/><polygon points="330,200 -40,-418 194,-507" fill="#B00D27"/><polygon points="330,200 194,-507 444,-511" fill="#FFC61A"/><polygon points="330,200 444,-511 680,-429" fill="#B00D27"/><polygon points="330,200 680,-429 874,-271" fill="#FFC61A"/><polygon points="330,200 874,-271 1003,-57" fill="#B00D27"/><polygon points="330,200 1003,-57 1050,189" fill="#FFC61A"/><polygon points="330,200 1050,189 1010,436" fill="#B00D27"/><polygon points="330,200 1010,436 889,654" fill="#FFC61A"/>
+  <circle cx="704" cy="55" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="772" cy="176" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="198" cy="260" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="163" cy="21" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="463" cy="53" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="70" cy="144" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="324" cy="128" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="685" cy="243" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="231" cy="34" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="576" cy="347" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="471" cy="110" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="566" cy="35" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="549" cy="286" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="108" cy="110" r="6" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1D4E9E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#1D4E9E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><polygon points="0,-14 13,-4 8,11 -8,11 -13,-4" fill="#111111"/><path d="M0,-14 L0,-33 M13,-4 L31,-12 M8,11 L20,27 M-8,11 L-20,27 M-13,-4 L-31,-12" stroke="#111111" stroke-width="3"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">パリダービー迫る欧州サッカー、日本</tspan><tspan x="400" dy="40">勢の動向にも注目</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-25.html">パリダービー迫る欧州サッカー、日本勢の動向にも注目</a></h3>
+<div class="zh zh-title">巴黎德比临近，欧洲足球与日本球员动向受关注</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-24.html"><svg viewBox="0 0 800 500" role="img" aria-label="西武・金子功児、山村移籍で左の内野枠へ挑む好機" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1190,229 1172,379" fill="#C8102E"/><polygon points="470,220 1172,379 1124,521" fill="#F5B301"/><polygon points="470,220 1124,521 1047,651" fill="#C8102E"/><polygon points="470,220 1047,651 945,761" fill="#F5B301"/><polygon points="470,220 945,761 822,848" fill="#C8102E"/><polygon points="470,220 822,848 684,908" fill="#F5B301"/><polygon points="470,220 684,908 536,937" fill="#C8102E"/><polygon points="470,220 536,937 386,935" fill="#F5B301"/><polygon points="470,220 386,935 239,902" fill="#C8102E"/><polygon points="470,220 239,902 102,839" fill="#F5B301"/><polygon points="470,220 102,839 -19,749" fill="#C8102E"/><polygon points="470,220 -19,749 -118,636" fill="#F5B301"/><polygon points="470,220 -118,636 -191,504" fill="#C8102E"/><polygon points="470,220 -191,504 -236,361" fill="#F5B301"/><polygon points="470,220 -236,361 -250,211" fill="#C8102E"/><polygon points="470,220 -250,211 -232,61" fill="#F5B301"/><polygon points="470,220 -232,61 -184,-81" fill="#C8102E"/><polygon points="470,220 -184,-81 -107,-211" fill="#F5B301"/><polygon points="470,220 -107,-211 -5,-321" fill="#C8102E"/><polygon points="470,220 -5,-321 118,-408" fill="#F5B301"/><polygon points="470,220 118,-408 256,-468" fill="#C8102E"/><polygon points="470,220 256,-468 404,-497" fill="#F5B301"/><polygon points="470,220 404,-497 554,-495" fill="#C8102E"/><polygon points="470,220 554,-495 701,-462" fill="#F5B301"/><polygon points="470,220 701,-462 838,-399" fill="#C8102E"/><polygon points="470,220 838,-399 959,-309" fill="#F5B301"/><polygon points="470,220 959,-309 1058,-196" fill="#C8102E"/><polygon points="470,220 1058,-196 1131,-64" fill="#F5B301"/><polygon points="470,220 1131,-64 1176,79" fill="#C8102E"/><polygon points="470,220 1176,79 1190,229" fill="#F5B301"/>
+  <circle cx="265" cy="254" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="328" cy="304" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="208" cy="198" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="498" cy="161" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="44" cy="356" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="194" cy="294" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="698" cy="127" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="611" cy="63" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="753" cy="130" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="418" cy="218" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="441" cy="314" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="223" cy="242" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="145" cy="358" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="207" cy="205" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><path d="M-22,-26 Q-6,0 -22,26 M22,-26 Q6,0 22,26" fill="none" stroke="#1E6B4F" stroke-width="4" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">西武・金子功児、山村移籍で左の内野</tspan><tspan x="400" dy="40">枠へ挑む好機</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-24.html">西武・金子功児、山村移籍で左の内野枠へ挑む好機</a></h3>
+<div class="zh zh-title">西武金子功児迎机遇，山村转会腾出左打内野位置</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-7.html"><svg viewBox="0 0 800 500" role="img" aria-label="パリダービー迫る、久保建英への称賛など海外サッカー" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 619,846 472,876" fill="#B00D27"/><polygon points="400,160 472,876 321,876" fill="#FFC61A"/><polygon points="400,160 321,876 174,844" fill="#B00D27"/><polygon points="400,160 174,844 37,782" fill="#FFC61A"/><polygon points="400,160 37,782 -84,693" fill="#B00D27"/><polygon points="400,160 -84,693 -185,580" fill="#FFC61A"/><polygon points="400,160 -185,580 -259,450" fill="#B00D27"/><polygon points="400,160 -259,450 -305,306" fill="#FFC61A"/><polygon points="400,160 -305,306 -320,156" fill="#B00D27"/><polygon points="400,160 -320,156 -304,7" fill="#FFC61A"/><polygon points="400,160 -304,7 -256,-136" fill="#B00D27"/><polygon points="400,160 -256,-136 -180,-266" fill="#FFC61A"/><polygon points="400,160 -180,-266 -79,-377" fill="#B00D27"/><polygon points="400,160 -79,-377 43,-465" fill="#FFC61A"/><polygon points="400,160 43,-465 181,-526" fill="#B00D27"/><polygon points="400,160 181,-526 328,-556" fill="#FFC61A"/><polygon points="400,160 328,-556 479,-556" fill="#B00D27"/><polygon points="400,160 479,-556 626,-524" fill="#FFC61A"/><polygon points="400,160 626,-524 763,-462" fill="#B00D27"/><polygon points="400,160 763,-462 884,-373" fill="#FFC61A"/><polygon points="400,160 884,-373 985,-260" fill="#B00D27"/><polygon points="400,160 985,-260 1059,-130" fill="#FFC61A"/><polygon points="400,160 1059,-130 1105,14" fill="#B00D27"/><polygon points="400,160 1105,14 1120,164" fill="#FFC61A"/><polygon points="400,160 1120,164 1104,313" fill="#B00D27"/><polygon points="400,160 1104,313 1056,456" fill="#FFC61A"/><polygon points="400,160 1056,456 980,586" fill="#B00D27"/><polygon points="400,160 980,586 879,697" fill="#FFC61A"/><polygon points="400,160 879,697 757,785" fill="#B00D27"/><polygon points="400,160 757,785 619,846" fill="#FFC61A"/>
+  <circle cx="93" cy="134" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="385" cy="22" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="400" cy="68" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="140" cy="351" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="694" cy="310" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="567" cy="203" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="606" cy="269" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="592" cy="117" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="149" cy="226" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="708" cy="93" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="227" cy="124" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="381" cy="116" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="520" cy="178" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="594" cy="239" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#8A2A1F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#8A2A1F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><polygon points="0,-14 13,-4 8,11 -8,11 -13,-4" fill="#111111"/><path d="M0,-14 L0,-33 M13,-4 L31,-12 M8,11 L20,27 M-8,11 L-20,27 M-13,-4 L-31,-12" stroke="#111111" stroke-width="3"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">パリダービー迫る、久保建英への称賛</tspan><tspan x="400" dy="40">など海外サッカー</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-7.html">パリダービー迫る、久保建英への称賛など海外サッカー</a></h3>
+<div class="zh zh-title">巴黎德比临近，久保建英获称赞等海外足球动态</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section><section class="cat" id="cat-entertainment">
+<h2><a href="category-entertainment.html"><span class="ja">芸能</span><span class="zh">娱乐</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-31.html"><svg viewBox="0 0 800 500" role="img" aria-label="金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 38,782 -123,655" fill="#B00D27"/><polygon points="400,160 -123,655 -241,488" fill="#FFC61A"/><polygon points="400,160 -241,488 -307,294" fill="#B00D27"/><polygon points="400,160 -307,294 -316,89" fill="#FFC61A"/><polygon points="400,160 -316,89 -267,-110" fill="#B00D27"/><polygon points="400,160 -267,-110 -164,-287" fill="#FFC61A"/><polygon points="400,160 -164,-287 -16,-428" fill="#B00D27"/><polygon points="400,160 -16,-428 167,-521" fill="#FFC61A"/><polygon points="400,160 167,-521 368,-559" fill="#B00D27"/><polygon points="400,160 368,-559 572,-539" fill="#FFC61A"/><polygon points="400,160 572,-539 762,-462" fill="#B00D27"/><polygon points="400,160 762,-462 923,-335" fill="#FFC61A"/><polygon points="400,160 923,-335 1041,-168" fill="#B00D27"/><polygon points="400,160 1041,-168 1107,26" fill="#FFC61A"/><polygon points="400,160 1107,26 1116,231" fill="#B00D27"/><polygon points="400,160 1116,231 1067,430" fill="#FFC61A"/><polygon points="400,160 1067,430 964,607" fill="#B00D27"/><polygon points="400,160 964,607 816,748" fill="#FFC61A"/><polygon points="400,160 816,748 633,841" fill="#B00D27"/><polygon points="400,160 633,841 432,879" fill="#FFC61A"/><polygon points="400,160 432,879 228,859" fill="#B00D27"/><polygon points="400,160 228,859 38,782" fill="#FFC61A"/>
+  <circle cx="367" cy="43" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="689" cy="277" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="579" cy="297" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="192" cy="193" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="314" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="723" cy="250" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="266" cy="199" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="75" cy="313" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="196" cy="297" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="418" cy="257" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="555" cy="80" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="136" cy="216" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="454" cy="197" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="396" cy="224" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,330) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="#7A2E6D"/><text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">金田朋子の娘の金メダルなど、12月</tspan><tspan x="400" dy="40">11日の芸能話題を振り返る</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-31.html">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</a></h3>
+<div class="zh zh-title">回顾12月11日娱乐话题：金田朋子女儿获金牌等</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-30.html"><svg viewBox="0 0 800 500" role="img" aria-label="「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1111,548 1014,692" fill="#C8102E"/><polygon points="470,220 1014,692 885,808" fill="#F5B301"/><polygon points="470,220 885,808 732,890" fill="#C8102E"/><polygon points="470,220 732,890 564,934" fill="#F5B301"/><polygon points="470,220 564,934 391,936" fill="#C8102E"/><polygon points="470,220 391,936 222,896" fill="#F5B301"/><polygon points="470,220 222,896 67,817" fill="#C8102E"/><polygon points="470,220 67,817 -64,703" fill="#F5B301"/><polygon points="470,220 -64,703 -164,561" fill="#C8102E"/><polygon points="470,220 -164,561 -227,400" fill="#F5B301"/><polygon points="470,220 -227,400 -250,228" fill="#C8102E"/><polygon points="470,220 -250,228 -231,55" fill="#F5B301"/><polygon points="470,220 -231,55 -171,-108" fill="#C8102E"/><polygon points="470,220 -171,-108 -74,-252" fill="#F5B301"/><polygon points="470,220 -74,-252 55,-368" fill="#C8102E"/><polygon points="470,220 55,-368 208,-450" fill="#F5B301"/><polygon points="470,220 208,-450 376,-494" fill="#C8102E"/><polygon points="470,220 376,-494 549,-496" fill="#F5B301"/><polygon points="470,220 549,-496 718,-456" fill="#C8102E"/><polygon points="470,220 718,-456 873,-377" fill="#F5B301"/><polygon points="470,220 873,-377 1004,-263" fill="#C8102E"/><polygon points="470,220 1004,-263 1104,-121" fill="#F5B301"/><polygon points="470,220 1104,-121 1167,40" fill="#C8102E"/><polygon points="470,220 1167,40 1190,212" fill="#F5B301"/><polygon points="470,220 1190,212 1171,385" fill="#C8102E"/><polygon points="470,220 1171,385 1111,548" fill="#F5B301"/>
+  <circle cx="74" cy="344" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="36" cy="122" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="289" cy="143" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="656" cy="161" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="77" cy="60" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="628" cy="274" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="290" cy="340" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="426" cy="281" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="218" cy="67" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="92" cy="102" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="624" cy="29" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="202" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="758" cy="358" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="133" cy="28" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,330) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <rect x="-38" y="-34" width="76" height="68" rx="6" fill="#111111"/><rect x="-32" y="-26" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="-9" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="8" width="8" height="8" fill="#FFFFFF"/><rect x="-32" y="25" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="-26" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="-9" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="8" width="8" height="8" fill="#FFFFFF"/><rect x="24" y="25" width="8" height="8" fill="#FFFFFF"/><polygon points="-8,-14 16,0 -8,14" fill="#7A2E6D"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">「きみに贈る最強のうた」本編映像と</tspan><tspan x="400" dy="40">カーニー作品再上映を発表</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-30.html">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</a></h3>
+<div class="zh zh-title">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-29.html"><svg viewBox="0 0 800 500" role="img" aria-label="年末音楽特番にAdoや大森元貴ら18組、第1弾発表" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 505,939 355,931" fill="#D81F3C"/><polygon points="470,220 355,931 209,891" fill="#E8A100"/><polygon points="470,220 209,891 76,822" fill="#D81F3C"/><polygon points="470,220 76,822 -41,727" fill="#E8A100"/><polygon points="470,220 -41,727 -135,610" fill="#D81F3C"/><polygon points="470,220 -135,610 -203,475" fill="#E8A100"/><polygon points="470,220 -203,475 -242,330" fill="#D81F3C"/><polygon points="470,220 -242,330 -249,180" fill="#E8A100"/><polygon points="470,220 -249,180 -225,31" fill="#D81F3C"/><polygon points="470,220 -225,31 -170,-109" fill="#E8A100"/><polygon points="470,220 -170,-109 -88,-235" fill="#D81F3C"/><polygon points="470,220 -88,-235 19,-341" fill="#E8A100"/><polygon points="470,220 19,-341 146,-423" fill="#D81F3C"/><polygon points="470,220 146,-423 286,-476" fill="#E8A100"/><polygon points="470,220 286,-476 435,-499" fill="#D81F3C"/><polygon points="470,220 435,-499 585,-491" fill="#E8A100"/><polygon points="470,220 585,-491 731,-451" fill="#D81F3C"/><polygon points="470,220 731,-451 864,-382" fill="#E8A100"/><polygon points="470,220 864,-382 981,-287" fill="#D81F3C"/><polygon points="470,220 981,-287 1075,-170" fill="#E8A100"/><polygon points="470,220 1075,-170 1143,-35" fill="#D81F3C"/><polygon points="470,220 1143,-35 1182,110" fill="#E8A100"/><polygon points="470,220 1182,110 1189,260" fill="#D81F3C"/><polygon points="470,220 1189,260 1165,409" fill="#E8A100"/><polygon points="470,220 1165,409 1110,549" fill="#D81F3C"/><polygon points="470,220 1110,549 1028,675" fill="#E8A100"/><polygon points="470,220 1028,675 921,781" fill="#D81F3C"/><polygon points="470,220 921,781 794,863" fill="#E8A100"/><polygon points="470,220 794,863 654,916" fill="#D81F3C"/><polygon points="470,220 654,916 505,939" fill="#E8A100"/>
+  <circle cx="578" cy="193" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="205" cy="259" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="231" cy="21" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="465" cy="222" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="647" cy="180" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="295" cy="27" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="761" cy="208" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="159" cy="206" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="161" cy="327" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="262" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="235" cy="60" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="32" cy="303" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="132" cy="270" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="432" cy="114" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#24425E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#24425E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#C8102E"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="#111111" stroke-width="6"/><ellipse cx="-4" cy="20" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 -4 20)"/><ellipse cx="20" cy="14" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 20 14)"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">年末音楽特番にAdoや大森元貴ら1</tspan><tspan x="400" dy="40">8組、第1弾発表</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-29.html">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</a></h3>
+<div class="zh zh-title">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-28.html"><svg viewBox="0 0 800 500" role="img" aria-label="加藤シゲアキ活動休止、藤井風特番再放送など音楽話題" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 147,864 21,783" fill="#B00D27"/><polygon points="470,220 21,783 -86,677" fill="#FFC61A"/><polygon points="470,220 -86,677 -169,551" fill="#B00D27"/><polygon points="470,220 -169,551 -224,411" fill="#FFC61A"/><polygon points="470,220 -224,411 -249,263" fill="#B00D27"/><polygon points="470,220 -249,263 -242,112" fill="#FFC61A"/><polygon points="470,220 -242,112 -204,-33" fill="#B00D27"/><polygon points="470,220 -204,-33 -136,-168" fill="#FFC61A"/><polygon points="470,220 -136,-168 -43,-286" fill="#B00D27"/><polygon points="470,220 -43,-286 74,-381" fill="#FFC61A"/><polygon points="470,220 74,-381 207,-450" fill="#B00D27"/><polygon points="470,220 207,-450 353,-490" fill="#FFC61A"/><polygon points="470,220 353,-490 503,-499" fill="#B00D27"/><polygon points="470,220 503,-499 652,-477" fill="#FFC61A"/><polygon points="470,220 652,-477 793,-424" fill="#B00D27"/><polygon points="470,220 793,-424 919,-343" fill="#FFC61A"/><polygon points="470,220 919,-343 1026,-237" fill="#B00D27"/><polygon points="470,220 1026,-237 1109,-111" fill="#FFC61A"/><polygon points="470,220 1109,-111 1164,29" fill="#B00D27"/><polygon points="470,220 1164,29 1189,177" fill="#FFC61A"/><polygon points="470,220 1189,177 1182,328" fill="#B00D27"/><polygon points="470,220 1182,328 1144,473" fill="#FFC61A"/><polygon points="470,220 1144,473 1076,608" fill="#B00D27"/><polygon points="470,220 1076,608 983,726" fill="#FFC61A"/><polygon points="470,220 983,726 866,821" fill="#B00D27"/><polygon points="470,220 866,821 733,890" fill="#FFC61A"/><polygon points="470,220 733,890 587,930" fill="#B00D27"/><polygon points="470,220 587,930 437,939" fill="#FFC61A"/><polygon points="470,220 437,939 288,917" fill="#B00D27"/><polygon points="470,220 288,917 147,864" fill="#FFC61A"/>
+  <circle cx="643" cy="260" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="552" cy="271" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="633" cy="154" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="474" cy="182" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="425" cy="181" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="627" cy="167" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="366" cy="224" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="467" cy="122" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="500" cy="168" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="291" cy="217" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="37" cy="268" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="54" cy="215" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="59" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="160" cy="34" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="#111111" stroke-width="6"/><ellipse cx="-4" cy="20" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 -4 20)"/><ellipse cx="20" cy="14" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 20 14)"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">加藤シゲアキ活動休止、藤井風特番再</tspan><tspan x="400" dy="40">放送など音楽話題</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-28.html">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</a></h3>
+<div class="zh zh-title">加藤成亮暂停活动、藤井风特辑重播等音乐动态</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-9.html"><svg viewBox="0 0 800 500" role="img" aria-label="野田義治さん社葬に涙、小林旭の豪邸との別れも話題" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="330,200 613,862 469,906" fill="#C8102E"/><polygon points="330,200 469,906 319,920" fill="#F5B301"/><polygon points="330,200 319,920 170,902" fill="#C8102E"/><polygon points="330,200 170,902 27,853" fill="#F5B301"/><polygon points="330,200 27,853 -102,776" fill="#C8102E"/><polygon points="330,200 -102,776 -212,674" fill="#F5B301"/><polygon points="330,200 -212,674 -299,550" fill="#C8102E"/><polygon points="330,200 -299,550 -358,412" fill="#F5B301"/><polygon points="330,200 -358,412 -387,264" fill="#C8102E"/><polygon points="330,200 -387,264 -385,114" fill="#F5B301"/><polygon points="330,200 -385,114 -351,-33" fill="#C8102E"/><polygon points="330,200 -351,-33 -288,-170" fill="#F5B301"/><polygon points="330,200 -288,-170 -198,-290" fill="#C8102E"/><polygon points="330,200 -198,-290 -84,-389" fill="#F5B301"/><polygon points="330,200 -84,-389 47,-462" fill="#C8102E"/><polygon points="330,200 47,-462 191,-506" fill="#F5B301"/><polygon points="330,200 191,-506 341,-520" fill="#C8102E"/><polygon points="330,200 341,-520 490,-502" fill="#F5B301"/><polygon points="330,200 490,-502 633,-453" fill="#C8102E"/><polygon points="330,200 633,-453 762,-376" fill="#F5B301"/><polygon points="330,200 762,-376 872,-274" fill="#C8102E"/><polygon points="330,200 872,-274 959,-150" fill="#F5B301"/><polygon points="330,200 959,-150 1018,-12" fill="#C8102E"/><polygon points="330,200 1018,-12 1047,136" fill="#F5B301"/><polygon points="330,200 1047,136 1045,286" fill="#C8102E"/><polygon points="330,200 1045,286 1011,433" fill="#F5B301"/><polygon points="330,200 1011,433 948,570" fill="#C8102E"/><polygon points="330,200 948,570 858,690" fill="#F5B301"/><polygon points="330,200 858,690 744,789" fill="#C8102E"/><polygon points="330,200 744,789 613,862" fill="#F5B301"/>
+  <circle cx="723" cy="85" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="650" cy="261" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="191" cy="191" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="293" cy="238" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="333" cy="337" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="144" cy="116" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="178" cy="127" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="42" cy="138" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="189" cy="195" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="496" cy="137" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="325" cy="286" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="618" cy="130" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="83" cy="228" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="116" cy="349" r="3" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="#7A2E6D"/><text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">野田義治さん社葬に涙、小林旭の豪邸</tspan><tspan x="400" dy="40">との別れも話題</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-9.html">野田義治さん社葬に涙、小林旭の豪邸との別れも話題</a></h3>
+<div class="zh zh-title">野田义治社葬令人落泪，小林旭告别豪宅亦受关注</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section><section class="cat" id="cat-trend">
+<h2><a href="category-trend.html"><span class="ja">トレンド</span><span class="zh">热门</span></a></h2>
+<div class="list-item">
+<a class="thumb" href="article-33.html"><svg viewBox="0 0 800 500" role="img" aria-label="沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1162,418 1053,643" fill="#C8102E"/><polygon points="470,220 1053,643 873,817" fill="#F5B301"/><polygon points="470,220 873,817 645,919" fill="#C8102E"/><polygon points="470,220 645,919 395,936" fill="#F5B301"/><polygon points="470,220 395,936 155,867" fill="#C8102E"/><polygon points="470,220 155,867 -48,720" fill="#F5B301"/><polygon points="470,220 -48,720 -188,513" fill="#C8102E"/><polygon points="470,220 -188,513 -248,271" fill="#F5B301"/><polygon points="470,220 -248,271 -222,22" fill="#C8102E"/><polygon points="470,220 -222,22 -113,-203" fill="#F5B301"/><polygon points="470,220 -113,-203 67,-377" fill="#C8102E"/><polygon points="470,220 67,-377 295,-479" fill="#F5B301"/><polygon points="470,220 295,-479 545,-496" fill="#C8102E"/><polygon points="470,220 545,-496 785,-427" fill="#F5B301"/><polygon points="470,220 785,-427 988,-280" fill="#C8102E"/><polygon points="470,220 988,-280 1128,-73" fill="#F5B301"/><polygon points="470,220 1128,-73 1188,169" fill="#C8102E"/><polygon points="470,220 1188,169 1162,418" fill="#F5B301"/>
+  <circle cx="720" cy="164" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="634" cy="96" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="376" cy="211" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="747" cy="138" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="225" cy="181" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="399" cy="310" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="106" cy="320" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="694" cy="310" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="402" cy="335" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="452" cy="321" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="49" cy="219" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="592" cy="126" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="84" cy="260" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="655" cy="261" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#111111"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,150) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#C75B12"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">沖縄慰霊の日や旧統一教会解散など、</tspan><tspan x="400" dy="40">注目話題が相次ぐ</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h3><a href="article-33.html">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</a></h3>
+<div class="zh zh-title">冲绳慰灵日、原统一教会解散等话题接连受到关注</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-32.html"><svg viewBox="0 0 800 500" role="img" aria-label="ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 198,901 11,816" fill="#D81F3C"/><polygon points="400,210 11,816 -144,682" fill="#E8A100"/><polygon points="400,210 -144,682 -255,510" fill="#D81F3C"/><polygon points="400,210 -255,510 -313,313" fill="#E8A100"/><polygon points="400,210 -313,313 -313,108" fill="#D81F3C"/><polygon points="400,210 -313,108 -255,-89" fill="#E8A100"/><polygon points="400,210 -255,-89 -144,-261" fill="#D81F3C"/><polygon points="400,210 -144,-261 10,-395" fill="#E8A100"/><polygon points="400,210 10,-395 197,-481" fill="#D81F3C"/><polygon points="400,210 197,-481 399,-510" fill="#E8A100"/><polygon points="400,210 399,-510 602,-481" fill="#D81F3C"/><polygon points="400,210 602,-481 789,-396" fill="#E8A100"/><polygon points="400,210 789,-396 944,-262" fill="#D81F3C"/><polygon points="400,210 944,-262 1055,-90" fill="#E8A100"/><polygon points="400,210 1055,-90 1113,107" fill="#D81F3C"/><polygon points="400,210 1113,107 1113,312" fill="#E8A100"/><polygon points="400,210 1113,312 1055,509" fill="#D81F3C"/><polygon points="400,210 1055,509 944,681" fill="#E8A100"/><polygon points="400,210 944,681 790,815" fill="#D81F3C"/><polygon points="400,210 790,815 603,901" fill="#E8A100"/><polygon points="400,210 603,901 401,930" fill="#D81F3C"/><polygon points="400,210 401,930 198,901" fill="#E8A100"/>
+  <circle cx="524" cy="149" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="721" cy="125" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="524" cy="314" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="751" cy="358" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="266" cy="98" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="668" cy="319" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="519" cy="318" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="312" cy="147" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="742" cy="172" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="560" cy="162" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="179" cy="276" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="203" cy="180" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="290" cy="110" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="314" cy="340" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(180,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,118) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <circle r="34" fill="#BFE0F2" stroke="#111111" stroke-width="4"/><ellipse rx="15" ry="34" fill="none" stroke="#C75B12" stroke-width="3"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#C75B12" stroke-width="3"/><path d="M-29,-17 Q0,-8 29,-17 M-29,17 Q0,8 29,17" fill="none" stroke="#C75B12" stroke-width="3"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#FFFFFF"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">ホルムズ海峡や大谷第2子など、コメ</tspan><tspan x="400" dy="40">ント集まる話題が並ぶ</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h3><a href="article-32.html">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</a></h3>
+<div class="zh zh-title">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</div>
+<div class="meta">2026年12月12日 12:07</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-11.html"><svg viewBox="0 0 800 500" role="img" aria-label="日本のTikTokトレンド、最多再生は555万回超え" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 769,829 579,907" fill="#D81F3C"/><polygon points="400,210 579,907 376,930" fill="#E8A100"/><polygon points="400,210 376,930 174,894" fill="#D81F3C"/><polygon points="400,210 174,894 -10,802" fill="#E8A100"/><polygon points="400,210 -10,802 -160,663" fill="#D81F3C"/><polygon points="400,210 -160,663 -265,487" fill="#E8A100"/><polygon points="400,210 -265,487 -316,288" fill="#D81F3C"/><polygon points="400,210 -316,288 -309,84" fill="#E8A100"/><polygon points="400,210 -309,84 -244,-111" fill="#D81F3C"/><polygon points="400,210 -244,-111 -128,-280" fill="#E8A100"/><polygon points="400,210 -128,-280 31,-409" fill="#D81F3C"/><polygon points="400,210 31,-409 221,-487" fill="#E8A100"/><polygon points="400,210 221,-487 424,-510" fill="#D81F3C"/><polygon points="400,210 424,-510 626,-474" fill="#E8A100"/><polygon points="400,210 626,-474 810,-382" fill="#D81F3C"/><polygon points="400,210 810,-382 960,-243" fill="#E8A100"/><polygon points="400,210 960,-243 1065,-67" fill="#D81F3C"/><polygon points="400,210 1065,-67 1116,132" fill="#E8A100"/><polygon points="400,210 1116,132 1109,336" fill="#D81F3C"/><polygon points="400,210 1109,336 1044,531" fill="#E8A100"/><polygon points="400,210 1044,531 928,700" fill="#D81F3C"/><polygon points="400,210 928,700 769,829" fill="#E8A100"/>
+  <circle cx="146" cy="285" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="96" cy="305" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="497" cy="325" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="429" cy="262" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="410" cy="260" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="331" cy="90" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="540" cy="264" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="137" cy="68" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="705" cy="238" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="641" cy="320" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="424" cy="334" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="736" cy="36" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="52" cy="239" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="529" cy="60" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#7A2E6D"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#7A2E6D" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#8A4B1F"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="#C75B12"/><text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">日本のTikTokトレンド、最多再</tspan><tspan x="400" dy="40">生は555万回超え</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h3><a href="article-11.html">日本のTikTokトレンド、最多再生は555万回超え</a></h3>
+<div class="zh zh-title">日本TikTok趋势：最高播放量超过555万次</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-10.html"><svg viewBox="0 0 800 500" role="img" aria-label="SNS週間まとめ、ココロコロが5日連続ランクイン" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 530,868 357,879" fill="#B00D27"/><polygon points="400,160 357,879 186,848" fill="#FFC61A"/><polygon points="400,160 186,848 28,776" fill="#B00D27"/><polygon points="400,160 28,776 -109,669" fill="#FFC61A"/><polygon points="400,160 -109,669 -216,533" fill="#B00D27"/><polygon points="400,160 -216,533 -287,375" fill="#FFC61A"/><polygon points="400,160 -287,375 -319,204" fill="#B00D27"/><polygon points="400,160 -319,204 -308,31" fill="#FFC61A"/><polygon points="400,160 -308,31 -257,-135" fill="#B00D27"/><polygon points="400,160 -257,-135 -167,-284" fill="#FFC61A"/><polygon points="400,160 -167,-284 -44,-406" fill="#B00D27"/><polygon points="400,160 -44,-406 104,-496" fill="#FFC61A"/><polygon points="400,160 104,-496 270,-548" fill="#B00D27"/><polygon points="400,160 270,-548 443,-559" fill="#FFC61A"/><polygon points="400,160 443,-559 614,-528" fill="#B00D27"/><polygon points="400,160 614,-528 772,-456" fill="#FFC61A"/><polygon points="400,160 772,-456 909,-349" fill="#B00D27"/><polygon points="400,160 909,-349 1016,-213" fill="#FFC61A"/><polygon points="400,160 1016,-213 1087,-55" fill="#B00D27"/><polygon points="400,160 1087,-55 1119,116" fill="#FFC61A"/><polygon points="400,160 1119,116 1108,289" fill="#B00D27"/><polygon points="400,160 1108,289 1057,455" fill="#FFC61A"/><polygon points="400,160 1057,455 967,604" fill="#B00D27"/><polygon points="400,160 967,604 844,726" fill="#FFC61A"/><polygon points="400,160 844,726 696,816" fill="#B00D27"/><polygon points="400,160 696,816 530,868" fill="#FFC61A"/>
+  <circle cx="415" cy="30" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="275" cy="158" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="181" cy="219" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="615" cy="112" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="653" cy="45" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="506" cy="76" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="718" cy="158" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="224" cy="250" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="269" cy="273" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="728" cy="40" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="658" cy="37" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="299" cy="284" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="569" cy="296" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="479" cy="35" r="5" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">話</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#8A2A1F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,46 104,6" fill="none" stroke="#8A2A1F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="2" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#C75B12" stroke-width="7"/>
+    <path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="#C75B12"/><text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#C8102E"/>
+  <rect x="0" y="392" width="800" height="6" fill="#C75B12"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">SNS週間まとめ、ココロコロが5日</tspan><tspan x="400" dy="40">連続ランクイン</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#C75B12"><span class="ja">トレンド</span><span class="zh">热门</span></div>
+<h3><a href="article-10.html">SNS週間まとめ、ココロコロが5日連続ランクイン</a></h3>
+<div class="zh zh-title">SNS一周汇总：Kokorokoro连续五天上榜</div>
+<div class="meta">2026年12月12日 11:35</div>
+</div></div>
+</section>
+</div><aside><div class="box">
+<h2><span class="ja">話題のニュース</span><span class="zh">热门新闻</span></h2>
+<ol class="rank"><li><span class="no">1</span><a href="article-33.html"><span class="ja">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</span><span class="zh">冲绳慰灵日、原统一教会解散等话题接连受到关注</span></a></li><li><span class="no">2</span><a href="article-32.html"><span class="ja">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</span><span class="zh">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</span></a></li><li><span class="no">3</span><a href="article-11.html"><span class="ja">日本のTikTokトレンド、最多再生は555万回超え</span><span class="zh">日本TikTok趋势：最高播放量超过555万次</span></a></li><li><span class="no">4</span><a href="article-9.html"><span class="ja">野田義治さん社葬に涙、小林旭の豪邸との別れも話題</span><span class="zh">野田义治社葬令人落泪，小林旭告别豪宅亦受关注</span></a></li><li><span class="no">5</span><a href="article-15.html"><span class="ja">消費税減税法案が1票差で否決、公明・国民民主が反対</span><span class="zh">消费税减税法案以一票之差被否决，公明党与国民民主党反对</span></a></li><li><span class="no">6</span><a href="article-31.html"><span class="ja">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</span><span class="zh">回顾12月11日娱乐话题：金田朋子女儿获金牌等</span></a></li><li><span class="no">7</span><a href="article-30.html"><span class="ja">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</span><span class="zh">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</span></a></li><li><span class="no">8</span><a href="article-29.html"><span class="ja">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</span><span class="zh">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</span></a></li></ol>
+</div></aside></div></main><footer><div class="wrap">
+<img class="logo" src="logo.jpg" alt="速報特集ニュース">
+<p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
+<p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
+<p>© 2026 SCGC NEWS. All rights reserved.</p>
+</div></footer>
+<script>
+(function(){
+  var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
+  if(saved==='zh'||saved==='ja'){document.body.dataset.lang=saved;}
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.body.dataset.lang=b.dataset.set;
+      document.documentElement.lang=b.dataset.set==='zh'?'zh-CN':'ja';
+      try{localStorage.setItem('scgc-lang',b.dataset.set)}catch(e){}
+    });
+  });
+  document.querySelectorAll('.share .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var url=b.dataset.url;
+      function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
+    });
+  });
+})();
+</script>
+</body>
+</html>

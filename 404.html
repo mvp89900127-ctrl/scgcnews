@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません | 速報特集ニュース</title>
+<meta name="description" content="404 Not Found">
+<link rel="canonical" href="https://scgcnews.com/404.html">
+<meta property="og:title" content="ページが見つかりません | 速報特集ニュース">
+<meta property="og:description" content="404 Not Found">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scgcnews.com/404.html">
+<meta property="og:image" content="https://scgcnews.com/logo.jpg">
+<meta property="og:site_name" content="速報特集ニュース">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141310;--paper:#FBFAF6;--red:#C8102E;--gold:#C9A227;--muted:#6E6A5E;--line:#DDD8C9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+.serif{font-family:'Noto Serif JP','Noto Serif SC',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* 中日切替: body[data-lang] で .ja/.zh を出し分け（标题日文 .keep は常時表示） */
+body[data-lang="ja"] .zh{display:none!important}
+body[data-lang="zh"] .ja{display:none!important}
+/* 刊头 */
+.masthead{text-align:center;padding:34px 0 14px;border-bottom:4px double var(--ink)}
+.masthead .logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(34px,6vw,56px);letter-spacing:.14em;font-weight:900}
+.masthead .sub{letter-spacing:.55em;font-size:12px;color:var(--muted);margin-top:2px}
+.masthead .date{font-size:12px;color:var(--muted);margin-top:8px}
+.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}
+header.site{position:relative}
+/* 速報滚动条 */
+.ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:14px 0 0}
+.ticker .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ticker .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .inner{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:scroll 90s linear infinite}
+.ticker:hover .inner,.ticker:focus-within .inner{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker a{color:#fff;font-size:14px}
+.ticker a:hover{color:#FFC61A}
+.ticker time{color:#C9A227;font-size:12px;margin-right:8px}
+/* 分类导航 */
+nav.cats{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+nav.cats a{padding:5px 14px;font-weight:700;font-size:15px;border-radius:999px}
+nav.cats a:hover{background:var(--ink);color:#fff}
+/* 首页布局 */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:28px 0 10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
+.lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}
+.lead .zh-title,.card .zh-title{color:var(--muted)}
+.summary{color:#3D3A31}
+.meta{font-size:12px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.45;margin:8px 0 4px}
+section.cat{margin:38px 0}
+section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:18px}
+.list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.list-item .thumb{width:128px;flex:none}
+.list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}
+.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}
+/* 右栏排行 */
+aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}
+aside .box h2{font-family:'Noto Serif JP',serif;font-size:19px;margin-bottom:10px}
+.rank li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rank .no{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;min-width:26px}
+.rank a{font-size:14px;line-height:1.5}
+/* 文章页 */
+article.page{max-width:760px;margin:0 auto;padding:30px 20px 10px}
+article.page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.4;margin:10px 0 6px}
+article.page .zh-title{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--muted)}
+article.page .lead-summary{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;font-size:16.5px;color:#33302A}
+article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
+.body-art,.hero-art{margin:22px 0}
+.video{position:relative;aspect-ratio:16/9;margin:24px 0;background:#000;border-radius:6px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 分享行 */
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;font-family:inherit}
+.share .x{background:#000}.share .line{background:#06C755}.share .fb{background:#1877F2}
+.share .hatena{background:#00A4DE}.share .copy{background:#6E6A5E}
+.share a:hover{opacity:.85;color:#fff}
+.related{max-width:760px;margin:10px auto;padding:0 20px 20px}
+.related h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+/* 页脚 */
+footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
+footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
+footer p{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body data-lang="ja">
+<header class="site"><div class="wrap">
+<div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
+<div class="masthead">
+  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
+  <h1><a href="index.html">速報特集ニュース</a></h1>
+  <div class="sub">SCGC NEWS</div>
+  <div class="date">2026年12月12日<span class="ja">（東京）</span><span class="zh">（东京）</span></div>
+</div>
+<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
+<div class="track"><div class="inner"><a href="article-33.html"><time>12:07</time><span class="ja">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</span><span class="zh">冲绳慰灵日、原统一教会解散等话题接连受到关注</span></a><a href="article-32.html"><time>12:07</time><span class="ja">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</span><span class="zh">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</span></a><a href="article-31.html"><time>12:07</time><span class="ja">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</span><span class="zh">回顾12月11日娱乐话题：金田朋子女儿获金牌等</span></a><a href="article-30.html"><time>12:07</time><span class="ja">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</span><span class="zh">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</span></a><a href="article-29.html"><time>12:07</time><span class="ja">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</span><span class="zh">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</span></a><a href="article-28.html"><time>12:07</time><span class="ja">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</span><span class="zh">加藤成亮暂停活动、藤井风特辑重播等音乐动态</span></a><a href="article-27.html"><time>12:07</time><span class="ja">オリックス紅林、背番号6と年俸1億6000万円で新出発</span><span class="zh">欧力士红林改穿6号，年薪1.6亿日元开启新征程</span></a><a href="article-26.html"><time>12:07</time><span class="ja">巨人・横川凱がプエルトリコで好投、若手が海外で躍動</span><span class="zh">巨人横川凯在波多黎各好投，年轻球员海外历练活跃</span></a><a href="article-25.html"><time>12:07</time><span class="ja">パリダービー迫る欧州サッカー、日本勢の動向にも注目</span><span class="zh">巴黎德比临近，欧洲足球与日本球员动向受关注</span></a><a href="article-24.html"><time>12:07</time><span class="ja">西武・金子功児、山村移籍で左の内野枠へ挑む好機</span><span class="zh">西武金子功児迎机遇，山村转会腾出左打内野位置</span></a><a href="article-23.html"><time>12:07</time><span class="ja">AI融資とFRBへの懸念重なり、米株価が再び急落する</span><span class="zh">AI融资与对美联储的担忧叠加，美股再次大跌</span></a><a href="article-22.html"><time>12:07</time><span class="ja">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</span><span class="zh">鹰派美联储与AI投资变调，动摇年末行情的四大风险</span></a><a href="article-33.html"><time>12:07</time><span class="ja">沖縄慰霊の日や旧統一教会解散など、注目話題が相次ぐ</span><span class="zh">冲绳慰灵日、原统一教会解散等话题接连受到关注</span></a><a href="article-32.html"><time>12:07</time><span class="ja">ホルムズ海峡や大谷第2子など、コメント集まる話題が並ぶ</span><span class="zh">霍尔木兹海峡、大谷翔平第二个孩子等话题引发热议</span></a><a href="article-31.html"><time>12:07</time><span class="ja">金田朋子の娘の金メダルなど、12月11日の芸能話題を振り返る</span><span class="zh">回顾12月11日娱乐话题：金田朋子女儿获金牌等</span></a><a href="article-30.html"><time>12:07</time><span class="ja">「きみに贈る最強のうた」本編映像とカーニー作品再上映を発表</span><span class="zh">《献给你的最强之歌》公布正片片段，卡尼旧作将重映</span></a><a href="article-29.html"><time>12:07</time><span class="ja">年末音楽特番にAdoや大森元貴ら18組、第1弾発表</span><span class="zh">年末音乐特别节目公布首批18组艺人，包括Ado与大森元贵</span></a><a href="article-28.html"><time>12:07</time><span class="ja">加藤シゲアキ活動休止、藤井風特番再放送など音楽話題</span><span class="zh">加藤成亮暂停活动、藤井风特辑重播等音乐动态</span></a><a href="article-27.html"><time>12:07</time><span class="ja">オリックス紅林、背番号6と年俸1億6000万円で新出発</span><span class="zh">欧力士红林改穿6号，年薪1.6亿日元开启新征程</span></a><a href="article-26.html"><time>12:07</time><span class="ja">巨人・横川凱がプエルトリコで好投、若手が海外で躍動</span><span class="zh">巨人横川凯在波多黎各好投，年轻球员海外历练活跃</span></a><a href="article-25.html"><time>12:07</time><span class="ja">パリダービー迫る欧州サッカー、日本勢の動向にも注目</span><span class="zh">巴黎德比临近，欧洲足球与日本球员动向受关注</span></a><a href="article-24.html"><time>12:07</time><span class="ja">西武・金子功児、山村移籍で左の内野枠へ挑む好機</span><span class="zh">西武金子功児迎机遇，山村转会腾出左打内野位置</span></a><a href="article-23.html"><time>12:07</time><span class="ja">AI融資とFRBへの懸念重なり、米株価が再び急落する</span><span class="zh">AI融资与对美联储的担忧叠加，美股再次大跌</span></a><a href="article-22.html"><time>12:07</time><span class="ja">タカ派FRBとAI投資の変調、年末相場揺らす四つのリスク</span><span class="zh">鹰派美联储与AI投资变调，动摇年末行情的四大风险</span></a></div></div></div>
+<nav class="cats"><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a><a href="category-world.html"><span class="ja">海外</span><span class="zh">海外</span></a><a href="category-economy.html"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></a><a href="category-sports.html"><span class="ja">スポーツ</span><span class="zh">体育</span></a><a href="category-entertainment.html"><span class="ja">芸能</span><span class="zh">娱乐</span></a><a href="category-trend.html"><span class="ja">トレンド</span><span class="zh">热门</span></a></nav>
+</div></header>
+<main class="wrap" style="padding:60px 20px;text-align:center">
+<h1 class="serif" style="font-size:40px">404</h1>
+<p class="ja">ページが見つかりませんでした。</p>
+<p class="zh">页面未找到。</p>
+<p style="margin-top:18px"><a href="index.html" style="color:var(--red);font-weight:700">
+<span class="ja">トップへ戻る</span><span class="zh">返回首页</span></a></p>
+</main><footer><div class="wrap">
+<img class="logo" src="logo.jpg" alt="速報特集ニュース">
+<p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
+<p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
+<p>© 2026 SCGC NEWS. All rights reserved.</p>
+</div></footer>
+<script>
+(function(){
+  var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
+  if(saved==='zh'||saved==='ja'){document.body.dataset.lang=saved;}
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.body.dataset.lang=b.dataset.set;
+      document.documentElement.lang=b.dataset.set==='zh'?'zh-CN':'ja';
+      try{localStorage.setItem('scgc-lang',b.dataset.set)}catch(e){}
+    });
+  });
+  document.querySelectorAll('.share .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var url=b.dataset.url;
+      function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
