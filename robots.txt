@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://scgcnews.com/sitemap.xml
+Sitemap: https://scgcnews.com/news-sitemap.xml

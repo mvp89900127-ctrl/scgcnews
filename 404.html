@@ -12,7 +12,13 @@
 <meta property="og:url" content="https://scgcnews.com/404.html">
 <meta property="og:image" content="https://scgcnews.com/logo.jpg">
 <meta property="og:site_name" content="速報特集ニュース">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ページが見つかりません | 速報特集ニュース">
+<meta name="twitter:description" content="404 Not Found">
+<meta name="twitter:image" content="https://scgcnews.com/logo.jpg">
+<link rel="alternate" type="application/rss+xml" title="速報特集ニュース RSS" href="https://scgcnews.com/feed.xml">
+
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,153 +27,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="速報特集">
 <script data-goatcounter="https://scgcnews.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://gc.zgo.at" crossorigin>
+<link rel="preconnect" href="https://scgcnews.disqus.com" crossorigin>
+<link rel="preconnect" href="https://live.staticflickr.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="preconnect" href="https://cdn.stocksnap.io" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#141310;--paper:#FBFAF6;--red:#C8102E;--gold:#C9A227;--muted:#6E6A5E;--line:#DDD8C9}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.7}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--red)}
-.serif{font-family:'Noto Serif JP','Noto Serif SC',serif}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-/* 中日切替: body[data-lang] で .ja/.zh を出し分け（标题日文 .keep は常時表示） */
-body[data-lang="ja"] .zh{display:none!important}
-body[data-lang="zh"] .ja{display:none!important}
-/* 刊头 */
-.masthead{text-align:center;padding:34px 0 14px;border-bottom:4px double var(--ink)}
-.masthead .logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(34px,6vw,56px);letter-spacing:.14em;font-weight:900}
-.masthead .sub{letter-spacing:.55em;font-size:12px;color:var(--muted);margin-top:2px}
-.masthead .date{font-size:12px;color:var(--muted);margin-top:8px}
-.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
-.lang-toggle button{border:0;background:transparent;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
-body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}
-header.site{position:relative}
-/* 速報滚动条 */
-.ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:14px 0 0}
-.ticker .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.ticker .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
-.ticker .inner{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:scroll 90s linear infinite}
-.ticker:hover .inner,.ticker:focus-within .inner{animation-play-state:paused}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker a{color:#fff;font-size:14px}
-.ticker a:hover{color:#FFC61A}
-.ticker time{color:#C9A227;font-size:12px;margin-right:8px}
-/* 分类导航 */
-nav.cats{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
-nav.cats a{padding:5px 14px;font-weight:700;font-size:15px;border-radius:999px}
-nav.cats a:hover{background:var(--ink);color:#fff}
-/* 首页布局 */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:28px 0 10px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
-.lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}
-img.photo{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:6px;background:#E8E2D2}
-.photo-fig{margin:0}
-.photo-credit{font-size:11px;color:var(--muted);margin-top:5px;text-align:right}
-.photo-credit a{color:var(--muted);text-decoration:underline}
-.kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
-.lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}
-.lead .zh-title,.card .zh-title{color:var(--muted)}
-.summary{color:#3D3A31}
-.meta{font-size:12px;color:var(--muted);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
-.card{border-top:2px solid var(--ink);padding-top:12px}
-.card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.45;margin:8px 0 4px}
-section.cat{margin:38px 0}
-section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:18px}
-.list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.list-item .thumb{width:128px;flex:none}
-.list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}
-.list-item .thumb img.photo{border-radius:4px}
-.rank .rthumb{width:64px;flex:none}
-.rank .rthumb svg,.rank .rthumb img.photo{width:100%;height:auto;display:block;border-radius:4px}
-.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}
-/* 右栏排行 */
-aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}
-aside .box h2{font-family:'Noto Serif JP',serif;font-size:19px;margin-bottom:10px}
-.rank li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.rank .no{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;min-width:26px}
-.rank a{font-size:14px;line-height:1.5}
-/* 文章页 */
-article.page{max-width:760px;margin:0 auto;padding:30px 20px 10px}
-article.page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.4;margin:10px 0 6px}
-article.page .zh-title{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--muted)}
-article.page .lead-summary{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;font-size:16.5px;color:#33302A}
-article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
-.body-art,.hero-art{margin:22px 0}
-.video{position:relative;aspect-ratio:16/9;margin:24px 0;background:#000;border-radius:6px;overflow:hidden}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* 分享行 */
-.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}
-.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;font-family:inherit}
-.share .x{background:#000}.share .line{background:#06C755}.share .fb{background:#1877F2}
-.share .hatena{background:#00A4DE}.share .copy{background:#6E6A5E}
-.share a:hover{opacity:.85;color:#fff}
-.related{max-width:760px;margin:10px auto;padding:0 20px 20px}
-.related h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
-/* 页脚 */
-footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
-footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
-footer p{font-size:13px;color:var(--muted);margin-top:8px}
-/* 页眉工具（搜索/刷新） */
-.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}
-.header-tools a,.header-tools button{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
-.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}
-@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}
-/* 下拉刷新指示 */
-#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}
-/* 搜索页 */
-.search-box{display:flex;gap:10px;margin:26px 0 8px}
-.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
-.search-box input:focus{outline:2px solid var(--gold)}
-.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}
-.search-empty{padding:40px 0;text-align:center;color:var(--muted)}
-/* 排行 */
-.rank .no.top3{color:var(--red)}
-.rank-note{font-size:11px;color:var(--muted);margin-top:8px}
-.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}
-/* 相关文章卡片 */
-.related{max-width:1180px}
-.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-/* 评论区（宽度贴合正文栏：article.page max-width 760px + 左右 20px） */
-.comments{width:100%;max-width:760px;margin:26px auto 10px;padding:0 20px;box-sizing:border-box}
-.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
-#disqus_thread{width:100%;max-width:100%;box-sizing:border-box}
-#disqus_thread iframe{width:100%!important;max-width:100%!important;box-sizing:border-box}
-@media(max-width:640px){.comments{padding:0 20px}}
-/* 返回键（文章/分类/搜索页顶部） */
-.back-row{margin:18px 0 0}
-article.page .back-row{margin:0 0 16px}
-.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1;cursor:pointer}
-.back-btn .arrow{color:var(--red);font-size:17px;font-weight:900;line-height:1}
-.back-btn:hover{background:var(--ink);color:#fff}
-.back-btn:hover .arrow{color:#FFC61A}
-.back-btn:active{transform:translateY(1px)}
-/* PWA 安装按钮（页脚） */
-.install-row{margin:18px 0 4px}
-.install-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:900;letter-spacing:.06em;cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(200,16,46,.35)}
-.install-btn:hover{background:var(--ink)}
-.install-btn .ico{font-size:17px;line-height:1}
-.install-hint{font-size:12px;color:var(--muted);margin-top:8px}
-.install-guide{display:none;position:fixed;inset:0;background:rgba(20,19,16,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
-.install-guide.open{display:flex}
-.install-guide .box{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:26px 24px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.3)}
-.install-guide h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:19px;margin-bottom:12px}
-.install-guide ol{margin:0 0 16px 20px;font-size:15px;line-height:1.9}
-.install-guide .close-btn{display:block;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-</style>
+<style>:root{--ink:#141310;--paper:#FBFAF6;--surface:#FFFFFF;--red:#C8102E;--gold:#C9A227;--muted:#5F5B4F;--line:#DDD8C9;--summary:#3D3A31;--lead:#33302A;color-scheme:light}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}a:hover{color:var(--red)}.serif{font-family:'Noto Serif JP','Noto Serif SC',serif}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}body[data-lang="ja"] .zh{display:none!important}body[data-lang="zh"] .ja{display:none!important}.masthead{text-align:center;padding:34px 0 14px;border-bottom:4px double var(--ink)}.masthead .logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}.masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(34px,6vw,56px);letter-spacing:.14em;font-weight:900}.masthead .sub{letter-spacing:.55em;font-size:12px;color:var(--muted);margin-top:2px}.masthead .date{font-size:12px;color:var(--muted);margin-top:8px}.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--surface)}.lang-toggle button{border:0;background:transparent;padding:6px 14px;min-height:40px;font-size:13px;cursor:pointer;font-family:inherit}body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}header.site{position:relative}.ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:14px 0 0}.ticker .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}.ticker .tag i{width:8px;height:8px;border-radius:50%;background:var(--surface);animation:pulse 1.2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}.ticker .inner{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:scroll 90s linear infinite}.ticker:hover .inner,.ticker:focus-within .inner{animation-play-state:paused}@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ticker a{color:#fff;font-size:14px;padding:10px 0}.ticker a:hover{color:#FFC61A}.ticker time{color:#C9A227;font-size:12px;margin-right:8px}nav.cats{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}nav.cats a{padding:5px 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border-radius:999px}nav.cats a:hover{background:var(--ink);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:28px 0 10px}@media(max-width:900px){.layout{grid-template-columns:1fr}}.lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}.lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}img.photo{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:6px;background:var(--line)}.photo-fig{margin:0}.photo-credit{font-size:11px;color:var(--muted);margin-top:5px;text-align:right}.photo-credit a{color:var(--muted);text-decoration:underline}.kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}.lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}.lead .zh-title,.card .zh-title{color:var(--muted)}.summary{color:var(--summary)}.meta{font-size:12px;color:var(--muted);margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}.card{border-top:2px solid var(--ink);padding-top:12px}.card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.45;margin:8px 0 4px}section.cat{margin:38px 0}section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:18px}.list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.list-item .thumb{width:128px;flex:none}.list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}.list-item .thumb img.photo{border-radius:4px}.rank .rthumb{width:64px;flex:none}.rank .rthumb svg,.rank .rthumb img.photo{width:100%;height:auto;display:block;border-radius:4px}.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}aside .box h2{font-family:'Noto Serif JP',serif;font-size:19px;margin-bottom:10px}.rank li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.rank .no{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;min-width:26px}.rank a{font-size:14px;line-height:1.5}article.page{max-width:760px;margin:0 auto;padding:30px 20px 10px}article.page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.4;margin:10px 0 6px}article.page .zh-title{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--muted)}article.page .lead-summary{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;font-size:16.5px;color:var(--lead)}article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}.body-art,.hero-art{margin:22px 0}.video{position:relative;aspect-ratio:16/9;margin:24px 0;background:#000;border-radius:6px;overflow:hidden}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;font-family:inherit}.share .x{background:#000}.share .line{background:#06C755}.share .fb{background:#1877F2}.share .hatena{background:#00A4DE}.share .copy{background:#6E6A5E}.share a:hover{opacity:.85;color:#fff}.related{max-width:760px;margin:10px auto;padding:0 20px 20px}.related h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}footer p{font-size:13px;color:var(--muted);margin-top:8px}.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}.header-tools a,.header-tools button{border:1px solid var(--ink);background:var(--surface);border-radius:999px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}.search-box{display:flex;gap:10px;margin:26px 0 8px}.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}.search-box input:focus{outline:2px solid var(--gold)}.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}.search-empty{padding:40px 0;text-align:center;color:var(--muted)}.rank .no.top3{color:var(--red)}.rank-note{font-size:11px;color:var(--muted);margin-top:8px}.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}.related{max-width:1180px}.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.comments{width:100%;max-width:760px;margin:26px auto 10px;padding:0 20px;box-sizing:border-box}.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}#disqus_thread{width:100%;max-width:100%;box-sizing:border-box}#disqus_thread iframe{width:100%!important;max-width:100%!important;box-sizing:border-box}@media(max-width:640px){.comments{padding:0 20px}}.back-row{margin:18px 0 0}article.page .back-row{margin:0 0 16px}.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;line-height:1;cursor:pointer}.back-btn .arrow{color:var(--red);font-size:17px;font-weight:900;line-height:1}.back-btn:hover{background:var(--ink);color:#fff}.back-btn:hover .arrow{color:#FFC61A}.back-btn:active{transform:translateY(1px)}.install-row{margin:18px 0 4px}.install-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:900;letter-spacing:.06em;cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(200,16,46,.35)}.install-btn:hover{background:var(--ink)}.install-btn .ico{font-size:17px;line-height:1}.install-hint{font-size:12px;color:var(--muted);margin-top:8px}.install-guide{display:none;position:fixed;inset:0;background:rgba(20,19,16,.55);z-index:100;align-items:center;justify-content:center;padding:20px}.install-guide.open{display:flex}.install-guide .box{background:var(--surface);border-radius:14px;max-width:380px;width:100%;padding:26px 24px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.3)}.install-guide h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:19px;margin-bottom:12px}.install-guide ol{margin:0 0 16px 20px;font-size:15px;line-height:1.9}.install-guide .close-btn{display:block;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:120}#to-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}#to-top.show{opacity:1;pointer-events:auto}#to-top:hover{background:var(--ink);color:var(--paper)}.prev-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:26px auto 6px;padding:0 20px}.prev-next a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:64px;background:var(--surface)}.prev-next .dir{font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:900}.prev-next .t{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:15px;line-height:1.5;margin-top:4px}.prev-next .next{text-align:right}@media(max-width:640px){.prev-next{grid-template-columns:1fr}.prev-next .next{text-align:left}}.read-meta{font-size:12px;color:var(--muted);margin-top:4px}.info-page{max-width:760px;margin:0 auto;padding:30px 20px 10px}.info-page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,36px);margin:10px 0 18px}.info-page h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:20px;margin:26px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:5px}.info-page p,.info-page li{font-size:15.5px;line-height:1.9;color:var(--summary)}.info-page ul{margin:0 0 12px 22px}footer nav.foot{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}footer nav.foot a{padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;border-radius:999px}footer nav.foot a:hover{background:var(--ink);color:var(--paper)}.notfound{max-width:760px;margin:0 auto;padding:50px 20px 10px;text-align:center}.notfound h1{font-family:'Noto Serif JP',serif;font-size:56px;color:var(--red)}.notfound .latest{text-align:left;margin-top:34px}.notfound .latest h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}@media(max-width:640px){body{overflow-x:hidden}.wrap{padding:0 16px}.masthead h1{letter-spacing:.08em}}@media(prefers-color-scheme:dark){:root{--ink:#EDE9DF;--paper:#171613;--surface:#22201B;--red:#F2607A;--gold:#D9B84A;--muted:#B4AEA0;--line:#3A372F;--summary:#D8D3C6;--lead:#E4DFD2;color-scheme:dark}.masthead .logo,footer .logo{border-color:var(--gold)}body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:var(--paper)}nav.cats a:hover,.header-tools a:hover,.header-tools button:hover,.back-btn:hover,footer nav.foot a:hover{background:var(--ink);color:var(--paper)}.card,section.cat>h2,.related h2,.comments h2{border-color:var(--line)}.rank .no{color:var(--gold)}.rank .no.top3{color:var(--red)}img.photo{filter:brightness(.94)}.install-guide .box{background:var(--surface);color:var(--ink)}#disqus_thread{color-scheme:dark}}</style>
 </head>
 <body data-lang="ja">
+<div id="progress" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
-<div class="header-tools"><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
-<div class="lang-toggle"><button class="btn-ja" data-set="ja">日本語</button><button class="btn-zh" data-set="zh">中文</button></div>
+<div class="header-tools"><a href="feed.xml" aria-label="RSS"><span class="ja">RSS</span><span class="zh">RSS</span></a><a href="search.html" aria-label="検索 / 搜索"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button" aria-label="更新 / 刷新"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
+<div class="lang-toggle"><button class="btn-ja" data-set="ja" aria-label="日本語">日本語</button><button class="btn-zh" data-set="zh" aria-label="中文">中文</button></div>
 <div class="masthead">
-  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース"></a>
+  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース" width="74" height="74"></a>
   <h1><a href="index.html">速報特集ニュース</a></h1>
   <div class="sub">SCGC NEWS</div>
   <div class="date">2026年12月12日<span class="ja">（東京）</span><span class="zh">（东京）</span></div>
@@ -176,16 +52,201 @@ article.page .back-row{margin:0 0 16px}
 <div class="track"><div class="inner"><a href="article-87.html"><time>15:04</time><span class="ja">大谷らシルバースラッガー候補、柳は2億円で更改</span><span class="zh">大谷等人入围银棒奖候选，柳裕也以2亿日元续约</span></a><a href="article-86.html"><time>15:04</time><span class="ja">リッジアイが通期利益を大幅上方修正、最高益見通し</span><span class="zh">Ridge Eye大幅上调全年利润预期，展望再创最高利润</span></a><a href="article-85.html"><time>15:04</time><span class="ja">乃木坂・なにわ男子ら注目集まる、紅白初出場も決定</span><span class="zh">乃木坂与浪花男子等引关注，红白初登场名单公布</span></a><a href="article-84.html"><time>15:04</time><span class="ja">日本ハム、161キロ右腕・清宮虎多朗と育成再契約　背番号115</span><span class="zh">日本火腿与161公里右投清宫虎多朗续签育成合同，背号115</span></a><a href="article-83.html"><time>15:04</time><span class="ja">イラン高官、ネタニヤフ氏退陣に「ガザの虐殺者敗北」</span><span class="zh">伊朗高官就内塔尼亚胡下台称“加沙的屠杀者已败北”</span></a><a href="article-82.html"><time>15:04</time><span class="ja">九州で警報級大雨の恐れ　13日夜から関東甲信も警戒を</span><span class="zh">九州恐现警报级大雨，13日晚起关东甲信也需警戒</span></a><a href="article-81.html"><time>14:53</time><span class="ja">参院自民、官邸と野党の調整に苦慮し臨時国会は会期延長へ</span><span class="zh">自民党参议院方面与首相官邸及在野党协调艰难，临时国会将延长会期</span></a><a href="article-80.html"><time>14:53</time><span class="ja">高市内閣、若者の支持が約20ポイント急落し発足後最低に</span><span class="zh">高市内阁年轻群体支持率骤降约20个百分点，创上台以来新低</span></a><a href="article-79.html"><time>14:53</time><span class="ja">「アナログナース」最終回で3人対面、芦田愛菜らの舞台裏も注目</span><span class="zh">《模拟护士》最终回三人相见，芦田爱菜等人的幕后花絮也受关注</span></a><a href="article-78.html"><time>14:53</time><span class="ja">山村移籍で空席生まれ、西武・金子功児に好機到来</span><span class="zh">山村转会留下空缺，西武金子功儿迎来良机</span></a><a href="article-77.html"><time>14:53</time><span class="ja">ロシアによる日本人記者拘束延長、国際団体が抗議</span><span class="zh">国际团体抗议俄罗斯延长拘留日本记者期限</span></a><a href="article-76.html"><time>14:53</time><span class="ja">減税・防衛から地方選挙まで、政治の焦点が相次ぐ</span><span class="zh">从减税、防卫到地方选举，政治焦点接连出现</span></a><a href="article-87.html"><time>15:04</time><span class="ja">大谷らシルバースラッガー候補、柳は2億円で更改</span><span class="zh">大谷等人入围银棒奖候选，柳裕也以2亿日元续约</span></a><a href="article-86.html"><time>15:04</time><span class="ja">リッジアイが通期利益を大幅上方修正、最高益見通し</span><span class="zh">Ridge Eye大幅上调全年利润预期，展望再创最高利润</span></a><a href="article-85.html"><time>15:04</time><span class="ja">乃木坂・なにわ男子ら注目集まる、紅白初出場も決定</span><span class="zh">乃木坂与浪花男子等引关注，红白初登场名单公布</span></a><a href="article-84.html"><time>15:04</time><span class="ja">日本ハム、161キロ右腕・清宮虎多朗と育成再契約　背番号115</span><span class="zh">日本火腿与161公里右投清宫虎多朗续签育成合同，背号115</span></a><a href="article-83.html"><time>15:04</time><span class="ja">イラン高官、ネタニヤフ氏退陣に「ガザの虐殺者敗北」</span><span class="zh">伊朗高官就内塔尼亚胡下台称“加沙的屠杀者已败北”</span></a><a href="article-82.html"><time>15:04</time><span class="ja">九州で警報級大雨の恐れ　13日夜から関東甲信も警戒を</span><span class="zh">九州恐现警报级大雨，13日晚起关东甲信也需警戒</span></a><a href="article-81.html"><time>14:53</time><span class="ja">参院自民、官邸と野党の調整に苦慮し臨時国会は会期延長へ</span><span class="zh">自民党参议院方面与首相官邸及在野党协调艰难，临时国会将延长会期</span></a><a href="article-80.html"><time>14:53</time><span class="ja">高市内閣、若者の支持が約20ポイント急落し発足後最低に</span><span class="zh">高市内阁年轻群体支持率骤降约20个百分点，创上台以来新低</span></a><a href="article-79.html"><time>14:53</time><span class="ja">「アナログナース」最終回で3人対面、芦田愛菜らの舞台裏も注目</span><span class="zh">《模拟护士》最终回三人相见，芦田爱菜等人的幕后花絮也受关注</span></a><a href="article-78.html"><time>14:53</time><span class="ja">山村移籍で空席生まれ、西武・金子功児に好機到来</span><span class="zh">山村转会留下空缺，西武金子功儿迎来良机</span></a><a href="article-77.html"><time>14:53</time><span class="ja">ロシアによる日本人記者拘束延長、国際団体が抗議</span><span class="zh">国际团体抗议俄罗斯延长拘留日本记者期限</span></a><a href="article-76.html"><time>14:53</time><span class="ja">減税・防衛から地方選挙まで、政治の焦点が相次ぐ</span><span class="zh">从减税、防卫到地方选举，政治焦点接连出现</span></a></div></div></div>
 <nav class="cats"><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a><a href="category-world.html"><span class="ja">海外</span><span class="zh">海外</span></a><a href="category-economy.html"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></a><a href="category-sports.html"><span class="ja">スポーツ</span><span class="zh">体育</span></a><a href="category-entertainment.html"><span class="ja">芸能</span><span class="zh">娱乐</span></a><a href="category-trend.html"><span class="ja">トレンド</span><span class="zh">热门</span></a></nav>
 </div></header>
-<main class="wrap" style="padding:60px 20px;text-align:center">
-<h1 class="serif" style="font-size:40px">404</h1>
-<p class="ja">ページが見つかりませんでした。</p>
-<p class="zh">页面未找到。</p>
-<p style="margin-top:18px"><a href="index.html" style="color:var(--red);font-weight:700">
+<main class="notfound">
+<h1>404</h1>
+<p class="ja">お探しのページは見つかりませんでした。移動または削除された可能性があります。</p>
+<p class="zh">您访问的页面未找到，可能已移动或删除。</p>
+<form class="search-box" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="キーワード / 关键词" aria-label="検索 / 搜索">
+<button class="install-btn" type="submit"><span class="ja">検索</span><span class="zh">搜索</span></button>
+</form>
+<p style="margin-top:14px"><a href="index.html" style="color:var(--red);font-weight:700">
 <span class="ja">トップへ戻る</span><span class="zh">返回首页</span></a></p>
+<div class="latest"><h2><span class="ja">最新の記事</span><span class="zh">最新文章</span></h2>
+<div class="list-item">
+<a class="thumb" href="article-87.html"><svg viewBox="0 0 800 500" role="img" aria-label="大谷らシルバースラッガー候補、柳は2億円で更改" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 1094,353 1038,493" fill="#C8102E"/><polygon points="400,160 1038,493 955,619" fill="#F5B301"/><polygon points="400,160 955,619 847,724" fill="#C8102E"/><polygon points="400,160 847,724 720,805" fill="#F5B301"/><polygon points="400,160 720,805 579,857" fill="#C8102E"/><polygon points="400,160 579,857 430,879" fill="#F5B301"/><polygon points="400,160 430,879 280,870" fill="#C8102E"/><polygon points="400,160 280,870 135,830" fill="#F5B301"/><polygon points="400,160 135,830 2,760" fill="#C8102E"/><polygon points="400,160 2,760 -114,664" fill="#F5B301"/><polygon points="400,160 -114,664 -208,546" fill="#C8102E"/><polygon points="400,160 -208,546 -275,411" fill="#F5B301"/><polygon points="400,160 -275,411 -312,265" fill="#C8102E"/><polygon points="400,160 -312,265 -319,115" fill="#F5B301"/><polygon points="400,160 -319,115 -294,-33" fill="#C8102E"/><polygon points="400,160 -294,-33 -238,-173" fill="#F5B301"/><polygon points="400,160 -238,-173 -155,-299" fill="#C8102E"/><polygon points="400,160 -155,-299 -47,-404" fill="#F5B301"/><polygon points="400,160 -47,-404 80,-485" fill="#C8102E"/><polygon points="400,160 80,-485 221,-537" fill="#F5B301"/><polygon points="400,160 221,-537 370,-559" fill="#C8102E"/><polygon points="400,160 370,-559 520,-550" fill="#F5B301"/><polygon points="400,160 520,-550 665,-510" fill="#C8102E"/><polygon points="400,160 665,-510 798,-440" fill="#F5B301"/><polygon points="400,160 798,-440 914,-344" fill="#C8102E"/><polygon points="400,160 914,-344 1008,-226" fill="#F5B301"/><polygon points="400,160 1008,-226 1075,-91" fill="#C8102E"/><polygon points="400,160 1075,-91 1112,55" fill="#F5B301"/><polygon points="400,160 1112,55 1119,205" fill="#C8102E"/><polygon points="400,160 1119,205 1094,353" fill="#F5B301"/>
+  <circle cx="520" cy="28" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="27" cy="68" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="111" cy="263" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="360" cy="111" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="708" cy="239" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="119" cy="168" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="196" cy="44" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="657" cy="65" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="570" cy="61" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="678" cy="26" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="304" cy="179" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="658" cy="219" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="416" cy="215" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="524" cy="265" r="6" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#F2C230"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(8)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <text y="22" text-anchor="middle" font-size="58" font-weight="900" fill="#1E6B4F">体</text>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#C8102E"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">大谷らシルバースラッガー候補、柳は</tspan><tspan x="400" dy="40">2億円で更改</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-87.html">大谷らシルバースラッガー候補、柳は2億円で更改</a></h3>
+<div class="zh zh-title">大谷等人入围银棒奖候选，柳裕也以2亿日元续约</div>
+<div class="meta">2026年12月12日 15:04</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-86.html"><svg viewBox="0 0 800 500" role="img" aria-label="リッジアイが通期利益を大幅上方修正、最高益見通し" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,210 71,850 -96,732" fill="#D81F3C"/><polygon points="400,210 -96,732 -223,571" fill="#E8A100"/><polygon points="400,210 -223,571 -300,380" fill="#D81F3C"/><polygon points="400,210 -300,380 -319,176" fill="#E8A100"/><polygon points="400,210 -319,176 -281,-25" fill="#D81F3C"/><polygon points="400,210 -281,-25 -187,-207" fill="#E8A100"/><polygon points="400,210 -187,-207 -46,-356" fill="#D81F3C"/><polygon points="400,210 -46,-356 132,-458" fill="#E8A100"/><polygon points="400,210 132,-458 331,-507" fill="#D81F3C"/><polygon points="400,210 331,-507 536,-497" fill="#E8A100"/><polygon points="400,210 536,-497 729,-430" fill="#D81F3C"/><polygon points="400,210 729,-430 896,-312" fill="#E8A100"/><polygon points="400,210 896,-312 1023,-151" fill="#D81F3C"/><polygon points="400,210 1023,-151 1100,40" fill="#E8A100"/><polygon points="400,210 1100,40 1119,244" fill="#D81F3C"/><polygon points="400,210 1119,244 1081,445" fill="#E8A100"/><polygon points="400,210 1081,445 987,627" fill="#D81F3C"/><polygon points="400,210 987,627 846,776" fill="#E8A100"/><polygon points="400,210 846,776 668,878" fill="#D81F3C"/><polygon points="400,210 668,878 469,927" fill="#E8A100"/><polygon points="400,210 469,927 264,917" fill="#D81F3C"/><polygon points="400,210 264,917 71,850" fill="#E8A100"/>
+  <circle cx="724" cy="117" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="408" cy="352" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="174" cy="250" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="177" cy="124" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="666" cy="190" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="277" cy="138" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="517" cy="142" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="158" cy="148" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="662" cy="95" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="356" cy="130" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="468" cy="278" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="148" cy="108" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="507" cy="125" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="655" cy="340" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">経</text>
+  <g transform="translate(620,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#8A2A1F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#8A2A1F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#8A6D1F" stroke-width="7"/>
+    <polyline points="-34,24 -12,6 4,14 30,-24" fill="none" stroke="#8A6D1F" stroke-width="7" stroke-linecap="round"/><path d="M30,-24 L14,-22 L24,-8 Z" fill="#8A6D1F"/><line x1="-36" y1="34" x2="36" y2="34" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#1D3A5F"/>
+  <rect x="0" y="392" width="800" height="6" fill="#8A6D1F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">リッジアイが通期利益を大幅上方修正</tspan><tspan x="400" dy="40">、最高益見通し</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#8A6D1F"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></div>
+<h3><a href="article-86.html">リッジアイが通期利益を大幅上方修正、最高益見通し</a></h3>
+<div class="zh zh-title">Ridge Eye大幅上调全年利润预期，展望再创最高利润</div>
+<div class="meta">2026年12月12日 15:04</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-85.html"><svg viewBox="0 0 800 500" role="img" aria-label="乃木坂・なにわ男子ら注目集まる、紅白初出場も決定" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 1005,702 808,856" fill="#B00D27"/><polygon points="470,220 808,856 570,933" fill="#FFC61A"/><polygon points="470,220 570,933 320,924" fill="#B00D27"/><polygon points="470,220 320,924 88,831" fill="#FFC61A"/><polygon points="470,220 88,831 -97,663" fill="#B00D27"/><polygon points="470,220 -97,663 -215,442" fill="#FFC61A"/><polygon points="470,220 -215,442 -250,195" fill="#B00D27"/><polygon points="470,220 -250,195 -198,-50" fill="#FFC61A"/><polygon points="470,220 -198,-50 -65,-262" fill="#B00D27"/><polygon points="470,220 -65,-262 132,-416" fill="#FFC61A"/><polygon points="470,220 132,-416 370,-493" fill="#B00D27"/><polygon points="470,220 370,-493 620,-484" fill="#FFC61A"/><polygon points="470,220 620,-484 852,-391" fill="#B00D27"/><polygon points="470,220 852,-391 1037,-223" fill="#FFC61A"/><polygon points="470,220 1037,-223 1155,-2" fill="#B00D27"/><polygon points="470,220 1155,-2 1190,245" fill="#FFC61A"/><polygon points="470,220 1190,245 1138,490" fill="#B00D27"/><polygon points="470,220 1138,490 1005,702" fill="#FFC61A"/>
+  <circle cx="260" cy="234" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="529" cy="270" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="765" cy="271" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="198" cy="81" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="450" cy="184" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="26" cy="127" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="508" cy="275" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="132" cy="267" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="25" cy="301" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="701" cy="262" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="700" cy="178" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="319" cy="149" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="498" cy="215" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="272" cy="207" r="7" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">芸</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#111111"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#D9D9D9"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,150) rotate(-8)">
+    <circle r="58" fill="#FFFFFF" stroke="#7A2E6D" stroke-width="7"/>
+    <path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="#111111" stroke-width="6"/><ellipse cx="-4" cy="20" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 -4 20)"/><ellipse cx="20" cy="14" rx="11" ry="8" fill="#7A2E6D" transform="rotate(-15 20 14)"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#F5B301"/>
+  <rect x="0" y="392" width="800" height="6" fill="#7A2E6D"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#111111" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">乃木坂・なにわ男子ら注目集まる、紅</tspan><tspan x="400" dy="40">白初出場も決定</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#7A2E6D"><span class="ja">芸能</span><span class="zh">娱乐</span></div>
+<h3><a href="article-85.html">乃木坂・なにわ男子ら注目集まる、紅白初出場も決定</a></h3>
+<div class="zh zh-title">乃木坂与浪花男子等引关注，红白初登场名单公布</div>
+<div class="meta">2026年12月12日 15:04</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-84.html"><svg viewBox="0 0 800 500" role="img" aria-label="日本ハム、161キロ右腕・清宮虎多朗と育成再契約　背番号115" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="400,160 -280,397 -317,227" fill="#C8102E"/><polygon points="400,160 -317,227 -312,54" fill="#F5B301"/><polygon points="400,160 -312,54 -266,-114" fill="#C8102E"/><polygon points="400,160 -266,-114 -181,-265" fill="#F5B301"/><polygon points="400,160 -181,-265 -62,-392" fill="#C8102E"/><polygon points="400,160 -62,-392 83,-486" fill="#F5B301"/><polygon points="400,160 83,-486 247,-544" fill="#C8102E"/><polygon points="400,160 247,-544 420,-560" fill="#F5B301"/><polygon points="400,160 420,-560 591,-534" fill="#C8102E"/><polygon points="400,160 591,-534 752,-468" fill="#F5B301"/><polygon points="400,160 752,-468 892,-366" fill="#C8102E"/><polygon points="400,160 892,-366 1004,-233" fill="#F5B301"/><polygon points="400,160 1004,-233 1080,-77" fill="#C8102E"/><polygon points="400,160 1080,-77 1117,93" fill="#F5B301"/><polygon points="400,160 1117,93 1112,266" fill="#C8102E"/><polygon points="400,160 1112,266 1066,434" fill="#F5B301"/><polygon points="400,160 1066,434 981,585" fill="#C8102E"/><polygon points="400,160 981,585 862,712" fill="#F5B301"/><polygon points="400,160 862,712 717,806" fill="#C8102E"/><polygon points="400,160 717,806 553,864" fill="#F5B301"/><polygon points="400,160 553,864 380,880" fill="#C8102E"/><polygon points="400,160 380,880 209,854" fill="#F5B301"/><polygon points="400,160 209,854 48,788" fill="#C8102E"/><polygon points="400,160 48,788 -92,686" fill="#F5B301"/><polygon points="400,160 -92,686 -204,553" fill="#C8102E"/><polygon points="400,160 -204,553 -280,397" fill="#F5B301"/>
+  <circle cx="732" cy="197" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="536" cy="277" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="701" cy="181" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="335" cy="216" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="482" cy="65" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="192" cy="96" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="459" cy="21" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="750" cy="225" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="729" cy="143" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="632" cy="197" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="304" cy="191" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="450" cy="259" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="321" cy="23" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="597" cy="212" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="640" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">体</text>
+  <g transform="translate(240,238) scale(1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#1E6B4F"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,20 104,-20" fill="none" stroke="#1E6B4F" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-24" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#3B2A1A"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(150,330) rotate(0)">
+    <circle r="58" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="7"/>
+    <circle r="34" fill="#FFFFFF" stroke="#111111" stroke-width="4"/><path d="M-22,-26 Q-6,0 -22,26 M22,-26 Q6,0 22,26" fill="none" stroke="#1E6B4F" stroke-width="4" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(776,34)">
+    <text text-anchor="end" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#111111"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1E6B4F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">日本ハム、161キロ右腕・清宮虎多</tspan><tspan x="400" dy="40">朗と育成再契約　背番号115</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1E6B4F"><span class="ja">スポーツ</span><span class="zh">体育</span></div>
+<h3><a href="article-84.html">日本ハム、161キロ右腕・清宮虎多朗と育成再契約　背番号115</a></h3>
+<div class="zh zh-title">日本火腿与161公里右投清宫虎多朗续签育成合同，背号115</div>
+<div class="meta">2026年12月12日 15:04</div>
+</div></div><div class="list-item">
+<a class="thumb" href="article-83.html"><svg viewBox="0 0 800 500" role="img" aria-label="イラン高官、ネタニヤフ氏退陣に「ガザの虐殺者敗北」" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  <polygon points="470,220 -93,669 -197,492" fill="#D81F3C"/><polygon points="470,220 -197,492 -246,293" fill="#E8A100"/><polygon points="470,220 -246,293 -238,89" fill="#D81F3C"/><polygon points="470,220 -238,89 -172,-105" fill="#E8A100"/><polygon points="470,220 -172,-105 -55,-273" fill="#D81F3C"/><polygon points="470,220 -55,-273 106,-401" fill="#E8A100"/><polygon points="470,220 106,-401 295,-478" fill="#D81F3C"/><polygon points="470,220 295,-478 499,-499" fill="#E8A100"/><polygon points="470,220 499,-499 701,-462" fill="#D81F3C"/><polygon points="470,220 701,-462 884,-369" fill="#E8A100"/><polygon points="470,220 884,-369 1033,-229" fill="#D81F3C"/><polygon points="470,220 1033,-229 1137,-52" fill="#E8A100"/><polygon points="470,220 1137,-52 1186,147" fill="#D81F3C"/><polygon points="470,220 1186,147 1178,351" fill="#E8A100"/><polygon points="470,220 1178,351 1112,545" fill="#D81F3C"/><polygon points="470,220 1112,545 995,713" fill="#E8A100"/><polygon points="470,220 995,713 834,841" fill="#D81F3C"/><polygon points="470,220 834,841 645,918" fill="#E8A100"/><polygon points="470,220 645,918 441,939" fill="#D81F3C"/><polygon points="470,220 441,939 239,902" fill="#E8A100"/><polygon points="470,220 239,902 56,809" fill="#D81F3C"/><polygon points="470,220 56,809 -93,669" fill="#E8A100"/>
+  <circle cx="773" cy="164" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="241" cy="225" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="431" cy="139" r="4" fill="#FFFFFF" opacity=".55"/><circle cx="476" cy="111" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="625" cy="58" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="677" cy="202" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="69" cy="234" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="683" cy="138" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="58" cy="157" r="5" fill="#FFFFFF" opacity=".55"/><circle cx="158" cy="328" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="691" cy="39" r="3" fill="#FFFFFF" opacity=".55"/><circle cx="169" cy="131" r="6" fill="#FFFFFF" opacity=".55"/><circle cx="611" cy="185" r="7" fill="#FFFFFF" opacity=".55"/><circle cx="330" cy="136" r="4" fill="#FFFFFF" opacity=".55"/>
+  <text x="150" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">海</text>
+  <g transform="translate(560,238) scale(-1,1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="#24425E"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,-6 104,-46" fill="none" stroke="#24425E" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="-50" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="#C8102E"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>
+  <g transform="translate(650,118) rotate(-4)">
+    <circle r="58" fill="#FFFFFF" stroke="#1D3A5F" stroke-width="7"/>
+    <polygon points="0,-34 38,-14 -38,-14" fill="#1D3A5F"/><rect x="-30" y="-8" width="8" height="34" fill="#111111"/><rect x="-14" y="-8" width="8" height="34" fill="#111111"/><rect x="2" y="-8" width="8" height="34" fill="#111111"/><rect x="18" y="-8" width="8" height="34" fill="#111111"/><rect x="-38" y="28" width="76" height="7" fill="#111111"/>
+  </g>
+  <g transform="translate(24,34)">
+    <text text-anchor="start" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="392" width="800" height="108" fill="#C8102E"/>
+  <rect x="0" y="392" width="800" height="6" fill="#1D3A5F"/>
+  <text x="400" y="436" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF" font-family="'Noto Serif JP','Noto Serif SC',serif"><tspan x="400" dy="0">イラン高官、ネタニヤフ氏退陣に「ガ</tspan><tspan x="400" dy="40">ザの虐殺者敗北」</tspan></text>
+</svg></a>
+<div>
+<div class="kicker" style="color:#1D3A5F"><span class="ja">海外</span><span class="zh">海外</span></div>
+<h3><a href="article-83.html">イラン高官、ネタニヤフ氏退陣に「ガザの虐殺者敗北」</a></h3>
+<div class="zh zh-title">伊朗高官就内塔尼亚胡下台称“加沙的屠杀者已败北”</div>
+<div class="meta">2026年12月12日 15:04</div>
+</div></div></div>
 </main><footer><div class="wrap">
-<img class="logo" src="logo.jpg" alt="速報特集ニュース">
+<img class="logo" src="logo.jpg" alt="速報特集ニュース" width="46" height="46" loading="lazy">
+<nav class="foot" aria-label="footer"><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a><a href="category-world.html"><span class="ja">海外</span><span class="zh">海外</span></a><a href="category-economy.html"><span class="ja">IT・経済</span><span class="zh">IT・经济</span></a><a href="category-sports.html"><span class="ja">スポーツ</span><span class="zh">体育</span></a><a href="category-entertainment.html"><span class="ja">芸能</span><span class="zh">娱乐</span></a><a href="category-trend.html"><span class="ja">トレンド</span><span class="zh">热门</span></a>
+<a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
+<a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
+<a href="feed.xml">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></nav>
 <div class="install-row">
-<button class="install-btn" type="button"><span class="ico" aria-hidden="true">⬇</span><span class="ja">アプリをインストール</span><span class="zh">安装到桌面</span></button>
+<button class="install-btn" type="button" aria-label="アプリをインストール / 安装到桌面"><span class="ico" aria-hidden="true">⬇</span><span class="ja">アプリをインストール</span><span class="zh">安装到桌面</span></button>
 <p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
 </div>
 <p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
@@ -207,108 +268,110 @@ article.page .back-row{margin:0 0 16px}
 <button class="close-btn" type="button"><span class="ja">閉じる</span><span class="zh">关闭</span></button>
 </div>
 </div>
-<script>
-(function(){
-  var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
-  if(saved==='zh'||saved==='ja'){document.body.dataset.lang=saved;}
-  document.querySelectorAll('.lang-toggle button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.body.dataset.lang=b.dataset.set;
-      document.documentElement.lang=b.dataset.set==='zh'?'zh-CN':'ja';
-      try{localStorage.setItem('scgc-lang',b.dataset.set)}catch(e){}
-    });
-  });
-  document.querySelectorAll('.share .copy').forEach(function(b){
-    b.addEventListener('click',function(){
-      var url=b.dataset.url;
-      function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
-      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
-    });
-  });
-  document.querySelectorAll('.refresh-btn').forEach(function(b){
-    b.addEventListener('click',function(){location.reload();});
-  });
-  // 返回键：优先回上一页，无历史（如直接打开文章链接）则回首页
-  document.querySelectorAll('.back-btn').forEach(function(b){
-    b.addEventListener('click',function(e){
-      e.preventDefault();
-      if(window.history.length>1){window.history.back();}
-      else{window.location.href='index.html';}
-    });
-  });
-  // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
-  if('ontouchstart' in window){
-    var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
-    var startY=null,pulling=false,TH=80;
-    function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
-    function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
-    document.addEventListener('touchstart',function(e){
-      if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
-    },{passive:true});
-    document.addEventListener('touchmove',function(e){
-      if(startY===null||window.scrollY>0)return;
-      var dy=e.touches[0].clientY-startY;
-      if(dy>10){
-        pulling=true;
-        ptr.style.height=Math.min(dy*0.55,64)+'px';
-        ptr.textContent=dy>TH?ptrText():ptrHint();
-        if(e.cancelable)e.preventDefault();
-      }
-    },{passive:false});
-    document.addEventListener('touchend',function(e){
-      if(pulling&&startY!==null){
-        var dy=e.changedTouches[0].clientY-startY;
-        if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
-      }
-      ptr.style.height='0';startY=null;pulling=false;
-    },{passive:true});
-  }
-  // PWA service worker（网络优先，见 sw.js）
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
-  }
-  // PWA 安装按钮：捕获 beforeinstallprompt 后点击直接弹安装框；
-  // iOS Safari 无此事件，点击显示手动指引；已安装（standalone）则隐藏按钮
-  var installBtn=document.querySelector('.install-btn');
-  var installRow=document.querySelector('.install-row');
-  var guide=document.querySelector('.install-guide');
-  var deferredPrompt=null;
-  var isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  if(isStandalone&&installRow){installRow.style.display='none';}
-  window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault();
-    deferredPrompt=e;
-    if(installRow&&!isStandalone){installRow.style.display='';}
-  });
-  window.addEventListener('appinstalled',function(){
-    deferredPrompt=null;
-    if(installRow){installRow.style.display='none';}
-  });
-  function showGuide(){
-    if(!guide)return;
-    var ua=navigator.userAgent||'';
-    var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    guide.querySelectorAll('.guide-ios').forEach(function(el){el.style.display=isIOS?'':'none';});
-    guide.querySelectorAll('.guide-other').forEach(function(el){el.style.display=isIOS?'none':'';});
-    guide.classList.add('open');
-  }
-  if(installBtn){
-    installBtn.addEventListener('click',function(){
-      if(deferredPrompt){
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
-      }else{
-        showGuide();
-      }
-    });
-  }
-  if(guide){
-    guide.addEventListener('click',function(e){
-      if(e.target===guide||e.target.closest('.close-btn')){guide.classList.remove('open');}
-    });
-  }
-})();
-</script>
+<button id="to-top" type="button" aria-label="トップへ戻る / 回到顶部">↑</button>
+<script>(function(){
+var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
+if(saved==='zh'||saved==='ja'){document.body.dataset.lang=saved;}
+document.querySelectorAll('.lang-toggle button').forEach(function(b){
+b.addEventListener('click',function(){
+document.body.dataset.lang=b.dataset.set;
+document.documentElement.lang=b.dataset.set==='zh'?'zh-CN':'ja';
+try{localStorage.setItem('scgc-lang',b.dataset.set)}catch(e){}
+});
+});
+document.querySelectorAll('.share .copy').forEach(function(b){
+b.addEventListener('click',function(){
+var url=b.dataset.url;
+function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
+});
+});
+document.querySelectorAll('.refresh-btn').forEach(function(b){
+b.addEventListener('click',function(){location.reload();});
+});
+document.querySelectorAll('.back-btn').forEach(function(b){
+b.addEventListener('click',function(e){
+e.preventDefault();
+if(window.history.length>1){window.history.back();}
+else{window.location.href='index.html';}
+});
+});
+if('ontouchstart' in window){
+var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
+var startY=null,pulling=false,TH=80;
+function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
+function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
+document.addEventListener('touchstart',function(e){
+if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+if(startY===null||window.scrollY>0)return;
+var dy=e.touches[0].clientY-startY;
+if(dy>10){
+pulling=true;
+ptr.style.height=Math.min(dy*0.55,64)+'px';
+ptr.textContent=dy>TH?ptrText():ptrHint();
+if(e.cancelable)e.preventDefault();
+}
+},{passive:false});
+document.addEventListener('touchend',function(e){
+if(pulling&&startY!==null){
+var dy=e.changedTouches[0].clientY-startY;
+if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
+}
+ptr.style.height='0';startY=null;pulling=false;
+},{passive:true});
+}
+if('serviceWorker' in navigator){
+window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+var installBtn=document.querySelector('.install-btn');
+var installRow=document.querySelector('.install-row');
+var guide=document.querySelector('.install-guide');
+var deferredPrompt=null;
+var isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+if(isStandalone&&installRow){installRow.style.display='none';}
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();
+deferredPrompt=e;
+if(installRow&&!isStandalone){installRow.style.display='';}
+});
+window.addEventListener('appinstalled',function(){
+deferredPrompt=null;
+if(installRow){installRow.style.display='none';}
+});
+function showGuide(){
+if(!guide)return;
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+guide.querySelectorAll('.guide-ios').forEach(function(el){el.style.display=isIOS?'':'none';});
+guide.querySelectorAll('.guide-other').forEach(function(el){el.style.display=isIOS?'none':'';});
+guide.classList.add('open');
+}
+if(installBtn){
+installBtn.addEventListener('click',function(){
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
+}else{
+showGuide();
+}
+});
+}
+if(guide){
+guide.addEventListener('click',function(e){
+if(e.target===guide||e.target.closest('.close-btn')){guide.classList.remove('open');}
+});
+}
+var prog=document.getElementById('progress'),toTop=document.getElementById('to-top');
+function onScroll(){
+var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+if(prog)prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+if(toTop)toTop.classList.toggle('show',h.scrollTop>600);
+}
+document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();</script>
 </body>
 </html>
