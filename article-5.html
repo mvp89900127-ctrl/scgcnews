@@ -248,27 +248,10 @@ var disqus_config = function () {
   this.page.title = "日経平均2249円安で終了、AI・半導体株に幅広い売り";
 };
 (function() {
-  var loaded = false;
-  function loadDisqus() {
-    if (loaded) return;
-    loaded = true;
-    var d = document, s = d.createElement('script');
-    s.src = 'https://scgcnews.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-  }
-  var target = document.getElementById('disqus_thread');
-  if ('IntersectionObserver' in window && target) {
-    var io = new IntersectionObserver(function(entries) {
-      if (entries.some(function(e) { return e.isIntersecting; })) {
-        io.disconnect();
-        loadDisqus();
-      }
-    }, {rootMargin: '400px'});
-    io.observe(target);
-  } else {
-    loadDisqus();
-  }
+  var d = document, s = d.createElement('script');
+  s.src = 'https://scgcnews.disqus.com/embed.js';
+  s.setAttribute('data-timestamp', +new Date());
+  (d.head || d.body).appendChild(s);
 })();
 </script>
 <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
