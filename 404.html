@@ -130,6 +130,14 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
 /* 评论区 */
 .comments{max-width:760px;margin:26px auto 10px;padding:0 20px}
 .comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
+/* 返回键（文章/分类/搜索页顶部） */
+.back-row{margin:18px 0 0}
+article.page .back-row{margin:0 0 16px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1;cursor:pointer}
+.back-btn .arrow{color:var(--red);font-size:17px;font-weight:900;line-height:1}
+.back-btn:hover{background:var(--ink);color:#fff}
+.back-btn:hover .arrow{color:#FFC61A}
+.back-btn:active{transform:translateY(1px)}
 </style>
 </head>
 <body data-lang="ja">
@@ -179,6 +187,14 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
   });
   document.querySelectorAll('.refresh-btn').forEach(function(b){
     b.addEventListener('click',function(){location.reload();});
+  });
+  // 返回键：优先回上一页，无历史（如直接打开文章链接）则回首页
+  document.querySelectorAll('.back-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      if(window.history.length>1){window.history.back();}
+      else{window.location.href='index.html';}
+    });
   });
   // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
   if('ontouchstart' in window){
