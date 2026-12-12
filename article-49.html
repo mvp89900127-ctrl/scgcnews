@@ -141,6 +141,18 @@ article.page .back-row{margin:0 0 16px}
 .back-btn:hover{background:var(--ink);color:#fff}
 .back-btn:hover .arrow{color:#FFC61A}
 .back-btn:active{transform:translateY(1px)}
+/* PWA 安装按钮（页脚） */
+.install-row{margin:18px 0 4px}
+.install-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:900;letter-spacing:.06em;cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(200,16,46,.35)}
+.install-btn:hover{background:var(--ink)}
+.install-btn .ico{font-size:17px;line-height:1}
+.install-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.install-guide{display:none;position:fixed;inset:0;background:rgba(20,19,16,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
+.install-guide.open{display:flex}
+.install-guide .box{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:26px 24px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.install-guide h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:19px;margin-bottom:12px}
+.install-guide ol{margin:0 0 16px 20px;font-size:15px;line-height:1.9}
+.install-guide .close-btn{display:block;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body data-lang="ja">
@@ -406,10 +418,29 @@ var disqus_config = function () {
 <div class="meta">2026年12月12日 12:53</div>
 </div></div></div></main><footer><div class="wrap">
 <img class="logo" src="logo.jpg" alt="速報特集ニュース">
+<div class="install-row">
+<button class="install-btn" type="button"><span class="ico" aria-hidden="true">⬇</span><span class="ja">アプリをインストール</span><span class="zh">安装到桌面</span></button>
+<p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
+</div>
 <p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
 <p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
 <p>© 2026 SCGC NEWS. All rights reserved.</p>
 </div></footer>
+<div class="install-guide" role="dialog" aria-modal="true">
+<div class="box">
+<h3><span class="ja">ホーム画面に追加</span><span class="zh">添加到主屏幕</span></h3>
+<ol class="guide-ios">
+<li><span class="ja">画面下の共有ボタン（□に↑）をタップ</span><span class="zh">点屏幕下方的分享按钮（方框加箭头）</span></li>
+<li><span class="ja">「ホーム画面に追加」を選ぶ</span><span class="zh">选择「添加到主屏幕」</span></li>
+<li><span class="ja">右上の「追加」をタップ</span><span class="zh">点右上角「添加」</span></li>
+</ol>
+<ol class="guide-other">
+<li><span class="ja">ブラウザのメニュー（⋮）を開く</span><span class="zh">打开浏览器菜单（⋮）</span></li>
+<li><span class="ja">「アプリをインストール」または「ホーム画面に追加」を選ぶ</span><span class="zh">选择「安装应用」或「添加到主屏幕」</span></li>
+</ol>
+<button class="close-btn" type="button"><span class="ja">閉じる</span><span class="zh">关闭</span></button>
+</div>
+</div>
 <script>
 (function(){
   var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
@@ -470,6 +501,46 @@ var disqus_config = function () {
   // PWA service worker（网络优先，见 sw.js）
   if('serviceWorker' in navigator){
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
+  // PWA 安装按钮：捕获 beforeinstallprompt 后点击直接弹安装框；
+  // iOS Safari 无此事件，点击显示手动指引；已安装（standalone）则隐藏按钮
+  var installBtn=document.querySelector('.install-btn');
+  var installRow=document.querySelector('.install-row');
+  var guide=document.querySelector('.install-guide');
+  var deferredPrompt=null;
+  var isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(isStandalone&&installRow){installRow.style.display='none';}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    if(installRow&&!isStandalone){installRow.style.display='';}
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredPrompt=null;
+    if(installRow){installRow.style.display='none';}
+  });
+  function showGuide(){
+    if(!guide)return;
+    var ua=navigator.userAgent||'';
+    var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    guide.querySelectorAll('.guide-ios').forEach(function(el){el.style.display=isIOS?'':'none';});
+    guide.querySelectorAll('.guide-other').forEach(function(el){el.style.display=isIOS?'none':'';});
+    guide.classList.add('open');
+  }
+  if(installBtn){
+    installBtn.addEventListener('click',function(){
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
+      }else{
+        showGuide();
+      }
+    });
+  }
+  if(guide){
+    guide.addEventListener('click',function(e){
+      if(e.target===guide||e.target.closest('.close-btn')){guide.classList.remove('open');}
+    });
   }
 })();
 </script>

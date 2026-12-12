@@ -1,6 +1,6 @@
 // 速報特集ニュース service worker：网络优先，离线时回退缓存
-var CACHE = 'scgcnews-v1';
-var CORE = ['./', 'index.html', 'search.html', 'logo.jpg', 'manifest.webmanifest'];
+var CACHE = 'scgcnews-v2';
+var CORE = ['./', 'index.html', 'search.html', 'logo.jpg', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })
     .then(function () { return self.skipWaiting(); }));
