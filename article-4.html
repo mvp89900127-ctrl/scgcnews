@@ -228,7 +228,41 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
 <a class="hatena" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/https://scgcnews.com/article-4.html">はてなブックマーク</a>
 <button class="copy" data-url="https://scgcnews.com/article-4.html" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
 </div>
-</article><div class="related">
+</article><section class="comments">
+<h2><span class="ja">コメント</span><span class="zh">评论</span></h2>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {
+  this.page.url = "https://scgcnews.com/article-4.html";
+  this.page.identifier = "article-4";
+  this.page.title = "日経平均が大幅反落、米株安で一時2000円超の下げ";
+};
+(function() {
+  var loaded = false;
+  function loadDisqus() {
+    if (loaded) return;
+    loaded = true;
+    var d = document, s = d.createElement('script');
+    s.src = 'https://scgcnews.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  }
+  var target = document.getElementById('disqus_thread');
+  if ('IntersectionObserver' in window && target) {
+    var io = new IntersectionObserver(function(entries) {
+      if (entries.some(function(e) { return e.isIntersecting; })) {
+        io.disconnect();
+        loadDisqus();
+      }
+    }, {rootMargin: '400px'});
+    io.observe(target);
+  } else {
+    loadDisqus();
+  }
+})();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</section><div class="related">
 <h2><span class="ja">関連記事</span><span class="zh">相关文章</span></h2>
 <div class="grid"><div class="card">
 <a class="art" href="article-40.html"><svg viewBox="0 0 800 500" role="img" aria-label="AI投資と利上げ懸念で米株急落、ダウは1500ポイント超安" xmlns="http://www.w3.org/2000/svg">
