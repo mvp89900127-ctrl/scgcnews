@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""scgcnews.com GitHub Actions 流水线：改写（rewrite）。
+
+输入：fetch_news.py 产出的 raw_items.json（标题+摘要+链接，只做改写输入）
+输出：合并进 articles.json（沿用 build.py 认的字段结构）
+      id / titleJa / titleZh / summaryJa / summaryZh / bodyJa / bodyZh /
+      category / publishedAt / isTop / viewCount / youtubeVideoId
+      新 id = 既有最大 id + 1；保留最近 60 篇。
+
+改写走 Gemini API（免费档模型 gemini-4-hydrogen）：
+- Actions 里：Key 来自仓库 Secret GEMINI_API_KEY（环境变量），经
+  https://generativelanguage.googleapis.com/v1beta 调用 generateContent。
+- 本地实测：可用 --backend connector 走已注册的 custom.gemini 连接
+  （调 ~/workspace/custom-connectors/custom.gemini/bin/generate.py），
+  全程不接触 Key 明文；不要把 Key 写进任何文件、日志或汇报。
+
+改写规则（写进提示词并在落盘前校验）：
+- 保持原意；数字可约数但量级不变；不编造没有的事实、人名、引言。
+- 正文 bodyJa 约 300–600 日文字符（分 3 段）；bodyZh 为对应中文版。
+- 标题日文为主并附中文翻译；摘要日文+中文各 1–2 句。
+- 不标注出处、不留来源链接、不出现来源媒体名。
+- 校验失败（JSON 解析失败 / 字数越界 / 含链接或出典字样）重试 1 次，
+  仍失败则丢弃该篇（记日志，不阻断其他篇，不编造替补）。
+
+用法:
+  GEMINI_API_KEY=... python3 rewrite.py [--raw raw_items.json]
+                                        [--articles articles.json]
+  python3 rewrite.py --backend connector --raw raw_items.json --limit 3  # 本地实测
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+MODEL = "gemini-4-hydrogen"
+# GEMINI_API_URL 可覆盖（仅本地桩测试用；Actions 里不设，走默认官方端点）
+API_URL = os.environ.get(
+    "GEMINI_API_URL",
+    f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent")
+MAX_KEEP = 60
+BODY_MIN, BODY_MAX = 250, 700   # 目标 300–600，校验放宽到 250–700
+FORBIDDEN = ("http://", "https://", "出典", "引用元", "ソース：", "情報源",
+             "によると", "によります", "発表しました", "発表した")
+
+PROMPT_TEMPLATE = """你是一名日文新闻编辑。把下面这条日本新闻改写成速報特集ニュース的原创短稿，
+只根据给定的标题和摘要写，不要编造摘要里没有的事实、人名、数字、引言。
+数字可以约数，但量级不能变（例如 1.2 万不能写成 12 万）。
+
+标题：{title}
+摘要：{summary}
+
+只输出一个 JSON 对象，不要 markdown 代码围栏，不要多余文字，字段如下：
+{{
+  "titleJa": "日文标题，20字以内，新闻体",
+  "titleZh": "中文标题翻译",
+  "summaryJa": "日文摘要，1-2句，60字以内",
+  "summaryZh": "中文摘要翻译",
+  "bodyJa": "日文正文，300-600字，分3段，段与段之间用空行分隔",
+  "bodyZh": "中文正文，与日文正文对应，分3段"
+}}
+要求：不要出现任何链接、不要标注出处、不要提及来源媒体名。
+"""
+
+HELPER = Path.home() / "workspace/custom-connectors/custom.gemini/bin/generate.py"
+
+
+def call_gemini_rest(prompt, api_key, timeout=60):
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.7,
+                             "responseMimeType": "application/json"},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        API_URL, data=body,
+        headers={"Content-Type": "application/json",
+                 "x-goog-api-key": api_key},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["candidates"][0]["content"]["parts"][0]["text"]
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "ignore")[:300]
+        raise RuntimeError(f"Gemini HTTP {e.code}: {detail}") from e
+
+
+def call_gemini_connector(prompt, timeout=90):
+    """本地实测专用：走已注册的 custom.gemini 连接，不接触 Key 明文。"""
+    if not HELPER.exists():
+        raise RuntimeError(f"connector helper 不存在: {HELPER}")
+    out = subprocess.run(
+        [sys.executable, str(HELPER), prompt, "--model", MODEL],
+        capture_output=True, text=True, timeout=timeout)
+    if out.returncode != 0:
+        raise RuntimeError(f"connector helper 失败: {out.stderr.strip()[:300]}")
+    return out.stdout.strip()
+
+
+def parse_json(text):
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in reply")
+    return json.loads(text[start:end + 1])
+
+
+def validate(obj):
+    """返回 (ok, reason)。"""
+    for k in ("titleJa", "titleZh", "summaryJa", "summaryZh", "bodyJa", "bodyZh"):
+        if not isinstance(obj.get(k), str) or not obj[k].strip():
+            return False, f"missing/empty {k}"
+    n = len(re.sub(r"\s", "", obj["bodyJa"]))
+    if not (BODY_MIN <= n <= BODY_MAX):
+        return False, f"bodyJa {n} chars out of {BODY_MIN}-{BODY_MAX}"
+    joined = json.dumps(obj, ensure_ascii=False)
+    for bad in FORBIDDEN:
+        if bad in joined:
+            return False, f"forbidden token: {bad!r}"
+    if len(obj["titleJa"]) > 40:
+        return False, "titleJa too long"
+    return True, ""
+
+
+def rewrite_one(item, call):
+    prompt = PROMPT_TEMPLATE.format(title=item["title"], summary=item.get("summary") or "")
+    last_err = ""
+    for attempt in (1, 2):
+        try:
+            obj = parse_json(call(prompt))
+        except Exception as e:  # noqa: BLE001
+            last_err = f"parse: {e}"
+            time.sleep(2)
+            continue
+        ok, reason = validate(obj)
+        if ok:
+            return obj
+        last_err = f"validate: {reason}"
+        time.sleep(2)
+    raise RuntimeError(last_err)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default=str(BASE / "raw_items.json"))
+    ap.add_argument("--articles", default=str(BASE / "articles.json"))
+    ap.add_argument("--limit", type=int, default=0, help="只改写前 N 篇（本地实测用）")
+    ap.add_argument("--backend", choices=["rest", "connector"], default="rest",
+                    help="rest=环境变量 GEMINI_API_KEY（Actions 用）；"
+                         "connector=本地 custom.gemini 连接（实测用）")
+    ap.add_argument("--dry-run", action="store_true", help="只改写打印，不写 articles.json")
+    args = ap.parse_args()
+
+    raw_path = Path(args.raw)
+    if not raw_path.exists():
+        print(f"no raw items: {raw_path}", file=sys.stderr)
+        return 0
+    items = json.loads(raw_path.read_text(encoding="utf-8")).get("items", [])
+    if args.limit:
+        items = items[: args.limit]
+    if not items:
+        print("rewrite: no items to rewrite")
+        return 0
+
+    if args.backend == "rest":
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            print("GEMINI_API_KEY 未设置（Actions 里由仓库 Secret 注入）", file=sys.stderr)
+            return 2
+        call = lambda p: call_gemini_rest(p, api_key)  # noqa: E731
+    else:
+        call = call_gemini_connector
+
+    articles_path = Path(args.articles)
+    existing = []
+    if articles_path.exists():
+        data = json.loads(articles_path.read_text(encoding="utf-8"))
+        existing = data["articles"] if isinstance(data, dict) else data
+    next_id = (max((a.get("id") or 0) for a in existing) + 1) if existing else 1
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    done, failed = [], []
+    t0 = time.time()
+    for i, item in enumerate(items):
+        print(f"[{i + 1}/{len(items)}] {item['category']} {item['title'][:36]}")
+        try:
+            obj = rewrite_one(item, call)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! dropped: {e}", file=sys.stderr)
+            failed.append({"title": item["title"], "error": str(e)[:200]})
+            continue
+        body_len = len(re.sub(r"\s", "", obj["bodyJa"]))
+        done.append({
+            "id": next_id, "titleJa": obj["titleJa"].strip(),
+            "titleZh": obj["titleZh"].strip(),
+            "summaryJa": obj["summaryJa"].strip(),
+            "summaryZh": obj["summaryZh"].strip(),
+            "bodyJa": obj["bodyJa"].strip(), "bodyZh": obj["bodyZh"].strip(),
+            "category": item["category"], "publishedAt": now_iso,
+            "isTop": False, "viewCount": 0, "youtubeVideoId": None,
+        })
+        print(f"  + id={next_id} bodyJa={body_len}字 titleJa={done[-1]['titleJa'][:30]}")
+        next_id += 1
+        time.sleep(1.5)  # 免费档节流
+
+    elapsed = time.time() - t0
+    print(f"rewrite done: ok={len(done)} failed={len(failed)} "
+          f"elapsed={elapsed:.1f}s avg={elapsed/max(len(items),1):.1f}s/item")
+    for f in failed:
+        print(f"  x dropped: {f['title'][:36]} ({f['error']})", file=sys.stderr)
+
+    if args.dry_run:
+        print(json.dumps(done, ensure_ascii=False, indent=1))
+        return 0
+    merged = sorted(existing + done, key=lambda a: a.get("id") or 0, reverse=True)[:MAX_KEEP]
+    articles_path.write_text(
+        json.dumps({"articles": merged}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"articles.json: {len(existing)} -> {len(merged)} 篇（保留最近 {MAX_KEEP} 篇）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

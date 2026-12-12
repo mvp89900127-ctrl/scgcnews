@@ -1,0 +1,1412 @@
+#!/usr/bin/env python3
+"""速報特集ニュース 公開版 静的サイト生成スクリプト。
+
+入力: 同ディレクトリの articles.json（listarticles の articles 配列、または {"articles": [...]}）
+出力: site/ 以下に index.html / article-<id>.html / category-<key>.html / 404.html /
+      sitemap.xml / robots.txt / CNAME / logo.jpg
+再実行可能: articles.json を差し替えて再実行すれば全ページ再生成される。
+"""
+import base64
+import html
+import json
+import math
+import random
+import re
+import shutil
+from xml.sax.saxutils import escape as xml_escape
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+BASE = Path(__file__).resolve().parent
+SITE = BASE / "site"
+
+def _load_config(name):
+    p = BASE / name
+    if p.exists():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+# 评论区/访问统计预留：配置文件含有效值时才注入，空占位 {} 则不输出
+COMMENTS_CONFIG = _load_config("comments-config.json")
+ANALYTICS_CONFIG = _load_config("analytics-config.json")
+# CC 免费授权真实照片（fetch_photos.py 生成）：{article_id(str): {url, credit, ...}}
+# 有照片的文章用真实照片作封面/正文图并显示署名；无照片走代码 SVG 配图。
+PHOTOS = _load_config("photos.json")
+DOMAIN = "https://scgcnews.com"
+JST = timezone(timedelta(hours=9))
+
+CATEGORIES = {
+    "domestic":      {"ja": "国内",     "zh": "国内", "glyph": "国", "color": "#C8102E"},
+    "world":         {"ja": "海外",     "zh": "海外", "glyph": "海", "color": "#1D3A5F"},
+    "economy":       {"ja": "IT・経済", "zh": "IT・经济", "glyph": "経", "color": "#8A6D1F"},
+    "sports":        {"ja": "スポーツ", "zh": "体育", "glyph": "体", "color": "#1E6B4F"},
+    "entertainment": {"ja": "芸能",     "zh": "娱乐", "glyph": "芸", "color": "#7A2E6D"},
+    "trend":         {"ja": "トレンド", "zh": "热门", "glyph": "話", "color": "#C75B12"},
+}
+CAT_ORDER = list(CATEGORIES.keys())
+
+# ---------- 同主题去重（展示层） ----------
+# 取材侧去重只管新稿，库里已有的同主题旧稿仍会挤满首页各栏。
+# 展示时按日文标题二元组 Jaccard 相似度跳过近重复，往后取不同主题补满。
+# 阈值 0.13 经 2026-12-12 全库标题对校准：同主题稿多在 0.17–0.40，
+# 不同主题同实体多在 0.12 以下。
+def _title_grams(title):
+    t = re.sub(r"[\s　、。・「」『』【】()（）:：/／\-ー…,.!?！？0-9０-９%]", "", title or "")
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+def _same_story(a, b):
+    ga, gb = _title_grams(a.get("titleJa")), _title_grams(b.get("titleJa"))
+    if not ga or not gb:
+        return False
+    return len(ga & gb) / len(ga | gb) >= 0.13
+
+def distinct(articles, n, seed=()):
+    """按原顺序取 n 篇互不同主题的文章；seed 为已展示、需避开同主题的文章。"""
+    chosen = list(seed)
+    out = []
+    for a in articles:
+        if len(out) >= n:
+            break
+        if any(a["id"] == c["id"] or _same_story(a, c) for c in chosen):
+            continue
+        out.append(a)
+        chosen.append(a)
+    return out
+
+# ---------- 内容母题（标题+导语关键词匹配） ----------
+MOTIF_RULES = [
+    ("chart-down", ["株価", "日経平均", "急落", "下落", "反落", "株安", "円安", "利上げ"]),
+    ("chart-up",   ["上昇", "最高値", "好調", "増益", "急騰"]),
+    ("music",      ["音楽", "歌", "紅白", "歌手", "ライブ", "アルバム"]),
+    ("baseball",   ["野球", "本塁打", "投手", "打率", "巨人", "オリックス", "西武", "阪神"]),
+    ("soccer",     ["サッカー", "リーグアン", "J2", "ゴール"]),
+    ("film",       ["映画", "ドラマ", "俳優", "女優", "監督"]),
+    ("parliament", ["選挙", "国会", "参院", "衆院", "首相", "法案", "内閣", "自民党", "定数削減"]),
+    ("cloud-rain", ["台風", "大雨", "天気", "豪雨"]),
+    ("crack",      ["地震", "震度", "津波"]),
+    ("chip",       ["AI", "半導体", "人工知能", "データセンター", "スマホ", "通信", "漏えい"]),
+    ("mountain",   ["登山", "山", "北海道", "ミサイル", "防衛", "自衛隊"]),
+    ("sakura",     ["桜", "花見"]),
+    ("snow",       ["雪", "寒波"]),
+    ("fire",       ["火事", "火災", "炎上"]),
+    ("police",     ["警察", "逮捕", "事件", "拘束", "スパイ"]),
+    ("medical",    ["病院", "医療", "がん", "治療", "休養", "体調"]),
+    ("globe",      ["海外", "米国", "中国", "ロシア", "イラン", "北朝鮮", "タイ"]),
+    ("flame",      ["トレンド", "話題", "SNS", "TikTok", "バズ"]),
+]
+
+def detect_motif(article):
+    text = (article.get("titleJa") or "") + (article.get("summaryJa") or "")
+    for motif, keywords in MOTIF_RULES:
+        if any(k in text for k in keywords):
+            return motif
+    return "category"
+
+def motif_svg(motif, glyph, color):
+    """母题徽章内部图形（中心 0,0、半径约 46 的坐标系内绘制）。"""
+    ink = "#111111"
+    if motif == "chart-down":
+        return (f'<polyline points="-34,-22 -12,-6 4,-14 30,22" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M30,22 L14,20 L24,6 Z" fill="{color}"/>'
+                f'<line x1="-36" y1="34" x2="36" y2="34" stroke="{ink}" stroke-width="4"/>')
+    if motif == "chart-up":
+        return (f'<polyline points="-34,24 -12,6 4,14 30,-24" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M30,-24 L14,-22 L24,-8 Z" fill="{color}"/>'
+                f'<line x1="-36" y1="34" x2="36" y2="34" stroke="{ink}" stroke-width="4"/>')
+    if motif == "music":
+        return (f'<path d="M6,-30 L6,18 M6,-30 L30,-24 L30,12" fill="none" stroke="{ink}" stroke-width="6"/>'
+                f'<ellipse cx="-4" cy="20" rx="11" ry="8" fill="{color}" transform="rotate(-15 -4 20)"/>'
+                f'<ellipse cx="20" cy="14" rx="11" ry="8" fill="{color}" transform="rotate(-15 20 14)"/>')
+    if motif == "baseball":
+        return (f'<circle r="34" fill="#FFFFFF" stroke="{ink}" stroke-width="4"/>'
+                f'<path d="M-22,-26 Q-6,0 -22,26 M22,-26 Q6,0 22,26" fill="none" stroke="{color}" stroke-width="4" stroke-dasharray="5 5"/>')
+    if motif == "soccer":
+        return (f'<circle r="34" fill="#FFFFFF" stroke="{ink}" stroke-width="4"/>'
+                f'<polygon points="0,-14 13,-4 8,11 -8,11 -13,-4" fill="{ink}"/>'
+                f'<path d="M0,-14 L0,-33 M13,-4 L31,-12 M8,11 L20,27 M-8,11 L-20,27 M-13,-4 L-31,-12" stroke="{ink}" stroke-width="3"/>')
+    if motif == "film":
+        holes = "".join(f'<rect x="{x}" y="{y}" width="8" height="8" fill="#FFFFFF"/>'
+                        for x in (-32, 24) for y in (-26, -9, 8, 25))
+        return (f'<rect x="-38" y="-34" width="76" height="68" rx="6" fill="{ink}"/>{holes}'
+                f'<polygon points="-8,-14 16,0 -8,14" fill="{color}"/>')
+    if motif == "parliament":
+        return (f'<polygon points="0,-34 38,-14 -38,-14" fill="{color}"/>'
+                + "".join(f'<rect x="{x}" y="-8" width="8" height="34" fill="{ink}"/>' for x in (-30, -14, 2, 18))
+                + f'<rect x="-38" y="28" width="76" height="7" fill="{ink}"/>')
+    if motif == "cloud-rain":
+        return (f'<ellipse cx="-8" cy="-12" rx="26" ry="17" fill="#FFFFFF" stroke="{ink}" stroke-width="4"/>'
+                f'<ellipse cx="14" cy="-6" rx="20" ry="14" fill="#FFFFFF" stroke="{ink}" stroke-width="4"/>'
+                + "".join(f'<line x1="{x}" y1="10" x2="{x-6}" y2="30" stroke="{color}" stroke-width="5" stroke-linecap="round"/>' for x in (-22, 0, 22)))
+    if motif == "crack":
+        return (f'<polyline points="-6,-36 8,-14 -8,2 10,18 -2,36" fill="none" stroke="{color}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M8,-14 L30,-22 M-8,2 L-32,-4 M10,18 L32,24" stroke="{ink}" stroke-width="4"/>')
+    if motif == "chip":
+        pins = "".join(f'<line x1="{x}" y1="-38" x2="{x}" y2="-26"/><line x1="{x}" y1="26" x2="{x}" y2="38"/>'
+                       for x in (-18, 0, 18))
+        pins += "".join(f'<line x1="-38" y1="{y}" x2="-26" y2="{y}"/><line x1="26" y1="{y}" x2="38" y2="{y}"/>'
+                        for y in (-18, 0, 18))
+        return (f'<g stroke="{ink}" stroke-width="5">{pins}</g>'
+                f'<rect x="-26" y="-26" width="52" height="52" rx="6" fill="{color}"/>'
+                f'<rect x="-11" y="-11" width="22" height="22" fill="#FFFFFF"/>')
+    if motif == "mountain":
+        return (f'<polygon points="-38,30 -6,-30 14,4 24,-12 40,30" fill="{color}"/>'
+                f'<polygon points="-6,-30 2,-14 -4,-10 -10,-16 -14,-12" fill="#FFFFFF"/>')
+    if motif == "sakura":
+        petals = "".join(
+            f'<ellipse cx="0" cy="-20" rx="11" ry="17" fill="#F2A7C3" transform="rotate({a})"/>'
+            for a in (0, 72, 144, 216, 288))
+        return petals + f'<circle r="7" fill="{color}"/>'
+    if motif == "snow":
+        arms = "".join(
+            f'<g transform="rotate({a})"><line x1="0" y1="0" x2="0" y2="-34" stroke="{color}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M0,-22 L-9,-30 M0,-22 L9,-30" stroke="{color}" stroke-width="4" fill="none"/></g>'
+            for a in (0, 60, 120, 180, 240, 300))
+        return arms
+    if motif == "fire":
+        return (f'<path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="{color}"/>'
+                f'<path d="M0,-8 C8,2 14,8 14,18 A14,12 0 1 1 -14,18 C-14,8 -6,2 0,-8 Z" fill="#F5B301"/>')
+    if motif == "police":
+        return (f'<path d="M-30,26 L-30,4 A30,30 0 0 1 30,4 L30,26 Z" fill="{color}"/>'
+                f'<rect x="-38" y="26" width="76" height="9" rx="3" fill="{ink}"/>'
+                f'<path d="M-14,-2 A16,16 0 0 1 8,-16" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>')
+    if motif == "medical":
+        return f'<path d="M-10,-34 L10,-34 L10,-10 L34,-10 L34,10 L10,10 L10,34 L-10,34 L-10,10 L-34,10 L-34,-10 L-10,-10 Z" fill="{color}"/>'
+    if motif == "globe":
+        return (f'<circle r="34" fill="#BFE0F2" stroke="{ink}" stroke-width="4"/>'
+                f'<ellipse rx="15" ry="34" fill="none" stroke="{color}" stroke-width="3"/>'
+                f'<line x1="-34" y1="0" x2="34" y2="0" stroke="{color}" stroke-width="3"/>'
+                f'<path d="M-29,-17 Q0,-8 29,-17 M-29,17 Q0,8 29,17" fill="none" stroke="{color}" stroke-width="3"/>')
+    if motif == "flame":
+        return (f'<path d="M0,-38 C14,-16 30,-6 30,14 A30,26 0 1 1 -30,14 C-30,-4 -16,-12 -10,-26 C-4,-16 2,-14 4,-22 C4,-30 0,-34 0,-38 Z" fill="{color}"/>'
+                f'<text y="24" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>')
+    return f'<text y="22" text-anchor="middle" font-size="58" font-weight="900" fill="{color}">{glyph}</text>'
+
+# ---------- X アバター風コード生成アート（封面＝正文同图） ----------
+HAIR_COLORS = ["#F2C230", "#3B2A1A", "#111111", "#8A4B1F", "#D9D9D9", "#C8102E"]
+SUIT_COLORS = ["#1D4E9E", "#111111", "#1E6B4F", "#7A2E6D", "#8A2A1F", "#24425E"]
+BANNER_COLORS = ["#FFFFFF", "#C8102E", "#111111", "#F5B301", "#1D3A5F"]
+
+def wrap_title(title, width=16, lines=2):
+    title = title.strip()
+    out = []
+    while title and len(out) < lines:
+        out.append(title[:width])
+        title = title[width:]
+    if title and out:
+        out[-1] = out[-1][:-1] + "…"
+    return out
+
+def article_art(article, lang_title=None):
+    """記事 id シードで決定論的に生成する SVG（800x500）。"""
+    aid = int(article.get("id") or 0)
+    rng = random.Random(aid * 7919 + 13)
+    cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
+    color = cat["color"]
+    motif = detect_motif(article)
+    title = lang_title or article.get("titleJa") or ""
+
+    # 放射光芒
+    cx, cy = rng.choice([(400, 210), (330, 200), (470, 220), (400, 160)])
+    rays = rng.choice([18, 22, 26, 30])
+    offset = rng.uniform(0, math.pi)
+    reds = ["#C8102E", "#B00D27", "#D81F3C"]
+    yellows = ["#F5B301", "#FFC61A", "#E8A100"]
+    ray_svg = []
+    for i in range(rays):
+        a1 = offset + 2 * math.pi * i / rays
+        a2 = offset + 2 * math.pi * (i + 1) / rays
+        r = 720
+        fill = reds[aid % 3] if i % 2 == 0 else yellows[aid % 3]
+        ray_svg.append(
+            f'<polygon points="{cx},{cy} {cx + r * math.cos(a1):.0f},{cy + r * math.sin(a1):.0f} '
+            f'{cx + r * math.cos(a2):.0f},{cy + r * math.sin(a2):.0f}" fill="{fill}"/>')
+
+    # カートゥーン人物
+    mx = rng.choice([180, 240, 560, 620])
+    hair = rng.choice(HAIR_COLORS)
+    suit = rng.choice(SUIT_COLORS)
+    flip = -1 if mx > 400 else 1
+    arm_y = rng.choice([-46, -20, 6])
+    mouth = rng.choice(['<path d="M-16,26 Q0,40 16,26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>',
+                        '<ellipse cx="0" cy="30" rx="11" ry="8" fill="#7A2E1F"/>'])
+    mascot = f'''<g transform="translate({mx},238) scale({flip},1)">
+      <path d="M-52,150 L-40,44 Q0,26 40,44 L52,150 Z" fill="{suit}"/>
+      <polygon points="-16,38 16,38 0,96" fill="#FFFFFF"/>
+      <polygon points="-7,44 7,44 3,104 -3,104" fill="#C8102E"/>
+      <path d="M40,58 Q96,{arm_y + 40} 104,{arm_y}" fill="none" stroke="{suit}" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="106" cy="{arm_y - 4}" r="14" fill="#F6C79B"/>
+      <circle cx="0" cy="-8" r="56" fill="#F6C79B"/>
+      <path d="M-56,-14 A56,56 0 0 1 56,-14 L56,-30 Q28,-58 0,-50 Q-34,-60 -56,-34 Z" fill="{hair}"/>
+      <circle cx="-20" cy="2" r="6" fill="#111"/><circle cx="20" cy="2" r="6" fill="#111"/>
+      <path d="M-30,-16 Q-20,-22 -10,-16 M10,-16 Q20,-22 30,-16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      {mouth}
+      <circle cx="-38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/><circle cx="38" cy="20" r="9" fill="#F2A7A7" opacity=".7"/>
+    </g>'''
+
+    # 分類大字 + 母题徽章
+    glyph_x = 640 if mx < 400 else 150
+    badge_x = 150 if mx < 400 else 650
+    badge_y = rng.choice([118, 150, 330])
+    badge_rot = rng.choice([-8, -4, 0, 4, 8])
+    deco = ""
+    for _ in range(14):
+        dx, dy = rng.randint(24, 776), rng.randint(20, 360)
+        deco += f'<circle cx="{dx}" cy="{dy}" r="{rng.randint(3, 7)}" fill="#FFFFFF" opacity=".55"/>'
+
+    banner = rng.choice(BANNER_COLORS)
+    banner_text = "#111111" if banner in ("#FFFFFF", "#F5B301") else "#FFFFFF"
+    lines = wrap_title(title, 17, 2)
+    tspans = "".join(
+        f'<tspan x="400" dy="{0 if i == 0 else 40}">{html.escape(line)}</tspan>'
+        for i, line in enumerate(lines))
+    banner_y = 392 if len(lines) > 1 else 412
+    text_y = banner_y + (44 if len(lines) > 1 else 52)
+
+    return f'''<svg viewBox="0 0 800 500" role="img" aria-label="{html.escape(title)}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5B301"/>
+  {''.join(ray_svg)}
+  {deco}
+  <text x="{glyph_x}" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="#FFFFFF" opacity=".30" font-family="'Noto Serif JP',serif">{cat['glyph']}</text>
+  {mascot}
+  <g transform="translate({badge_x},{badge_y}) rotate({badge_rot})">
+    <circle r="58" fill="#FFFFFF" stroke="{color}" stroke-width="7"/>
+    {motif_svg(motif, cat['glyph'], color)}
+  </g>
+  <g transform="translate({24 if aid % 2 else 776},34)">
+    <text text-anchor="{'start' if aid % 2 else 'end'}" font-size="24" font-weight="900" fill="#FFFFFF" stroke="#111" stroke-width=".6">速報特集</text>
+  </g>
+  <rect x="0" y="{banner_y}" width="800" height="{500 - banner_y}" fill="{banner}"/>
+  <rect x="0" y="{banner_y}" width="800" height="6" fill="{color}"/>
+  <text x="400" y="{text_y}" text-anchor="middle" font-size="33" font-weight="900" fill="{banner_text}" font-family="'Noto Serif JP','Noto Serif SC',serif">{tspans}</text>
+</svg>'''
+
+def photo_of(article):
+    p = PHOTOS.get(str(article.get("id")))
+    return p if isinstance(p, dict) and p.get("url") else None
+
+def cover_html(article, lang_title=None, with_credit=False, eager=False):
+    """封面图：有 CC 真实照片用照片（懒加载、16:10 裁切），否则代码 SVG。
+    with_credit 时图下显示 CC 署名小字（链接到原图页）。"""
+    photo = photo_of(article)
+    if not photo:
+        return article_art(article, lang_title)
+    title = lang_title or article.get("titleJa") or ""
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    img = (f'<img class="photo" src="{html.escape(photo["url"], quote=True)}" '
+           f'alt="{html.escape(title, quote=True)}" width="800" height="500" decoding="async" {load} '
+           f'referrerpolicy="no-referrer">')
+    if not with_credit:
+        return img
+    credit = html.escape(photo.get("credit") or "")
+    landing = photo.get("foreign_landing_url") or ""
+    if landing:
+        credit = (f'<a href="{html.escape(landing, quote=True)}" target="_blank" '
+                  f'rel="noopener nofollow">{credit}</a>')
+    return f'<figure class="photo-fig">{img}<figcaption class="photo-credit">{credit}</figcaption></figure>'
+
+# ---------- 共通 CSS / JS ----------
+CSS = """
+:root{--ink:#141310;--paper:#FBFAF6;--surface:#FFFFFF;--red:#C8102E;--gold:#C9A227;--muted:#5F5B4F;--line:#DDD8C9;--summary:#3D3A31;--lead:#33302A;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+.serif{font-family:'Noto Serif JP','Noto Serif SC',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* 中日切替: body[data-lang] で .ja/.zh を出し分け（标题日文 .keep は常時表示） */
+body[data-lang="ja"] .zh{display:none!important}
+body[data-lang="zh"] .ja{display:none!important}
+/* 刊头 */
+.masthead{text-align:center;padding:34px 0 14px;border-bottom:4px double var(--ink)}
+.masthead .logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(34px,6vw,56px);letter-spacing:.14em;font-weight:900}
+.masthead .sub{letter-spacing:.55em;font-size:12px;color:var(--muted);margin-top:2px}
+.masthead .date{font-size:12px;color:var(--muted);margin-top:8px}
+.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;min-height:40px;font-size:13px;cursor:pointer;font-family:inherit}
+body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}
+header.site{position:relative}
+/* 速報滚动条 */
+.ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:14px 0 0}
+.ticker .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ticker .tag i{width:8px;height:8px;border-radius:50%;background:var(--surface);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .inner{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:scroll 90s linear infinite}
+.ticker:hover .inner,.ticker:focus-within .inner{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker a{color:#fff;font-size:14px;padding:10px 0}
+.ticker a:hover{color:#FFC61A}
+.ticker time{color:#C9A227;font-size:12px;margin-right:8px}
+/* 分类导航 */
+nav.cats{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+nav.cats a{padding:5px 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border-radius:999px}
+nav.cats a:hover{background:var(--ink);color:#fff}
+/* 首页布局 */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:28px 0 10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.lead{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.lead .art svg,.card .art svg,.hero-art svg,.body-art svg{width:100%;height:auto;display:block;border-radius:6px}
+img.photo{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:6px;background:var(--line)}
+.photo-fig{margin:0}
+.photo-credit{font-size:11px;color:var(--muted);margin-top:5px;text-align:right}
+.photo-credit a{color:var(--muted);text-decoration:underline}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
+.lead h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,40px);line-height:1.35;margin:8px 0}
+.lead .zh-title,.card .zh-title{color:var(--muted)}
+.summary{color:var(--summary)}
+.meta{font-size:12px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.45;margin:8px 0 4px}
+section.cat{margin:38px 0}
+section.cat>h2{font-family:'Noto Serif JP',serif;font-size:24px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:18px}
+.list-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.list-item .thumb{width:128px;flex:none}
+.list-item .thumb svg{width:100%;height:auto;display:block;border-radius:4px}
+.list-item .thumb img.photo{border-radius:4px}
+.rank .rthumb{width:64px;flex:none}
+.rank .rthumb svg,.rank .rthumb img.photo{width:100%;height:auto;display:block;border-radius:4px}
+.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.45}
+/* 右栏排行 */
+aside .box{border-top:3px solid var(--ink);padding-top:12px;margin-bottom:30px}
+aside .box h2{font-family:'Noto Serif JP',serif;font-size:19px;margin-bottom:10px}
+.rank li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rank .no{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;min-width:26px}
+.rank a{font-size:14px;line-height:1.5}
+/* 文章页 */
+article.page{max-width:760px;margin:0 auto;padding:30px 20px 10px}
+article.page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.4;margin:10px 0 6px}
+article.page .zh-title{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--muted)}
+article.page .lead-summary{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;font-size:16.5px;color:var(--lead)}
+article.page .body p{margin:0 0 18px;font-size:16.5px;line-height:1.95}
+.body-art,.hero-art{margin:22px 0}
+.video{position:relative;aspect-ratio:16/9;margin:24px 0;background:#000;border-radius:6px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 分享行 */
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;font-family:inherit}
+.share .x{background:#000}.share .line{background:#06C755}.share .fb{background:#1877F2}
+.share .hatena{background:#00A4DE}.share .copy{background:#6E6A5E}
+.share a:hover{opacity:.85;color:#fff}
+.related{max-width:760px;margin:10px auto;padding:0 20px 20px}
+.related h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+/* 页脚 */
+footer{border-top:4px double var(--ink);margin-top:44px;padding:26px 0 40px;text-align:center}
+footer .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
+footer p{font-size:13px;color:var(--muted);margin-top:8px}
+/* 页眉工具（搜索/刷新） */
+.header-tools{position:absolute;top:18px;left:20px;display:flex;gap:8px}
+.header-tools a,.header-tools button{border:1px solid var(--ink);background:var(--surface);border-radius:999px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.header-tools a:hover,.header-tools button:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){.header-tools{left:12px}.lang-toggle{right:12px}.header-tools a,.header-tools button,.lang-toggle button{padding:5px 10px;font-size:12px}}
+/* 下拉刷新指示 */
+#ptr{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.15em;z-index:99;display:flex;align-items:center;justify-content:center;transition:height .15s}
+/* 搜索页 */
+.search-box{display:flex;gap:10px;margin:26px 0 8px}
+.search-box input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.search-box input:focus{outline:2px solid var(--gold)}
+.search-count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.search-empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* 排行 */
+.rank .no.top3{color:var(--red)}
+.rank-note{font-size:11px;color:var(--muted);margin-top:8px}
+.rank .cat-tag{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.1em}
+/* 相关文章卡片 */
+.related{max-width:1180px}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* 评论区（宽度贴合正文栏：article.page max-width 760px + 左右 20px） */
+.comments{width:100%;max-width:760px;margin:26px auto 10px;padding:0 20px;box-sizing:border-box}
+.comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
+#disqus_thread{width:100%;max-width:100%;box-sizing:border-box}
+#disqus_thread iframe{width:100%!important;max-width:100%!important;box-sizing:border-box}
+@media(max-width:640px){.comments{padding:0 20px}}
+/* 返回键（文章/分类/搜索页顶部） */
+.back-row{margin:18px 0 0}
+article.page .back-row{margin:0 0 16px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;line-height:1;cursor:pointer}
+.back-btn .arrow{color:var(--red);font-size:17px;font-weight:900;line-height:1}
+.back-btn:hover{background:var(--ink);color:#fff}
+.back-btn:hover .arrow{color:#FFC61A}
+.back-btn:active{transform:translateY(1px)}
+/* PWA 安装按钮（页脚） */
+.install-row{margin:18px 0 4px}
+.install-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:900;letter-spacing:.06em;cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(200,16,46,.35)}
+.install-btn:hover{background:var(--ink)}
+.install-btn .ico{font-size:17px;line-height:1}
+.install-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.install-guide{display:none;position:fixed;inset:0;background:rgba(20,19,16,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
+.install-guide.open{display:flex}
+.install-guide .box{background:var(--surface);border-radius:14px;max-width:380px;width:100%;padding:26px 24px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.install-guide h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:19px;margin-bottom:12px}
+.install-guide ol{margin:0 0 16px 20px;font-size:15px;line-height:1.9}
+.install-guide .close-btn{display:block;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+
+/* 完善: 进度条/回顶/上下篇/信息页/页脚导航/404 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:120}
+#to-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#to-top.show{opacity:1;pointer-events:auto}
+#to-top:hover{background:var(--ink);color:var(--paper)}
+.prev-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:26px auto 6px;padding:0 20px}
+.prev-next a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:64px;background:var(--surface)}
+.prev-next .dir{font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:900}
+.prev-next .t{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:15px;line-height:1.5;margin-top:4px}
+.prev-next .next{text-align:right}
+@media(max-width:640px){.prev-next{grid-template-columns:1fr}.prev-next .next{text-align:left}}
+.read-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.info-page{max-width:760px;margin:0 auto;padding:30px 20px 10px}
+.info-page h1{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(26px,4vw,36px);margin:10px 0 18px}
+.info-page h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:20px;margin:26px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:5px}
+.info-page p,.info-page li{font-size:15.5px;line-height:1.9;color:var(--summary)}
+.info-page ul{margin:0 0 12px 22px}
+footer nav.foot{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+footer nav.foot a{padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;border-radius:999px}
+footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
+.notfound{max-width:760px;margin:0 auto;padding:50px 20px 10px;text-align:center}
+.notfound h1{font-family:'Noto Serif JP',serif;font-size:56px;color:var(--red)}
+.notfound .latest{text-align:left;margin-top:34px}
+.notfound .latest h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){body{overflow-x:hidden}.wrap{padding:0 16px}.masthead h1{letter-spacing:.08em}}
+/* 深色模式: 跟随系统, 杂志风 */
+@media(prefers-color-scheme:dark){
+:root{--ink:#EDE9DF;--paper:#171613;--surface:#22201B;--red:#F2607A;--gold:#D9B84A;--muted:#B4AEA0;--line:#3A372F;--summary:#D8D3C6;--lead:#E4DFD2;color-scheme:dark}
+.masthead .logo,footer .logo{border-color:var(--gold)}
+body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:var(--paper)}
+nav.cats a:hover,.header-tools a:hover,.header-tools button:hover,.back-btn:hover,footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
+.card,section.cat>h2,.related h2,.comments h2{border-color:var(--line)}
+.rank .no{color:var(--gold)} .rank .no.top3{color:var(--red)}
+img.photo{filter:brightness(.94)}
+.install-guide .box{background:var(--surface);color:var(--ink)}
+#disqus_thread{color-scheme:dark}
+}
+"""
+
+JS = """
+(function(){
+  var saved=null; try{saved=localStorage.getItem('scgc-lang')}catch(e){}
+  if(saved==='zh'||saved==='ja'){document.body.dataset.lang=saved;}
+  document.querySelectorAll('.lang-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.body.dataset.lang=b.dataset.set;
+      document.documentElement.lang=b.dataset.set==='zh'?'zh-CN':'ja';
+      try{localStorage.setItem('scgc-lang',b.dataset.set)}catch(e){}
+    });
+  });
+  document.querySelectorAll('.share .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var url=b.dataset.url;
+      function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
+    });
+  });
+  document.querySelectorAll('.refresh-btn').forEach(function(b){
+    b.addEventListener('click',function(){location.reload();});
+  });
+  // 返回键：优先回上一页，无历史（如直接打开文章链接）则回首页
+  document.querySelectorAll('.back-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      if(window.history.length>1){window.history.back();}
+      else{window.location.href='index.html';}
+    });
+  });
+  // 移动端下拉刷新：仅触摸、页面在顶部时触发，桌面端无影响
+  if('ontouchstart' in window){
+    var ptr=document.createElement('div');ptr.id='ptr';document.body.appendChild(ptr);
+    var startY=null,pulling=false,TH=80;
+    function ptrText(){return document.body.dataset.lang==='zh'?'松开刷新':'離して更新';}
+    function ptrHint(){return document.body.dataset.lang==='zh'?'下拉刷新':'引いて更新';}
+    document.addEventListener('touchstart',function(e){
+      if(window.scrollY<=0){startY=e.touches[0].clientY;pulling=false;}
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(startY===null||window.scrollY>0)return;
+      var dy=e.touches[0].clientY-startY;
+      if(dy>10){
+        pulling=true;
+        ptr.style.height=Math.min(dy*0.55,64)+'px';
+        ptr.textContent=dy>TH?ptrText():ptrHint();
+        if(e.cancelable)e.preventDefault();
+      }
+    },{passive:false});
+    document.addEventListener('touchend',function(e){
+      if(pulling&&startY!==null){
+        var dy=e.changedTouches[0].clientY-startY;
+        if(dy>TH){ptr.textContent=document.body.dataset.lang==='zh'?'更新中…':'更新中…';location.reload();return;}
+      }
+      ptr.style.height='0';startY=null;pulling=false;
+    },{passive:true});
+  }
+  // PWA service worker（网络优先，见 sw.js）
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
+  // PWA 安装按钮：捕获 beforeinstallprompt 后点击直接弹安装框；
+  // iOS Safari 无此事件，点击显示手动指引；已安装（standalone）则隐藏按钮
+  var installBtn=document.querySelector('.install-btn');
+  var installRow=document.querySelector('.install-row');
+  var guide=document.querySelector('.install-guide');
+  var deferredPrompt=null;
+  var isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(isStandalone&&installRow){installRow.style.display='none';}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    if(installRow&&!isStandalone){installRow.style.display='';}
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredPrompt=null;
+    if(installRow){installRow.style.display='none';}
+  });
+  function showGuide(){
+    if(!guide)return;
+    var ua=navigator.userAgent||'';
+    var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    guide.querySelectorAll('.guide-ios').forEach(function(el){el.style.display=isIOS?'':'none';});
+    guide.querySelectorAll('.guide-other').forEach(function(el){el.style.display=isIOS?'none':'';});
+    guide.classList.add('open');
+  }
+  if(installBtn){
+    installBtn.addEventListener('click',function(){
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
+      }else{
+        showGuide();
+      }
+    });
+  }
+  if(guide){
+    guide.addEventListener('click',function(e){
+      if(e.target===guide||e.target.closest('.close-btn')){guide.classList.remove('open');}
+    });
+  }
+
+  // 阅读进度条 + 回到顶部
+  var prog=document.getElementById('progress'),toTop=document.getElementById('to-top');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    if(prog)prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    if(toTop)toTop.classList.toggle('show',h.scrollTop>600);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+"""
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+def fmt_time(iso, with_date=True):
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(JST)
+    except Exception:
+        return ""
+    return dt.strftime("%Y年%m月%d日 %H:%M") if with_date else dt.strftime("%H:%M")
+
+def today_jst():
+    return datetime.now(JST).strftime("%Y年%m月%d日")
+
+def analytics_script():
+    """访问统计预留：analytics-config.json 含 goatcounter_code 时注入 GoatCounter，否则不输出。"""
+    code = str(ANALYTICS_CONFIG.get("goatcounter_code") or "").strip()
+    if not code:
+        return ""
+    return (f'\n<script data-goatcounter="https://{esc(code)}.goatcounter.com/count" '
+            f'async src="//gc.zgo.at/count.js"></script>')
+
+def comments_block(article):
+    """评论区：comments-config.json 含 disqus_shortname 时嵌 Disqus，否则不输出。
+    （原 Cusdis 已停运，分支已移除。）
+    直显：文章页加载时直接注入 embed.js，评论框打开页面即显示（用户要求不用点）。"""
+    shortname = str(COMMENTS_CONFIG.get("disqus_shortname") or "").strip()
+    if not shortname:
+        return ""
+    page_url = f"{DOMAIN}/article-{article['id']}.html"
+    identifier = f"article-{article['id']}"
+    title = str(article.get("titleJa") or "")
+    return f"""<section class="comments">
+<h2><span class="ja">コメント</span><span class="zh">评论</span></h2>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {{
+  this.page.url = {json.dumps(page_url, ensure_ascii=False)};
+  this.page.identifier = {json.dumps(identifier, ensure_ascii=False)};
+  this.page.title = {json.dumps(title, ensure_ascii=False)};
+}};
+(function() {{
+  var d = document, s = d.createElement('script');
+  s.src = 'https://{esc(shortname)}.disqus.com/embed.js';
+  s.setAttribute('data-timestamp', +new Date());
+  (d.head || d.body).appendChild(s);
+}})();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</section>"""
+
+def _minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
+    return css.strip()
+
+def _minify_js(js):
+    lines = [ln.strip() for ln in js.splitlines() if ln.strip() and not ln.strip().startswith("//")]
+    return "\n".join(lines)
+
+def _preconnects():
+    origins = ["https://fonts.googleapis.com", "https://fonts.gstatic.com",
+               "https://gc.zgo.at"]
+    shortname = str(COMMENTS_CONFIG.get("disqus_shortname") or "").strip()
+    if shortname:
+        origins.append(f"https://{shortname}.disqus.com")
+    seen = {}
+    for ph in PHOTOS.values():
+        if isinstance(ph, dict) and ph.get("url"):
+            u = urlparse(ph["url"])
+            if u.scheme == "https" and u.netloc:
+                seen[u.netloc] = seen.get(u.netloc, 0) + 1
+    for host, _ in sorted(seen.items(), key=lambda kv: -kv[1])[:3]:
+        origins.append(f"https://{host}")
+    return "".join(f'<link rel="preconnect" href="{esc(o)}" crossorigin>\n' for o in origins)
+
+def head(title, description, url, og_type="website", og_image=None, json_ld=None):
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{esc(og_image or (DOMAIN + '/logo.jpg'))}">
+<meta property="og:site_name" content="速報特集ニュース">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(og_image or (DOMAIN + '/logo.jpg'))}">
+<link rel="alternate" type="application/rss+xml" title="速報特集ニュース RSS" href="{DOMAIN}/feed.xml">
+{('<script type="application/ld+json">' + json_ld + '</script>') if json_ld else ''}
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#C8102E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="速報特集">{analytics_script()}
+{_preconnects()}<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>{_minify_css(CSS)}</style>
+</head>
+<body data-lang="ja">
+<div id="progress" aria-hidden="true"></div>
+"""
+
+def masthead(articles):
+    ticker_items = []
+    for a in articles[:12]:
+        ticker_items.append(
+            f'<a href="article-{a["id"]}.html"><time>{fmt_time(a.get("publishedAt"), False)}</time>'
+            f'<span class="ja">{esc(a.get("titleJa"))}</span><span class="zh">{esc(a.get("titleZh"))}</span></a>')
+    ticker_inner = "".join(ticker_items)
+    cats = "".join(
+        f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
+        for k, v in CATEGORIES.items())
+    return f"""<header class="site"><div class="wrap">
+<div class="header-tools"><a href="feed.xml" target="_blank" rel="noopener" aria-label="RSS"><span class="ja">RSS</span><span class="zh">RSS</span></a><a href="search.html" aria-label="検索 / 搜索"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button" aria-label="更新 / 刷新"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
+<div class="lang-toggle"><button class="btn-ja" data-set="ja" aria-label="日本語">日本語</button><button class="btn-zh" data-set="zh" aria-label="中文">中文</button></div>
+<div class="masthead">
+  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース" width="74" height="74"></a>
+  <h1><a href="index.html">速報特集ニュース</a></h1>
+  <div class="sub">SCGC NEWS</div>
+  <div class="date">{today_jst()}<span class="ja">（東京）</span><span class="zh">（东京）</span></div>
+</div>
+<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
+<div class="track"><div class="inner">{ticker_inner}{ticker_inner}</div></div></div>
+<nav class="cats">{cats}</nav>
+</div></header>
+"""
+
+def back_button():
+    return ('<div class="back-row"><a class="back-btn" href="index.html">'
+            '<span class="arrow" aria-hidden="true">←</span>'
+            '<span class="ja">戻る</span><span class="zh">返回</span></a></div>')
+
+def footer():
+    cat_links = "".join(
+        f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
+        for k, v in CATEGORIES.items())
+    return f"""<footer><div class="wrap">
+<img class="logo" src="logo.jpg" alt="速報特集ニュース" width="46" height="46" loading="lazy">
+<nav class="foot" aria-label="footer">{cat_links}
+<a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
+<a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
+<a href="feed.xml" target="_blank" rel="noopener">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></nav>
+<div class="install-row">
+<button class="install-btn" type="button" aria-label="アプリをインストール / 安装到桌面"><span class="ico" aria-hidden="true">⬇</span><span class="ja">アプリをインストール</span><span class="zh">安装到桌面</span></button>
+<p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
+</div>
+<p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
+<p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
+<p>© 2026 SCGC NEWS. All rights reserved.</p>
+</div></footer>
+<div class="install-guide" role="dialog" aria-modal="true">
+<div class="box">
+<h3><span class="ja">ホーム画面に追加</span><span class="zh">添加到主屏幕</span></h3>
+<ol class="guide-ios">
+<li><span class="ja">画面下の共有ボタン（□に↑）をタップ</span><span class="zh">点屏幕下方的分享按钮（方框加箭头）</span></li>
+<li><span class="ja">「ホーム画面に追加」を選ぶ</span><span class="zh">选择「添加到主屏幕」</span></li>
+<li><span class="ja">右上の「追加」をタップ</span><span class="zh">点右上角「添加」</span></li>
+</ol>
+<ol class="guide-other">
+<li><span class="ja">ブラウザのメニュー（⋮）を開く</span><span class="zh">打开浏览器菜单（⋮）</span></li>
+<li><span class="ja">「アプリをインストール」または「ホーム画面に追加」を選ぶ</span><span class="zh">选择「安装应用」或「添加到主屏幕」</span></li>
+</ol>
+<button class="close-btn" type="button"><span class="ja">閉じる</span><span class="zh">关闭</span></button>
+</div>
+</div>
+<button id="to-top" type="button" aria-label="トップへ戻る / 回到顶部">↑</button>
+<script>{_minify_js(JS)}</script>
+</body>
+</html>
+"""
+
+def share_row(article):
+    url = f"{DOMAIN}/article-{article['id']}.html"
+    title_ja = article.get("titleJa") or ""
+    title_zh = article.get("titleZh") or title_ja
+    text = quote(f"{title_ja} | 速報特集ニュース")
+    u = quote(url, safe="")
+    return f"""<div class="share">
+<span class="label"><span class="ja">シェア</span><span class="zh">分享</span></span>
+<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}">X</a>
+<a class="line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url={u}">LINE</a>
+<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={u}">Facebook</a>
+<a class="hatena" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/{url}">はてなブックマーク</a>
+<button class="copy" data-url="{esc(url)}" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
+</div>"""
+
+def card(article):
+    cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
+    return f"""<div class="card">
+<a class="art" href="article-{article['id']}.html">{cover_html(article)}</a>
+<div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
+<h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
+<div class="zh zh-title">{esc(article.get('titleZh'))}</div>
+<p class="summary ja">{esc(article.get('summaryJa'))}</p>
+<p class="summary zh">{esc(article.get('summaryZh'))}</p>
+<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+</div>"""
+
+def list_item(article):
+    cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
+    return f"""<div class="list-item">
+<a class="thumb" href="article-{article['id']}.html">{cover_html(article)}</a>
+<div>
+<div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
+<h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
+<div class="zh zh-title">{esc(article.get('titleZh'))}</div>
+<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+</div></div>"""
+
+def ranking(articles):
+    # 人气排行（代理指标）：静态站无真实浏览量，不伪造数字。
+    # 分数 = 新近度（发布时间距今小时数衰减，24h 内权重最高）
+    #      + 有视频加权 + 分类热度（该分类文章数占比）+ 头条标记加权。
+    # 接入真实统计（analytics-config.json）后可改为按实际访问量排序。
+    now = datetime.now(timezone.utc)
+    cat_counts = {}
+    for a in articles:
+        cat_counts[a.get("category")] = cat_counts.get(a.get("category"), 0) + 1
+    max_cat = max(cat_counts.values()) if cat_counts else 1
+
+    def score(a):
+        try:
+            dt = datetime.fromisoformat(str(a.get("publishedAt")).replace("Z", "+00:00"))
+            hours = max((now - dt).total_seconds() / 3600.0, 0.0)
+        except Exception:
+            hours = 72.0
+        recency = 100.0 * math.exp(-hours / 18.0)
+        video = 18.0 if (a.get("youtubeVideoId") or a.get("youtube_video_id")) else 0.0
+        heat = 15.0 * cat_counts.get(a.get("category"), 0) / max_cat
+        top = 12.0 if a.get("isTop") else 0.0
+        return recency + video + heat + top
+
+    ranked = distinct(sorted(articles, key=lambda a: (-score(a), -(a.get("id") or 0))), 10)
+    items = ""
+    for i, a in enumerate(ranked):
+        cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
+        items += (
+            f'<li><span class="no{" top3" if i < 3 else ""}">{i + 1}</span>'
+            f'<a class="rthumb" href="article-{a["id"]}.html">{cover_html(a)}</a>'
+            f'<a href="article-{a["id"]}.html">'
+            f'<span class="cat-tag"><span class="ja">{cat["ja"]}</span><span class="zh">{cat["zh"]}</span></span><br>'
+            f'<span class="ja">{esc(a.get("titleJa"))}</span><span class="zh">{esc(a.get("titleZh"))}</span></a></li>')
+    return f"""<aside><div class="box">
+<h2><span class="ja">アクセスランキング</span><span class="zh">访问排行</span></h2>
+<ol class="rank">{items}</ol>
+<p class="rank-note"><span class="ja">編集部注目の順に表示しています。</span><span class="zh">按编辑部关注度排序。</span></p>
+</div></aside>"""
+
+def build_index(articles):
+    lead = next((a for a in articles if a.get("isTop")), articles[0] if articles else None)
+    rest = [a for a in articles if lead is None or a["id"] != lead["id"]]
+    grid = distinct(rest, 5, seed=[lead] if lead else ())
+    sections = ""
+    for key in CAT_ORDER:
+        cat_articles = distinct([a for a in articles if a.get("category") == key], 5)
+        if not cat_articles:
+            continue
+        v = CATEGORIES[key]
+        sections += f"""<section class="cat" id="cat-{key}">
+<h2><a href="category-{key}.html"><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></a></h2>
+{''.join(list_item(a) for a in cat_articles)}
+</section>"""
+    lead_html = ""
+    if lead:
+        cat = CATEGORIES.get(lead.get("category"), CATEGORIES["trend"])
+        lead_html = f"""<div class="lead">
+<div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
+<h2><a href="article-{lead['id']}.html">{esc(lead.get('titleJa'))}</a></h2>
+<div class="zh zh-title serif">{esc(lead.get('titleZh'))}</div>
+<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True)}</a>
+{('<div class="photo-credit">' + esc(photo_of(lead).get('credit') or '') + '</div>') if photo_of(lead) else ''}
+<p class="summary ja">{esc(lead.get('summaryJa'))}</p>
+<p class="summary zh">{esc(lead.get('summaryZh'))}</p>
+<div class="meta">{fmt_time(lead.get('publishedAt'))}</div>
+</div>"""
+    return (head("速報特集ニュース | SCGC NEWS",
+                 "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。",
+                 DOMAIN + "/")
+            + masthead(articles)
+            + f"""<main class="wrap"><div class="layout"><div>
+{lead_html}
+<div class="grid">{''.join(card(a) for a in grid)}</div>
+{sections}
+</div>{ranking(articles)}</div></main>"""
+            + footer())
+
+def paragraphs(body):
+    return [p.strip() for p in str(body or "").split("\n\n") if p.strip()]
+
+def build_article(article, articles):
+    cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
+    url = f"{DOMAIN}/article-{article['id']}.html"
+    ja_paras = paragraphs(article.get("bodyJa"))
+    zh_paras = paragraphs(article.get("bodyZh"))
+    art = f'<div class="body-art">{cover_html(article, with_credit=True)}</div>'
+
+    def body_html(paras, lang):
+        if not paras:
+            return ""
+        first = f"<p>{esc(paras[0])}</p>"
+        rest = "".join(f"<p>{esc(p)}</p>" for p in paras[1:])
+        return f'<div class="body {lang}">{first}{art if lang == "ja" else ""}{rest}</div>'
+
+    # 正文图只出现一次：日文正文第一段后；中文模式下图随正文容器切换会消失，
+    # 因此中文模式单独在导语后显示同一张图。
+    zh_art = f'<div class="body-art zh">{cover_html(article, article.get("titleZh"), with_credit=True)}</div>'
+
+    video_id = article.get("youtubeVideoId") or article.get("youtube_video_id")
+    video_html = ""
+    if video_id:
+        video_html = f"""<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{esc(video_id)}"
+title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>"""
+
+    # 関連記事：同分类最新 4 篇，不足用其他分类最新补齐
+    related = distinct([a for a in articles
+                        if a.get("category") == article.get("category") and a["id"] != article["id"]],
+                       4, seed=[article])
+    if len(related) < 4:
+        related += distinct([a for a in articles if a["id"] != article["id"]],
+                            4 - len(related), seed=[article] + related)
+    related_html = ""
+    if related:
+        related_html = f"""<div class="related">
+<h2><span class="ja">関連記事</span><span class="zh">相关文章</span></h2>
+<div class="grid">{''.join(card(a) for a in related)}</div></div>"""
+
+    photo = photo_of(article)
+    body_chars = len(re.sub(r"\s", "", str(article.get("bodyJa") or "")))
+    read_min = max(1, round(body_chars / 500))
+    ids = [a["id"] for a in articles]
+    pos = ids.index(article["id"]) if article["id"] in ids else -1
+    newer = articles[pos - 1] if pos > 0 else None
+    older = articles[pos + 1] if 0 <= pos < len(articles) - 1 else None
+    def pn(a, cls, ja, zh):
+        if not a:
+            return "<span></span>"
+        return (f'<a class="{cls}" href="article-{a["id"]}.html">'
+                f'<div class="dir"><span class="ja">{ja}</span><span class="zh">{zh}</span></div>'
+                f'<div class="t"><span class="ja">{esc(a.get("titleJa"))}</span>'
+                f'<span class="zh">{esc(a.get("titleZh"))}</span></div></a>')
+    prev_next = (f'<nav class="prev-next" aria-label="前後の記事 / 上下篇">'
+                 f'{pn(older, "prev", "← 前の記事", "← 上一篇")}'
+                 f'{pn(newer, "next", "次の記事 →", "下一篇 →")}</nav>')
+    json_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "NewsArticle",
+        "headline": article.get("titleJa") or "",
+        "alternativeHeadline": article.get("titleZh") or "",
+        "description": article.get("summaryJa") or "",
+        "image": [photo["url"]] if photo else [DOMAIN + "/logo.jpg"],
+        "datePublished": article.get("publishedAt") or "",
+        "dateModified": article.get("publishedAt") or "",
+        "inLanguage": ["ja", "zh-CN"],
+        "articleSection": cat["ja"],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "author": {"@type": "Organization", "name": "速報特集ニュース編集部"},
+        "publisher": {"@type": "Organization", "name": "速報特集ニュース",
+                      "logo": {"@type": "ImageObject", "url": DOMAIN + "/logo.jpg"}},
+    }, ensure_ascii=False)
+    return (head(f"{article.get('titleJa')} | 速報特集ニュース",
+                 article.get("summaryJa") or "", url, "article",
+                 og_image=photo["url"] if photo else None, json_ld=json_ld)
+            + masthead(articles)
+            + f"""<main><article class="page">
+{back_button()}
+<div class="kicker" style="color:{cat['color']}"><a href="category-{article.get('category')}.html"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></a></div>
+<h1>{esc(article.get('titleJa'))}</h1>
+<div class="zh zh-title">{esc(article.get('titleZh'))}</div>
+<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+<div class="read-meta"><span class="ja">約{body_chars:,}字・読了約{read_min}分</span><span class="zh">约{body_chars:,}字 · 阅读约{read_min}分钟</span></div>
+{share_row(article)}
+<p class="lead-summary ja">{esc(article.get('summaryJa'))}</p>
+<p class="lead-summary zh">{esc(article.get('summaryZh'))}</p>
+{zh_art}
+{body_html(ja_paras, 'ja')}
+{body_html(zh_paras, 'zh')}
+{video_html}
+{share_row(article)}
+</article>{prev_next}{comments_block(article)}{related_html}</main>"""
+            + footer())
+
+def build_category(key, articles):
+    v = CATEGORIES[key]
+    # 分类页列表同主题只显示最新 1 篇（articles 已按 id 倒序，distinct 保留最先=最新）；
+    # 被跳过的旧稿文章页仍生成、可直达，只是不在列表里连排。
+    cat_all = [a for a in articles if a.get("category") == key]
+    cat_articles = distinct(cat_all, len(cat_all))
+    body = "".join(list_item(a) for a in cat_articles) or \
+        '<p class="ja">記事はまだありません。</p><p class="zh">暂无文章。</p>'
+    return (head(f"{v['ja']} | 速報特集ニュース",
+                 f"速報特集ニュースの{v['ja']}カテゴリ最新記事。",
+                 f"{DOMAIN}/category-{key}.html")
+            + masthead(articles)
+            + f"""<main class="wrap">{back_button()}<div class="layout"><div>
+<section class="cat"><h2><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></h2>
+{body}</section></div>{ranking(articles)}</div></main>"""
+            + footer())
+
+def build_404(articles):
+    latest = distinct(articles, 5)
+    return (head("ページが見つかりません | 速報特集ニュース", "404 Not Found", DOMAIN + "/404.html")
+            + masthead(articles)
+            + f"""<main class="notfound">
+<h1>404</h1>
+<p class="ja">お探しのページは見つかりませんでした。移動または削除された可能性があります。</p>
+<p class="zh">您访问的页面未找到，可能已移动或删除。</p>
+<form class="search-box" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="キーワード / 关键词" aria-label="検索 / 搜索">
+<button class="install-btn" type="submit"><span class="ja">検索</span><span class="zh">搜索</span></button>
+</form>
+<p style="margin-top:14px"><a href="index.html" style="color:var(--red);font-weight:700">
+<span class="ja">トップへ戻る</span><span class="zh">返回首页</span></a></p>
+<div class="latest"><h2><span class="ja">最新の記事</span><span class="zh">最新文章</span></h2>
+{''.join(list_item(a) for a in latest)}</div>
+</main>"""
+            + footer())
+
+SEARCH_JS = """
+(function(){
+  var input=document.getElementById('q'),box=document.getElementById('results'),
+      count=document.getElementById('count'),index=[];
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function zh(){return document.body.dataset.lang==='zh';}
+  function render(list,q){
+    count.innerHTML=q?('<span class="ja">'+list.length+' 件</span><span class="zh">'+list.length+' 条结果</span>'):'';
+    if(q&&!list.length){
+      box.innerHTML='<div class="search-empty"><span class="ja">該当する記事がありません。</span><span class="zh">没有找到相关文章。</span></div>';
+      return;
+    }
+    box.innerHTML=list.map(function(a){
+      return '<div class="list-item"><div>'
+        +'<div class="kicker"><span class="ja">'+esc(a.categoryJa)+'</span><span class="zh">'+esc(a.categoryZh)+'</span></div>'
+        +'<h3><a href="article-'+a.id+'.html">'+esc(a.titleJa)+'</a></h3>'
+        +'<div class="zh zh-title">'+esc(a.titleZh)+'</div>'
+        +'<p class="summary ja">'+esc(a.summaryJa)+'</p>'
+        +'<p class="summary zh">'+esc(a.summaryZh)+'</p>'
+        +'<div class="meta">'+esc(a.date)+'</div>'
+        +'</div></div>';
+    }).join('');
+  }
+  function search(){
+    var q=input.value.trim().toLowerCase();
+    if(!q){render(index.slice(0,20),'');return;}
+    var terms=q.split(/\\s+/);
+    render(index.filter(function(a){
+      var hay=(a.titleJa+' '+a.titleZh+' '+a.summaryJa+' '+a.summaryZh+' '
+              +a.categoryJa+' '+a.categoryZh).toLowerCase();
+      return terms.every(function(t){return hay.indexOf(t)!==-1;});
+    }),q);
+  }
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(d){
+    index=d;
+    var q=new URLSearchParams(location.search).get('q');
+    if(q)input.value=q;
+    search();
+  }).catch(function(){box.innerHTML='<div class="search-empty">—</div>';});
+  input.addEventListener('input',search);
+})();
+"""
+
+def build_search(articles):
+    return (head("記事検索 | 速報特集ニュース", "速報特集ニュースの記事検索。日本語・中文対応。",
+                 DOMAIN + "/search.html")
+            + masthead(articles)
+            + f"""<main class="wrap">{back_button()}<div class="layout"><div>
+<section class="cat"><h2><span class="ja">記事検索</span><span class="zh">文章搜索</span></h2>
+<div class="search-box"><input id="q" type="search" autocomplete="off"
+  placeholder="キーワード / 关键词" aria-label="検索"></div>
+<div class="search-count" id="count"></div>
+<div id="results"></div>
+</section></div>{ranking(articles)}</div></main>
+<script>{SEARCH_JS}</script>"""
+            + footer())
+
+def build_search_index(articles):
+    out = []
+    for a in articles:
+        cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
+        out.append({
+            "id": a.get("id"),
+            "titleJa": a.get("titleJa") or "",
+            "titleZh": a.get("titleZh") or "",
+            "category": a.get("category") or "",
+            "categoryJa": cat["ja"],
+            "categoryZh": cat["zh"],
+            "summaryJa": a.get("summaryJa") or "",
+            "summaryZh": a.get("summaryZh") or "",
+            "date": fmt_time(a.get("publishedAt")),
+            "publishedAt": a.get("publishedAt") or "",
+        })
+    return json.dumps(out, ensure_ascii=False)
+
+def build_manifest():
+    return json.dumps({
+        "name": "速報特集ニュース",
+        "short_name": "速報特集",
+        "description": "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト",
+        "lang": "ja",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#FBFAF6",
+        "theme_color": "#C8102E",
+        "icons": [
+            # icon.svg 内嵌 logo（base64），sizes any 可缩放，满足 Chrome 192/512 图标要求；
+            # 且是文本文件，可经 push-files 推送（PNG 二进制推不了）。
+            {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+            {"src": "logo.jpg", "sizes": "400x400", "type": "image/jpeg", "purpose": "any"},
+        ],
+    }, ensure_ascii=False, indent=1)
+
+def build_icon_svg(logo_path):
+    """PWA 图标：把 logo.jpg 以 base64 内嵌进 SVG（512x512 画布）。
+    SVG 是文本文件可经 push-files 推送；sizes any 满足 Chrome 安装图标要求。
+    无 logo 时退回红底白字「速」矢量图标。"""
+    if logo_path is not None and Path(logo_path).exists():
+        b64 = base64.b64encode(Path(logo_path).read_bytes()).decode()
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '
+                f'viewBox="0 0 512 512"><image width="512" height="512" '
+                f'href="data:image/jpeg;base64,{b64}"/></svg>')
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'
+            '<rect width="512" height="512" fill="#C8102E"/>'
+            '<text x="256" y="360" text-anchor="middle" font-size="320" font-weight="900" '
+            'fill="#FFFFFF" font-family="serif">速</text></svg>')
+
+SW_JS = """// 速報特集ニュース service worker：网络优先，离线时回退缓存
+var CACHE = 'scgcnews-v3';
+var CORE = ['./', 'index.html', 'search.html', 'about.html', 'privacy.html', 'logo.jpg', 'icon.svg', 'manifest.webmanifest'];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })
+    .then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      .map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (hit) {
+        return hit || caches.match('index.html');
+      });
+    })
+  );
+});
+"""
+
+def build_about(articles):
+    return (head("サイトについて | 速報特集ニュース", "速報特集ニュースについて。編集部によるオリジナル原稿、更新頻度、連絡先。",
+                 DOMAIN + "/about.html")
+            + masthead(articles)
+            + """<main class="info-page">""" + back_button() + """
+<h1><span class="ja">サイトについて</span><span class="zh">关于本站</span></h1>
+<div class="ja">
+<p>速報特集ニュース（scgcnews.com）は、日本の国内・海外・IT・経済・スポーツ・芸能・トレンドを扱うニュースサイトです。日本語と中文の両方で読めます。</p>
+<h2>原稿について</h2>
+<p>当サイトの記事はすべて編集部によるオリジナル原稿です。公開情報や各分野の動向をもとに、編集部が取材・構成・執筆しています。写真は、ライセンス表記のある無料ライセンス写真（CC0 / CC BY / CC BY-SA 等、撮影者名を明記）または編集部制作のイラストを使用しています。</p>
+<h2>更新頻度</h2>
+<p>記事は24時間体制で随時更新しています（おおむね15分ごとに新しい記事を公開）。速報はトップページの速報バーとRSSでもご覧いただけます。</p>
+<h2>お問い合わせ</h2>
+<p>ご意見・ご連絡は <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a> までお願いいたします。</p>
+</div>
+<div class="zh">
+<p>速报特集新闻（scgcnews.com）是报道日本国内、海外、IT・经济、体育、娱乐与热门话题的新闻网站，提供日文与中文双语阅读。</p>
+<h2>关于稿件</h2>
+<p>本站文章均为编辑部原创稿件，由编辑部根据公开信息与各领域动态采编撰写。照片使用带授权标注的免费授权照片（CC0 / CC BY / CC BY-SA 等，图下注明摄影师），或编辑部自制配图。</p>
+<h2>更新频率</h2>
+<p>本站全天候滚动更新（约每15分钟发布新文章），速报可在首页速报条与 RSS 中查看。</p>
+<h2>联系方式</h2>
+<p>意见与联系请发邮件至 <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a>。</p>
+</div>
+</main>"""
+            + footer())
+
+def build_privacy(articles):
+    return (head("プライバシーポリシー | 速報特集ニュース", "速報特集ニュースのプライバシーポリシー。アクセス解析・コメント・Cookieについて。",
+                 DOMAIN + "/privacy.html")
+            + masthead(articles)
+            + """<main class="info-page">""" + back_button() + """
+<h1><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></h1>
+<div class="ja">
+<p>速報特集ニュース（以下「当サイト」）は、読者のプライバシーを尊重し、取得する情報を必要最小限にとどめます。</p>
+<h2>アクセス解析</h2>
+<p>当サイトはアクセス解析に GoatCounter を使用しています。Cookieを使わず、個人を特定しない集計データ（閲覧ページ、参照元、ブラウザ種別など）のみを記録します。</p>
+<h2>コメント</h2>
+<p>記事のコメント欄は Disqus のサービスを利用しています。コメント投稿時に入力された名前・メールアドレス等は Disqus のプライバシーポリシーに基づいて取り扱われます。ゲストコメントも可能です。</p>
+<h2>Cookie</h2>
+<p>当サイト自体は、言語設定（日本語/中文）の保存にブラウザのローカルストレージを使用します。広告目的のCookieは使用していません。Disqus 等の外部サービスが自らのCookieを設定する場合があります。</p>
+<h2>お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせは <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a> までお願いいたします。</p>
+</div>
+<div class="zh">
+<p>速报特集新闻（以下简称「本站」）尊重读者隐私，仅收集必要最少的信息。</p>
+<h2>访问统计</h2>
+<p>本站使用 GoatCounter 进行访问统计，不使用 Cookie，仅记录无法识别个人的汇总数据（浏览页面、来源、浏览器类型等）。</p>
+<h2>评论</h2>
+<p>文章评论区使用 Disqus 服务。发表评论时填写的姓名、邮箱等信息按 Disqus 隐私政策处理，支持游客评论。</p>
+<h2>Cookie</h2>
+<p>本站仅用浏览器本地存储保存语言偏好（日文/中文），不使用广告 Cookie。Disqus 等第三方服务可能设置其自身的 Cookie。</p>
+<h2>联系方式</h2>
+<p>有关本政策的问题请发邮件至 <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a>。</p>
+</div>
+</main>"""
+            + footer())
+
+def _rfc822(iso):
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except Exception:
+        dt = datetime.now(timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
+
+# feed.xml の表示用 XSLT：ブラウザで直接開いても生 XML ではなく雑誌風の一覧を表示する
+FEED_XSL = """<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/">
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>速報特集ニュース — RSSフィード</title>
+<style>
+body{margin:0;background:#faf7f2;color:#1a1a1a;font-family:"Noto Sans JP","Noto Sans SC",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.masthead{text-align:center;border-bottom:3px double #C8102E;padding-bottom:16px;margin-bottom:20px}
+.masthead h1{font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:30px;margin:0;color:#111}
+.masthead .sub{color:#C8102E;letter-spacing:.35em;font-size:13px;font-weight:700}
+.note{background:#fff;border:1px solid #e5ddd2;border-left:4px solid #C8102E;border-radius:6px;padding:16px 18px;margin:0 0 8px}
+.note p{margin:6px 0}
+.note .zh{color:#555}
+.copyrow{display:flex;gap:8px;align-items:center;margin:12px 0 24px;flex-wrap:wrap}
+.copyrow code{background:#fff;border:1px solid #ddd;padding:6px 10px;border-radius:4px;word-break:break-all;font-size:13px}
+.copyrow button{background:#C8102E;color:#fff;border:0;border-radius:4px;padding:8px 16px;font-size:14px;cursor:pointer}
+.copyrow button:active{background:#9c0c24}
+h2{font-size:18px;border-bottom:2px solid #C8102E;padding-bottom:6px}
+article{background:#fff;border:1px solid #e5ddd2;border-radius:6px;padding:16px 18px;margin:14px 0}
+article h3{margin:0 0 6px;font-size:17px;line-height:1.5}
+article h3 a{color:#111;text-decoration:none}
+article h3 a:hover{color:#C8102E;text-decoration:underline}
+.meta{font-size:12px;color:#888;margin:0 0 6px}
+.meta .cat{color:#C8102E;font-weight:700}
+article p{margin:0;color:#444;font-size:14px}
+footer{margin-top:32px;text-align:center;color:#999;font-size:12px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="masthead"><h1>速報特集ニュース</h1><div class="sub">SCGC NEWS</div></div>
+<div class="note">
+<p><strong>これは RSS フィードです。</strong>このページは購読用のデータです。お使いの RSS リーダー（Feedly など）に下の URL を登録すると、新着記事を自動で受け取れます。</p>
+<p class="zh">这是本站的 RSS 订阅源。把下面的链接复制到 RSS 阅读器（如 Feedly）里订阅，有新文章就会自动推送给你。</p>
+</div>
+<div class="copyrow"><code id="feed-url">https://scgcnews.com/feed.xml</code><button type="button" onclick="navigator.clipboard.writeText('https://scgcnews.com/feed.xml').then(function(){this.textContent='コピーしました ✓ / 已复制 ✓'}.bind(this))">URLをコピー / 复制链接</button></div>
+<h2>最新記事 / 最新文章（<xsl:value-of select="count(rss/channel/item)"/>件）</h2>
+<xsl:for-each select="rss/channel/item">
+<article>
+<h3><a href="{link}"><xsl:value-of select="title"/></a></h3>
+<p class="meta"><span class="cat"><xsl:value-of select="category"/></span>　<xsl:value-of select="pubDate"/></p>
+<p><xsl:value-of select="description"/></p>
+</article>
+</xsl:for-each>
+<footer>© 2026 SCGC NEWS — <a href="https://scgcnews.com/">scgcnews.com</a></footer>
+</div></body>
+</html>
+</xsl:template>
+</xsl:stylesheet>
+"""
+
+def build_feed(articles):
+    items = ""
+    # feed 同主题只留最新 1 篇，往后补满 30 篇不同主题（articles 已按 id 倒序）
+    for a in distinct(articles, 30):
+        url = f"{DOMAIN}/article-{a['id']}.html"
+        cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
+        items += f"""<item>
+<title>{xml_escape(str(a.get('titleJa') or ''))}</title>
+<link>{url}</link>
+<guid isPermaLink="true">{url}</guid>
+<description>{xml_escape(str(a.get('summaryJa') or ''))}</description>
+<category>{xml_escape(cat['ja'])}</category>
+<pubDate>{_rfc822(a.get('publishedAt'))}</pubDate>
+</item>
+"""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>速報特集ニュース</title>
+<link>{DOMAIN}/</link>
+<description>日本の国内・海外・経済・スポーツ・芸能・トレンド速報</description>
+<language>ja</language>
+<atom:link href="{DOMAIN}/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>{_rfc822(articles[0].get('publishedAt') if articles else None)}</lastBuildDate>
+{items}</channel>
+</rss>
+"""
+
+def build_news_sitemap(articles):
+    cutoff = datetime.now(timezone.utc) - timedelta(days=2)
+    rows = ""
+    for a in articles:
+        try:
+            dt = datetime.fromisoformat(str(a.get("publishedAt")).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if dt < cutoff:
+            continue
+        rows += f"""<url><loc>{DOMAIN}/article-{a['id']}.html</loc>
+<news:news><news:publication><news:name>速報特集ニュース</news:name><news:language>ja</news:language></news:publication>
+<news:publication_date>{dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</news:publication_date>
+<news:title>{xml_escape(str(a.get('titleJa') or ''))}</news:title></news:news></url>
+"""
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+            + rows + "</urlset>\n")
+
+
+def main():
+    src = BASE / "articles.json"
+    if not src.exists():
+        print(f"articles.json が見つかりません: {src}", file=sys.stderr)
+        return 1
+    data = json.loads(src.read_text(encoding="utf-8"))
+    articles = data["articles"] if isinstance(data, dict) else data
+    articles = sorted(articles, key=lambda a: a.get("id") or 0, reverse=True)
+
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    SITE.mkdir(parents=True)
+
+    # Actions 版补丁（相对原版唯一改动）：原版 logo 只从仓库外的
+    # ../scgcnews-brand/assets/x-avatar.png 取；Actions 仓库里没有那个路径，
+    # 改为优先用仓库根目录的 logo.jpg（一次性上传进仓库，见 PIPELINE-ACTIONS.md），
+    # 再回退原路径；都没有则不写 logo（build_icon_svg 会出矢量 fallback）。
+    logo_src = BASE / "logo.jpg"
+    if not logo_src.exists():
+        logo_src = BASE.parent / "scgcnews-brand" / "assets" / "x-avatar.png"
+    if logo_src.exists():
+        shutil.copyfile(logo_src, SITE / "logo.jpg")
+    (SITE / "icon.svg").write_text(
+        build_icon_svg(logo_src if logo_src.exists() else None), encoding="utf-8")
+
+    (SITE / "index.html").write_text(build_index(articles), encoding="utf-8")
+    for a in articles:
+        (SITE / f"article-{a['id']}.html").write_text(build_article(a, articles), encoding="utf-8")
+    for key in CAT_ORDER:
+        (SITE / f"category-{key}.html").write_text(build_category(key, articles), encoding="utf-8")
+    (SITE / "404.html").write_text(build_404(articles), encoding="utf-8")
+    (SITE / "about.html").write_text(build_about(articles), encoding="utf-8")
+    (SITE / "privacy.html").write_text(build_privacy(articles), encoding="utf-8")
+    (SITE / "feed.xml").write_text(build_feed(articles), encoding="utf-8")
+    (SITE / "feed.xsl").write_text(FEED_XSL, encoding="utf-8")
+    (SITE / "news-sitemap.xml").write_text(build_news_sitemap(articles), encoding="utf-8")
+    (SITE / "search.html").write_text(build_search(articles), encoding="utf-8")
+    (SITE / "search-index.json").write_text(build_search_index(articles), encoding="utf-8")
+    (SITE / "manifest.webmanifest").write_text(build_manifest(), encoding="utf-8")
+    (SITE / "sw.js").write_text(SW_JS, encoding="utf-8")
+    (SITE / "CNAME").write_text("scgcnews.com\n", encoding="utf-8")
+    (SITE / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\nSitemap: {DOMAIN}/news-sitemap.xml\n", encoding="utf-8")
+
+    def _lastmod(iso):
+        try:
+            return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).strftime("%Y-%m-%d")
+        except Exception:
+            return datetime.now(JST).strftime("%Y-%m-%d")
+    latest_mod = _lastmod(articles[0].get("publishedAt")) if articles else _lastmod(None)
+    entries = [(DOMAIN + "/", latest_mod), (DOMAIN + "/search.html", latest_mod),
+               (DOMAIN + "/about.html", latest_mod), (DOMAIN + "/privacy.html", latest_mod)]
+    entries += [(f"{DOMAIN}/category-{k}.html", latest_mod) for k in CAT_ORDER]
+    entries += [(f"{DOMAIN}/article-{a['id']}.html", _lastmod(a.get("publishedAt"))) for a in articles]
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in entries)
+               + "</urlset>\n")
+    (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    files = sorted(SITE.iterdir())
+    total = sum(f.stat().st_size for f in files)
+    print(f"生成完了: 記事 {len(articles)} 件 / ファイル {len(files)} 件 / 合計 {total:,} bytes")
+    for f in files:
+        print(f"  {f.name:28s} {f.stat().st_size:>9,} bytes")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
