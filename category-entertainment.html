@@ -127,9 +127,12 @@ footer p{font-size:13px;color:var(--muted);margin-top:8px}
 /* 相关文章卡片 */
 .related{max-width:1180px}
 .related .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-/* 评论区 */
-.comments{max-width:760px;margin:26px auto 10px;padding:0 20px}
+/* 评论区（宽度贴合正文栏：article.page max-width 760px + 左右 20px） */
+.comments{width:100%;max-width:760px;margin:26px auto 10px;padding:0 20px;box-sizing:border-box}
 .comments h2{font-family:'Noto Serif JP',serif;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
+#disqus_thread{width:100%;max-width:100%;box-sizing:border-box}
+#disqus_thread iframe{width:100%!important;max-width:100%!important;box-sizing:border-box}
+@media(max-width:640px){.comments{padding:0 20px}}
 /* 返回键（文章/分类/搜索页顶部） */
 .back-row{margin:18px 0 0}
 article.page .back-row{margin:0 0 16px}
