@@ -1,34 +1,78 @@
 name: scgcnews auto publish
+
+# scgcnews.com 全自动发布：取材(RSS) -> Gemini 改写 -> 配图(Openverse CC)
+# -> build.py 生成静态站 -> GitHub Pages 部署。
+# 不再经过 Muse 的 github push_files，因此不再弹审批卡。
+#
+# 状态说明：articles.json / photos.json 是“数据状态”，每轮由 Actions 自己
+# 用 GITHUB_TOKEN 提交回 main（[skip ci]，不触发新一轮）。这不是“用 push
+# 部署网站”——网站本身走下面的 upload-pages-artifact + deploy-pages，
+# main 分支里不再放编译后的站（index.html 等由 artifact 直接部署）。
+# 若不想让 Actions 写 main，可改走 actions/cache，但缓存可能被回收丢状态，
+# 不推荐。
 on:
   schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch:
+    - cron: "*/15 * * * *"   # 每 15 分钟（UTC；与原来 15 分钟一轮一致）
+  workflow_dispatch:        # 手动跑一轮
+
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: write   # 提交 articles.json / photos.json 回 main
+  pages: write      # deploy-pages
+  id-token: write   # deploy-pages 需要
+
+concurrency:
+  group: scgcnews-publish
+  cancel-in-progress: false   # 正在跑的一轮不要被下一轮打断（避免状态冲突）
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install requests
-      - run: python3 fetch_news.py
+          python-version: "3.12"
+
+      - name: Fetch news (RSS)
+        id: fetch
+        run: |
+          python3 fetch_news.py --max-new 8 --hours 48
+          echo "items=$(python3 -c "import json;print(len(json.load(open('raw_items.json'))['items']))")" >> "$GITHUB_OUTPUT"
+
+      - name: Rewrite with Gemini (free tier)
+        if: steps.fetch.outputs.items != '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: python3 fetch_photos.py
-      - run: python3 build.py
-      - run: |
+        run: python3 rewrite.py --backend rest
+
+      - name: Fetch photos (Openverse CC, non-blocking)
+        if: steps.fetch.outputs.items != '0'
+        run: python3 fetch_photos.py || echo "fetch_photos failed, continue with existing photos.json"
+
+      - name: Build static site
+        if: steps.fetch.outputs.items != '0'
+        run: python3 build.py
+
+      - name: Commit data back to main ([skip ci])
+        if: steps.fetch.outputs.items != '0'
+        run: |
           git config user.name "scgcnews-bot"
-          git config user.email "bot@scgcnews.com"
-          git add articles.json photos.json index.html article-*.html category-*.html search.html search-index.json sitemap.xml robots.txt feed.xml news-sitemap.xml 404.html about.html privacy.html feed.xsl manifest.webmanifest sw.js icon.svg
-          git diff --cached --quiet || git commit -m "auto update"
+          git config user.email "scgcnews-bot@users.noreply.github.com"
+          git add articles.json photos.json
+          git diff --cached --quiet && echo "no data change" || git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') [skip ci]"
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Upload Pages artifact
+        if: steps.fetch.outputs.items != '0'
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-      - uses: actions/deploy-pages@v4
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: steps.fetch.outputs.items != '0'
+        id: deployment
+        uses: actions/deploy-pages@v4
