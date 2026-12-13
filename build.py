@@ -193,14 +193,51 @@ SUIT_COLORS = ["#111111", "#262626", "#404040", "#595959", "#737373", "#1A1A1A"]
 BANNER_COLORS = ["#FFFFFF", "#111111", "#262626", "#E5E5E5", "#000000"]
 
 def wrap_title(title, width=16, lines=2):
-    title = title.strip()
-    out = []
-    while title and len(out) < lines:
-        out.append(title[:width])
-        title = title[width:]
-    if title and out:
-        out[-1] = out[-1][:-1] + "…"
-    return out
+    """按词元换行：拉丁字母/数字单词（如 YAIBA）整体不拆散，只在词元边界断行。
+    日文假名/汉字按单字计宽；单个超长词元才硬切。"""
+    import re as _re
+    title = (title or "").strip()
+    if not title:
+        return []
+    # 词元：拉丁单词（含内部 . ' -）/ 空白 / 其余单字
+    tokens = _re.findall(r"[A-Za-z0-9]+(?:[.'\-][A-Za-z0-9]+)*|\s+|.", title)
+    out, cur, cur_w = [], "", 0
+    for tok in tokens:
+        w = len(tok)
+        if tok.isspace():
+            if cur and cur_w + 1 <= width:
+                cur += " "
+                cur_w += 1
+            continue
+        if cur_w + w <= width:
+            cur += tok
+            cur_w += w
+            continue
+        if cur:
+            out.append(cur.rstrip())
+            if len(out) >= lines:
+                return out
+            cur, cur_w = "", 0
+        # 单个词元超宽才硬切
+        while len(tok) > width:
+            out.append(tok[:width])
+            if len(out) >= lines:
+                return out
+            tok = tok[width:]
+        cur, cur_w = tok, len(tok)
+    if cur:
+        out.append(cur.rstrip())
+    # 超出行数：末行截断加 …
+    if len(out) > lines:
+        out = out[:lines]
+    # 判断是否还有未排入的内容（词元耗尽则无）
+    if out and len(out) == lines:
+        # 粗略判定：原标题去掉已排入部分的空白后仍有剩余
+        joined = "".join(out).replace(" ", "")
+        rest = _re.sub(r"\s+", "", title)
+        if rest.startswith(joined) and len(rest) > len(joined):
+            out[-1] = out[-1][:-1] + "…" if len(out[-1]) > 1 else out[-1] + "…"
+    return out or [title[:width]]
 
 def article_art(article, lang_title=None):
     """記事 id シードで決定論的に生成する SVG（800x500）。"""
@@ -327,8 +364,8 @@ body[data-lang="zh"] .ja{display:none!important}
 .masthead h1{font-family:'Noto Serif JP',serif;font-size:clamp(32px,5.4vw,52px);letter-spacing:.12em;font-weight:900;text-wrap:balance;line-height:1.2}
 .masthead .sub{letter-spacing:.6em;font-size:11px;color:var(--muted);margin-top:8px}
 .masthead .date{font-size:12px;color:var(--faint);margin-top:10px;letter-spacing:.08em}
-.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
-.lang-toggle button{border:0;background:transparent;padding:6px 14px;min-height:44px;font-size:13px;cursor:pointer;font-family:inherit}
+.lang-toggle{position:absolute;top:18px;right:20px;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex:none;white-space:nowrap}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;min-height:44px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}
 body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#fff}
 header.site{position:relative}
 /* 速報滚动条 */
@@ -458,8 +495,9 @@ article.page .back-row{margin:0 0 16px}
 
 /* 完善: 进度条/回顶/上下篇/信息页/页脚导航/404 */
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:#111;z-index:120}
-#to-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-#to-top.show{opacity:1;pointer-events:auto}
+#to-top{position:fixed;right:max(18px,calc(50vw - 440px));bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#to-top.show{opacity:.92;pointer-events:auto}
+@media(max-width:900px){#to-top{right:12px;bottom:12px;width:44px;height:44px;font-size:18px}#to-top.show{opacity:.8}}
 #to-top:hover{background:var(--ink);color:var(--paper)}
 .prev-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:26px auto 6px;padding:0 20px}
 .prev-next a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px;background:var(--surface);transition:border-color .18s ease,box-shadow .18s ease}
@@ -486,7 +524,7 @@ footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
 .notfound .latest{text-align:left;margin-top:34px}
 .notfound .latest h2{font-family:'Noto Serif JP',serif;font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:640px){body{overflow-x:hidden}.wrap{padding:0 18px}.masthead h1{letter-spacing:.08em}section.cat{margin:36px 0}.grid{gap:24px}}
+@media(max-width:640px){body{overflow-x:clip}.wrap{padding:0 18px}.masthead h1{letter-spacing:.08em}section.cat{margin:36px 0}.grid{gap:24px}}
 /* 深色模式: 跟随系统，黑白 */
 @media(prefers-color-scheme:dark){
 :root{--ink:#FAFAFA;--paper:#0A0A0A;--surface:#171717;--muted:#A1A1AA;--faint:#71717A;--line:#27272A;--hair:#1F1F1F;--summary:#D4D4D8;--lead:#E4E4E7;color-scheme:dark}
@@ -507,15 +545,15 @@ img.photo{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){.ticker .inner{animation:none}.card,.lead .art img,.card .art img{transition:none}}
 /* ProPublica 風 redesign: 吸顶栏/头条/横向滚动/主题/系列/页尾三层 —— 黑白不变 */
 .topbar{position:sticky;top:0;z-index:90;background:var(--paper);border-bottom:2px solid var(--ink)}
-.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
-.topbar .brand{display:flex;align-items:center;gap:10px;min-height:44px}
-.topbar .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:nowrap}
+.topbar .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:none;min-width:0}
+.topbar .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
 .topbar .brand b{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:20px;letter-spacing:.06em;font-weight:900;white-space:nowrap}
-.topbar .spacer{flex:1}
-.topbar .cta{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;letter-spacing:.08em;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:2px;white-space:nowrap}
-.topbar .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:2px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:var(--ink)}
+.topbar .spacer{flex:1;min-width:0}
+.topbar .cta{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;letter-spacing:.08em;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:2px;white-space:nowrap;flex:none}
+.topbar .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:2px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:var(--ink);flex:none}
 .topbar .lang-toggle{position:static;border-radius:2px}
-.menu{position:relative}
+.menu{position:relative;flex:none}
 .menu summary{list-style:none;cursor:pointer}
 .menu summary::-webkit-details-marker{display:none}
 .menu .panel{position:absolute;right:0;top:52px;background:var(--surface);border:1px solid var(--ink);min-width:260px;padding:8px 0;z-index:95}
@@ -590,7 +628,11 @@ footer.dark summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 footer.dark summary::-webkit-details-marker{display:none}
 footer.dark details a{display:block;padding:8px 0;min-height:44px;color:#fff}
 footer.dark .copy{text-align:center;margin-top:24px}
-@media(max-width:640px){.topbar .brand b{font-size:16px}.topbar .cta{display:none}.sec{margin:40px 0 8px}.lead-zone{gap:24px;padding-top:24px}}
+@media(max-width:640px){.topbar .brand b{font-size:16px}.topbar .cta{display:none}.sec{margin:40px 0 8px}.lead-zone{gap:24px;padding-top:24px}.topbar .wrap{gap:8px}.topbar .lang-toggle button{padding:5px 8px;font-size:12px;min-height:40px}.topbar .iconbtn{min-width:40px;min-height:40px}}
+@media(max-width:480px){.topbar .brand b{display:none}.topbar .lang-toggle button{padding:5px 7px;font-size:12px}}
+/* 英文专有名词不拆散：标题/图注/速报条内拉丁单词保持完整 */
+h1,h2,h3,.photo-credit,.ticker a,.kicker,.meta,.sub-item .rel{word-break:keep-all;overflow-wrap:break-word}
+.photo-credit{word-break:keep-all}
 @media(prefers-color-scheme:dark){
 .topbar .cta{background:var(--ink);color:#0A0A0A}
 .topbar .iconbtn{background:var(--surface);color:var(--ink)}
@@ -837,8 +879,9 @@ def masthead(articles):
     cats = "".join(
         f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
         for k, v in CATEGORIES.items())
-    return f"""<header class="site">
-<div class="topbar"><div class="wrap">
+    # 注：topbar 必须放在 <header> 外面做 body 的直接子元素——
+    # sticky 元素的活动范围是其父容器，放在 header 内时滚过刊头它就会被带走。
+    return f"""<div class="topbar"><div class="wrap">
 <a class="brand" href="index.html"><img src="logo.jpg" alt="速報特集ニュース" width="36" height="36"><b>速報特集ニュース</b></a>
 <span class="spacer"></span>
 <a class="iconbtn" href="search.html" aria-label="検索 / 搜索">⌕</a>
@@ -853,7 +896,7 @@ def masthead(articles):
 <a href="rss.html" target="_blank" rel="noopener">RSS</a>
 </div></details>
 </div></div>
-<div class="wrap">
+<header class="site"><div class="wrap">
 <div class="masthead">
   <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース" width="74" height="74"></a>
   <h1><a href="index.html">速報特集ニュース</a></h1>

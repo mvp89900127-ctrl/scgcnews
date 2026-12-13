@@ -104,6 +104,65 @@ SOURCES = {
 }
 CAT_ORDER = ["domestic", "world", "economy", "sports", "entertainment", "trend"]
 
+# ---------------------------------------------------------------- 分类纠错
+# 综合 feed（如朝日/毎日/共同的综合头条、MSN、Newsweek）会把国内新闻
+# 混进 world 类。world 类稿件若命中强国内信号、且无涉外主体信号，
+# 纠正为 domestic。只做 world -> domestic 单向纠正，不动其他类。
+DOMESTIC_SIGNALS = (
+    # 都道府县 / 主要城市 / 国内地名
+    "北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島", "茨城", "栃木",
+    "群馬", "埼玉", "千葉", "東京", "神奈川", "新潟", "富山", "石川", "福井",
+    "山梨", "長野", "岐阜", "静岡", "愛知", "三重", "滋賀", "京都", "大阪",
+    "兵庫", "奈良", "和歌山", "鳥取", "島根", "岡山", "広島", "山口", "徳島",
+    "香川", "愛媛", "高知", "福岡", "佐賀", "長崎", "熊本", "大分", "宮崎",
+    "鹿児島", "沖縄", "那覇", "横浜", "名古屋", "神戸", "仙台", "札幌",
+    "新宿", "渋谷", "多摩", "妙義山", "富士山",
+    # 国内机构 / 国内事件
+    "国内", "首相", "国会", "衆院", "参院", "自民党", "立憲民主党", "警察",
+    "逮捕", "裁判", "検察", "都知事", "市役所", "県警", "警視庁",
+    "新幹線", "モノレール", "JR", "国内線", "日本国内", "文部科学省",
+    "厚生労働省", "防衛省", "総務省", "経済産業省", "国土交通省",
+)
+FOREIGN_VETO = (
+    # 涉外主体出现时不纠正：双边/国际议题仍属 world
+    "日韓", "日中", "日米", "日欧", "日EU", "国際", "海外", "世界",
+    "米国", "アメリカ", "中国", "韓国", "北朝鮮", "ロシア", "ウクライナ",
+    "欧州", "EU", "トランプ", "バイデン", "NATO", "イスラエル",
+    "パレスチナ", "イラン", "台湾", "香港", "北京", "上海", "福州",
+    "ソウル", "ニューヨーク", "ロンドン", "パリ", "外交", "関税",
+    "首脳会談", "外相",
+    "米映画", "米政権", "米政府", "米軍", "米大統領", "米議会",
+    "米経済", "米大リーグ", "米中", "米韓", "米欧",
+    "フランス", "ドイツ", "イギリス", "英国", "イタリア", "スペイン",
+    "カナダ", "オーストラリア", "インド", "ブラジル", "メキシコ",
+    "トルコ", "エジプト", "オランダ", "スイス", "スウェーデン",
+    "ノルウェー", "フィンランド", "デンマーク", "ポーランド",
+    "ギリシャ", "オーストリア", "ベルギー", "ハリウッド",
+    "アカデミー賞", "カンヌ", "ベネチア", "ベルリン映画祭",
+)
+# 日本国内文化/演艺/体育专属题材：无涉外信号时，world 类稿件纠回 domestic
+JAPAN_CULTURE = (
+    "主演", "映画", "ドラマ", "舞台", "コンサート", "ライブ", "歌手",
+    "俳優", "女優", "アイドル", "漫画", "アニメ", "芸能", "歌舞伎",
+    "落語", "相撲", "大相撲", "将棋", "囲碁", "高校野球", "甲子園",
+    "Jリーグ", "プロ野球", "宝塚", "劇団",
+)
+
+
+def reclassify_category(title, summary, category):
+    """world 类稿件的国内信号纠错；其他类原样返回。"""
+    if category != "world":
+        return category
+    text = f"{title or ''} {summary or ''}"
+    if any(v in text for v in FOREIGN_VETO):
+        return category
+    if any(s in text for s in DOMESTIC_SIGNALS):
+        return "domestic"
+    if any(s in text for s in JAPAN_CULTURE):
+        return "domestic"
+    return category
+
+
 # Google News 搜索 RSS 兜底（某类 3 家全挂时用；聚合多家标题摘要）
 GN_FALLBACK = {
     "domestic": "日本 国内 ニュース",
@@ -228,6 +287,7 @@ def main():
 
     hour = now.astimezone(timezone(timedelta(hours=9))).hour
     per_cat = {}   # category -> [候选]
+    reclassified = []  # world -> domestic 纠正后暂存的稿件
     report = {}
     for cat in CAT_ORDER:
         pool = SOURCES[cat]
@@ -259,6 +319,19 @@ def main():
                         continue
                     seen_links[cat].add(it["link"])
                     cands.append({**it, "category": cat, "source": "Google News"})
+        # 分类纠错：综合 feed 混进 world 类的国内新闻纠回 domestic；
+        # domestic 类已先处理，纠正的稿件暂存、循环结束后再并入 domestic 池
+        moved = []
+        for it in cands:
+            fixed = reclassify_category(it["title"], it.get("summary") or "", cat)
+            if fixed != cat:
+                print(f"  ~ reclassify [{cat} -> {fixed}] {it['title'][:36]}",
+                      file=sys.stderr)
+                it["category"] = fixed
+                moved.append(it)
+        for it in moved:
+            cands.remove(it)
+            reclassified.append(it)
         # 类内去重：与 48h 内已有标题同主题的拦掉；本轮内同主题只留第一条
         kept = []
         for it in cands:
@@ -269,6 +342,15 @@ def main():
             kept.append(it)
         per_cat[cat] = kept
         report[cat] = {"sources_ok": ok_sources, "candidates": len(kept)}
+
+    # 纠正的稿件并入 domestic 池（与 domestic 已有候选 + 48h 标题去重）
+    for it in reclassified:
+        if any(same_story(it["title"], t) for t in recent_titles):
+            continue
+        if any(same_story(it["title"], k["title"]) for k in per_cat.get("domestic", [])):
+            continue
+        per_cat.setdefault("domestic", []).append(it)
+        report["domestic"]["candidates"] += 1
 
     # 配额：每类保底 1 篇（有候选时），其余名额按发布时间新→旧补满，总数 <= max-new。
     # 选入时即做跨类同主题拦截：某类的首选若与已选同主题，顺延取该类下一候选，
