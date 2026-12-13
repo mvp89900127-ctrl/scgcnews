@@ -3,7 +3,7 @@
 
 入力: 同ディレクトリの articles.json（listarticles の articles 配列、または {"articles": [...]}）
 出力: site/ 以下に index.html / article-<id>.html / category-<key>.html / 404.html /
-      sitemap.xml / robots.txt / CNAME / logo.jpg
+      sitemap.xml / robots.txt / CNAME / icon.svg
 再実行可能: articles.json を差し替えて再実行すれば全ページ再生成される。
 """
 import base64
@@ -686,6 +686,17 @@ CSS2 = """
 .data-grid h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .catlist{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .catlist .cell{border-top:2px solid var(--ink);padding-top:14px}
+/* ProPublica 顺序: 次头条列表 / 播客条 / 线索条 / 影响区 */
+.sub-item{display:flex;gap:20px;align-items:flex-start}
+.sub-item .sub-thumb{width:180px;flex:none}
+.sub-item .sub-thumb img.photo{border-radius:2px}
+.sub-item>div{min-width:0}
+@media(max-width:640px){.sub-item .sub-thumb{width:120px}}
+.pod-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.tip-strip{background:var(--hair);border-top:1px solid var(--line);padding:28px 0;text-align:center}
+.tip-strip p{color:var(--summary);line-height:1.9}
+.tip-strip a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.series-lead{color:var(--summary);line-height:1.9;margin:0 0 20px}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:8px 0 24px}
 .foot-grid h4{font-size:15px;letter-spacing:.1em;margin-bottom:12px;color:#fff}
 .foot-grid a{display:block;padding:7px 0;color:#fff;font-size:14px}
@@ -946,17 +957,17 @@ def head(title, description, url, og_type="website", og_image=None, json_ld=None
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:image" content="{esc(og_image or (DOMAIN + '/logo.jpg'))}">
+<meta property="og:image" content="{esc(og_image or (DOMAIN + '/icon.svg'))}">
 <meta property="og:site_name" content="速報特集ニュース">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{esc(og_image or (DOMAIN + '/logo.jpg'))}">
+<meta name="twitter:image" content="{esc(og_image or (DOMAIN + '/icon.svg'))}">
 <link rel="alternate" type="application/rss+xml" title="速報特集ニュース RSS" href="{DOMAIN}/feed.xml">
 {('<script type="application/ld+json">' + json_ld + '</script>') if json_ld else ''}
-<link rel="icon" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
@@ -983,7 +994,7 @@ def masthead(articles):
         f'<a class="feat" href="category-{k}.html"><span class="ja">{CATEGORIES[k]["ja"]}</span><span class="zh">{CATEGORIES[k]["zh"]}</span></a>'
         for k in ("domestic", "world", "economy"))
     return f"""<div class="minibar" id="minibar"><div class="wrap">
-<a class="mini-brand" href="index.html"><img src="logo.jpg" alt="速報特集ニュース" width="28" height="28"><b>速報特集ニュース</b></a>
+<a class="mini-brand" href="index.html"><b>速報特集ニュース</b></a>
 <span class="spacer"></span>
 <a class="cta-red" href="rss.html" target="_blank" rel="noopener"><span class="ja">購読する</span><span class="zh">订阅</span></a>
 <button class="iconbtn round" type="button" data-open-drawer aria-label="メニュー / 菜单">☰</button>
@@ -1053,6 +1064,8 @@ def footer():
 <p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
 </div>
 <p><a class="rsslink" href="rss.html" target="_blank" rel="noopener">RSS: https://scgcnews.com/feed.xml</a></p>
+<form class="topics-search" style="max-width:520px;margin:20px auto 0" action="mailto:contact@scgcnews.com" method="post" enctype="text/plain"><input type="email" name="email" placeholder="メールアドレス / 邮箱地址" aria-label="メールアドレス / 邮箱" required><button type="submit"><span class="ja">購読する</span><span class="zh">订阅</span></button></form>
+<p class="install-hint"><span class="ja">メールで購読希望を送ると、編集部から RSS 購読のご案内をお送りします。</span><span class="zh">用邮件发送订阅意愿后，编辑部会回复 RSS 订阅指引。</span></p>
 </div></div>
 <footer class="dark"><div class="wrap">
 <div class="foot-grid">
@@ -1073,7 +1086,6 @@ def footer():
 </div>
 <div class="copy">
 <button class="to-top-inline" type="button" aria-label="トップへ戻る / 回到顶部">↑ <span class="ja">トップへ戻る</span><span class="zh">回到顶部</span></button><br>
-<img class="logo" src="logo.jpg" alt="速報特集ニュース" width="46" height="46" loading="lazy">
 <p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
 <p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
 <p>© 2026 SCGC NEWS. All rights reserved.</p>
@@ -1206,9 +1218,9 @@ TOPIC_KEYWORDS = [
 def build_index(articles):
     lead = next((a for a in articles if a.get("isTop")), articles[0] if articles else None)
     rest = [a for a in articles if lead is None or a["id"] != lead["id"]]
-    stories = distinct(rest, 3, seed=[lead] if lead else ())
+    subs = distinct(rest, 5, seed=[lead] if lead else ())
     used_ids = {lead["id"]} if lead else set()
-    used_ids |= {a["id"] for a in stories}
+    used_ids |= {a["id"] for a in subs}
 
     def _related(a, n=2):
         out = []
@@ -1241,30 +1253,47 @@ def build_index(articles):
 {('<div class="lead-cap">' + esc(photo_of(lead).get('credit') or '') + '</div>') if photo_of(lead) else ''}
 </div></div>"""
 
-    # 故事行: 3 篇, 每篇 5fr / 3.4fr / 3.1fr (标题+摘要 / 3:2 图 / 侧链 2 条)
-    story_html = ""
-    for i, a in enumerate(stories):
+    # 次头条: 4-5 篇, 细黑线分隔, 每篇 图+标题+摘要+相关链接, 带视频的打 ▶ 動画
+    sub_html = ""
+    for a in subs:
         cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
         rels = _related(a)
-        side = ""
+        rel_html = ""
         if rels:
-            side = ('<div class="side-links"><div class="lbl"><span class="ja">関連記事</span>'
-                    '<span class="zh">相关文章</span></div>' + "".join(
-                        f'<a href="article-{r["id"]}.html">{esc(r.get("titleJa"))}</a>' for r in rels) + "</div>")
-        tag = ""
+            rel_html = '<div class="rel">' + "".join(
+                f'<a href="article-{r["id"]}.html">{esc(r.get("titleJa"))}</a>' for r in rels) + "</div>"
         if a.get("youtubeVideoId") or a.get("youtube_video_id"):
             tag = '<span class="pod-tag">▶ <span class="ja">動画</span><span class="zh">视频</span></span>'
         else:
             tag = (f'<span class="pod-tag"><span class="ja">{cat["ja"]}</span>'
                    f'<span class="zh">{cat["zh"]}</span></span>')
-        story_html += f"""<div class="story-row"><div>
+        sub_html += f"""<div class="sub-item"><div>
 {tag}
-<h2><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h2>
+<h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(a.get('titleZh'))}</div>
 <p class="summary ja">{esc(a.get('summaryJa'))}</p>
 <p class="summary zh">{esc(a.get('summaryZh'))}</p>
 <div class="meta">{fmt_time(a.get('publishedAt'))}</div>
-</div><div><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a></div>{side}</div>"""
+{rel_html}
+</div><div class="sub-thumb"><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a></div></div>"""
+    if sub_html:
+        sub_html = f'<div class="sub-list">{sub_html}</div>'
+
+    # 播客/特集过渡条: 带视频的文章优先, 不足时用最新特集文章顶上 + View More
+    video_articles = [a for a in articles if a.get("youtubeVideoId") or a.get("youtube_video_id")]
+    pod_items = distinct(video_articles, 3)
+    if len(pod_items) < 3:
+        pod_items = distinct(video_articles + [a for a in articles if a not in pod_items], 3)
+    pod_html = ""
+    if pod_items:
+        pod_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">動画・特集</span><span class="zh">视频与特集</span></h2>
+<a class="more" href="search.html"><span class="ja">もっと見る →</span><span class="zh">查看更多 →</span></a></div>
+<div class="pod-strip">{''.join(card(a) for a in pod_items)}</div></section>"""
+
+    # 线索条: 浅色提示条 (提供线索) + 机构介绍在 mission_html(下一段)
+    tip_html = """<div class="tip-strip"><div class="wrap">
+<p><span class="ja">情報提供：ニュースのタネがありましたら、<a href="mailto:contact@scgcnews.com">こちらからお寄せください</a>。編集部が確認のうえ取材します。</span><span class="zh">提供线索：如有新闻线索，<a href="mailto:contact@scgcnews.com">请点击这里告诉编辑部</a>，编辑部核实后会跟进报道。</span></p>
+</div></div>"""
 
     # 使命带: 浅灰绿底、衬线大段、蓝内链、pill 按钮
     mission_html = """<div class="mission"><div class="mission-in">
@@ -1297,14 +1326,18 @@ def build_index(articles):
 <div class="tiles-empty" id="tilesEmpty"><span class="ja">該当するトピックがありません。</span><span class="zh">没有匹配的主题。</span></div>
 </section></div></div>"""
 
-    # 国内横向滚动 (样板"政治"栏位): 3:2 图
-    dom = distinct([a for a in articles if a.get("category") == "domestic"], 5)
-    dom_html = ""
-    if dom:
-        dom_html = f"""<section class="sec"><div class="sec-head"><h2><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a></h2>
-<div class="scroll-btns"><button type="button" onclick="document.getElementById('row-domestic').scrollBy({{left:-320,behavior:'smooth'}})" aria-label="前へ / 上一批">‹</button><button type="button" onclick="document.getElementById('row-domestic').scrollBy({{left:320,behavior:'smooth'}})" aria-label="次へ / 下一批">›</button></div>
-<a class="more" href="category-domestic.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
-<div class="hscroll" id="row-domestic">{''.join(_rail_card(a) for a in dom)}</div></section>"""
+    # 主题栏目横向滚动: 6 分类各独立区块, 标题+左右箭头, 图上文下卡
+    cat_scroll_html = ""
+    for key in CAT_ORDER:
+        v = CATEGORIES[key]
+        cat_items = distinct([a for a in articles if a.get("category") == key], 5)
+        if not cat_items:
+            continue
+        row_id = f"row-cat-{key}"
+        cat_scroll_html += f"""<section class="sec"><div class="sec-head"><h2><a href="category-{key}.html"><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></a></h2>
+<div class="scroll-btns"><button type="button" onclick="document.getElementById('{row_id}').scrollBy({{left:-320,behavior:'smooth'}})" aria-label="前へ / 上一批">‹</button><button type="button" onclick="document.getElementById('{row_id}').scrollBy({{left:320,behavior:'smooth'}})" aria-label="次へ / 下一批">›</button></div>
+<a class="more" href="category-{key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
+<div class="hscroll" id="{row_id}">{''.join(_rail_card(a) for a in cat_items)}</div></section>"""
 
     # 系列聚合: 近 30 篇出现最多的分类, 三栏 (主文 / 次文 / 侧链 3 条)
     counts = {}
@@ -1320,6 +1353,7 @@ def build_index(articles):
             f'<a href="article-{a["id"]}.html">{esc(a.get("titleJa"))}</a>' for a in series_items[2:])
         series_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">追跡報道: {sv['ja']}</span><span class="zh">追踪报道：{sv['zh']}</span></h2>
 <a class="more" href="category-{series_key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
+<p class="series-lead"><span class="ja">このテーマを、編集部が追い続けています。関連する続報をまとめました。</span><span class="zh">编辑部正在持续追踪这一主题，以下是相关后续报道。</span></p>
 <div class="series3"><div>
 <div class="kicker"><span class="ja">{sv['ja']}</span><span class="zh">{sv['zh']}</span></div>
 <a class="art" href="article-{sm['id']}.html">{cover_html(sm)}</a>
@@ -1356,20 +1390,14 @@ def build_index(articles):
 <p class="summary zh">{esc(data_main.get('summaryZh'))}</p>
 </div><div class="data-grid">{small}</div></div></section>"""
 
-    # 其余分类最新: 国内栏与系列栏已展示过的分类不再重复
-    other_html = ""
-    other_keys = [k for k in CAT_ORDER if k not in ("domestic", series_key)]
-    cells = ""
-    for key in other_keys:
-        cat_articles = distinct([a for a in articles if a.get("category") == key], 3)
-        if not cat_articles:
-            continue
-        v = CATEGORIES[key]
-        cells += f"""<div class="cell"><div class="sec-head"><h2><a href="category-{key}.html"><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></a></h2>
-<a class="more" href="category-{key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
-{''.join(list_item(a) for a in cat_articles)}</div>"""
-    if cells:
-        other_html = f"""<section class="sec"><div class="catlist">{cells}</div></section>"""
+    # Real World Impact(影响区): 不编造案例, 用编辑部持续追踪的主题卡片横向滚动
+    impact_items = _ranked_articles(articles, 5)
+    impact_html = ""
+    if impact_items:
+        impact_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">編集部が追い続けるテーマ</span><span class="zh">编辑部持续追踪</span></h2>
+<a class="more" href="about.html"><span class="ja">編集部のこだわり →</span><span class="zh">编辑部的坚持 →</span></a></div>
+<p class="series-lead"><span class="ja">一度報じて終わりではなく、続報で追い続けるテーマです。</span><span class="zh">不是报道一次就结束，而是持续跟进的主题。</span></p>
+<div class="hscroll" id="row-impact">{''.join(_rail_card(a) for a in impact_items)}</div></section>"""
 
     return (head("速報特集ニュース | SCGC NEWS",
                  "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。",
@@ -1377,18 +1405,20 @@ def build_index(articles):
             + masthead(articles)
             + f"""<main class="wrap">
 {lead_html}
-{story_html}
+{sub_html}
+{pod_html}
 </main>
+{tip_html}
 {mission_html}
 <main class="wrap">
 {big_html}
 </main>
 {topics_html}
 <main class="wrap">
-{dom_html}
+{cat_scroll_html}
 {series_html}
 {data_html}
-{other_html}
+{impact_html}
 </main>"""
             + footer())
 def paragraphs(body):
@@ -1454,7 +1484,7 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         "headline": article.get("titleJa") or "",
         "alternativeHeadline": article.get("titleZh") or "",
         "description": article.get("summaryJa") or "",
-        "image": [photo["url"]] if photo else [DOMAIN + "/logo.jpg"],
+        "image": [photo["url"]] if photo else [DOMAIN + "/icon.svg"],
         "datePublished": article.get("publishedAt") or "",
         "dateModified": article.get("publishedAt") or "",
         "inLanguage": ["ja", "zh-CN"],
@@ -1462,7 +1492,7 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "author": {"@type": "Organization", "name": "速報特集ニュース編集部"},
         "publisher": {"@type": "Organization", "name": "速報特集ニュース",
-                      "logo": {"@type": "ImageObject", "url": DOMAIN + "/logo.jpg"}},
+                      "logo": {"@type": "ImageObject", "url": DOMAIN + "/icon.svg"}},
     }, ensure_ascii=False)
     return (head(f"{article.get('titleJa')} | 速報特集ニュース",
                  article.get("summaryJa") or "", url, "article",
@@ -1610,17 +1640,15 @@ def build_manifest():
         "background_color": "#FAFAFA",
         "theme_color": "#111111",
         "icons": [
-            # icon.svg 内嵌 logo（base64），sizes any 可缩放，满足 Chrome 192/512 图标要求；
+            # icon.svg 是纯文字矢量图标（黑底白字「速」），sizes any 可缩放，满足 Chrome 图标要求；
             # 且是文本文件，可经 push-files 推送（PNG 二进制推不了）。
             {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-            {"src": "logo.jpg", "sizes": "400x400", "type": "image/jpeg", "purpose": "any"},
         ],
     }, ensure_ascii=False, indent=1)
 
 def build_icon_svg(logo_path):
-    """PWA 图标：把 logo.jpg 以 base64 内嵌进 SVG（512x512 画布）。
-    SVG 是文本文件可经 push-files 推送；sizes any 满足 Chrome 安装图标要求。
-    无 logo 时退回黑底白字「速」矢量图标。"""
+    """PWA 图标：黑底白字「速」的纯文字矢量图标（512x512 画布）。
+    SVG 是文本文件可经 push-files 推送；sizes any 满足 Chrome 安装图标要求。"""
     if logo_path is not None and Path(logo_path).exists():
         b64 = base64.b64encode(Path(logo_path).read_bytes()).decode()
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '
@@ -1633,7 +1661,7 @@ def build_icon_svg(logo_path):
 
 SW_JS = """// 速報特集ニュース service worker：网络优先，离线时回退缓存
 var CACHE = 'scgcnews-v3';
-var CORE = ['./', 'index.html', 'search.html', 'about.html', 'privacy.html', 'logo.jpg', 'icon.svg', 'manifest.webmanifest'];
+var CORE = ['./', 'index.html', 'search.html', 'about.html', 'privacy.html', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })
     .then(function () { return self.skipWaiting(); }));
@@ -1876,17 +1904,9 @@ def main():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
 
-    # Actions 版补丁（相对原版唯一改动）：原版 logo 只从仓库外的
-    # ../scgcnews-brand/assets/x-avatar.png 取；Actions 仓库里没有那个路径，
-    # 改为优先用仓库根目录的 logo.jpg（一次性上传进仓库，见 PIPELINE-ACTIONS.md），
-    # 再回退原路径；都没有则不写 logo（build_icon_svg 会出矢量 fallback）。
-    logo_src = BASE / "logo.jpg"
-    if not logo_src.exists():
-        logo_src = BASE.parent / "scgcnews-brand" / "assets" / "x-avatar.png"
-    if logo_src.exists():
-        shutil.copyfile(logo_src, SITE / "logo.jpg")
-    (SITE / "icon.svg").write_text(
-        build_icon_svg(logo_src if logo_src.exists() else None), encoding="utf-8")
+    # 头像已去掉: 不再引用/展示 logo.jpg(文件保留在仓库根目录, 不删除)。
+    # PWA 图标改用纯文字矢量 icon.svg(黑底白字「速」)。
+    (SITE / "icon.svg").write_text(build_icon_svg(None), encoding="utf-8")
 
     (SITE / "index.html").write_text(build_index(articles), encoding="utf-8")
     for a in articles:
