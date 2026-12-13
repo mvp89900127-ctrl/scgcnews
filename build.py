@@ -1133,7 +1133,7 @@ def build_manifest():
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#FBFAF6",
+        "background_color": "#FAFAFA",
         "theme_color": "#111111",
         "icons": [
             # icon.svg 内嵌 logo（base64），sizes any 可缩放，满足 Chrome 192/512 图标要求；
@@ -1146,7 +1146,7 @@ def build_manifest():
 def build_icon_svg(logo_path):
     """PWA 图标：把 logo.jpg 以 base64 内嵌进 SVG（512x512 画布）。
     SVG 是文本文件可经 push-files 推送；sizes any 满足 Chrome 安装图标要求。
-    无 logo 时退回红底白字「速」矢量图标。"""
+    无 logo 时退回黑底白字「速」矢量图标。"""
     if logo_path is not None and Path(logo_path).exists():
         b64 = base64.b64encode(Path(logo_path).read_bytes()).decode()
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '
