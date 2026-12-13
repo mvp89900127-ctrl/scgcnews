@@ -380,7 +380,7 @@ def hd_url(url):
     return "https://images.weserv.nl/?" + q
 
 
-def cover_html(article, lang_title=None, with_credit=False, eager=False):
+def cover_html(article, lang_title=None, with_credit=False, eager=False, no_credit=False, credit_link=True):
     """封面图：CC 真实照片（统一 3:2、1600x1067 超清、object-fit:cover 裁切）。
     无照片时用中性灰色占位块（.photo-fallback），不再用代码 SVG 插画作封面；
     图片加载失败时先回退原图、再不行换成同一占位块。with_credit 时图下显示 CC 署名小字。
@@ -388,7 +388,14 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
     overflow:hidden，img 用 height:100% + object-fit:cover 填满容器裁切。
     只靠 img 自身的 aspect-ratio 不够：实测竖版来源图在部分浏览器里仍按
     原比例撑高（width/height 属性与 height:auto 规则会干扰），容器裁切
-    让任何方向的原图都只能显示为 3:2 横图。"""
+    让任何方向的原图都只能显示为 3:2 横图。
+    嵌套 <a> 禁忌：署名带链接时绝不能把 cover_html 包在 <a> 里——HTML 解析器
+    遇到嵌套 <a> 会自动提前闭合外层锚点，署名 div 和 photo-box 会变成父容器
+    的游离子项（实测：排行 li 被拆成 5 个 flex 子项，标题挤成 50-60px 竖条、
+    署名挤在约 100px 窄列、缩略图缩得很小；卡片/列表的图片链接也被拆断）。
+    因此：包在 <a> 里的调用点一律传 credit_link=False（署名只留纯文字，无链接，
+    解析不再拆散）；排行 64-72px 缩略图根本放不下署名行，传 no_credit=True
+    （署名保留在文章页大图，with_credit=True 处）。"""
     photo = photo_of(article)
     title = lang_title or article.get("titleJa") or ""
     fallback = ('<span class="photo-fallback" aria-hidden="true">'
@@ -397,10 +404,10 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
         return f'<span class="photo-box">{fallback}</span>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     src_line = ""
-    if photo.get("credit"):
+    if photo.get("credit") and not no_credit:
         landing = photo.get("foreign_landing_url") or ""
         credit_txt = html.escape(photo.get("credit") or "")
-        if landing:
+        if landing and credit_link:
             credit_txt = (f'<a href="{html.escape(landing, quote=True)}" target="_blank" '
                           f'rel="noopener nofollow">{credit_txt}</a>')
         src_line = f'<div class="photo-src">{credit_txt}</div>'
@@ -522,17 +529,22 @@ section.cat>h2{font-family:'Noto Serif JP',serif;font-size:20px;letter-spacing:.
 .list-item .thumb{width:100%;margin-bottom:12px;display:block}
 .list-item .thumb svg{width:100%;height:auto;display:block;border-radius:8px}
 .list-item .thumb img.photo{border-radius:8px}
-.rank .rthumb{width:64px;flex:none;display:block}
+.rank .rthumb{width:72px;flex:none;display:block}
 .rank .rthumb svg{width:100%;height:auto;display:block;border-radius:8px}
-.list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.5;text-wrap:balance}
+.list-item h3{font-family:'Noto Serif JP',serif;font-size:17px;line-height:1.5;text-wrap:balance}
 .list-item h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-/* 右栏排行 */
+/* 右栏排行：三列定死（序号 28px / 缩略图 72px / 标题自适应），不用 flex——
+   万一某天又有游离元素混进来，grid 列宽也不会被挤，标题列 minmax(0,1fr)
+   保证横排换行、宽度够用。缩略图里绝不放署名行（见 cover_html no_credit），
+   万一漏网也有下面这条兜底直接隐藏。 */
 aside .box{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:36px}
 aside .box h2{font-family:'Noto Serif JP',serif;font-size:18px;letter-spacing:.06em;margin-bottom:12px}
-.rank li{list-style:none;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.rank li{list-style:none;display:grid;grid-template-columns:28px 72px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.rank li>*{min-width:0}
+.rank .rthumb .photo-src{display:none}
 .rank .no{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:900;color:var(--ink);line-height:1.2;min-width:26px;text-align:center}
 .rank .no.top3{background:var(--ink);color:#fff;border-radius:50%;width:28px;height:28px;min-width:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-.rank a{font-size:14px;line-height:1.55}
+.rank a{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .rank a:hover{text-decoration:underline;text-underline-offset:3px}
 /* 文章页 */
 article.page{max-width:760px;margin:0 auto;padding:32px 20px 10px}
@@ -828,7 +840,9 @@ CSS2 = """
 .foot-grid a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot-brand .pp-logo-sm{font-size:44px;font-weight:800;line-height:1.1;font-family:'Shippori Mincho B1','Noto Serif JP',serif}
 .foot-brand p{color:#A1A1AA;font-size:14px;line-height:1.8;margin-top:10px}
-.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--band);border-top:1px solid var(--ink);padding:14px 0}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--band);border-top:1px solid var(--ink);padding:14px 0;transition:transform .3s ease}
+/* 滚动到底部（页脚进入视口）或分享行滑到固定条高度内时自动收起，让出页脚版权行和分享行；滑回去再出现 */
+.bottom-bar.bar-hidden{transform:translateY(110%)}
 .bottom-bar .wrap{display:flex;align-items:center;gap:20px}
 .bottom-bar h3{font-size:20px}
 .bottom-bar p{font-size:14px;color:var(--muted)}
@@ -1101,7 +1115,20 @@ JS2 = """
   if(tf){ tf.addEventListener('input', function(){ var q=tf.value.trim().toLowerCase(); var n=0; document.querySelectorAll('.tile').forEach(function(t){ var hit=!q || (t.dataset.name||'').toLowerCase().indexOf(q)!==-1; t.style.display=hit?'':'none'; if(hit){n++;} }); if(empty){empty.style.display=n?'none':'block';} }); }
   var bar=document.getElementById('bottomBar');
   if(bar){ document.body.classList.add('has-bar'); }
-  document.querySelectorAll('[data-close-bar]').forEach(function(b){ b.addEventListener('click', function(){ if(bar){bar.style.display='none';} document.body.classList.remove('has-bar'); }); });
+  document.querySelectorAll('[data-close-bar]').forEach(function(b){ b.addEventListener('click', function(){ if(bar){bar.dataset.closed='1';bar.style.display='none';} document.body.classList.remove('has-bar'); }); });
+  function barVis(){
+    if(!bar || bar.dataset.closed){ return; }
+    var bh=bar.offsetHeight, hide=false, foot=document.querySelector('footer'), r, i, rows;
+    if(foot){ r=foot.getBoundingClientRect(); if(r.top < window.innerHeight){ hide=true; } }
+    if(!hide){
+      rows=document.querySelectorAll('.share');
+      for(i=0;i<rows.length;i++){ r=rows[i].getBoundingClientRect(); if(r.bottom > window.innerHeight - bh - 8 && r.top < window.innerHeight){ hide=true; break; } }
+    }
+    bar.classList.toggle('bar-hidden', hide);
+  }
+  document.addEventListener('scroll', barVis, {passive:true});
+  window.addEventListener('resize', barVis);
+  barVis();
 })();
 """
 
@@ -1401,7 +1428,7 @@ def share_row(article):
 def card(article):
     cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
     return f"""<div class="card">
-<a class="art" href="article-{article['id']}.html">{cover_html(article)}</a>
+<a class="art" href="article-{article['id']}.html">{cover_html(article, credit_link=False)}</a>
 <div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(article.get('titleZh'))}</div>
@@ -1413,7 +1440,7 @@ def card(article):
 def list_item(article):
     cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
     return f"""<div class="list-item">
-<a class="thumb" href="article-{article['id']}.html">{cover_html(article)}</a>
+<a class="thumb" href="article-{article['id']}.html">{cover_html(article, credit_link=False)}</a>
 <div>
 <div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
@@ -1454,7 +1481,7 @@ def ranking(articles):
         cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
         items += (
             f'<li><span class="no{" top3" if i < 3 else ""}">{i + 1}</span>'
-            f'<a class="rthumb" href="article-{a["id"]}.html">{cover_html(a)}</a>'
+            f'<a class="rthumb" href="article-{a["id"]}.html">{cover_html(a, no_credit=True)}</a>'
             f'<a href="article-{a["id"]}.html">'
             f'<span class="cat-tag"><span class="ja">{cat["ja"]}</span><span class="zh">{cat["zh"]}</span></span><br>'
             f'<span class="ja">{esc(a.get("titleJa"))}</span><span class="zh">{esc(a.get("titleZh"))}</span></a></li>')
@@ -1468,7 +1495,7 @@ def _rail_card(article, square=False):
     cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
     cls = "card sq" if square else "card"
     return f"""<div class="{cls}">
-<a class="art" href="article-{article['id']}.html">{cover_html(article)}</a>
+<a class="art" href="article-{article['id']}.html">{cover_html(article, credit_link=False)}</a>
 <div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(article.get('titleZh'))}</div>
@@ -1507,7 +1534,7 @@ def build_index(articles):
             rel_html = '<div class="rel-links">' + "".join(
                 f'<a href="article-{r["id"]}.html">◷ {esc(r.get("titleJa"))}</a>' for r in rels) + "</div>"
         lead_html = f"""<div class="lead2"><div>
-<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True)}</a>
+<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True, credit_link=False)}</a>
 </div><div>
 <div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h1><a href="article-{lead['id']}.html">{esc(lead.get('titleJa'))}</a></h1>
@@ -1532,7 +1559,7 @@ def build_index(articles):
         else:
             tag = (f'<span class="pod-tag"><span class="ja">{cat["ja"]}</span>'
                    f'<span class="zh">{cat["zh"]}</span></span>')
-        sub_html += f"""<div class="sub-item"><div class="sub-thumb"><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a></div><div>
+        sub_html += f"""<div class="sub-item"><div class="sub-thumb"><a class="art" href="article-{a['id']}.html">{cover_html(a, credit_link=False)}</a></div><div>
 {tag}
 <h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(a.get('titleZh'))}</div>
@@ -1640,14 +1667,14 @@ def build_index(articles):
 <p class="series-lead"><span class="ja">このテーマを、編集部が追い続けています。関連する続報をまとめました。</span><span class="zh">编辑部正在持续追踪这一主题，以下是相关后续报道。</span></p>
 <div class="series3"><div>
 <div class="kicker"><span class="ja">{sv['ja']}</span><span class="zh">{sv['zh']}</span></div>
-<a class="art" href="article-{sm['id']}.html">{cover_html(sm)}</a>
+<a class="art" href="article-{sm['id']}.html">{cover_html(sm, credit_link=False)}</a>
 <h3><a href="article-{sm['id']}.html">{esc(sm.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(sm.get('titleZh'))}</div>
 <p class="summary ja">{esc(sm.get('summaryJa'))}</p>
 <p class="summary zh">{esc(sm.get('summaryZh'))}</p>
 <div class="meta">{rel_time_html(sm.get('publishedAt'))}</div>
 </div><div>
-<a class="art" href="article-{sm2['id']}.html">{cover_html(sm2)}</a>
+<a class="art" href="article-{sm2['id']}.html">{cover_html(sm2, credit_link=False)}</a>
 <h3><a href="article-{sm2['id']}.html">{esc(sm2.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(sm2.get('titleZh'))}</div>
 <p class="summary ja">{esc(sm2.get('summaryJa'))}</p>
@@ -1664,13 +1691,13 @@ def build_index(articles):
     if data_main:
         data_rest = distinct([a for a in articles if a["id"] != data_main["id"]], 4)
         small = "".join(
-            f"""<div><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a>
+            f"""<div><a class="art" href="article-{a['id']}.html">{cover_html(a, credit_link=False)}</a>
 <h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
 <div class="meta">{rel_time_html(a.get('publishedAt'))}</div></div>""" for a in data_rest)
         data_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">データで読む</span><span class="zh">用数据读新闻</span></h2>
 <a class="more" href="search.html"><span class="ja">記事検索 →</span><span class="zh">站内搜索 →</span></a></div>
 <div class="data-zone"><div class="data-main">
-<a class="art" href="article-{data_main['id']}.html">{cover_html(data_main)}</a>
+<a class="art" href="article-{data_main['id']}.html">{cover_html(data_main, credit_link=False)}</a>
 <h3><a href="article-{data_main['id']}.html">{esc(data_main.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(data_main.get('titleZh'))}</div>
 <p class="summary ja">{esc(data_main.get('summaryJa'))}</p>
