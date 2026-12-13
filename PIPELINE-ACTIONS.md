@@ -313,3 +313,65 @@ Run workflow。等 2–4 分钟，看：
    数据文件以最后一次提交为准，不会丢文章，最多一次部署被覆盖。
 7. **定时 cron 的时区**：Actions 的 `cron: "*/15 * * * *"` 是 UTC，
    与原来每 15 分钟一轮一致；不需要换算时区。
+
+## 2026-12-13 改动记录（与本文档其余部分一起生效）
+
+### 1. 分类从 6 个扩到 11 个
+
+- 新增必备板块：**政治 / 社会 / テクノロジー / 天気 / 株価・金融**
+  （`build.py` 的 `CATEGORIES` + `fetch_news.py` 的 `SOURCES` /
+  `GN_FALLBACK` / `CAT_ORDER`）。
+- 60 篇窗口里的旧稿仍在国内/IT・経済等旧分类里，展示层用
+  `build.py` 的 `DERIVED_SECTIONS` 关键词映射兜底（原生分类优先、
+  映射只补空缺），新板块上线第一天就有内容；新稿进来后走原生分类。
+- 取材配额：每轮最多 8 篇，保底名额按小时在 11 类间轮换
+  （`fetch_news.py`：`order = CAT_ORDER[hour % 11:] + CAT_ORDER[:hour % 11]`），
+  固定顺序会让排在后面的分类总吃不到保底。
+- 实测（2026-12-13 本机）：`fetch_news.py` 一轮 8 篇，5 个新分类各 1 篇；
+  新分类页均有内容（政治 4 / 社会 8 / 科技 3 / 天气 3 / 股市财经 3，
+  去重后）；首页 11 条分类横滚、主题墙 23 个 tile（11 分类 + 12 关键词）。
+- 已知失效源（实测 404/403，已容错）：tenki.jp 的 RSS 已死（改用
+  NHK 科学・医療 cat7 + Yahoo!ニュース科学）；CNET Japan、日経、
+  ダイヤモンド、FNN 仍 404——此前 economy 池里也有这几个，
+  每类多家轮换 + Google News 兜底，影响有限。
+
+### 2. 首页新闻优先
+
+- 顺序改为：头条（1 大 + 5 小）→ 速報条 → **最新ニュース时序列表**
+  （头条 6 篇之外、不同主题的最新 10 篇）→ 動画・特集 → 编辑精选 →
+  11 个分类横滚 → 系列聚合；线索条/使命带/主题墙/数据区/影响区/
+  支持区/订阅卡这些非新闻板块全部移到新闻之后，首页打开第一眼就是新闻。
+- 本地验证：87 个文件、0 标签错误；首页 19 个区块标记按顺序严格递增；
+  最新列表 10 篇、与头条 6 篇无重复。
+
+### 3. 图片全部超清
+
+- `fetch_photos.py`：只取最大原图，`MIN_W, MIN_H = 1600, 1000`，
+  `_score()` 按宽高比 0.4 + 尺寸 0.6 加权（越大越优先），`pick()` 实测
+  文件宽高 <1600 也拒掉；`main()` 清掉宽度 <1600 的旧记录重取。
+  注意：Openverse 的 `foreign_url` 是来源网页不是图片，不能当 img src，
+  实际取的是 `url` 字段的最大原图。
+- `build.py`：封面图走 `images.weserv.nl` 在线转码
+  （`w=1600&h=1067&fit=cover&q=90&output=webp`），统一 1600×1067 的
+  3:2 超清图；加载失败先回退原图、再不行换灰色占位块；
+  OG/Twitter/JSON-LD 仍用原图 URL（社交爬虫要标准图片）。
+  竖图 3:2 容器裁切（`.photo-box`）未动。
+
+### 4. 双语切换补漏
+
+- 全站界面文字已基本双语；补了两处漏翻：搜索页输入框
+  `aria-label="検索"` → `"検索 / 搜索"`；`feed.xsl` 的说明段加了
+  日/中切换按钮（读 `localStorage` 的 `scgc-lang`，与全站一致）。
+- 切换状态用 `localStorage` 的 `scgc-lang` 跨页保持（首页/文章页/
+  分类页/搜索页通用）。
+
+### 5. Node.js 20 警告
+
+- workflow 里的 checkout/setup-python/upload-pages-artifact/deploy-pages
+  仍是 Node 20 版，每轮日志有 deprecation 警告（不影响部署）。
+- 已准备好升级版 `publish-node24.yml`（`~/workspace/scgcnews-actions/`，
+  仅把 4 个 action 升到首个 Node 24 大版：checkout v5、setup-python v6、
+  upload-pages-artifact v5、deploy-pages v5；定时/步骤/权限/逻辑全不变），
+  **GitHub App 推不了 workflow 文件，需在浏览器里打开仓库
+  `.github/workflows/publish.yml` → Edit → 整份替换 → Commit**，
+  然后手动跑一轮 Actions，确认全绿且无 Node 20 警告。

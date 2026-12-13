@@ -7,13 +7,16 @@
                     query, photo_title, width, height}}
 封面与正文图一律用真实照片：
 
-- 尺寸统一 3:2：只收 w>=800 且 h>=500 的横图，宽高比硬门槛 1.3–1.7
-  （竖图、方形图、超宽全景图直接不要），优先 w>=1200、宽高比接近 3:2
-  的大图；入选前再实测文件真实宽高（只信 Openverse 元数据不够——
-  个别源站实际下发尺寸与元数据不符），实测不符也不要。显示层 build.py
-  里 .photo-box 容器 aspect-ratio:3/2 + overflow:hidden 裁切，img 用
-  height:100% + object-fit:cover 填满画框，两层保障，任何原图方向都
-  只能显示为 3:2 横图，不拉伸不变形。
+- 尺寸统一 3:2、超清：只收 w>=1600 且 h>=1000 的横图原图（Openverse
+  url 字段即源站原图直链；foreign_landing_url 是来源网页、不是图片，
+  不当 img src），宽高比硬门槛 1.3–1.7（竖图、方形图、超宽全景图直接
+  不要），同主题候选中按 width 取最大原图；入选前再实测文件真实宽高
+  （只信 Openverse 元数据不够——个别源站实际下发尺寸与元数据不符），
+  实测宽度 <1600 也不要。显示层 build.py 里图片走 images.weserv.nl
+  统一转码裁成 1600x1067、q=90、webp 输出；.photo-box 容器
+  aspect-ratio:3/2 + overflow:hidden 裁切，img 用 height:100% +
+  object-fit:cover 填满画框，两层保障，任何原图方向都只能显示为 3:2
+  横图，不拉伸不变形。
 - 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
   description 三处核对（只看标题太严，tags 常含准确主题词）。
 - 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
@@ -42,9 +45,16 @@ ALLOWED_LICENSES = {"cc0", "pdm", "by", "by-sa"}
 UA = {"User-Agent": "scgcnews/1.0 (https://scgcnews.com)"}
 LICENSE_LABEL = {"cc0": "CC0", "pdm": "Public Domain", "by": "CC BY", "by-sa": "CC BY-SA"}
 
-# 统一尺寸门槛：横图、短边不小于 800x500，优先 1200px 以上、接近 3:2
-MIN_W, MIN_H = 800, 500
-PREF_W = 1200
+# 统一尺寸门槛（2026-12-13 超清改版）：只取 width>=1600 的最大原图。
+# Openverse 的 url 字段就是源站原图直链（foreign_landing_url 只是来源
+# 网页、不是图片，不能当 img src）；我们在同主题候选中按 width 取最大。
+# 宽高比硬门槛 1.3–1.7 不变；显示层再走 weserv 统一裁成 1600x1067。
+# 兜底档：严格档找不到时（多为小众题材），放宽到 width>=1000 接受、
+# weserv 放大到 1600x1067 显示——有真实照片总比灰色占位好；
+# 核心词相关性不放宽（宁缺毋滥：无相关照片的摘要/盘点类文章仍留空）。
+MIN_W, MIN_H = 1600, 1000
+FALLBACK_MIN_W, FALLBACK_MIN_H = 1000, 625
+PREF_W = 1600
 TARGET_RATIO = 1.5  # 3:2
 
 # 主题规则：(标题关键词, 英文搜索词[同义词多查询], 照片须命中的核心词)
@@ -327,8 +337,9 @@ def _haystack(r):
 
 
 def _score(r):
-    """尺寸分：横图、短边达标、越接近 3:2 越大图越优先。
-    宽高比硬门槛 1.3–1.7：竖图、方形图、超宽全景图直接不要（返回 None）。"""
+    """尺寸分：横图、短边达标、越接近 3:2、原图越大越优先。
+    宽高比硬门槛 1.3–1.7：竖图、方形图、超宽全景图直接不要（返回 None）。
+    超清改版：尺寸权重高于比例权重，同比例下取最大原图。"""
     w, h = r.get("width") or 0, r.get("height") or 0
     if not w or not h or w < h:
         return None
@@ -336,9 +347,8 @@ def _score(r):
     if not (1.3 <= ratio <= 1.7):
         return None
     ratio_score = 1.0 - min(abs(ratio - TARGET_RATIO) / TARGET_RATIO, 1.0)
-    size_score = min(w / 1600.0, 1.0)
-    big = 1.0 if w >= PREF_W else 0.5
-    return ratio_score * 0.5 + size_score * 0.3 + big * 0.2
+    size_score = min(w / 2400.0, 1.0)
+    return ratio_score * 0.4 + size_score * 0.6
 
 
 def _parse_image_size(data):
@@ -402,8 +412,12 @@ def _ratio_ok(w, h):
     return bool(w and h and w > h and 1.3 <= w / h <= 1.7)
 
 
-def pick(results, used_urls, core_terms=()):
-    """按尺寸分排序，取首张相关性合规、未用过、直链可达的真实照片。"""
+def pick(results, used_urls, core_terms=(), min_w=None, min_h=None, strict_real=True):
+    """按尺寸分排序，取首张相关性合规、未用过、直链可达的真实照片。
+    兜底档（min_w=1000）：元数据门槛放宽，实测宽高只校验宽高比、不再
+    要求 >=1600——weserv 会把原图放大裁成 1600x1067 显示。"""
+    min_w = MIN_W if min_w is None else min_w
+    min_h = MIN_H if min_h is None else min_h
     candidates = []
     for r in results:
         lic = (r.get("license") or "").lower()
@@ -415,7 +429,7 @@ def pick(results, used_urls, core_terms=()):
         if ".svg" in url.lower():  # 只要真实照片，不要矢量图表
             continue
         w, h = r.get("width") or 0, r.get("height") or 0
-        if w < MIN_W or h < MIN_H:  # 短边不够：小图/低分辨率不要
+        if w < min_w or h < min_h:  # 短边不够：小图/低分辨率不要
             continue
         s = _score(r)
         if s is None:
@@ -432,9 +446,12 @@ def pick(results, used_urls, core_terms=()):
         if not url_ok(r["url"]):
             time.sleep(0.3)
             continue
-        # 实测文件真实宽高：元数据与实际下发不符时以文件为准，不符直接淘汰
+        # 实测文件真实宽高：元数据与实际下发不符时以文件为准；
+        # 严格档：宽高比不符、或实测宽度 <1600（非超清原图）直接淘汰；
+        # 兜底档：只淘汰宽高比不符的，宽度以元数据为准（weserv 再放大）。
         dims = _actual_dims(r["url"])
-        if dims is not None and not _ratio_ok(*dims):
+        if dims is not None and (not _ratio_ok(*dims)
+                                 or (strict_real and (dims[0] < MIN_W or dims[1] < MIN_H))):
             print(f"  ! reject actual size {dims} url={r['url'][:80]}", file=sys.stderr)
             continue
         return r
@@ -456,12 +473,17 @@ def main():
         if old:
             (BASE / "photos.json.bak").write_text(old, encoding="utf-8")
         photos = {}
-    # 只保留当前文章的记录；同时清掉宽高比不合规的旧记录（竖图/方形/超宽），
-    # 让它们在本轮重取（0 条也正常——此前已全是横图）。
+    # 只保留当前文章的记录；同时清掉宽高比不合规、或宽度 <1000、
+    # 或“非兜底且宽度 <1600”（旧档小图，值得再试一次超清）的记录，
+    # 让它们在本轮重取。兜底档照片（hd=False）不再反复清掉重取，
+    # 否则每轮换图、封面不稳定。
     photos = {k: v for k, v in photos.items()
               if any(str(a.get("id")) == k for a in articles)}
     pruned = [k for k, v in list(photos.items())
-              if isinstance(v, dict) and not _ratio_ok(v.get("width"), v.get("height"))]
+              if isinstance(v, dict) and (not _ratio_ok(v.get("width"), v.get("height"))
+                                          or (v.get("width") or 0) < FALLBACK_MIN_W
+                                          or ((v.get("width") or 0) < MIN_W
+                                              and v.get("hd") is not False))]
     for k in pruned:
         del photos[k]
     if pruned:
@@ -477,6 +499,7 @@ def main():
     for article in todo:
         chosen = None
         used_query = None
+        is_fallback = False
         for query, core in attempts_for(article):
             for _ in range(2):  # 当前池 → 翻页最多 1 次
                 if query not in pools:
@@ -490,6 +513,29 @@ def main():
                 pools.pop(query, None)  # 池子用尽/全不可达，翻下一页
             if chosen:
                 break
+        if not chosen:
+            # 兜底档：严格档全军覆没时，用放宽的尺寸门槛（>=1000）再试一遍
+            # 同一批搜索词（核心词相关性不放宽）；池子从第 1 页重取，
+            # 避免严格档已翻页、pop 掉的池子影响兜底。
+            fb_pools, fb_pages = {}, {}
+            for query, core in attempts_for(article):
+                for _ in range(2):  # 当前池 → 翻页最多 1 次
+                    if query not in fb_pools:
+                        fb_pools[query] = search(query, fb_pages.get(query, 1))
+                        fb_pages[query] = fb_pages.get(query, 1) + 1
+                        time.sleep(1.1)
+                    chosen = pick(fb_pools[query], used_urls, core or (),
+                                  min_w=FALLBACK_MIN_W, min_h=FALLBACK_MIN_H,
+                                  strict_real=False)
+                    if chosen:
+                        used_query = query
+                        is_fallback = True
+                        break
+                    fb_pools.pop(query, None)
+                if chosen:
+                    print(f"  ~ id={article['id']} fallback(<1600) q={used_query!r} "
+                          f"{chosen.get('width')}x{chosen.get('height')}")
+                    break
         if not chosen:
             print(f"  - id={article['id']} title={article.get('titleJa','')[:30]!r}: no photo")
             continue
@@ -508,6 +554,9 @@ def main():
             "photo_title": chosen.get("title") or "",
             "width": chosen.get("width") or 0,
             "height": chosen.get("height") or 0,
+            # hd=True: 超清原图(>=1600)；hd=False: 兜底档(1000-1599，weserv 放大显示)。
+            # 下轮清旧记录时兜底档不再清掉重取，封面保持稳定。
+            "hd": not is_fallback,
         }
         used_urls.add(chosen["url"])
         added += 1

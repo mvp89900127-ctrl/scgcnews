@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape as xml_escape
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urlencode
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE / "site"
@@ -48,7 +48,49 @@ CATEGORIES = {
     "sports":        {"ja": "スポーツ", "zh": "体育", "glyph": "体", "color": "#111111"},
     "entertainment": {"ja": "芸能",     "zh": "娱乐", "glyph": "芸", "color": "#111111"},
     "trend":         {"ja": "トレンド", "zh": "热门", "glyph": "話", "color": "#111111"},
+    # 新增必备板块（2026-12-13）：政治/社会/科技/天气/股市财经。
+    # 取材上是独立分类（fetch_news.py 的 SOURCES）；60 篇窗口里的旧稿
+    # 仍在国内/IT・経済等旧分类里，展示层用 DERIVED_SECTIONS 关键词映射
+    # 兜底，上线第一天就有内容；新稿进来后原生分类优先、映射只补空缺。
+    "politics":      {"ja": "政治",       "zh": "政治",     "glyph": "政", "color": "#111111"},
+    "society":       {"ja": "社会",       "zh": "社会",     "glyph": "社", "color": "#111111"},
+    "tech":          {"ja": "テクノロジー", "zh": "科技",   "glyph": "技", "color": "#111111"},
+    "weather":       {"ja": "天気",       "zh": "天气",     "glyph": "天", "color": "#111111"},
+    "finance":       {"ja": "株価・金融", "zh": "股市财经", "glyph": "財", "color": "#111111"},
 }
+
+# 新板块的关键词映射（标题+摘要命中即算该板块内容）：
+# 原生分类的稿优先，映射只补空缺；一篇稿可同时出现在多个映射板块
+# （如政治新闻同时属于国内），与 ProPublica 主题区互相重叠的做法一致。
+DERIVED_SECTIONS = {
+    "politics": ["国会", "首相", "内閣", "自民党", "選挙", "法案", "衆院", "参院",
+                 "政党", "政治", "防衛", "外交", "首脳", "知事", "議員", "与党", "野党"],
+    "society": ["警察", "逮捕", "裁判", "事件", "事故", "火災", "地震", "災害",
+                "教育", "学校", "医療", "病院", "福祉", "雇用", "賃金", "生活",
+                "子育て", "高齢", "年金"],
+    "tech": ["AI", "半導体", "スマホ", "テクノロジー", "ロボット", "宇宙", "衛星",
+             "サイバー", "データセンター", "人工知能", "通信", "アプリ"],
+    "weather": ["天気", "台風", "豪雨", "大雨", "大雪", "寒波", "猛暑", "高温",
+                "気温", "梅雨", "雪", "雷雨", "気象", "暖かさ", "大気"],
+    "finance": ["株価", "日経平均", "円安", "円高", "利上げ", "金利", "決算",
+                "増益", "減益", "為替", "投資", "市場", "銀行", "金融", "株安", "株高"],
+}
+
+
+def section_articles(key, articles):
+    """某板块的文章：原生分类的稿在前，关键词映射的稿按 id 倒序补在后面。"""
+    native = [a for a in articles if a.get("category") == key]
+    if key not in DERIVED_SECTIONS:
+        return native
+    keys = DERIVED_SECTIONS[key]
+    seen = {a.get("id") for a in native}
+    mapped = [a for a in articles
+              if a.get("id") not in seen
+              and any(k in ((a.get("titleJa") or "") + (a.get("summaryJa") or ""))
+                      for k in keys)]
+    merged = native + mapped
+    merged.sort(key=lambda a: a.get("id") or 0, reverse=True)
+    return merged
 CAT_ORDER = list(CATEGORIES.keys())
 
 # ---------- 同主题去重（展示层） ----------
@@ -327,10 +369,21 @@ def photo_of(article):
     p = PHOTOS.get(str(article.get("id")))
     return p if isinstance(p, dict) and p.get("url") else None
 
+
+def hd_url(url):
+    """超清图：原图走 images.weserv.nl 在线转码，统一裁成 1600x1067 的
+    3:2、质量 q=90、webp 输出。weserv 只做实时转码、不存图；原图 URL
+    仍保留在 photos.json 里，加载失败时 img 的 onerror 会先回退到原图、
+    再不行才显示灰色占位块。"""
+    q = urlencode({"url": url, "w": 1600, "h": 1067, "fit": "cover",
+                   "q": 90, "output": "webp"})
+    return "https://images.weserv.nl/?" + q
+
+
 def cover_html(article, lang_title=None, with_credit=False, eager=False):
-    """封面图：CC 真实照片（统一 3:2、1200x800、object-fit:cover 裁切）。
+    """封面图：CC 真实照片（统一 3:2、1600x1067 超清、object-fit:cover 裁切）。
     无照片时用中性灰色占位块（.photo-fallback），不再用代码 SVG 插画作封面；
-    图片加载失败时 JS 把 img 换成同一占位块。with_credit 时图下显示 CC 署名小字。
+    图片加载失败时先回退原图、再不行换成同一占位块。with_credit 时图下显示 CC 署名小字。
     关键：图片装在 .photo-box 容器里——容器本身 aspect-ratio:3/2 +
     overflow:hidden，img 用 height:100% + object-fit:cover 填满容器裁切。
     只靠 img 自身的 aspect-ratio 不够：实测竖版来源图在部分浏览器里仍按
@@ -351,10 +404,12 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
             credit_txt = (f'<a href="{html.escape(landing, quote=True)}" target="_blank" '
                           f'rel="noopener nofollow">{credit_txt}</a>')
         src_line = f'<div class="photo-src">{credit_txt}</div>'
-    img = (f'<img class="photo" src="{html.escape(photo["url"], quote=True)}" '
-           f'alt="{html.escape(title, quote=True)}" width="1200" height="800" decoding="async" {load} '
+    img = (f'<img class="photo" src="{html.escape(hd_url(photo["url"]), quote=True)}" '
+           f'data-orig="{html.escape(photo["url"], quote=True)}" '
+           f'alt="{html.escape(title, quote=True)}" width="1600" height="1067" decoding="async" {load} '
            f'referrerpolicy="no-referrer" '
-           f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">')
+           f'onerror="if(!this.dataset.fb){{this.dataset.fb=1;this.src=this.dataset.orig;}}'
+           f'else{{this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'}}">')
     box = ('<span class="photo-box">' + img + fallback.replace('class="photo-fallback"',
                                     'class="photo-fallback" style="display:none"') + '</span>')
     inner = src_line + box
@@ -615,7 +670,7 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 .sub-item .rel{font-size:13px;margin-top:8px;color:var(--muted)}
 .sub-item .rel a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 /* 区块标题: 大号衬线左对齐, 上下留白大 */
-.sec{margin:72px 0 8px}
+.sec{margin:72px 0 0}
 .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap}
 .sec-head h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:.04em;line-height:1.3}
 .sec-head .more{margin-left:auto;font-size:13px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
@@ -623,6 +678,9 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 /* 横向滚动卡片区 */
 .hscroll{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
 .hscroll>*{scroll-snap-align:start;flex:0 0 min(300px,78vw)}
+/* 横滚卡片之间加竖线分隔：窄屏滚动时相邻卡片标题不再视觉粘连 */
+.hscroll .card{border-left:1px solid var(--line);padding-left:20px}
+.hscroll .card:first-child{border-left:0;padding-left:0}
 .scroll-btns{display:flex;gap:8px;margin-left:auto}
 .scroll-btns button{width:44px;height:44px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;border-radius:2px;font-family:inherit}
 .scroll-btns button:hover{background:var(--ink);color:var(--paper)}
@@ -636,7 +694,7 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 /* 系列聚合: 1 主视觉 + 4-5 条子文 */
 /* 数据/工具与影响: 两栏 */
 /* 页尾三层: 浅色支持区 + 深色订阅卡 + 黑色页脚 */
-.foot-support{background:var(--sky);border-top:1px solid var(--ink);padding:48px 0;text-align:center}
+.foot-support{background:var(--sky);border-top:1px solid var(--ink);padding:32px 0;text-align:center}
 .foot-support h2 em{color:var(--blue);font-family:'Shippori Mincho B1','Noto Serif JP',serif;font-style:italic}
 .foot-support h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:26px;margin-bottom:10px}
 .foot-support p{color:var(--summary);line-height:1.9}
@@ -1332,6 +1390,14 @@ def build_index(articles):
     if sub_html:
         sub_html = f'<div class="sub-list">{sub_html}</div>'
 
+    # 最新ニュース: 时序列表 —— 头条 6 篇之外、不同主题的最新 10 篇
+    # （标题+分类+时间），首屏往下第一眼就是新闻列表，不被非新闻板块打断。
+    latest_items = distinct([a for a in articles if a.get("id") not in used_ids], 10)
+    latest_html = ""
+    if latest_items:
+        latest_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">最新ニュース</span><span class="zh">最新新闻</span></h2></div>
+<div class="latest-list">{''.join(list_item(a) for a in latest_items)}</div></section>"""
+
     # 播客/特集过渡条: 带视频的文章优先, 不足时用最新特集文章顶上 + View More
     video_articles = [a for a in articles if a.get("youtubeVideoId") or a.get("youtube_video_id")]
     pod_items = distinct(video_articles, 3)
@@ -1379,13 +1445,13 @@ def build_index(articles):
 <div class="tiles-empty" id="tilesEmpty"><span class="ja">該当するトピックがありません。</span><span class="zh">没有匹配的主题。</span></div>
 </section></div></div>"""
 
-    # 主题栏目横向滚动: 6 分类各独立区块, 标题+左右箭头, 图上文下卡
-    # ProPublica 顺序: 先 1 个主题栏 → 系列1 → 系列2 → 其余主题栏
+    # 主题栏目横向滚动: 11 分类各独立区块, 标题+左右箭头, 图上文下卡
+    # （新闻优先：全部排在最新新闻/视频特集/编辑精选之后，系列聚合之前）
     def _cat_scroll(keys):
         out = ""
         for key in keys:
             v = CATEGORIES[key]
-            cat_items = distinct([a for a in articles if a.get("category") == key], 5)
+            cat_items = distinct(section_articles(key, articles), 5)
             if not cat_items:
                 continue
             row_id = f"row-cat-{key}"
@@ -1463,27 +1529,30 @@ def build_index(articles):
 <p class="series-lead"><span class="ja">一度報じて終わりではなく、続報で追い続けるテーマです。</span><span class="zh">不是报道一次就结束，而是持续跟进的主题。</span></p>
 <div class="hscroll" id="row-impact">{''.join(_rail_card(a) for a in impact_items)}</div></section>"""
 
+    # 首页顺序（2026-12-13 新闻优先）：新闻在前、非新闻在后——
+    # 头条 → 最新新闻列表 → 视频特集 → 编辑精选 → 11 个分类最新 → 系列聚合；
+    # 线索条/使命带/主题墙/数据区/影响区这些非新闻板块全部移到新闻之后，
+    # 首页打开第一眼就是新闻。
     return (head("速報特集ニュース | SCGC NEWS",
-                 "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。",
+                 "日本の最新ニュースを速報するニュースサイト。国内・海外・政治・社会・経済・科技・天気・株価・スポーツ・芸能・トレンド。日本語・中文対応。",
                  DOMAIN + "/")
             + masthead(articles, show_ticker=False)
             + f"""<main class="wrap">
 {lead_html}
 {sub_html}
 {ticker_html(articles)}
+{latest_html}
 {pod_html}
+{big_html}
+{cat_first_html}
+{cat_rest_html}
+{series_html}
+{series2_html}
 </main>
 {tip_html}
 {mission_html}
-<main class="wrap">
-{big_html}
-</main>
 {topics_html}
 <main class="wrap">
-{cat_first_html}
-{series_html}
-{series2_html}
-{cat_rest_html}
 {data_html}
 {impact_html}
 </main>"""
@@ -1587,7 +1656,8 @@ def build_category(key, articles):
     v = CATEGORIES[key]
     # 分类页列表同主题只显示最新 1 篇（articles 已按 id 倒序，distinct 保留最先=最新）；
     # 被跳过的旧稿文章页仍生成、可直达，只是不在列表里连排。
-    cat_all = [a for a in articles if a.get("category") == key]
+    # 新板块（政治/社会/科技/天气/股市财经）用 section_articles 映射旧稿兜底。
+    cat_all = section_articles(key, articles)
     cat_articles = distinct(cat_all, len(cat_all))
     body = "".join(list_item(a) for a in cat_articles) or \
         '<p class="ja">記事はまだありません。</p><p class="zh">暂无文章。</p>'
@@ -1670,7 +1740,7 @@ def build_search(articles):
             + f"""<main class="wrap">{back_button()}<div class="layout"><div>
 <section class="cat"><h2><span class="ja">記事検索</span><span class="zh">文章搜索</span></h2>
 <div class="search-box"><input id="q" type="search" autocomplete="off"
-  placeholder="キーワード / 关键词" aria-label="検索"></div>
+  placeholder="キーワード / 关键词" aria-label="検索 / 搜索"></div>
 <div class="search-count" id="count"></div>
 <div id="results"></div>
 </section></div>{ranking(articles)}</div></main>
@@ -1699,7 +1769,7 @@ def build_manifest():
     return json.dumps({
         "name": "速報特集ニュース",
         "short_name": "速報特集",
-        "description": "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト",
+        "description": "日本の最新ニュース速報。国内・海外・政治・社会・経済・科技・天気・株価・スポーツ・芸能・トレンド",
         "lang": "ja",
         "start_url": "/",
         "scope": "/",
@@ -1764,7 +1834,7 @@ def build_about(articles):
             + """<main class="info-page">""" + back_button() + """
 <h1><span class="ja">サイトについて</span><span class="zh">关于本站</span></h1>
 <div class="ja">
-<p>速報特集ニュース（scgcnews.com）は、日本の国内・海外・IT・経済・スポーツ・芸能・トレンドを扱うニュースサイトです。日本語と中文の両方で読めます。</p>
+<p>速報特集ニュース（scgcnews.com）は、日本の国内・海外・政治・社会・IT・経済・科技・天気・株価・スポーツ・芸能・トレンドを扱うニュースサイトです。日本語と中文の両方で読めます。</p>
 <h2>原稿について</h2>
 <p>当サイトの記事はすべて編集部によるオリジナル原稿です。公開情報や各分野の動向をもとに、編集部が取材・構成・執筆しています。写真は、ライセンス表記のある無料ライセンス写真（CC0 / CC BY / CC BY-SA 等、撮影者名を明記）または編集部制作のイラストを使用しています。</p>
 <h2>更新頻度</h2>
@@ -1773,7 +1843,7 @@ def build_about(articles):
 <p>ご意見・ご連絡は <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a> までお願いいたします。</p>
 </div>
 <div class="zh">
-<p>速报特集新闻（scgcnews.com）是报道日本国内、海外、IT・经济、体育、娱乐与热门话题的新闻网站，提供日文与中文双语阅读。</p>
+<p>速报特集新闻（scgcnews.com）是报道日本国内、海外、政治、社会、IT・经济、科技、天气、股价、体育、娱乐与热门话题的新闻网站，提供日文与中文双语阅读。</p>
 <h2>关于稿件</h2>
 <p>本站文章均为编辑部原创稿件，由编辑部根据公开信息与各领域动态采编撰写。照片使用带授权标注的免费授权照片（CC0 / CC BY / CC BY-SA 等，图下注明摄影师），或编辑部自制配图。</p>
 <h2>更新频率</h2>
@@ -1871,6 +1941,8 @@ body{margin:0;background:#FAFAFA;color:#111;font-family:"Noto Sans JP","Noto San
 .note{background:#fff;border:1px solid #E4E4E7;border-left:2px solid #111;border-radius:6px;padding:16px 18px;margin:0 0 8px}
 .note p{margin:6px 0}
 .note .zh{color:#555}
+.note p.ja{display:block}.note p.zh{display:none}body[data-lang="zh"] .note p.ja{display:none}body[data-lang="zh"] .note p.zh{display:block}
+.langrow{text-align:right;margin:0 0 8px}.langrow button{border:1px solid #111;background:#fff;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-size:13px}
 .copyrow{display:flex;gap:8px;align-items:center;margin:12px 0 24px;flex-wrap:wrap}
 .copyrow code{background:#fff;border:1px solid #ddd;padding:6px 10px;border-radius:4px;word-break:break-all;font-size:13px}
 .copyrow button{background:#111;color:#fff;border:0;border-radius:4px;padding:8px 16px;font-size:14px;cursor:pointer}
@@ -1886,10 +1958,11 @@ article p{margin:0;color:#444;font-size:14px}
 footer{margin-top:32px;text-align:center;color:#999;font-size:12px}
 </style>
 </head>
-<body><div class="wrap">
+<body data-lang="ja"><div class="wrap">
 <div class="masthead"><h1>速報特集ニュース</h1><div class="sub">SCGC NEWS</div></div>
+<div class="langrow"><button type="button" onclick="document.body.dataset.lang='ja';try{localStorage.setItem('scgc-lang','ja')}catch(e){}">日本語</button> <button type="button" onclick="document.body.dataset.lang='zh';try{localStorage.setItem('scgc-lang','zh')}catch(e){}">中文</button></div>
 <div class="note">
-<p><strong>これは RSS フィードです。</strong>このページは購読用のデータです。お使いの RSS リーダー（Feedly など）に下の URL を登録すると、新着記事を自動で受け取れます。</p>
+<p class="ja"><strong>これは RSS フィードです。</strong>このページは購読用のデータです。お使いの RSS リーダー（Feedly など）に下の URL を登録すると、新着記事を自動で受け取れます。</p>
 <p class="zh">这是本站的 RSS 订阅源。把下面的链接复制到 RSS 阅读器（如 Feedly）里订阅，有新文章就会自动推送给你。</p>
 </div>
 <div class="copyrow"><code id="feed-url">https://scgcnews.com/feed.xml</code><button type="button" onclick="navigator.clipboard.writeText('https://scgcnews.com/feed.xml').then(function(){this.textContent='コピーしました ✓ / 已复制 ✓'}.bind(this))">URLをコピー / 复制链接</button></div>
@@ -1902,7 +1975,7 @@ footer{margin-top:32px;text-align:center;color:#999;font-size:12px}
 </article>
 </xsl:for-each>
 <footer>© 2026 SCGC NEWS — <a href="https://scgcnews.com/">scgcnews.com</a></footer>
-</div></body>
+</div><script>try{var l=localStorage.getItem('scgc-lang');if(l==='zh'||l==='ja'){document.body.dataset.lang=l;}}catch(e){}</script></body>
 </html>
 </xsl:template>
 </xsl:stylesheet>
@@ -1929,7 +2002,7 @@ def build_feed(articles):
 <channel>
 <title>速報特集ニュース</title>
 <link>{DOMAIN}/</link>
-<description>日本の国内・海外・経済・スポーツ・芸能・トレンド速報</description>
+<description>日本の最新ニュース速報。国内・海外・政治・社会・経済・科技・天気・株価・スポーツ・芸能・トレンド</description>
 <language>ja</language>
 <atom:link href="{DOMAIN}/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>{_rfc822(articles[0].get('publishedAt') if articles else None)}</lastBuildDate>

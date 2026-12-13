@@ -6,7 +6,8 @@
 - 每类每轮查 3 家（按小时轮换，避免总盯同一家）。
 - 去重：与现有 articles.json 比对，日文标题二元组 Jaccard >= 0.13 判同主题；
   48 小时内同主题拦截；本轮内也去重。
-- 每轮新增 <= 8 篇，每类保底 1 篇（该类有新稿时），保留最近 60 篇由 rewrite.py 落盘。
+- 每轮新增 <= 8 篇，保底名额按小时在 11 个分类间轮换（固定顺序会让
+  排在后面的分类总吃不到保底），保留最近 60 篇由 rewrite.py 落盘。
 
 只用标准库（urllib + xml.etree），Actions 里无需 pip 安装。
 失败的源只记日志、不阻断整轮；某类 3 家全挂时用 Google News 搜索 RSS 兜底。
@@ -101,8 +102,46 @@ SOURCES = {
         ("ITmedia", "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"),
         ("TBS NEWS DIG", "https://newsdig.tbs.co.jp/rss/index.xml"),
     ],
+    # 新增必备板块（2026-12-13）：政治/社会/科技/天气/股市财经。
+    # 分类键与 build.py 的 CATEGORIES 一致；旧稿在展示层用关键词映射兜底。
+    "politics": [
+        ("NHK政治", "https://www3.nhk.or.jp/rss/news/cat4.xml"),
+        ("共同通信", "https://www.kyodo.co.jp/rss/"),
+        ("時事通信", "https://www.jiji.com/rss/ranking.rdf"),
+        ("TBS NEWS DIG", "https://newsdig.tbs.co.jp/rss/index.xml"),
+        ("日テレNEWS", "https://news.ntv.co.jp/rss/index.xml"),
+    ],
+    "society": [
+        ("NHK社会", "https://www3.nhk.or.jp/rss/news/cat1.xml"),
+        ("Yahoo!ニュース国内", "https://news.yahoo.co.jp/rss/topics/domestic.xml"),
+        ("livedoorニュース国内", "https://news.livedoor.com/rss/summary/52.xml"),
+        ("TBS NEWS DIG", "https://newsdig.tbs.co.jp/rss/index.xml"),
+        ("FNNプライムオンライン", "https://www.fnn.jp/rss/news"),
+    ],
+    "tech": [
+        ("ITmedia", "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"),
+        ("CNET Japan", "https://japan.cnet.com/rss/index.rdf"),
+        ("Impress Watch", "https://www.watch.impress.co.jp/rss.xml"),
+        ("Yahoo!ニュース IT", "https://news.yahoo.co.jp/rss/topics/it.xml"),
+        ("livedoorニュース IT", "https://news.livedoor.com/rss/summary/60.xml"),
+    ],
+    "weather": [
+        ("NHK科学・医療", "https://www3.nhk.or.jp/rss/news/cat7.xml"),
+        ("Yahoo!ニュース科学", "https://news.yahoo.co.jp/rss/topics/science.xml"),
+        ("NHK社会", "https://www3.nhk.or.jp/rss/news/cat1.xml"),
+        ("Yahoo!ニュース トピックス", "https://news.yahoo.co.jp/rss/topics/top-picks.xml"),
+        ("livedoorニュース国内", "https://news.livedoor.com/rss/summary/52.xml"),
+    ],
+    "finance": [
+        ("日経新聞", "https://www.nikkei.com/rss/news.rdf"),
+        ("Yahoo!ファイナンス", "https://news.yahoo.co.jp/rss/topics/business.xml"),
+        ("NHK経済", "https://www3.nhk.or.jp/rss/news/cat5.xml"),
+        ("東洋経済", "https://toyokeizai.net/list/feed/rss"),
+        ("ダイヤモンド", "https://diamond.jp/rss/diamond.xml"),
+    ],
 }
-CAT_ORDER = ["domestic", "world", "economy", "sports", "entertainment", "trend"]
+CAT_ORDER = ["domestic", "world", "economy", "sports", "entertainment", "trend",
+             "politics", "society", "tech", "weather", "finance"]
 
 # ---------------------------------------------------------------- 分类纠错
 # 综合 feed（如朝日/毎日/共同的综合头条、MSN、Newsweek）会把国内新闻
@@ -171,6 +210,11 @@ GN_FALLBACK = {
     "sports": "スポーツ 野球 サッカー",
     "entertainment": "芸能 映画 音楽",
     "trend": "トレンド 話題 SNS",
+    "politics": "国会 首相 内閣 選挙",
+    "society": "社会 事件 事故 教育 医療",
+    "tech": "テクノロジー AI 半導体",
+    "weather": "天気予報 台風 豪雨 気温",
+    "finance": "株価 日経平均 円相場",
 }
 
 
@@ -352,9 +396,9 @@ def main():
         per_cat.setdefault("domestic", []).append(it)
         report["domestic"]["candidates"] += 1
 
-    # 配额：每类保底 1 篇（有候选时），其余名额按发布时间新→旧补满，总数 <= max-new。
-    # 选入时即做跨类同主题拦截：某类的首选若与已选同主题，顺延取该类下一候选，
-    # 保证保底不被“先选的同主题稿”吃掉。
+    # 配额：保底名额按小时在 11 类间轮换（每轮最多 8 篇，固定顺序会让
+    # 排在后面的分类总吃不到保底）。选入时即做跨类同主题拦截：某类的首选
+    # 若与已选同主题，顺延取该类下一候选，保证保底不被“先选的同主题稿”吃掉。
     def _pick(pool):
         for it in list(pool):
             if any(same_story(it["title"], f["title"]) for f in selected):
@@ -364,11 +408,13 @@ def main():
             return True
         return False
 
+    rot = hour % len(CAT_ORDER)
+    order = CAT_ORDER[rot:] + CAT_ORDER[:rot]
     selected = []
-    for cat in CAT_ORDER:
+    for cat in order:
         if len(selected) < args.max_new:
             _pick(per_cat[cat])
-    rest = [it for cat in CAT_ORDER for it in per_cat[cat]]
+    rest = [it for cat in order for it in per_cat[cat]]
     rest.sort(key=lambda it: it.get("published") or "", reverse=True)
     for it in rest:
         if len(selected) >= args.max_new:
