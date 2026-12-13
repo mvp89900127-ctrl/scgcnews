@@ -495,10 +495,13 @@ article.page .back-row{margin:0 0 16px}
 
 /* 完善: 进度条/回顶/上下篇/信息页/页脚导航/404 */
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:#111;z-index:120}
-#to-top{position:fixed;right:max(18px,calc(50vw - 440px));bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#to-top{display:none;position:fixed;right:max(18px,calc(50vw - 660px));bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 #to-top.show{opacity:.92;pointer-events:auto}
-@media(max-width:900px){#to-top{right:12px;bottom:12px;width:44px;height:44px;font-size:18px}#to-top.show{opacity:.8}}
+@media(min-width:1400px){#to-top{display:block}}
 #to-top:hover{background:var(--ink);color:var(--paper)}
+/* 页脚里的回到顶部（文档流按钮，任何宽度都不压正文） */
+.to-top-inline{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 22px;border:1px solid #52525B;border-radius:999px;background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin:0 0 18px}
+.to-top-inline:hover{background:#fff;color:#000}
 .prev-next{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:26px auto 6px;padding:0 20px}
 .prev-next a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px;background:var(--surface);transition:border-color .18s ease,box-shadow .18s ease}
 .prev-next a:hover{border-color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -630,9 +633,15 @@ footer.dark details a{display:block;padding:8px 0;min-height:44px;color:#fff}
 footer.dark .copy{text-align:center;margin-top:24px}
 @media(max-width:640px){.topbar .brand b{font-size:16px}.topbar .cta{display:none}.sec{margin:40px 0 8px}.lead-zone{gap:24px;padding-top:24px}.topbar .wrap{gap:8px}.topbar .lang-toggle button{padding:5px 8px;font-size:12px;min-height:40px}.topbar .iconbtn{min-width:40px;min-height:40px}}
 @media(max-width:480px){.topbar .brand b{display:none}.topbar .lang-toggle button{padding:5px 7px;font-size:12px}}
-/* 英文专有名词不拆散：标题/图注/速报条内拉丁单词保持完整 */
-h1,h2,h3,.photo-credit,.ticker a,.kicker,.meta,.sub-item .rel{word-break:keep-all;overflow-wrap:break-word}
-.photo-credit{word-break:keep-all}
+/* 英文专有名词不拆散：日文标题可在字间断行（word-break:normal），
+   拉丁单词（YAIBA 等）只在字间断点处断行，单个超长词才用 anywhere 兜底；
+   之前 keep-all + break-word 会让无空格长标题整段不可断，撑出横向滚动 */
+h1,h2,h3,.photo-credit,.ticker a,.kicker,.meta,.sub-item .rel{word-break:normal;overflow-wrap:anywhere}
+.photo-credit{word-break:normal;overflow-wrap:anywhere}
+/* flex/grid 子项允许收缩到 0，防止长标题把列表顶出视宽 */
+.list-item>div,.rank li>a,.layout>*,.lead-zone>*,.series>*,.duo>*,.card,.sub-item{min-width:0}
+/* 全局横向溢出兜底（clip 不破坏 sticky 吸顶） */
+html,body{overflow-x:clip}
 @media(prefers-color-scheme:dark){
 .topbar .cta{background:var(--ink);color:#0A0A0A}
 .topbar .iconbtn{background:var(--surface);color:var(--ink)}
@@ -754,6 +763,10 @@ JS = """
   }
   document.addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  // 页脚文档流回到顶部按钮（窄屏唯一回顶入口，悬浮按钮窄屏不显示）
+  document.querySelectorAll('.to-top-inline').forEach(function(b){
+    b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  });
 })();
 """
 
@@ -939,6 +952,7 @@ def footer():
 <a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
 <a href="rss.html" target="_blank" rel="noopener">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></details>
 <div class="copy">
+<button class="to-top-inline" type="button" aria-label="トップへ戻る / 回到顶部">↑ <span class="ja">トップへ戻る</span><span class="zh">回到顶部</span></button><br>
 <img class="logo" src="logo.jpg" alt="速報特集ニュース" width="46" height="46" loading="lazy">
 <p class="ja">速報特集ニュース（scgcnews.com）— 編集部によるオリジナル原稿です。</p>
 <p class="zh">速报特集新闻（scgcnews.com）— 本站文章为原创稿件。</p>
