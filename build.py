@@ -843,6 +843,86 @@ body.has-bar{padding-bottom:118px}
 @media(max-width:900px){.lead2,.story-row,.series3,.data-zone{grid-template-columns:1fr}.pp-masthead{grid-template-columns:minmax(0,1fr) auto;gap:12px}.pp-mast-right{justify-content:flex-end}.ppnav a.ppnav-r{display:none}.tiles{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}.catlist{grid-template-columns:1fr}body.has-bar{padding-bottom:196px}.bottom-bar .wrap{flex-wrap:wrap}.mission{margin:40px 0 8px}}
 @media(max-width:640px){.wrap{padding:0 18px}.pp-logo{font-size:clamp(44px,13vw,58px)}}
 @media(prefers-color-scheme:dark){:root{--band:#171717;--tile:#171717;--sky:#1E2A33;--blue:#5DB3E0}body{background:#101010}.tile{color:#E4E4E7}.tile:hover{background:transparent;color:#5DB3E0}.bottom-bar{background:#171717}}
+/* ============ 响应式全覆盖：320/360/375/414 手机、768/834 平板、1024/1280 笔记本、1440/1920 桌面、2560 超宽 ============
+   目标：每档无横向溢出、无文字被裁、无按钮换行掉下去、无图片撑出屏幕；触摸目标 ≥44px；
+   手机字不偏小、桌面字不偏大。只加断点规则，不动 3:2 图片容器、双语切换、速報置顶与最新列表顺序。 */
+/* 全档通用：媒体与输入框不撑出视宽；搜索输入框允许收缩 */
+img,svg,video,iframe{max-width:100%}
+.search-overlay input,.topics-search input,.search-box input,.topics .search-inline input{min-width:0}
+/* ---- 平板 768/834：单列正文 + 两列卡片，页脚两列 ---- */
+@media(min-width:641px) and (max-width:1024px){
+.layout{gap:36px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.foot-grid{grid-template-columns:1fr 1fr}
+.mission,.topics-band{padding:48px 0}
+}
+/* ---- 笔记本 1024/1280：双栏布局收紧间距 ---- */
+@media(min-width:901px) and (max-width:1280px){
+.wrap{padding:0 24px}
+.layout{gap:36px}
+}
+/* ---- 桌面 1440 / 1920：容器适度放宽，字号不变 ---- */
+@media(min-width:1440px){.wrap{max-width:1360px}}
+@media(min-width:1920px){.wrap{max-width:1440px}.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+@media(min-width:2560px){.wrap{max-width:1560px}}
+/* ---- 手机 ≤640：报头收紧、区块间距收小、数据区单列 ---- */
+@media(max-width:640px){
+.pp-masthead{gap:12px;padding:16px 0 10px}
+.pp-logo{font-size:clamp(40px,12vw,58px)}
+.pp-tagline{font-size:16px}
+.pp-kicker{letter-spacing:.3em}
+.top-banner p{font-size:13px;line-height:1.6}
+.sec{margin:48px 0 0}
+.mission,.topics-band{padding:44px 0;margin:48px 0 8px}
+.lead2{padding:28px 0 32px}
+.story-row,.series3,.data-zone{gap:24px}
+.data-grid{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+.hscroll>*{flex-basis:min(280px,82vw)}
+.bottom-bar h3{font-size:18px}
+article.page .body p{font-size:16px;line-height:1.9}
+.masthead{padding:24px 0 14px}
+}
+/* ---- 小屏手机 ≤480（360/375/414）：报头同一行不换行、卡片单列、页脚单列 ---- */
+@media(max-width:480px){
+.wrap{padding:0 16px}
+.pp-masthead{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.pp-logo{font-size:clamp(32px,9.5vw,44px);letter-spacing:.02em}
+.pp-tagline{font-size:14px;line-height:1.6}
+.pp-kicker{font-size:11px;letter-spacing:.28em}
+.pp-mast-right{gap:6px}
+.cta-red{padding:10px 16px;font-size:13px}
+.minibar .wrap{gap:8px}
+.minibar .mini-brand b{font-size:16px;letter-spacing:0}
+.top-banner .wrap{gap:10px;flex-wrap:wrap}
+.sec-head{gap:10px}
+.sec-head h2{font-size:24px}
+.grid,.related .grid{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr;gap:20px}
+.hscroll>*{flex-basis:min(260px,84vw)}
+.hscroll{gap:16px}
+.hscroll .card{padding-left:14px}
+.topics .search-inline{width:100%;margin-left:0}
+.topics .search-inline input{flex:1;width:auto}
+.search-box{flex-wrap:wrap}
+.bottom-bar p{display:none}
+.bottom-bar .wrap{gap:10px}
+.foot-support h2,.foot-subscribe h2{font-size:22px}
+.mission p{font-size:22px}
+.lead2 h1{font-size:28px;line-height:1.5}
+.story-row h2{font-size:24px}
+.share{gap:6px}
+.foot-grid a,.foot-acc details a,.rel-links a{min-height:44px;display:flex;align-items:center}
+.side-links a{min-height:44px}
+}
+/* ---- 超小屏 ≤360（320/360）：再收内边距与速報条 ---- */
+@media(max-width:360px){
+.wrap{padding:0 14px}
+.pp-logo{font-size:31px}
+.ticker .tag{padding:7px 10px;letter-spacing:.1em}
+.ticker a{font-size:13px}
+.sec-head .more{font-size:12px}
+}
 """
 
 JS = """
