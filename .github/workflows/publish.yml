@@ -4,6 +4,18 @@ name: scgcnews auto publish
 # -> build.py 生成静态站 -> GitHub Pages 部署。
 # 不再经过 Muse 的 github push_files，因此不再弹审批卡。
 #
+# 【2026-12-13 Node 24 升级版】以下 4 个 Action 从 Node 20 版升到首个
+# Node 24 版，消除“Node.js 20 is deprecated”警告；步骤逻辑、定时、
+# 权限、Python 版本一字未动：
+#   actions/checkout@v4            -> @v5
+#   actions/setup-python@v5        -> @v6
+#   actions/upload-pages-artifact@v3 -> @v5
+#   actions/deploy-pages@v4        -> @v5
+# 应用方法（Muse 的 GitHub App 推不了 workflow 文件，只能走网页）：
+# GitHub 仓库 mvp89900127-ctrl/scgcnews → .github/workflows/publish.yml
+# → 右上角铅笔 Edit → 全选替换为本文件内容 → Commit changes。
+# 替换后手动跑一轮 Actions，确认全绿且无 Node 20 警告。
+#
 # 状态说明：articles.json / photos.json 是“数据状态”，每轮由 Actions 自己
 # 用 GITHUB_TOKEN 提交回 main（[skip ci]，不触发新一轮）。这不是“用 push
 # 部署网站”——网站本身走下面的 upload-pages-artifact + deploy-pages，
@@ -18,7 +30,7 @@ on:
 permissions:
   contents: write   # 提交 articles.json / photos.json 回 main
   pages: write      # deploy-pages
-  id-token: write   # deploy-pages 需要
+  id-token: write   # deploy-pages
 
 concurrency:
   group: scgcnews-publish
@@ -30,10 +42,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -68,11 +80,11 @@ jobs:
 
       - name: Upload Pages artifact
         if: steps.fetch.outputs.items != '0'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       - name: Deploy to GitHub Pages
         if: steps.fetch.outputs.items != '0'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
