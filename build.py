@@ -440,6 +440,9 @@ body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn
 header.site{position:relative}
 /* 速報滚动条 */
 .ticker{display:flex;align-items:stretch;background:#111;color:#fff;overflow:hidden;margin:16px 0 0;border-radius:8px}
+.ticker-top{margin:0;border-radius:0;position:sticky;top:0;z-index:50}
+.rel-time{color:var(--ink);font-weight:700}
+.auto-note{font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
 .ticker .tag{background:#111;color:#fff;font-weight:900;letter-spacing:.2em;padding:7px 14px;white-space:nowrap;display:flex;align-items:center;gap:8px;border-right:1px solid #333}
 .ticker .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -741,11 +744,11 @@ CSS2 = """
 .pill-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
 .pill-btn:hover{background:var(--ink);color:var(--paper)}
 .iconbtn.round{border-radius:50%}
-.pp-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:36px 0 24px}
+.pp-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding:20px 0 12px}
 .pp-kicker{font-family:'Oswald','Noto Sans JP',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--faint);font-weight:600;text-transform:uppercase}
 .pp-logo{font-size:clamp(58px,11vw,138px);font-weight:800;line-height:1.05;letter-spacing:.02em;margin:6px 0 10px;font-family:'Shippori Mincho B1','Noto Serif JP','Noto Serif SC',serif}
 .pp-tagline{font-size:19px;color:var(--muted);font-family:'Shippori Mincho B1','Noto Serif JP',serif}
-.pp-mast-right{display:flex;gap:10px;align-items:center;padding-bottom:8px;flex-wrap:wrap;justify-content:flex-end}
+.pp-mast-right{display:flex;gap:10px;align-items:center;padding-bottom:0;padding-top:6px;flex-wrap:nowrap;justify-content:flex-end}
 .ppnav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ppnav-in{display:flex;align-items:center;gap:22px;min-height:52px;flex-wrap:wrap}
 .ppnav-label{font-size:12px;letter-spacing:.14em;color:var(--faint);font-weight:700;text-transform:uppercase}
@@ -837,7 +840,7 @@ body.has-bar{padding-bottom:118px}
 .search-overlay input{flex:1;border:0;border-bottom:2px solid var(--ink);background:transparent;font-size:clamp(22px,4vw,34px);font-family:'Shippori Mincho B1',serif;padding:12px 4px;color:var(--ink)}
 .search-overlay input:focus{outline:none}
 .search-close{position:absolute;top:20px;right:20px;border:1px solid var(--line);background:var(--surface);border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;color:var(--ink)}
-@media(max-width:900px){.lead2,.story-row,.series3,.data-zone{grid-template-columns:1fr}.pp-masthead{grid-template-columns:1fr}.pp-mast-right{justify-content:flex-start}.ppnav a.ppnav-r{display:none}.tiles{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}.catlist{grid-template-columns:1fr}body.has-bar{padding-bottom:196px}.bottom-bar .wrap{flex-wrap:wrap}.mission{margin:40px 0 8px}}
+@media(max-width:900px){.lead2,.story-row,.series3,.data-zone{grid-template-columns:1fr}.pp-masthead{grid-template-columns:minmax(0,1fr) auto;gap:12px}.pp-mast-right{justify-content:flex-end}.ppnav a.ppnav-r{display:none}.tiles{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}.catlist{grid-template-columns:1fr}body.has-bar{padding-bottom:196px}.bottom-bar .wrap{flex-wrap:wrap}.mission{margin:40px 0 8px}}
 @media(max-width:640px){.wrap{padding:0 18px}.pp-logo{font-size:clamp(44px,13vw,58px)}}
 @media(prefers-color-scheme:dark){:root{--band:#171717;--tile:#171717;--sky:#1E2A33;--blue:#5DB3E0}body{background:#101010}.tile{color:#E4E4E7}.tile:hover{background:transparent;color:#5DB3E0}.bottom-bar{background:#171717}}
 """
@@ -898,6 +901,11 @@ JS = """
       }
       ptr.style.height='0';startY=null;pulling=false;
     },{passive:true});
+  }
+  // 首页 15 分钟自动刷新：Actions 每 15 分钟出一轮新稿，页面到点自动重载
+  // （仅首页有 .latest-list；不碰 service worker / PWA 注册逻辑）
+  if(document.querySelector('.latest-list')){
+    setTimeout(function(){ location.reload(); }, 15*60*1000);
   }
   // PWA service worker（网络优先，见 sw.js）
   if('serviceWorker' in navigator){
@@ -991,6 +999,35 @@ def fmt_time(iso, with_date=True):
     except Exception:
         return ""
     return dt.strftime("%Y年%m月%d日 %H:%M") if with_date else dt.strftime("%H:%M")
+
+def rel_time(iso):
+    """相对时间：<60 分钟 -> X 分前 / X 分钟前；当天 -> 今日/今天 HH:MM；
+    昨天 -> 昨日/昨天 HH:MM；更早 -> 绝对日期。返回 (ja, zh)。"""
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(JST)
+    except Exception:
+        return ("", "")
+    now = datetime.now(JST)
+    mins = (now - dt).total_seconds() / 60.0
+    if 0 <= mins < 1:
+        return ("たった今", "刚刚")
+    if mins < 60:
+        m = int(mins)
+        return (f"{m}分前", f"{m}分钟前")
+    if dt.date() == now.date():
+        return (f"今日 {dt.strftime('%H:%M')}", f"今天 {dt.strftime('%H:%M')}")
+    if dt.date() == (now.date() - timedelta(days=1)):
+        return (f"昨日 {dt.strftime('%H:%M')}", f"昨天 {dt.strftime('%H:%M')}")
+    return (dt.strftime("%Y年%m月%d日 %H:%M"), dt.strftime("%Y年%m月%d日 %H:%M"))
+
+def rel_time_html(iso):
+    """每条新闻旁边的相对时间 + 绝对时间，双语 span（跟随全站语言切换）。"""
+    ja, zh = rel_time(iso)
+    if not ja:
+        return ""
+    abs_t = fmt_time(iso)
+    return (f'<span class="rel-time"><span class="ja">{esc(ja)}</span>'
+            f'<span class="zh">{esc(zh)}</span></span> · {esc(abs_t)}')
 
 def today_jst():
     return datetime.now(JST).strftime("%Y年%m月%d日")
@@ -1094,14 +1131,16 @@ def head(title, description, url, og_type="website", og_image=None, json_ld=None
 <div id="progress" aria-hidden="true"></div>
 """
 
-def ticker_html(articles):
+def ticker_html(articles, top=False):
+    """速報条。top=True 时为首页最顶置版（全宽、无圆角、sticky 置顶）。"""
     ticker_items = []
     for a in articles[:12]:
         ticker_items.append(
             f'<a href="article-{a["id"]}.html"><time>{fmt_time(a.get("publishedAt"), False)}</time>'
             f'<span class="ja">{esc(a.get("titleJa"))}</span><span class="zh">{esc(a.get("titleZh"))}</span></a>')
     ticker_inner = "".join(ticker_items)
-    return f"""<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
+    cls = "ticker ticker-top" if top else "ticker"
+    return f"""<div class="{cls}"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
 <div class="track"><div class="inner">{ticker_inner}{ticker_inner}</div></div></div>"""
 
 def masthead(articles, show_ticker=True):
@@ -1253,7 +1292,7 @@ def card(article):
 <div class="zh zh-title">{esc(article.get('titleZh'))}</div>
 <p class="summary ja">{esc(article.get('summaryJa'))}</p>
 <p class="summary zh">{esc(article.get('summaryZh'))}</p>
-<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(article.get('publishedAt'))}</div>
 </div>"""
 
 def list_item(article):
@@ -1264,7 +1303,7 @@ def list_item(article):
 <div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(article.get('titleZh'))}</div>
-<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(article.get('publishedAt'))}</div>
 </div></div>"""
 
 def _ranked_articles(articles, n=10):
@@ -1318,7 +1357,7 @@ def _rail_card(article, square=False):
 <div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(article.get('titleZh'))}</div>
-<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(article.get('publishedAt'))}</div>
 </div>"""
 
 TOPIC_KEYWORDS = [
@@ -1360,7 +1399,7 @@ def build_index(articles):
 <div class="zh zh-title serif">{esc(lead.get('titleZh'))}</div>
 <p class="summary ja">{esc(lead.get('summaryJa'))}</p>
 <p class="summary zh">{esc(lead.get('summaryZh'))}</p>
-<div class="byline">{cat['ja'].upper()} · {fmt_time(lead.get('publishedAt'))}</div>
+<div class="byline">{cat['ja'].upper()} · {rel_time_html(lead.get('publishedAt'))}</div>
 {rel_html}
 </div></div>"""
 
@@ -1384,7 +1423,7 @@ def build_index(articles):
 <div class="zh zh-title">{esc(a.get('titleZh'))}</div>
 <p class="summary ja">{esc(a.get('summaryJa'))}</p>
 <p class="summary zh">{esc(a.get('summaryZh'))}</p>
-<div class="meta">{fmt_time(a.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(a.get('publishedAt'))}</div>
 {rel_html}
 </div></div>"""
     if sub_html:
@@ -1392,10 +1431,13 @@ def build_index(articles):
 
     # 最新ニュース: 时序列表 —— 头条 6 篇之外、不同主题的最新 10 篇
     # （标题+分类+时间），首屏往下第一眼就是新闻列表，不被非新闻板块打断。
+    # 头条区正文里的相关链接文章也算已用过，一并排除，避免最新列表重复出现。
+    for _a in ([lead] if lead else []) + subs:
+        used_ids |= {r["id"] for r in _related(_a)}
     latest_items = distinct([a for a in articles if a.get("id") not in used_ids], 10)
     latest_html = ""
     if latest_items:
-        latest_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">最新ニュース</span><span class="zh">最新新闻</span></h2></div>
+        latest_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">最新ニュース</span><span class="zh">最新新闻</span></h2><span class="auto-note"><span class="ja">15分ごとに自動更新</span><span class="zh">每 15 分钟自动更新</span></span></div>
 <div class="latest-list">{''.join(list_item(a) for a in latest_items)}</div></section>"""
 
     # 播客/特集过渡条: 带视频的文章优先, 不足时用最新特集文章顶上 + View More
@@ -1488,14 +1530,14 @@ def build_index(articles):
 <div class="zh zh-title">{esc(sm.get('titleZh'))}</div>
 <p class="summary ja">{esc(sm.get('summaryJa'))}</p>
 <p class="summary zh">{esc(sm.get('summaryZh'))}</p>
-<div class="meta">{fmt_time(sm.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(sm.get('publishedAt'))}</div>
 </div><div>
 <a class="art" href="article-{sm2['id']}.html">{cover_html(sm2)}</a>
 <h3><a href="article-{sm2['id']}.html">{esc(sm2.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(sm2.get('titleZh'))}</div>
 <p class="summary ja">{esc(sm2.get('summaryJa'))}</p>
 <p class="summary zh">{esc(sm2.get('summaryZh'))}</p>
-<div class="meta">{fmt_time(sm2.get('publishedAt'))}</div>
+<div class="meta">{rel_time_html(sm2.get('publishedAt'))}</div>
 </div><div class="side-links"><div class="lbl"><span class="ja">このシリーズをもっと読む</span><span class="zh">更多系列文章</span></div>{ssubs}</div></div></section>"""
 
     series_html = _series_block(ranked_cats[0])
@@ -1509,7 +1551,7 @@ def build_index(articles):
         small = "".join(
             f"""<div><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a>
 <h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
-<div class="meta">{fmt_time(a.get('publishedAt'))}</div></div>""" for a in data_rest)
+<div class="meta">{rel_time_html(a.get('publishedAt'))}</div></div>""" for a in data_rest)
         data_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">データで読む</span><span class="zh">用数据读新闻</span></h2>
 <a class="more" href="search.html"><span class="ja">記事検索 →</span><span class="zh">站内搜索 →</span></a></div>
 <div class="data-zone"><div class="data-main">
@@ -1529,18 +1571,18 @@ def build_index(articles):
 <p class="series-lead"><span class="ja">一度報じて終わりではなく、続報で追い続けるテーマです。</span><span class="zh">不是报道一次就结束，而是持续跟进的主题。</span></p>
 <div class="hscroll" id="row-impact">{''.join(_rail_card(a) for a in impact_items)}</div></section>"""
 
-    # 首页顺序（2026-12-13 新闻优先）：新闻在前、非新闻在后——
-    # 头条 → 最新新闻列表 → 视频特集 → 编辑精选 → 11 个分类最新 → 系列聚合；
+    # 首页顺序（2026-12-13 速报+最新在最前）：速報条置顶 → 头条（1 大 + 5 小）
+    # → 最新新闻列表（10 篇）→ 视频特集 → 编辑精选 → 11 个分类最新 → 系列聚合；
     # 线索条/使命带/主题墙/数据区/影响区这些非新闻板块全部移到新闻之后，
     # 首页打开第一眼就是新闻。
     return (head("速報特集ニュース | SCGC NEWS",
                  "日本の最新ニュースを速報するニュースサイト。国内・海外・政治・社会・経済・科技・天気・株価・スポーツ・芸能・トレンド。日本語・中文対応。",
                  DOMAIN + "/")
+            + ticker_html(articles, top=True)
             + masthead(articles, show_ticker=False)
             + f"""<main class="wrap">
 {lead_html}
 {sub_html}
-{ticker_html(articles)}
 {latest_html}
 {pod_html}
 {big_html}
