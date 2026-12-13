@@ -455,7 +455,7 @@ header.site{position:relative}
 .ticker time{color:#A1A1AA;font-size:12px;margin-right:8px}
 /* 分类导航 */
 /* 首页布局 */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding:32px 0 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding:12px 0}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:32px}}
 .lead{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:32px}
 .lead .art,.card .art,.hero-art,.body-art{overflow:hidden;border-radius:10px}
@@ -516,7 +516,7 @@ a.art{display:block}
 .card:hover{transform:translateY(-2px)}
 .card h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:18px;line-height:1.55;margin:10px 0 4px;text-wrap:balance}
 .card h3 a:hover,.card a:hover h3{text-decoration:underline;text-underline-offset:4px}
-section.cat{margin:48px 0}
+section.cat{margin:0 0 48px}
 section.cat>h2{font-family:'Noto Serif JP',serif;font-size:20px;letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
 .list-item{display:block;padding:20px 0;border-bottom:1px solid var(--line)}
 .list-item .thumb{width:100%;margin-bottom:12px;display:block}
@@ -636,7 +636,7 @@ footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
 .notfound .latest{text-align:left;margin-top:34px}
 .notfound .latest h2{font-family:'Noto Serif JP',serif;font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:640px){body{overflow-x:clip}.wrap{padding:0 18px}.masthead h1{letter-spacing:.08em}section.cat{margin:36px 0}.grid{gap:24px}}
+@media(max-width:640px){body{overflow-x:clip}.wrap{padding:0 18px}.masthead h1{letter-spacing:.08em}section.cat{margin:0 0 36px}.grid{gap:24px}}
 /* 深色模式: 跟随系统，黑白 */
 @media(prefers-color-scheme:dark){
 :root{--ink:#FAFAFA;--paper:#0A0A0A;--surface:#171717;--muted:#A1A1AA;--faint:#71717A;--line:#27272A;--hair:#1F1F1F;--summary:#D4D4D8;--lead:#E4E4E7;color-scheme:dark}
@@ -671,7 +671,9 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 .sub-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:19px;line-height:1.5;text-wrap:balance;margin:6px 0}
 .sub-item h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .sub-item .rel{font-size:13px;margin-top:8px;color:var(--muted)}
-.sub-item .rel a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+/* 相关链接: 每条独占一行 + 细线分隔, 不再两条连在一起、换行粘连 */
+.sub-item .rel a{display:block;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:7px 0;border-top:1px solid var(--hair);line-height:1.6}
+.sub-item .rel a:first-child{border-top:0}
 /* 区块标题: 大号衬线左对齐, 上下留白大 */
 .sec{margin:72px 0 0}
 .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap}
@@ -762,7 +764,7 @@ CSS2 = """
 .lead2 .summary{font-size:16px;line-height:1.9}
 .byline{font-size:12px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-top:14px}
 .rel-links{margin-top:14px}
-.rel-links a{display:block;font-size:14px;font-weight:700;padding:8px 0;border-top:1px solid var(--hair)}
+.rel-links a{display:block;font-size:14px;font-weight:700;padding:8px 0;border-top:1px solid var(--hair);line-height:1.6}
 .rel-links a:hover{text-decoration:underline;text-underline-offset:3px}
 .lead-cap{font-size:10.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:8px}
 .story-row{display:grid;grid-template-columns:5fr 3.4fr 3.1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -982,6 +984,33 @@ JS = """
       ptr.style.height='0';startY=null;pulling=false;
     },{passive:true});
   }
+  // 相对时间实时重算: .rel-time[data-ts] 按读者打开页面的此刻重算
+  // (静态构建值到读者打开时常已超 60 分钟, 否则“X 分前”永远看不到)。
+  // JST 换算: 取 UTC 时间 +9h 后用 UTC 取值; 每 60 秒更新一次。
+  function updateRelTimes(){
+    var now=new Date();
+    document.querySelectorAll('.rel-time[data-ts]').forEach(function(el){
+      var dt=new Date(el.getAttribute('data-ts'));
+      if(isNaN(dt.getTime()))return;
+      var mins=Math.floor((now-dt)/60000);
+      var jst=new Date(dt.getTime()+9*3600*1000);
+      var jnow=new Date(now.getTime()+9*3600*1000);
+      function hm(d){return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);}
+      function sameDay(a,b){return a.getUTCFullYear()===b.getUTCFullYear()&&a.getUTCMonth()===b.getUTCMonth()&&a.getUTCDate()===b.getUTCDate();}
+      var yest=new Date(jnow.getTime()-24*3600*1000);
+      var ja,zh;
+      if(mins<1){ja='たった今';zh='刚刚';}
+      else if(mins<60){ja=mins+'分前';zh=mins+'分钟前';}
+      else if(sameDay(jst,jnow)){ja='今日 '+hm(jst);zh='今天 '+hm(jst);}
+      else if(sameDay(jst,yest)){ja='昨日 '+hm(jst);zh='昨天 '+hm(jst);}
+      else{var d=jst.getUTCFullYear()+'年'+(jst.getUTCMonth()+1)+'月'+jst.getUTCDate()+'日 '+hm(jst);ja=d;zh=d;}
+      var sJa=el.querySelector('.ja'),sZh=el.querySelector('.zh');
+      if(sJa)sJa.textContent=ja;
+      if(sZh)sZh.textContent=zh;
+    });
+  }
+  updateRelTimes();
+  setInterval(updateRelTimes,60000);
   // 首页 15 分钟自动刷新：Actions 每 15 分钟出一轮新稿，页面到点自动重载
   // （仅首页有 .latest-list；不碰 service worker / PWA 注册逻辑）
   if(document.querySelector('.latest-list')){
@@ -1101,12 +1130,14 @@ def rel_time(iso):
     return (dt.strftime("%Y年%m月%d日 %H:%M"), dt.strftime("%Y年%m月%d日 %H:%M"))
 
 def rel_time_html(iso):
-    """每条新闻旁边的相对时间 + 绝对时间，双语 span（跟随全站语言切换）。"""
+    """每条新闻旁边的相对时间 + 绝对时间，双语 span（跟随全站语言切换）。
+    data-ts 供前端 JS 按读者打开页面的实时时间重算（静态构建时算出的
+    “X 分前”到读者打开时往往已超 60 分钟，永远看不到；JS 每分钟更新一次）。"""
     ja, zh = rel_time(iso)
     if not ja:
         return ""
     abs_t = fmt_time(iso)
-    return (f'<span class="rel-time"><span class="ja">{esc(ja)}</span>'
+    return (f'<span class="rel-time" data-ts="{esc(str(iso))}"><span class="ja">{esc(ja)}</span>'
             f'<span class="zh">{esc(zh)}</span></span> · {esc(abs_t)}')
 
 def today_jst():
@@ -1223,7 +1254,7 @@ def ticker_html(articles, top=False):
     return f"""<div class="{cls}"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
 <div class="track"><div class="inner">{ticker_inner}{ticker_inner}</div></div></div>"""
 
-def masthead(articles, show_ticker=True):
+def masthead(articles, show_ticker=False):
     cats = "".join(
         f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
         for k, v in CATEGORIES.items())
@@ -1248,7 +1279,6 @@ def masthead(articles, show_ticker=True):
 <button class="iconbtn round" type="button" data-open-search aria-label="検索 / 搜索">⌕</button>
 </div>
 </div>
-{ticker_html(articles) if show_ticker else ''}
 </div></header>
 <aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-box">
 <button class="drawer-close" type="button" data-close-drawer aria-label="閉じる / 关闭">✕</button>
@@ -1659,7 +1689,7 @@ def build_index(articles):
                  "日本の最新ニュースを速報するニュースサイト。国内・海外・政治・社会・経済・科技・天気・株価・スポーツ・芸能・トレンド。日本語・中文対応。",
                  DOMAIN + "/")
             + ticker_html(articles, top=True)
-            + masthead(articles, show_ticker=False)
+            + masthead(articles)
             + f"""<main class="wrap">
 {lead_html}
 {sub_html}
@@ -1755,6 +1785,7 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     return (head(f"{article.get('titleJa')} | 速報特集ニュース",
                  article.get("summaryJa") or "", url, "article",
                  og_image=photo["url"] if photo else None, json_ld=json_ld)
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + f"""<main><article class="page">
 {back_button()}
@@ -1786,6 +1817,7 @@ def build_category(key, articles):
     return (head(f"{v['ja']} | 速報特集ニュース",
                  f"速報特集ニュースの{v['ja']}カテゴリ最新記事。",
                  f"{DOMAIN}/category-{key}.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + f"""<main class="wrap">{back_button()}<div class="layout"><div>
 <section class="cat"><h2><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></h2>
@@ -1795,6 +1827,7 @@ def build_category(key, articles):
 def build_404(articles):
     latest = distinct(articles, 5)
     return (head("ページが見つかりません | 速報特集ニュース", "404 Not Found", DOMAIN + "/404.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + f"""<main class="notfound">
 <h1>404</h1>
@@ -1858,6 +1891,7 @@ SEARCH_JS = """
 def build_search(articles):
     return (head("記事検索 | 速報特集ニュース", "速報特集ニュースの記事検索。日本語・中文対応。",
                  DOMAIN + "/search.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + f"""<main class="wrap">{back_button()}<div class="layout"><div>
 <section class="cat"><h2><span class="ja">記事検索</span><span class="zh">文章搜索</span></h2>
@@ -1952,6 +1986,7 @@ self.addEventListener('fetch', function (e) {
 def build_about(articles):
     return (head("サイトについて | 速報特集ニュース", "速報特集ニュースについて。編集部によるオリジナル原稿、更新頻度、連絡先。",
                  DOMAIN + "/about.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + """<main class="info-page">""" + back_button() + """
 <h1><span class="ja">サイトについて</span><span class="zh">关于本站</span></h1>
@@ -1979,6 +2014,7 @@ def build_about(articles):
 def build_privacy(articles):
     return (head("プライバシーポリシー | 速報特集ニュース", "速報特集ニュースのプライバシーポリシー。アクセス解析・コメント・Cookieについて。",
                  DOMAIN + "/privacy.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + """<main class="info-page">""" + back_button() + """
 <h1><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></h1>
@@ -2014,6 +2050,7 @@ def build_rss_page(articles):
     items = "".join(list_item(a) for a in latest)
     return (head("RSS購読 | 速報特集ニュース", "速報特集ニュースの RSS フィード購読ページ。購読用 URL と最新記事一覧。",
                  DOMAIN + "/rss.html")
+            + ticker_html(articles, top=True)
             + masthead(articles)
             + """<main class="info-page">""" + back_button() + """
 <h1><span class="ja">RSSフィード</span><span class="zh">RSS 订阅</span></h1>
