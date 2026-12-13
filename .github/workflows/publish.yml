@@ -16,6 +16,10 @@ name: scgcnews auto publish
 # → 右上角铅笔 Edit → 全选替换为本文件内容 → Commit changes。
 # 替换后手动跑一轮 Actions，确认全绿且无 Node 20 警告。
 #
+# 【2026-12-13 定时不触发修复】cron 从 */15 改为 3,18,33,48（仍每 15 分钟一次），
+# 错开整点/刻钟高峰；并需在网页 Actions 里先 Disable 再 Enable 该 workflow，
+# 让 GitHub 重新注册 schedule。其他内容与 Node 24 版一字未动。
+#
 # 状态说明：articles.json / photos.json 是“数据状态”，每轮由 Actions 自己
 # 用 GITHUB_TOKEN 提交回 main（[skip ci]，不触发新一轮）。这不是“用 push
 # 部署网站”——网站本身走下面的 upload-pages-artifact + deploy-pages，
@@ -24,7 +28,7 @@ name: scgcnews auto publish
 # 不推荐。
 on:
   schedule:
-    - cron: "*/15 * * * *"   # 每 15 分钟（UTC；与原来 15 分钟一轮一致）
+    - cron: "3,18,33,48 * * * *"   # 每 15 分钟一次，错开 :00/:15/:30/:45 高峰（UTC）
   workflow_dispatch:        # 手动跑一轮
 
 permissions:
