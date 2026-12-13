@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
-"""速報特集ニュース 公開站：CC 免费授权真实照片配图。
+"""速報特集ニュース 公開站：CC 免费授权真实照片配图（2026-12-13 改版）。
 
 用 Openverse API（匿名）按文章主题搜图，只用 cc0/pdm/by/by-sa
 （排除 nc/nd，可商用可裁剪），结果存 photos.json：
-  {article_id(str): {url, credit, license, foreign_landing_url}}
-已有记录不重复抓；同一图片 url 不重复用于多篇；抓不到留空，
-build.py 对无照片文章继续用代码 SVG 配图。
+  {article_id(str): {url, credit, license, foreign_landing_url,
+                    query, photo_title, width, height}}
+封面与正文图一律用真实照片：
 
-用法: python3 fetch_photos.py   （失败不阻断发布，退出码恒为 0 除非数据损坏）
+- 尺寸统一 3:2：只收 w>=800 且 h>=500 的横图，优先 w>=1200、
+  宽高比接近 3:2 的大图；build.py 里 img.photo 统一 aspect-ratio:3/2
+  + object-fit:cover 裁切（1200x800），不拉伸不变形。
+- 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
+  description 三处核对（只看标题太严，tags 常含准确主题词）。
+- 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
+  再配不上用日本风景/东京街景通用图顶上，不留白、不用 SVG。
+  每篇保留摄影师署名（CC 要求）。
+
+用法:
+  python3 fetch_photos.py                 # 增量：只给无图的新文章配图
+  FETCH_PHOTOS_ALL=1 python3 fetch_photos.py   # 全量：当前 60 篇全部重配
+失败不阻断发布，退出码恒为 0 除非数据损坏。
 """
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -25,57 +38,219 @@ ALLOWED_LICENSES = {"cc0", "pdm", "by", "by-sa"}
 UA = {"User-Agent": "scgcnews/1.0 (https://scgcnews.com)"}
 LICENSE_LABEL = {"cc0": "CC0", "pdm": "Public Domain", "by": "CC BY", "by-sa": "CC BY-SA"}
 
-# 相关性门槛（2026-12-12 修复错配）：
-# - 只看标题（titleJa）命中强主题词才配真实照片；导语命中不算，避免 digest 稿乱配。
-# - 国家名/泛话题/分类兜底的城市泛图一律不配（如中俄稿配北京大学照片），退回代码 SVG。
-# - 分类兜底仅当标题确属城市/街景类时才用城市图。
-# 每条规则: (标题关键词, 英文搜索词, 照片标题/tags 须命中的核心词任一)
+# 统一尺寸门槛：横图、短边不小于 800x500，优先 1200px 以上、接近 3:2
+MIN_W, MIN_H = 800, 500
+PREF_W = 1200
+TARGET_RATIO = 1.5  # 3:2
+
+# 主题规则：(标题关键词, 英文搜索词[同义词多查询], 照片须命中的核心词)
+# 核心词在照片 title/tags/description 任一处命中即算相关。
 TOPIC_RULES = [
-    (["株価", "日経平均", "株安", "米株", "ダウ", "円安", "利上げ", "東京市場", "アジア株"],
-     "stock market chart", ["stock market", "stock exchange", "nikkei", "wall street", "stock chart", "market chart"]),
-    (["野球", "本塁打", "投手", "巨人", "阪神", "西武", "オリックス", "ヤクルト"],
-     "baseball stadium japan", ["baseball", "ballpark", "tokyo dome", "dodger stadium"]),
-    (["サッカー", "Jリーグ"], "soccer stadium", ["soccer", "football", "stadium"]),
-    (["音楽", "紅白", "歌手", "アルバム", "コンサート", "音楽特番", "音楽界"],
-     "concert stage lights", ["concert", "stage lights", "music", "microphone"]),
-    (["映画", "ドラマ", "俳優", "女優"], "cinema movie theater", ["cinema", "movie", "film", "theater", "theatre"]),
-    (["選挙", "国会", "参院", "衆院", "法案", "内閣", "自民党", "首相", "政局", "防衛費", "防衛増税", "増税"],
-     "japan parliament tokyo", ["parliament", "diet building", "national diet"]),
-    (["台風", "豪雨"], "typhoon storm clouds", ["typhoon", "storm", "cloud", "hurricane"]),
-    (["地震", "津波"], "earthquake damage", ["earthquake", "damage", "rubble"]),
-    (["半導体", "データセンター"], "semiconductor chip technology", ["semiconductor", "chip", "circuit", "technology"]),
-    (["登山", "雪山"], "snow mountain japan", ["mountain", "snow", "alps", "fuji"]),
-    (["桜", "花見"], "cherry blossom japan", ["cherry", "blossom", "sakura"]),
-    (["寒波"], "snow winter japan", ["snow", "winter"]),
-    (["火災"], "fire flames", ["fire", "flame", "burning"]),
-    (["ミサイル", "自衛隊"], "military defense japan", ["military", "missile", "defense", "navy", "aircraft", "ship"]),
-    (["巡礼", "ベツレヘム"], "bethlehem church", ["nativity", "bethlehem, palestine", "bethlehem palestine", "west bank"]),
-    (["湖", "五輪"], "great salt lake utah", ["lake", "salt", "utah"]),
+    (["株価", "日経平均", "株安", "米株", "ダウ", "円安", "利上げ", "東京市場", "アジア株", "ナスダック"],
+     ["stock market chart", "stock exchange trading floor", "financial market screen"],
+     ["stock market", "stock exchange", "nikkei", "wall street", "stock chart", "market chart", "nasdaq", "trading"]),
+    (["野球", "本塁打", "投手", "巨人", "阪神", "西武", "オリックス", "ヤクルト", "大谷"],
+     ["baseball stadium japan", "baseball game stadium", "baseball player batting"],
+     ["baseball", "ballpark", "tokyo dome", "dodger stadium", "baseball stadium"]),
+    (["サッカー", "Jリーグ"],
+     ["soccer stadium", "football stadium crowd", "soccer match"],
+     ["soccer", "football", "stadium"]),
+    (["バスケ", "バスケット"],
+     ["basketball game arena", "basketball court"],
+     ["basketball", "basketball court", "arena"]),
+    (["ゴルフ"],
+     ["golf course", "golf player", "golf green"],
+     ["golf", "golf course"]),
+    (["相撲", "大の里", "横綱"],
+     ["sumo wrestling japan", "sumo wrestler"],
+     ["sumo", "sumo wrestling", "wrestler"]),
+    (["音楽", "紅白", "歌手", "アルバム", "コンサート", "音楽特番", "音楽界", "リサイタル", "ライブ映像", "ライブ"],
+     ["concert stage lights", "live music concert crowd", "singer microphone stage"],
+     ["concert", "stage lights", "music", "microphone", "live music", "singer", "stage"]),
+    (["映画", "ドラマ", "俳優", "女優", "主演作", "上映会", "映画館"],
+     ["cinema movie theater", "movie theater screen", "film premiere red carpet"],
+     ["cinema", "movie", "film", "theater", "theatre", "movie theater"]),
+    (["選挙", "国会", "参院", "衆院", "法案", "内閣", "自民党", "首相", "政局", "防衛費", "防衛増税", "増税", "政界"],
+     ["japan parliament tokyo", "japanese government building", "tokyo diet building"],
+     ["parliament", "diet building", "national diet", "government building"]),
+    (["トランプ", "米大統領", "大統領"],
+     ["white house washington", "us capitol washington", "american flag washington"],
+     ["white house", "capitol", "washington", "america", "american flag"]),
+    (["G20", "首脳会談", "会談"],
+     ["summit conference meeting", "conference hall flags", "diplomacy meeting"],
+     ["summit", "conference", "meeting", "flags", "diplomacy"]),
+    (["台風", "豪雨"],
+     ["typhoon storm clouds", "heavy rain storm", "stormy sea waves"],
+     ["typhoon", "storm", "cloud", "hurricane", "rain"]),
+    (["地震", "津波"],
+     ["earthquake damage", "earthquake rubble street"],
+     ["earthquake", "damage", "rubble"]),
+    (["半導体", "データセンター", "AIインフラ"],
+     ["semiconductor chip technology", "data center servers", "computer circuit board"],
+     ["semiconductor", "chip", "circuit", "technology", "data center", "server"]),
+    (["登山", "雪山", "滑落", "妙義山"],
+     ["snow mountain japan", "mountain hiking trail", "mount fuji japan"],
+     ["mountain", "snow", "alps", "fuji", "hiking"]),
+    (["桜", "花見"],
+     ["cherry blossom japan", "sakura tree park"],
+     ["cherry", "blossom", "sakura"]),
+    (["寒波", "しもやけ", "冬"],
+     ["snow winter japan", "winter snow landscape"],
+     ["snow", "winter"]),
+    (["火災"],
+     ["fire flames", "firefighter"],
+     ["fire", "flame", "burning"]),
+    (["ミサイル", "自衛隊"],
+     ["military defense japan", "navy ship sea"],
+     ["military", "missile", "defense", "navy", "aircraft", "ship"]),
+    (["巡礼", "ベツレヘム"],
+     ["bethlehem church", "church interior"],
+     ["nativity", "bethlehem", "west bank", "church"]),
+    (["湖", "五輪"],
+     ["lake landscape", "great salt lake utah"],
+     ["lake", "salt", "utah"]),
+    (["全日空", "航空", "空港", "飛行機"],
+     ["airplane airport", "aircraft wing sky", "airport terminal"],
+     ["airplane", "airport", "aircraft", "airline", "plane"]),
+    (["酒造", "新酒", "日本酒", "酒"],
+     ["sake brewery japan", "japanese sake bottles", "brewery barrels"],
+     ["sake", "brewery", "barrel", "japanese sake"]),
+    (["忍者"],
+     ["ninja japan", "japanese castle", "samurai japan"],
+     ["ninja", "castle", "samurai", "japan"]),
+    (["モノレール", "新幹線", "電車", "鉄道", "駅"],
+     ["japan train station", "shinkansen bullet train", "tokyo train station"],
+     ["train", "station", "shinkansen", "railway", "monorail"]),
+    (["海", "川", "水難"],
+     ["ocean sea waves", "japan river landscape", "sea coast japan"],
+     ["ocean", "sea", "river", "coast", "waves"]),
+    (["EV", "電気自動車"],
+     ["electric car charging", "electric vehicle"],
+     ["electric car", "electric vehicle", "charging", "ev"]),
+    (["旅行業", "旅行", "観光", "倒産"],
+     ["travel tourism japan", "tourist japan temple", "japan travel"],
+     ["travel", "tourism", "tourist", "japan", "temple"]),
+    (["スーパー", "減益", "小売"],
+     ["supermarket grocery store", "supermarket shelves"],
+     ["supermarket", "grocery", "store", "shopping"]),
+    (["賃上げ", "生活苦", "給料", "物価"],
+     ["supermarket shopping", "japanese yen money", "shopping market"],
+     ["supermarket", "shopping", "money", "yen", "market"]),
+    (["大仏", "企画展", "美術", "博物館"],
+     ["buddha statue japan", "japanese temple", "museum exhibition"],
+     ["buddha", "temple", "museum", "exhibition", "statue"]),
+    (["劇団", "舞台", "演劇"],
+     ["theater stage performance", "stage play theater"],
+     ["theater", "stage", "performance", "play"]),
+    (["ジャガイモ", "病害", "農業", "農家"],
+     ["potato farm field", "agriculture farm japan", "rice field japan"],
+     ["potato", "farm", "agriculture", "field", "rice"]),
+    (["天気", "大気", "高温", "暖かさ"],
+     ["blue sky clouds", "weather sky japan", "sunny sky"],
+     ["sky", "clouds", "weather", "sunny"]),
+    (["ご飯", "料理", "食", "グルメ", "ソテー", "魚"],
+     ["japanese food", "japanese cuisine dish", "sushi japanese food"],
+     ["japanese food", "cuisine", "sushi", "food", "cooking", "dish"]),
+    (["美容", "クリーム", "乳液", "毛穴", "ケア"],
+     ["cosmetics beauty products", "skincare cream", "beauty salon"],
+     ["cosmetics", "beauty", "skincare", "cream"]),
+    (["睡眠"],
+     ["bedroom sleep", "person sleeping bed"],
+     ["sleep", "bed", "bedroom"]),
+    (["裁判", "逮捕", "事件", "警察", "ひき逃げ"],
+     ["court building", "police japan", "courthouse"],
+     ["court", "police", "courthouse", "law"]),
+    (["宇宙", "望遠鏡", "流星", "NASA"],
+     ["space telescope", "stars night sky", "planet earth space"],
+     ["space", "telescope", "stars", "planet", "nasa"]),
+    (["石斧", "弥生", "遺跡", "考古"],
+     ["archaeology museum", "ancient japan", "stone tools museum"],
+     ["archaeology", "museum", "ancient", "stone"]),
+    (["選挙", "統一教会", "資金"],
+     ["japan parliament tokyo", "tokyo government building"],
+     ["parliament", "diet building", "government"]),
+    (["雇用", "保険料率"],
+     ["business office workers", "office meeting"],
+     ["office", "business", "meeting", "workers"]),
+    (["企業", "経常利益", "製造業"],
+     ["factory manufacturing", "business skyscraper", "tokyo office building"],
+     ["factory", "manufacturing", "business", "office", "skyscraper"]),
+    (["退職", "給付金", "ビジネス"],
+     ["business office meeting", "office desk laptop"],
+     ["business", "office", "meeting", "desk"]),
+    (["音楽ニュース", "ランキング"],
+     ["concert stage lights", "music festival crowd"],
+     ["concert", "music", "festival", "stage"]),
+    (["デート", "写真", "SNS"],
+     ["tokyo street night", "couple restaurant dinner"],
+     ["tokyo", "street", "restaurant", "night"]),
+    (["ドーナツ", "秘話"],
+     ["donuts cafe", "coffee cafe japan"],
+     ["donut", "cafe", "coffee"]),
+    (["駅伝", "箱根"],
+     ["running marathon japan", "track running stadium"],
+     ["running", "marathon", "track", "stadium"]),
+    (["探偵", "津田"],
+     ["tokyo street night", "detective magnifying glass"],
+     ["tokyo", "street", "detective"]),
 ]
 # 标题确属城市/街景才允许的分类兜底
 CITY_KEYWORDS = ["街", "都市", "東京", "大阪", "京都", "渋谷", "新宿", "駅前", "繁華街", "スカイライン", "街並み"]
-CITY_QUERY = ("tokyo city street", ["tokyo", "city", "street", "skyline", "shibuya", "shinjuku"])
+CITY_QUERY = ("tokyo city street", None)
 EXCLUDE_TITLE_TERMS = ["gold", "kernel", "premiere", "maritime", "piccadilly",
-                       "business card", "virginia", "soccer", "football"]
-# 混合 digest 稿不配真实照片（主题不单一，硬配必错）
+                       "business card", "virginia"]
+# 混合 digest 稿：主题不单一，主题规则只在主题词在标题前半时才用，否则走分类兜底
 DIGEST_MARKERS = ["コメント欄", "コメント集まる", "関心", "話題相次ぐ", "話題を振り返る",
-                  "速報相次ぐ", "動き相次ぐ", "主な動き", "注目話題", "一覧", "並ぶ"]
+                  "速報相次ぐ", "動き相次ぐ", "主な動き", "注目話題", "一覧", "並ぶ",
+                  "振り返る", "今週の", "デイリー"]
+
+# 分类兜底：同分类通用高质量实景图（无核心词门槛，只要求横图大图）
+CATEGORY_FALLBACK = {
+    "domestic": [("japan city street", None), ("japan landscape", None),
+                 ("tokyo japan street", None)],
+    "world": [("world city skyline", None), ("international city street", None),
+              ("europe city street", None)],
+    "economy": [("business office meeting", None), ("stock market chart", None),
+                ("tokyo business district", None)],
+    "sports": [("sports stadium crowd", None), ("baseball stadium", None),
+               ("soccer stadium", None)],
+    "entertainment": [("cinema movie theater", None), ("concert stage lights", None),
+                      ("japan festival", None)],
+    "trend": [("japanese food", None), ("japan street fashion", None),
+              ("japan lifestyle", None)],
+}
+GENERIC_FALLBACK = [("japan landscape", None), ("tokyo city street", None)]
 
 
-def query_for(article):
-    """返回 (搜索词, 核心词列表) 或 None（不配真实照片，退回代码 SVG）。只看标题。"""
+def attempts_for(article):
+    """返回按优先级排列的 (搜索词, 核心词或 None) 尝试列表。"""
     title = article.get("titleJa") or ""
-    for keywords, query, core in TOPIC_RULES:
+    summary = article.get("summaryJa") or ""
+    text = title + " " + summary
+    attempts = []
+    for keywords, queries, core in TOPIC_RULES:
         if any(k in title for k in keywords):
-            # digest 稿即使命中强主题也只在主题词出现在标题前半（主主题）时才配
             if any(m in title for m in DIGEST_MARKERS):
                 head = title.split("、")[0].split("，")[0]
                 if not any(k in head for k in keywords):
                     continue
-            return query, core
-    if any(k in title for k in CITY_KEYWORDS):
-        return CITY_QUERY
-    return None
+            for q in queries:
+                attempts.append((q, core))
+            break  # 只用第一条命中的主题规则，避免多主题混配
+    if any(k in title for k in CITY_KEYWORDS) and not attempts:
+        attempts.append(CITY_QUERY)
+    for q, core in CATEGORY_FALLBACK.get(article.get("category"), []):
+        attempts.append((q, core))
+    for q, core in GENERIC_FALLBACK:
+        attempts.append((q, core))
+    # 去重保序
+    seen, out = set(), []
+    for a in attempts:
+        key = (a[0], tuple(a[1]) if a[1] else None)
+        if key not in seen:
+            seen.add(key)
+            out.append(a)
+    return out
 
 
 def http_json(url, timeout=30):
@@ -84,14 +259,15 @@ def http_json(url, timeout=30):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def search(query, page=1):
-    """Openverse 搜索，失败重试 ≤2 次。返回 results 列表。"""
+def search(query, page=1, page_size=20):
+    """Openverse 搜索，失败重试 ≤2 次；429 退避 30 秒再试一次。
+    注意：匿名请求 page_size 上限 20，超了会返回 401。"""
     params = urllib.parse.urlencode({
         "q": query,
         "license": "cc0,pdm,by,by-sa",
         "license_type": "all",
         "filter_dead": "false",
-        "page_size": 20,
+        "page_size": page_size,
         "page": page,
     })
     last_err = None
@@ -99,6 +275,12 @@ def search(query, page=1):
         try:
             data = http_json(f"{API}?{params}")
             return data.get("results") or []
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code == 429:
+                time.sleep(30)
+            elif attempt < 2:
+                time.sleep(2 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             last_err = e
             if attempt < 2:
@@ -130,8 +312,30 @@ def url_ok(url):
     return False
 
 
+def _haystack(r):
+    parts = [r.get("title") or "", r.get("description") or ""]
+    for t in r.get("tags") or []:
+        if isinstance(t, dict):
+            parts.append(t.get("name") or "")
+        elif isinstance(t, str):
+            parts.append(t)
+    return " ".join(parts).lower()
+
+
+def _score(r):
+    """尺寸分：横图、短边达标、越接近 3:2 越大图越优先。"""
+    w, h = r.get("width") or 0, r.get("height") or 0
+    if not w or not h or w < h:
+        return None
+    ratio = w / h
+    ratio_score = 1.0 - min(abs(ratio - TARGET_RATIO) / TARGET_RATIO, 1.0)
+    size_score = min(w / 1600.0, 1.0)
+    big = 1.0 if w >= PREF_W else 0.5
+    return ratio_score * 0.5 + size_score * 0.3 + big * 0.2
+
+
 def pick(results, used_urls, core_terms=()):
-    """优先宽图、license 合规、未用过、直链可达，且照片标题/tags 命中核心词。"""
+    """按尺寸分排序，取首张相关性合规、未用过、直链可达的真实照片。"""
     candidates = []
     for r in results:
         lic = (r.get("license") or "").lower()
@@ -142,77 +346,71 @@ def pick(results, used_urls, core_terms=()):
             continue
         if ".svg" in url.lower():  # 只要真实照片，不要矢量图表
             continue
+        w, h = r.get("width") or 0, r.get("height") or 0
+        if w < MIN_W or h < MIN_H:  # 短边不够：小图/低分辨率不要
+            continue
+        s = _score(r)
+        if s is None:
+            continue
         if core_terms:
-            # 只认照片标题命中核心词（tags 太宽，kernel/电影首映都曾靠 tags 混进来）
-            hay = (r.get("title") or "").lower()
+            hay = _haystack(r)
             if not any(term in hay for term in core_terms):
                 continue
             if any(x in hay and x not in core_terms for x in EXCLUDE_TITLE_TERMS):
                 continue
-        w, h = r.get("width") or 0, r.get("height") or 0
-        wide = 1 if w and h and w > h else 0
-        big = 1 if w >= 800 else 0
-        candidates.append((wide, big, w, r))
-    candidates.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
-    for _, _, _, r in candidates[:20]:
+        candidates.append((s, w, r))
+    candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    for _, _, r in candidates[:12]:
         if url_ok(r["url"]):
             return r
-        time.sleep(0.5)
+        time.sleep(0.3)
     return None
 
 
 def main():
+    force = os.environ.get("FETCH_PHOTOS_ALL") == "1"
     data = json.loads(ARTICLES.read_text(encoding="utf-8"))
     articles = data["articles"] if isinstance(data, dict) else data
     photos = {}
-    if PHOTOS.exists():
+    if PHOTOS.exists() and not force:
         try:
             photos = json.loads(PHOTOS.read_text(encoding="utf-8"))
         except Exception:
             photos = {}
-    # 复核现有记录：按新门槛不该配图、或搜索主题已变的，剔除（宁缺毋滥）
-    pruned = 0
-    for a in articles:
-        rec = photos.get(str(a.get("id")))
-        if not rec:
-            continue
-        q = query_for(a)
-        title_ok = bool(q) and any(t in (rec.get("photo_title") or "").lower() for t in q[1]) \
-            and not any(x in (rec.get("photo_title") or "").lower() and x not in q[1]
-                        for x in EXCLUDE_TITLE_TERMS)
-        if q is None or rec.get("query") != q[0] or not title_ok:
-            # 无主题不配；旧记录无 query/photo_title 无法验证相关性（如支持率急落误配金价图、
-            # 中俄稿配北京大学），一律剔除后按新门槛重配，配不到退回代码 SVG
-            del photos[str(a["id"])]
-            pruned += 1
-    if pruned:
-        print(f"pruned irrelevant photos: {pruned}")
+    if force:
+        old = PHOTOS.read_text(encoding="utf-8") if PHOTOS.exists() else ""
+        if old:
+            (BASE / "photos.json.bak").write_text(old, encoding="utf-8")
+        photos = {}
+    # 只保留当前文章的记录
+    photos = {k: v for k, v in photos.items()
+              if any(str(a.get("id")) == k for a in articles)}
     used_urls = {v.get("url") for v in photos.values() if isinstance(v, dict)}
     todo = [a for a in articles if str(a.get("id")) not in photos]
-    print(f"articles={len(articles)} already={len(photos)} todo={len(todo)}")
+    print(f"articles={len(articles)} already={len(photos)} todo={len(todo)} force={force}")
 
-    # 按搜索词分组，同词只查 API 一次（池子不够再翻页），间隔 ≥1s
+    # 按搜索词分组：同词只查 API 一次（page_size=50，池子不够再翻页）
     pools = {}   # query -> [results]
     pages = {}   # query -> next page to fetch
     added = 0
     for article in todo:
-        q = query_for(article)
-        if q is None:
-            print(f"  - id={article['id']} title={article.get('titleJa','')[:30]!r}: no strong topic (fallback SVG)")
-            continue
-        query, core = q
         chosen = None
-        for _ in range(3):  # 当前池 → 翻页最多 2 次
-            if query not in pools:
-                pools[query] = search(query, pages.get(query, 1))
-                pages[query] = pages.get(query, 1) + 1
-                time.sleep(1.1)
-            chosen = pick(pools[query], used_urls, core)
+        used_query = None
+        for query, core in attempts_for(article):
+            for _ in range(2):  # 当前池 → 翻页最多 1 次
+                if query not in pools:
+                    pools[query] = search(query, pages.get(query, 1))
+                    pages[query] = pages.get(query, 1) + 1
+                    time.sleep(1.1)
+                chosen = pick(pools[query], used_urls, core or ())
+                if chosen:
+                    used_query = query
+                    break
+                pools.pop(query, None)  # 池子用尽/全不可达，翻下一页
             if chosen:
                 break
-            pools.pop(query, None)  # 池子用尽/全不可达，翻下一页
         if not chosen:
-            print(f"  - id={article['id']} q={query!r}: no photo (fallback SVG)")
+            print(f"  - id={article['id']} title={article.get('titleJa','')[:30]!r}: no photo")
             continue
         lic = (chosen.get("license") or "").lower()
         version = chosen.get("license_version") or ""
@@ -225,12 +423,15 @@ def main():
             "credit": f"撮影: {creator} / {label} via Openverse",
             "license": lic,
             "foreign_landing_url": chosen.get("foreign_landing_url") or "",
-            "query": query,
+            "query": used_query,
             "photo_title": chosen.get("title") or "",
+            "width": chosen.get("width") or 0,
+            "height": chosen.get("height") or 0,
         }
         used_urls.add(chosen["url"])
         added += 1
-        print(f"  + id={article['id']} q={query!r} license={lic} {chosen['url'][:80]}")
+        print(f"  + id={article['id']} q={used_query!r} {chosen.get('width')}x{chosen.get('height')} "
+              f"license={lic} {chosen['url'][:80]}")
 
     PHOTOS.write_text(json.dumps(photos, ensure_ascii=False, indent=1), encoding="utf-8")
     covered = sum(1 for a in articles if str(a.get("id")) in photos)
