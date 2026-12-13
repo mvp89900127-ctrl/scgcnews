@@ -370,17 +370,30 @@ def photo_of(article):
     return p if isinstance(p, dict) and p.get("url") else None
 
 
-def hd_url(url):
-    """超清图：原图走 images.weserv.nl 在线转码，统一裁成 1600x1067 的
-    3:2、质量 q=90、webp 输出。weserv 只做实时转码、不存图；原图 URL
-    仍保留在 photos.json 里，加载失败时 img 的 onerror 会先回退到原图、
-    再不行才显示灰色占位块。"""
-    q = urlencode({"url": url, "w": 1600, "h": 1067, "fit": "cover",
-                   "q": 90, "output": "webp"})
+# 提速：图片按显示尺寸分档转码，不再全站统一 1600x1067。
+# 实测：1600px 版单张约 279KB、weserv 转码耗时 16 秒；640px 版约 46KB。
+# 卡片在页面上只显示约 260px 宽，给 1600px 是 6 倍浪费。分档后仍是 3:2、
+# webp、.photo-box 容器裁切不变，超清只保留在头条/文章大图。
+IMG_SIZES = {
+    "hero": (1200, 800, 80),     # 首页头条、文章正文大图（显示约 760-800px，视网膜 1200 足够）
+    "article": (1200, 800, 80),  # 文章页正文大图，同 hero 档
+    "card": (640, 427, 75),      # 横滚卡片、分类卡片、系列/数据卡（显示约 260px）
+    "thumb": (480, 320, 72),     # 列表缩略图、排行小图、次头条小图（显示约 120-200px）
+}
+
+
+def hd_url(url, size="card"):
+    """原图走 images.weserv.nl 在线转码，统一裁成 3:2、webp 输出。
+    size 按显示尺寸分档（见 IMG_SIZES）；weserv 只做实时转码、不存图；
+    原图 URL 仍保留在 photos.json 里，加载失败时 img 的 onerror 会先
+    回退到原图、再不行才显示灰色占位块。"""
+    w, h, qv = IMG_SIZES.get(size, IMG_SIZES["card"])
+    q = urlencode({"url": url, "w": w, "h": h, "fit": "cover",
+                   "q": qv, "output": "webp"})
     return "https://images.weserv.nl/?" + q
 
 
-def cover_html(article, lang_title=None, with_credit=False, eager=False):
+def cover_html(article, lang_title=None, with_credit=False, eager=False, size="card"):
     """封面图：CC 真实照片（统一 3:2、1600x1067 超清、object-fit:cover 裁切）。
     无照片时用中性灰色占位块（.photo-fallback），不再用代码 SVG 插画作封面；
     图片加载失败时先回退原图、再不行换成同一占位块。with_credit 时图下显示 CC 署名小字。
@@ -396,6 +409,13 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
     if not photo:
         return f'<span class="photo-box">{fallback}</span>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    w, h, _qv = IMG_SIZES.get(size, IMG_SIZES["card"])
+    # 大图加 srcset：手机上用 640px 版，桌面用分档尺寸，避免手机也下大图。
+    srcset = ""
+    if size in ("hero", "article") or eager:
+        srcset = (f' srcset="{html.escape(hd_url(photo["url"], "thumb"), quote=True)} 480w, '
+                  f'{html.escape(hd_url(photo["url"], size), quote=True)} {w}w" '
+                  f'sizes="(max-width:640px) 100vw, {w}px"')
     src_line = ""
     if photo.get("credit"):
         landing = photo.get("foreign_landing_url") or ""
@@ -404,9 +424,9 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
             credit_txt = (f'<a href="{html.escape(landing, quote=True)}" target="_blank" '
                           f'rel="noopener nofollow">{credit_txt}</a>')
         src_line = f'<div class="photo-src">{credit_txt}</div>'
-    img = (f'<img class="photo" src="{html.escape(hd_url(photo["url"]), quote=True)}" '
+    img = (f'<img class="photo" src="{html.escape(hd_url(photo["url"], size), quote=True)}"{srcset} '
            f'data-orig="{html.escape(photo["url"], quote=True)}" '
-           f'alt="{html.escape(title, quote=True)}" width="1600" height="1067" decoding="async" {load} '
+           f'alt="{html.escape(title, quote=True)}" width="{w}" height="{h}" decoding="async" {load} '
            f'referrerpolicy="no-referrer" '
            f'onerror="if(!this.dataset.fb){{this.dataset.fb=1;this.src=this.dataset.orig;}}'
            f'else{{this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'}}">')
@@ -681,7 +701,7 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 .sub-item .rel a{display:block;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:7px 0;border-top:1px solid var(--hair);line-height:1.6}
 .sub-item .rel a:first-child{border-top:0}
 /* 区块标题: 大号衬线左对齐, 上下留白大 */
-.sec{margin:72px 0 0}
+.sec{margin:72px 0 0;content-visibility:auto;contain-intrinsic-size:auto 600px}
 .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:24px;flex-wrap:wrap}
 .sec-head h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:.04em;line-height:1.3}
 .sec-head .more{margin-left:auto;font-size:13px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
@@ -753,7 +773,7 @@ CSS2 = """
 .pill-btn:hover{background:var(--ink);color:var(--paper)}
 .iconbtn.round{border-radius:50%}
 .pp-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding:20px 0 12px}
-.pp-kicker{font-family:'Oswald','Noto Sans JP',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--faint);font-weight:600;text-transform:uppercase}
+.pp-kicker{font-family:'Noto Sans JP',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--faint);font-weight:700;text-transform:uppercase}
 .pp-logo{font-size:clamp(58px,11vw,138px);font-weight:800;line-height:1.05;letter-spacing:.02em;margin:6px 0 10px;font-family:'Shippori Mincho B1','Noto Serif JP','Noto Serif SC',serif}
 .pp-tagline{font-size:19px;color:var(--muted);font-family:'Shippori Mincho B1','Noto Serif JP',serif}
 .pp-mast-right{display:flex;gap:10px;align-items:center;padding-bottom:0;padding-top:6px;flex-wrap:nowrap;justify-content:flex-end}
@@ -1160,7 +1180,9 @@ def analytics_script():
 def comments_block(article):
     """评论区：comments-config.json 含 disqus_shortname 时嵌 Disqus，否则不输出。
     （原 Cusdis 已停运，分支已移除。）
-    直显：文章页加载时直接注入 embed.js，评论框打开页面即显示（用户要求不用点）。"""
+    提速：Disqus embed.js 很重（带广告/追踪，几百 KB），以前文章页一打开就
+    加载，拖慢首屏。现在滚动到评论区附近（800px 内）才注入，不用点、打开
+    页面滑到评论区就自动显示；不支持 IntersectionObserver 的旧浏览器直接加载。"""
     shortname = str(COMMENTS_CONFIG.get("disqus_shortname") or "").strip()
     if not shortname:
         return ""
@@ -1177,10 +1199,21 @@ var disqus_config = function () {{
   this.page.title = {json.dumps(title, ensure_ascii=False)};
 }};
 (function() {{
-  var d = document, s = d.createElement('script');
-  s.src = 'https://{esc(shortname)}.disqus.com/embed.js';
-  s.setAttribute('data-timestamp', +new Date());
-  (d.head || d.body).appendChild(s);
+  var loaded = false;
+  function loadDisqus() {{
+    if (loaded) return; loaded = true;
+    var d = document, s = d.createElement('script');
+    s.src = 'https://{esc(shortname)}.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  }}
+  var el = document.getElementById('disqus_thread');
+  if ('IntersectionObserver' in window && el) {{
+    var io = new IntersectionObserver(function(entries) {{
+      if (entries[0].isIntersecting) {{ loadDisqus(); io.disconnect(); }}
+    }}, {{rootMargin: '800px'}});
+    io.observe(el);
+  }} else {{ loadDisqus(); }}
 }})();
 </script>
 <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
@@ -1197,19 +1230,12 @@ def _minify_js(js):
     return "\n".join(lines)
 
 def _preconnects():
+    # 提速：只预连接真正会用的 4 个域名。以前会把 Disqus 和照片原站
+    # （Flickr/Wikimedia 等）前 3 名也预连接——图片实际走 images.weserv.nl，
+    # 原站域名基本不会直接请求，预连接白白占连接数；Disqus 现在滚动到才加载，
+    # 也不用提前连接。
     origins = ["https://fonts.googleapis.com", "https://fonts.gstatic.com",
-               "https://gc.zgo.at"]
-    shortname = str(COMMENTS_CONFIG.get("disqus_shortname") or "").strip()
-    if shortname:
-        origins.append(f"https://{shortname}.disqus.com")
-    seen = {}
-    for ph in PHOTOS.values():
-        if isinstance(ph, dict) and ph.get("url"):
-            u = urlparse(ph["url"])
-            if u.scheme == "https" and u.netloc:
-                seen[u.netloc] = seen.get(u.netloc, 0) + 1
-    for host, _ in sorted(seen.items(), key=lambda kv: -kv[1])[:3]:
-        origins.append(f"https://{host}")
+               "https://images.weserv.nl", "https://gc.zgo.at"]
     return "".join(f'<link rel="preconnect" href="{esc(o)}" crossorigin>\n' for o in origins)
 
 def head(title, description, url, og_type="website", og_image=None, json_ld=None):
@@ -1241,7 +1267,7 @@ def head(title, description, url, og_type="website", og_image=None, json_ld=None
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="速報特集">{analytics_script()}
-{_preconnects()}<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Oswald:wght@500;600&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+{_preconnects()}<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <style>{_minify_css(CSS + CSS2)}</style>
 </head>
 <body data-lang="ja">
@@ -1413,7 +1439,7 @@ def card(article):
 def list_item(article):
     cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
     return f"""<div class="list-item">
-<a class="thumb" href="article-{article['id']}.html">{cover_html(article)}</a>
+<a class="thumb" href="article-{article['id']}.html">{cover_html(article, size="thumb")}</a>
 <div>
 <div class="kicker" style="color:{cat['color']}"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
@@ -1454,7 +1480,7 @@ def ranking(articles):
         cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
         items += (
             f'<li><span class="no{" top3" if i < 3 else ""}">{i + 1}</span>'
-            f'<a class="rthumb" href="article-{a["id"]}.html">{cover_html(a)}</a>'
+            f'<a class="rthumb" href="article-{a["id"]}.html">{cover_html(a, size="thumb")}</a>'
             f'<a href="article-{a["id"]}.html">'
             f'<span class="cat-tag"><span class="ja">{cat["ja"]}</span><span class="zh">{cat["zh"]}</span></span><br>'
             f'<span class="ja">{esc(a.get("titleJa"))}</span><span class="zh">{esc(a.get("titleZh"))}</span></a></li>')
@@ -1507,7 +1533,7 @@ def build_index(articles):
             rel_html = '<div class="rel-links">' + "".join(
                 f'<a href="article-{r["id"]}.html">◷ {esc(r.get("titleJa"))}</a>' for r in rels) + "</div>"
         lead_html = f"""<div class="lead2"><div>
-<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True)}</a>
+<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True, size="hero")}</a>
 </div><div>
 <div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
 <h1><a href="article-{lead['id']}.html">{esc(lead.get('titleJa'))}</a></h1>
@@ -1532,7 +1558,7 @@ def build_index(articles):
         else:
             tag = (f'<span class="pod-tag"><span class="ja">{cat["ja"]}</span>'
                    f'<span class="zh">{cat["zh"]}</span></span>')
-        sub_html += f"""<div class="sub-item"><div class="sub-thumb"><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a></div><div>
+        sub_html += f"""<div class="sub-item"><div class="sub-thumb"><a class="art" href="article-{a['id']}.html">{cover_html(a, size="thumb")}</a></div><div>
 {tag}
 <h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(a.get('titleZh'))}</div>
@@ -1722,7 +1748,7 @@ def build_article(article, articles):
     url = f"{DOMAIN}/article-{article['id']}.html"
     ja_paras = paragraphs(article.get("bodyJa"))
     zh_paras = paragraphs(article.get("bodyZh"))
-    art = f'<div class="body-art">{cover_html(article, with_credit=True)}</div>'
+    art = f'<div class="body-art">{cover_html(article, with_credit=True, size="article")}</div>'
 
     def body_html(paras, lang):
         if not paras:
@@ -1733,7 +1759,7 @@ def build_article(article, articles):
 
     # 正文图只出现一次：日文正文第一段后；中文模式下图随正文容器切换会消失，
     # 因此中文模式单独在导语后显示同一张图。
-    zh_art = f'<div class="body-art zh">{cover_html(article, article.get("titleZh"), with_credit=True)}</div>'
+    zh_art = f'<div class="body-art zh">{cover_html(article, article.get("titleZh"), with_credit=True, size="article")}</div>'
 
     video_id = article.get("youtubeVideoId") or article.get("youtube_video_id")
     video_html = ""
