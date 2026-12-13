@@ -1321,8 +1321,7 @@ def footer():
 <p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
 </div>
 <p><a class="rsslink" href="rss.html" target="_blank" rel="noopener">RSS: https://scgcnews.com/feed.xml</a></p>
-<form class="topics-search" style="max-width:520px;margin:20px auto 0" action="mailto:contact@scgcnews.com" method="post" enctype="text/plain"><input type="email" name="email" placeholder="メールアドレス / 邮箱地址" aria-label="メールアドレス / 邮箱" required><button type="submit"><span class="ja">購読する</span><span class="zh">订阅</span></button></form>
-<p class="install-hint"><span class="ja">メールで購読希望を送ると、編集部から RSS 購読のご案内をお送りします。</span><span class="zh">用邮件发送订阅意愿后，编辑部会回复 RSS 订阅指引。</span></p>
+<p><a class="more" href="https://x.com/scgcnews_" target="_blank" rel="noopener"><span class="ja">X @scgcnews_ をフォロー →</span><span class="zh">关注 X @scgcnews_ →</span></a></p>
 </div></div>
 <footer class="dark"><div class="wrap">
 <div class="foot-acc">
@@ -1335,8 +1334,8 @@ def footer():
 <a href="rss.html" target="_blank" rel="noopener">RSS</a>
 <a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a></details>
 <details><summary><span class="ja">お問い合わせ</span><span class="zh">联系我们</span></summary>
-<a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a>
-<a href="mailto:contact@scgcnews.com"><span class="ja">情報提供</span><span class="zh">提供线索</span></a></details>
+<a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a>
+<a href="https://x.com/scgcnews_" target="_blank" rel="noopener"><span class="ja">情報提供（X の DM へ）</span><span class="zh">提供线索（X 私信）</span></a></details>
 <details><summary><span class="ja">サポート</span><span class="zh">支持我们</span></summary>
 <a href="rss.html" target="_blank" rel="noopener"><span class="ja">RSS で購読する</span><span class="zh">用 RSS 订阅</span></a>
 <a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a></details>
@@ -1563,7 +1562,7 @@ def build_index(articles):
 
     # 线索条: 浅色提示条 (提供线索) + 机构介绍在 mission_html(下一段)
     tip_html = """<div class="tip-strip"><div class="wrap">
-<p><span class="ja">情報提供：ニュースのタネがありましたら、<a href="mailto:contact@scgcnews.com">こちらからお寄せください</a>。編集部が確認のうえ取材します。</span><span class="zh">提供线索：如有新闻线索，<a href="mailto:contact@scgcnews.com">请点击这里告诉编辑部</a>，编辑部核实后会跟进报道。</span></p>
+<p><span class="ja">情報提供：ニュースのタネがありましたら、<a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X の DM でお寄せください</a>。編集部が確認のうえ取材します。</span><span class="zh">提供线索：如有新闻线索，<a href="https://x.com/scgcnews_" target="_blank" rel="noopener">请通过 X 私信告诉编辑部</a>，编辑部核实后会跟进报道。</span></p>
 </div></div>"""
 
     # 使命带: 浅灰绿底、衬线大段、蓝内链、pill 按钮
@@ -1997,7 +1996,7 @@ def build_about(articles):
 <h2>更新頻度</h2>
 <p>記事は24時間体制で随時更新しています（おおむね15分ごとに新しい記事を公開）。速報はトップページの速報バーとRSSでもご覧いただけます。</p>
 <h2>お問い合わせ</h2>
-<p>ご意見・ご連絡は <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a> までお願いいたします。</p>
+<p>ご意見・ご連絡は <a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a> の DM までお願いいたします。</p>
 </div>
 <div class="zh">
 <p>速报特集新闻（scgcnews.com）是报道日本国内、海外、政治、社会、IT・经济、科技、天气、股价、体育、娱乐与热门话题的新闻网站，提供日文与中文双语阅读。</p>
@@ -2006,7 +2005,7 @@ def build_about(articles):
 <h2>更新频率</h2>
 <p>本站全天候滚动更新（约每15分钟发布新文章），速报可在首页速报条与 RSS 中查看。</p>
 <h2>联系方式</h2>
-<p>意见与联系请发邮件至 <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a>。</p>
+<p>意见与联系请通过 <a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a> 私信编辑部。</p>
 </div>
 </main>"""
             + footer())
@@ -2027,7 +2026,7 @@ def build_privacy(articles):
 <h2>Cookie</h2>
 <p>当サイト自体は、言語設定（日本語/中文）の保存にブラウザのローカルストレージを使用します。広告目的のCookieは使用していません。Disqus 等の外部サービスが自らのCookieを設定する場合があります。</p>
 <h2>お問い合わせ</h2>
-<p>本ポリシーに関するお問い合わせは <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a> までお願いいたします。</p>
+<p>本ポリシーに関するお問い合わせは <a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a> の DM までお願いいたします。</p>
 </div>
 <div class="zh">
 <p>速报特集新闻（以下简称「本站」）尊重读者隐私，仅收集必要最少的信息。</p>
@@ -2038,7 +2037,7 @@ def build_privacy(articles):
 <h2>Cookie</h2>
 <p>本站仅用浏览器本地存储保存语言偏好（日文/中文），不使用广告 Cookie。Disqus 等第三方服务可能设置其自身的 Cookie。</p>
 <h2>联系方式</h2>
-<p>有关本政策的问题请发邮件至 <a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a>。</p>
+<p>有关本政策的问题请通过 <a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a> 私信编辑部。</p>
 </div>
 </main>"""
             + footer())
