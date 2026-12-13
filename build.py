@@ -349,13 +349,13 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
 
 # ---------- 共通 CSS / JS ----------
 CSS = """
-:root{--ink:#111111;--paper:#FAFAFA;--surface:#FFFFFF;--muted:#52525B;--faint:#71717A;--line:#E4E4E7;--hair:#F4F4F5;--summary:#3F3F46;--lead:#27272A;color-scheme:light}
+:root{--ink:#111111;--paper:#FFFFFF;--surface:#FFFFFF;--muted:#5C5C5C;--faint:#8A8A8A;--line:#DCDCDC;--hair:#F4F4F5;--summary:#5C5C5C;--lead:#27272A;--band:#EEF0E9;--tile:#E2E4DA;--red:#F04B36;--blue:#0B6FA4;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP','Noto Sans SC',sans-serif;line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--ink)}
 .serif{font-family:'Noto Serif JP','Noto Serif SC',serif}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 28px}
 body[data-lang="ja"] .zh{display:none!important}
 body[data-lang="zh"] .ja{display:none!important}
 /* 刊头 */
@@ -381,9 +381,6 @@ header.site{position:relative}
 .ticker a:hover{opacity:.75}
 .ticker time{color:#A1A1AA;font-size:12px;margin-right:8px}
 /* 分类导航 */
-nav.cats{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}
-nav.cats a{padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border-radius:999px;transition:background .18s ease,color .18s ease}
-nav.cats a:hover{background:var(--ink);color:#fff}
 /* 首页布局 */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding:32px 0 12px}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:32px}}
@@ -533,7 +530,6 @@ footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
 :root{--ink:#FAFAFA;--paper:#0A0A0A;--surface:#171717;--muted:#A1A1AA;--faint:#71717A;--line:#27272A;--hair:#1F1F1F;--summary:#D4D4D8;--lead:#E4E4E7;color-scheme:dark}
 .masthead .logo,footer .logo{border-color:var(--line)}
 body[data-lang="ja"] .lang-toggle .btn-ja,body[data-lang="zh"] .lang-toggle .btn-zh{background:var(--ink);color:#0A0A0A}
-nav.cats a:hover,.header-tools a:hover,.header-tools button:hover,.back-btn:hover,footer nav.foot a:hover{background:var(--ink);color:#0A0A0A}
 .card,section.cat>h2,.related h2,.comments h2{border-color:var(--line)}
 .rank .no.top3{background:var(--ink);color:#0A0A0A}
 img.photo{filter:brightness(.94)}
@@ -547,22 +543,9 @@ img.photo{filter:brightness(.94)}
 }
 @media(prefers-reduced-motion:reduce){.ticker .inner{animation:none}.card,.lead .art img,.card .art img{transition:none}}
 /* ProPublica 風 redesign: 吸顶栏/头条/横向滚动/主题/系列/页尾三层 —— 黑白不变 */
-.topbar{position:sticky;top:0;z-index:90;background:var(--paper);border-bottom:2px solid var(--ink)}
-.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:nowrap}
-.topbar .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:none;min-width:0}
-.topbar .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
-.topbar .brand b{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:20px;letter-spacing:.06em;font-weight:900;white-space:nowrap}
-.topbar .spacer{flex:1;min-width:0}
-.topbar .cta{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;letter-spacing:.08em;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:2px;white-space:nowrap;flex:none}
-.topbar .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:2px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:var(--ink);flex:none}
-.topbar .lang-toggle{position:static;border-radius:2px}
-.menu{position:relative;flex:none}
-.menu summary{list-style:none;cursor:pointer}
-.menu summary::-webkit-details-marker{display:none}
-.menu .panel{position:absolute;right:0;top:52px;background:var(--surface);border:1px solid var(--ink);min-width:260px;padding:8px 0;z-index:95}
-.menu .panel a{display:block;padding:12px 20px;min-height:44px;font-weight:700;font-size:15px;border-bottom:1px solid var(--hair)}
-.menu .panel a:hover{background:var(--hair)}
-.menu .panel .cap{font-size:11px;letter-spacing:.2em;color:var(--faint);padding:12px 20px 4px;font-weight:900}
+.spacer{flex:1;min-width:0}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:2px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:var(--ink);flex:none}
+.pp-mast-right .lang-toggle{position:static;border-radius:2px}
 .masthead{padding:28px 0 16px}
 .lead .art,.card .art,.hero-art,.body-art{border-radius:2px}
 .lead .art svg,.card .art svg,.hero-art svg,.body-art svg{border-radius:2px}
@@ -570,10 +553,6 @@ img.photo{filter:brightness(.94)}
 img.photo{aspect-ratio:3/2;border-radius:2px}
 .list-item .thumb svg,.list-item .thumb img.photo,.rank .rthumb svg,.rank .rthumb img.photo{border-radius:2px}
 /* 头条区: 1 大 + 4-5 小, 细黑线分隔 */
-.lead-zone{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:36px 0 8px;border-bottom:2px solid var(--ink)}
-@media(max-width:900px){.lead-zone{grid-template-columns:1fr}}
-.lead-main h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(28px,4vw,44px);line-height:1.35;letter-spacing:.01em;text-wrap:balance;margin:12px 0}
-.lead-main .summary{font-size:16px;line-height:1.9}
 .sub-list .sub-item{padding:18px 0;border-bottom:1px solid var(--line)}
 .sub-list .sub-item:first-child{padding-top:4px}
 .sub-list .sub-item:last-child{border-bottom:0}
@@ -601,17 +580,7 @@ img.photo{aspect-ratio:3/2;border-radius:2px}
 .topics .search-inline input{border:1px solid var(--ink);border-radius:2px;padding:10px 14px;min-height:44px;font-size:15px;font-family:inherit;background:var(--surface);color:var(--ink);width:min(260px,52vw)}
 .topics .search-inline button{background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:10px 18px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 /* 系列聚合: 1 主视觉 + 4-5 条子文 */
-.series{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
-@media(max-width:900px){.series{grid-template-columns:1fr}}
-.series-main h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:clamp(22px,3vw,30px);line-height:1.4;text-wrap:balance;margin:12px 0}
-.series-main h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 /* 数据/工具与影响: 两栏 */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-@media(max-width:700px){.duo{grid-template-columns:1fr}}
-.duo .cell{border-top:2px solid var(--ink);padding-top:16px}
-.duo h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:22px;margin-bottom:8px}
-.duo p{color:var(--summary);line-height:1.9;font-size:15px}
-.duo .more{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 页尾三层: 浅色支持区 + 深色订阅卡 + 黑色页脚 */
 .foot-support{background:var(--hair);border-top:1px solid var(--ink);padding:40px 0;text-align:center}
 .foot-support h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:26px;margin-bottom:10px}
@@ -631,25 +600,121 @@ footer.dark summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 footer.dark summary::-webkit-details-marker{display:none}
 footer.dark details a{display:block;padding:8px 0;min-height:44px;color:#fff}
 footer.dark .copy{text-align:center;margin-top:24px}
-@media(max-width:640px){.topbar .brand b{font-size:16px}.topbar .cta{display:none}.sec{margin:40px 0 8px}.lead-zone{gap:24px;padding-top:24px}.topbar .wrap{gap:8px}.topbar .lang-toggle button{padding:5px 8px;font-size:12px;min-height:40px}.topbar .iconbtn{min-width:40px;min-height:40px}}
-@media(max-width:480px){.topbar .brand b{display:none}.topbar .lang-toggle button{padding:5px 7px;font-size:12px}}
 /* 英文专有名词不拆散：日文标题可在字间断行（word-break:normal），
    拉丁单词（YAIBA 等）只在字间断点处断行，单个超长词才用 anywhere 兜底；
    之前 keep-all + break-word 会让无空格长标题整段不可断，撑出横向滚动 */
 h1,h2,h3,.photo-credit,.ticker a,.kicker,.meta,.sub-item .rel{word-break:normal;overflow-wrap:anywhere}
 .photo-credit{word-break:normal;overflow-wrap:anywhere}
 /* flex/grid 子项允许收缩到 0，防止长标题把列表顶出视宽 */
-.list-item>div,.rank li>a,.layout>*,.lead-zone>*,.series>*,.duo>*,.card,.sub-item{min-width:0}
+.list-item>div,.rank li>a,.layout>*,.card,.sub-item{min-width:0}
 /* 全局横向溢出兜底（clip 不破坏 sticky 吸顶） */
 html,body{overflow-x:clip}
 @media(prefers-color-scheme:dark){
-.topbar .cta{background:var(--ink);color:#0A0A0A}
-.topbar .iconbtn{background:var(--surface);color:var(--ink)}
-.menu .panel{background:var(--surface)}
 .scroll-btns button:hover{background:var(--ink);color:#0A0A0A}
 .topics .search-inline button{background:var(--ink);color:#0A0A0A}
 .foot-subscribe{background:#000;border-top:1px solid var(--line)}
 }
+"""
+
+CSS2 = """
+.minibar{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--paper);border-bottom:2px solid var(--ink);transform:translateY(-102%);transition:transform .25s ease}
+.minibar.show{transform:translateY(0)}
+.minibar .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.mini-brand{display:flex;align-items:center;gap:10px;min-height:44px}
+.mini-brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.mini-brand b{font-family:'Shippori Mincho B1','Noto Serif JP',serif;font-size:18px;white-space:nowrap}
+.cta-red{background:#F04B36;color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.cta-red:hover{opacity:.88;color:#fff}
+.pill-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.pill-btn:hover{background:var(--ink);color:var(--paper)}
+.iconbtn.round{border-radius:50%}
+.pp-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:36px 0 24px}
+.pp-kicker{font-family:'Oswald','Noto Sans JP',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--faint);font-weight:600;text-transform:uppercase}
+.pp-logo{font-size:clamp(58px,11vw,138px);font-weight:800;line-height:1.05;letter-spacing:.02em;margin:6px 0 10px;font-family:'Shippori Mincho B1','Noto Serif JP','Noto Serif SC',serif}
+.pp-tagline{font-size:19px;color:var(--muted);font-family:'Shippori Mincho B1','Noto Serif JP',serif}
+.pp-mast-right{display:flex;gap:10px;align-items:center;padding-bottom:8px;flex-wrap:wrap;justify-content:flex-end}
+.ppnav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ppnav-in{display:flex;align-items:center;gap:22px;min-height:52px;flex-wrap:wrap}
+.ppnav-label{font-size:12px;letter-spacing:.14em;color:var(--faint);font-weight:700;text-transform:uppercase}
+.ppnav a.feat{font-weight:900;font-size:16px;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+.ppnav a.feat:hover{text-decoration:underline;text-underline-offset:4px}
+.ppnav a.ppnav-r{font-size:14px;color:var(--muted)}
+.ppnav a.ppnav-r:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.lead2{display:grid;grid-template-columns:5fr 7.4fr;gap:40px;padding:36px 0;border-bottom:1px solid var(--line)}
+.lead2 h1{font-size:clamp(30px,4vw,44px);line-height:1.35;margin:12px 0;text-wrap:balance}
+.lead2 .summary{font-size:16px;line-height:1.75}
+.byline{font-size:12px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-top:14px}
+.rel-links{margin-top:14px}
+.rel-links a{display:block;font-size:14px;font-weight:700;padding:8px 0;border-top:1px solid var(--hair)}
+.rel-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.lead-cap{font-size:10.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:8px}
+.story-row{display:grid;grid-template-columns:5fr 3.4fr 3.1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.story-row h2{font-size:clamp(25px,3vw,36px);line-height:1.4;margin:8px 0;text-wrap:balance}
+.story-row h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.story-row .summary{font-size:15px}
+.side-links{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.side-links a{display:block;font-size:14.5px;font-weight:700;line-height:1.6;padding:12px 0;border-bottom:1px solid var(--hair)}
+.side-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.side-links .lbl{font-size:11px;letter-spacing:.18em;color:var(--faint);font-weight:900;text-transform:uppercase}
+.pod-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.1em;border:1px solid var(--ink);border-radius:999px;padding:5px 12px}
+.mission{background:var(--band);padding:56px 0;margin:56px 0 8px}
+.mission-in{max-width:1020px;margin:0 auto;padding:0 28px}
+.mission p{font-size:clamp(23px,3vw,36px);font-weight:700;line-height:1.5;font-family:'Shippori Mincho B1','Noto Serif JP',serif}
+.mission a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.mission .pill-btn{margin-top:24px}
+.card.sq img.photo{aspect-ratio:1/1.02}
+.scroll-btns button{border-radius:50%}
+.topics-band{background:var(--band);padding:48px 0;margin:56px 0 8px}
+.topics-search{max-width:760px;margin:0 auto 28px}
+.topics-search form{display:flex;gap:8px}
+.topics-search input{flex:1;border:1px solid var(--ink);border-radius:999px;padding:0 20px;min-height:48px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.topics-search button{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:0 22px;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{background:var(--tile);color:#222;border-radius:6px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;font-family:'Shippori Mincho B1','Noto Serif JP',serif;font-size:19px;font-weight:700;line-height:1.4}
+.tile:hover{background:var(--ink);color:#fff}
+.tile small{display:block;font-size:12px;font-family:'Noto Sans JP',sans-serif;font-weight:400;opacity:.75;margin-top:2px}
+.tiles-empty{display:none;text-align:center;color:var(--muted);padding:20px 0}
+.series3{display:grid;grid-template-columns:5.4fr 3.4fr 3.1fr;gap:32px}
+.series3 h3{font-size:21px;line-height:1.5;margin:10px 0}
+.series3 h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.data-zone{display:grid;grid-template-columns:7fr 5fr;gap:32px}
+.data-main img.photo{aspect-ratio:16/9}
+.data-main h3{font-size:clamp(24px,3vw,34px);line-height:1.4;margin:12px 0}
+.data-main h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.data-grid h3{font-size:19px;line-height:1.5;margin:8px 0}
+.data-grid h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.catlist{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.catlist .cell{border-top:2px solid var(--ink);padding-top:14px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:8px 0 24px}
+.foot-grid h4{font-size:15px;letter-spacing:.1em;margin-bottom:12px;color:#fff}
+.foot-grid a{display:block;padding:7px 0;color:#fff;font-size:14px}
+.foot-grid a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-brand .pp-logo-sm{font-size:44px;font-weight:800;line-height:1.1;font-family:'Shippori Mincho B1','Noto Serif JP',serif}
+.foot-brand p{color:#A1A1AA;font-size:14px;line-height:1.8;margin-top:10px}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--band);border-top:1px solid var(--ink);padding:14px 0}
+.bottom-bar .wrap{display:flex;align-items:center;gap:20px}
+.bottom-bar h3{font-size:20px}
+.bottom-bar p{font-size:14px;color:var(--muted)}
+.bottom-bar .bar-btn{margin-left:auto;background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 24px;min-height:44px;display:inline-flex;align-items:center;font-weight:900;white-space:nowrap}
+.bar-close{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+body.has-bar{padding-bottom:118px}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);background:var(--surface);z-index:210;transform:translateX(-102%);transition:transform .25s ease;padding:20px;overflow-y:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:205;display:none}
+.drawer-scrim.open{display:block}
+.drawer .cap{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:900;padding:16px 0 6px}
+.drawer a{display:block;padding:12px 0;min-height:44px;font-weight:700;border-bottom:1px solid var(--hair)}
+.drawer-close{border:1px solid var(--line);background:var(--surface);border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;color:var(--ink)}
+.search-overlay{position:fixed;inset:0;background:var(--paper);z-index:220;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.search-overlay.open{display:flex}
+.search-overlay form{width:min(760px,100%);display:flex;gap:8px}
+.search-overlay input{flex:1;border:0;border-bottom:2px solid var(--ink);background:transparent;font-size:clamp(22px,4vw,34px);font-family:'Shippori Mincho B1',serif;padding:12px 4px;color:var(--ink)}
+.search-overlay input:focus{outline:none}
+.search-close{position:absolute;top:20px;right:20px;border:1px solid var(--line);background:var(--surface);border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;color:var(--ink)}
+@media(max-width:900px){.lead2,.story-row,.series3,.data-zone{grid-template-columns:1fr}.pp-masthead{grid-template-columns:1fr}.pp-mast-right{justify-content:flex-start}.ppnav a.ppnav-r{display:none}.tiles{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}.catlist{grid-template-columns:1fr}body.has-bar{padding-bottom:196px}.bottom-bar .wrap{flex-wrap:wrap}.mission{margin:40px 0 8px}}
+@media(max-width:640px){.wrap{padding:0 18px}.pp-logo{font-size:clamp(44px,13vw,58px)}}
+@media(prefers-color-scheme:dark){:root{--band:#1B1C19;--tile:#26271F;--blue:#5DB3E0}body{background:#101010}.tile{color:#E4E4E7}.tile:hover{background:#FAFAFA;color:#111}.bottom-bar{background:#1B1C19}}
 """
 
 JS = """
@@ -770,6 +835,28 @@ JS = """
 })();
 """
 
+JS2 = """
+(function(){
+  var mini=document.getElementById('minibar');
+  function onScroll2(){ if(mini){ mini.classList.toggle('show', window.scrollY>340); } }
+  document.addEventListener('scroll', onScroll2, {passive:true}); onScroll2();
+  var drawer=document.getElementById('drawer'), scrim=document.querySelector('.drawer-scrim');
+  function openDrawer(){ if(drawer){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');} if(scrim){scrim.classList.add('open');} }
+  function closeDrawer(){ if(drawer){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');} if(scrim){scrim.classList.remove('open');} }
+  document.querySelectorAll('[data-open-drawer]').forEach(function(b){ b.addEventListener('click', openDrawer); });
+  document.querySelectorAll('[data-close-drawer]').forEach(function(b){ b.addEventListener('click', closeDrawer); });
+  var ov=document.getElementById('searchOverlay');
+  document.querySelectorAll('[data-open-search]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); if(ov){ov.classList.add('open');ov.setAttribute('aria-hidden','false');var i=ov.querySelector('input'); if(i){i.focus();}} }); });
+  document.querySelectorAll('[data-close-search]').forEach(function(b){ b.addEventListener('click', function(){ if(ov){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');} }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeDrawer(); if(ov){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');} } });
+  var tf=document.getElementById('topicFilter'), empty=document.getElementById('tilesEmpty');
+  if(tf){ tf.addEventListener('input', function(){ var q=tf.value.trim().toLowerCase(); var n=0; document.querySelectorAll('.tile').forEach(function(t){ var hit=!q || (t.dataset.name||'').toLowerCase().indexOf(q)!==-1; t.style.display=hit?'':'none'; if(hit){n++;} }); if(empty){empty.style.display=n?'none':'block';} }); }
+  var bar=document.getElementById('bottomBar');
+  if(bar){ document.body.classList.add('has-bar'); }
+  document.querySelectorAll('[data-close-bar]').forEach(function(b){ b.addEventListener('click', function(){ if(bar){bar.style.display='none';} document.body.classList.remove('has-bar'); }); });
+})();
+"""
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -875,8 +962,8 @@ def head(title, description, url, og_type="website", og_image=None, json_ld=None
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="速報特集">{analytics_script()}
-{_preconnects()}<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
-<style>{_minify_css(CSS)}</style>
+{_preconnects()}<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Oswald:wght@500;600&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>{_minify_css(CSS + CSS2)}</style>
 </head>
 <body data-lang="ja">
 <div id="progress" aria-hidden="true"></div>
@@ -892,35 +979,57 @@ def masthead(articles):
     cats = "".join(
         f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
         for k, v in CATEGORIES.items())
-    # 注：topbar 必须放在 <header> 外面做 body 的直接子元素——
-    # sticky 元素的活动范围是其父容器，放在 header 内时滚过刊头它就会被带走。
-    return f"""<div class="topbar"><div class="wrap">
-<a class="brand" href="index.html"><img src="logo.jpg" alt="速報特集ニュース" width="36" height="36"><b>速報特集ニュース</b></a>
+    nav_feat = "".join(
+        f'<a class="feat" href="category-{k}.html"><span class="ja">{CATEGORIES[k]["ja"]}</span><span class="zh">{CATEGORIES[k]["zh"]}</span></a>'
+        for k in ("domestic", "world", "economy"))
+    return f"""<div class="minibar" id="minibar"><div class="wrap">
+<a class="mini-brand" href="index.html"><img src="logo.jpg" alt="速報特集ニュース" width="28" height="28"><b>速報特集ニュース</b></a>
 <span class="spacer"></span>
-<a class="iconbtn" href="search.html" aria-label="検索 / 搜索">⌕</a>
+<a class="cta-red" href="rss.html" target="_blank" rel="noopener"><span class="ja">購読する</span><span class="zh">订阅</span></a>
+<button class="iconbtn round" type="button" data-open-drawer aria-label="メニュー / 菜单">☰</button>
+</div></div>
+<header class="site"><div class="wrap">
+<div class="pp-masthead">
+<div class="pp-mast-left">
+<div class="pp-kicker">SCGC NEWS</div>
+<h1 class="pp-logo"><a href="index.html">速報特集</a></h1>
+<div class="pp-tagline"><span class="ja">公共のための調査報道</span><span class="zh">为公共利益的调查报道</span></div>
+</div>
+<div class="pp-mast-right">
+<button class="pill-btn" type="button" data-open-drawer><span class="ja">メニュー</span><span class="zh">菜单</span></button>
+<button class="iconbtn round" type="button" data-open-search aria-label="検索 / 搜索">⌕</button>
 <div class="lang-toggle"><button class="btn-ja" data-set="ja" aria-label="日本語">日本語</button><button class="btn-zh" data-set="zh" aria-label="中文">中文</button></div>
-<a class="cta" href="rss.html" target="_blank" rel="noopener"><span class="ja">RSSで読む</span><span class="zh">RSS 订阅</span></a>
-<details class="menu"><summary class="iconbtn" aria-label="メニュー / 菜单">☰</summary><div class="panel">
+<a class="cta-red" href="rss.html" target="_blank" rel="noopener"><span class="ja">購読する</span><span class="zh">订阅</span></a>
+</div>
+</div>
+<nav class="ppnav"><div class="wrap ppnav-in">
+<span class="ppnav-label"><span class="ja">注目テーマ</span><span class="zh">注目主题</span></span>
+{nav_feat}
+<span class="spacer"></span>
+<a class="ppnav-r" href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
+<a class="ppnav-r" href="rss.html" target="_blank" rel="noopener">RSS</a>
+<a class="ppnav-r" href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a>
+<a class="ppnav-r" href="mailto:contact@scgcnews.com"><span class="ja">情報提供</span><span class="zh">提供线索</span></a>
+</div></nav>
+<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
+<div class="track"><div class="inner">{ticker_inner}{ticker_inner}</div></div></div>
+</div></header>
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-box">
+<button class="drawer-close" type="button" data-close-drawer aria-label="閉じる / 关闭">✕</button>
 <div class="cap"><span class="ja">カテゴリー</span><span class="zh">分类</span></div>{cats}
 <div class="cap"><span class="ja">サイト</span><span class="zh">本站</span></div>
 <a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
 <a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
 <a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a>
 <a href="rss.html" target="_blank" rel="noopener">RSS</a>
-</div></details>
-</div></div>
-<header class="site"><div class="wrap">
-<div class="masthead">
-  <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース" width="74" height="74"></a>
-  <h1><a href="index.html">速報特集ニュース</a></h1>
-  <div class="sub">SCGC NEWS</div>
-  <div class="date">{today_jst()}<span class="ja">（東京）</span><span class="zh">（东京）</span></div>
+</div></aside><div class="drawer-scrim" data-close-drawer></div>
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+<button class="search-close" type="button" data-close-search aria-label="閉じる / 关闭">✕</button>
+<form action="search.html" method="get" role="search"><input type="search" name="q" placeholder="キーワード / 关键词" aria-label="検索 / 搜索"></form>
+<p class="ja" style="margin-top:18px;color:var(--muted)">記事タイトル・概要から検索します</p>
+<p class="zh" style="margin-top:18px;color:var(--muted)">按标题与摘要搜索文章</p>
 </div>
-<div class="ticker"><span class="tag"><i></i><span class="ja">速報</span><span class="zh">速报</span></span>
-<div class="track"><div class="inner">{ticker_inner}{ticker_inner}</div></div></div>
-</div></header>
 """
-
 def back_button():
     return ('<div class="back-row"><a class="back-btn" href="index.html">'
             '<span class="arrow" aria-hidden="true">←</span>'
@@ -946,11 +1055,22 @@ def footer():
 <p><a class="rsslink" href="rss.html" target="_blank" rel="noopener">RSS: https://scgcnews.com/feed.xml</a></p>
 </div></div>
 <footer class="dark"><div class="wrap">
-<details><summary><span class="ja">カテゴリー</span><span class="zh">分类</span></summary>{cat_links}</details>
-<details><summary><span class="ja">サイト</span><span class="zh">本站</span></summary>
+<div class="foot-grid">
+<div class="foot-brand">
+<div class="pp-logo-sm">速報特集</div>
+<p class="ja">速報特集ニュースは、編集部によるオリジナル原稿で日本の今を伝えるニュースサイトです。日本語・中文の両方で読めます。</p>
+<p class="zh">速报特集新闻以编辑部原创稿件传递日本当下，提供日文与中文双语阅读。</p>
+</div>
+<div><h4><span class="ja">カテゴリー</span><span class="zh">栏目</span></h4>{cat_links}</div>
+<div><h4><span class="ja">サイト</span><span class="zh">关于</span></h4>
 <a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
 <a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
-<a href="rss.html" target="_blank" rel="noopener">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></details>
+<a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></div>
+<div><h4><span class="ja">購読</span><span class="zh">订阅</span></h4>
+<a href="rss.html" target="_blank" rel="noopener">RSS</a>
+<a href="https://x.com/scgcnews_" target="_blank" rel="noopener">X @scgcnews_</a>
+<a href="mailto:contact@scgcnews.com">contact@scgcnews.com</a></div>
+</div>
 <div class="copy">
 <button class="to-top-inline" type="button" aria-label="トップへ戻る / 回到顶部">↑ <span class="ja">トップへ戻る</span><span class="zh">回到顶部</span></button><br>
 <img class="logo" src="logo.jpg" alt="速報特集ニュース" width="46" height="46" loading="lazy">
@@ -959,6 +1079,12 @@ def footer():
 <p>© 2026 SCGC NEWS. All rights reserved.</p>
 </div>
 </div></footer>
+<div class="bottom-bar" id="bottomBar"><div class="wrap">
+<div><h3><span class="ja">新着を逃さない</span><span class="zh">不错过最新文章</span></h3>
+<p><span class="ja">RSS で最新記事を受け取る</span><span class="zh">用 RSS 接收最新文章</span></p></div>
+<a class="bar-btn" href="rss.html" target="_blank" rel="noopener"><span class="ja">RSSで購読</span><span class="zh">RSS 订阅</span></a>
+<button class="bar-close" type="button" data-close-bar aria-label="閉じる / 关闭">✕</button>
+</div></div>
 <div class="install-guide" role="dialog" aria-modal="true">
 <div class="box">
 <h3><span class="ja">ホーム画面に追加</span><span class="zh">添加到主屏幕</span></h3>
@@ -975,11 +1101,10 @@ def footer():
 </div>
 </div>
 <button id="to-top" type="button" aria-label="トップへ戻る / 回到顶部">↑</button>
-<script>{_minify_js(JS)}</script>
+<script>{_minify_js(JS + JS2)}</script>
 </body>
 </html>
 """
-
 def share_row(article):
     url = f"{DOMAIN}/article-{article['id']}.html"
     title_ja = article.get("titleJa") or ""
@@ -1061,83 +1186,127 @@ def ranking(articles):
 <p class="rank-note"><span class="ja">編集部注目の順に表示しています。</span><span class="zh">按编辑部关注度排序。</span></p>
 </div></aside>"""
 
+def _rail_card(article, square=False):
+    cat = CATEGORIES.get(article.get("category"), CATEGORIES["trend"])
+    cls = "card sq" if square else "card"
+    return f"""<div class="{cls}">
+<a class="art" href="article-{article['id']}.html">{cover_html(article)}</a>
+<div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
+<h3><a href="article-{article['id']}.html">{esc(article.get('titleJa'))}</a></h3>
+<div class="zh zh-title">{esc(article.get('titleZh'))}</div>
+<div class="meta">{fmt_time(article.get('publishedAt'))}</div>
+</div>"""
+
+TOPIC_KEYWORDS = [
+    ("選挙", "选举"), ("AI", "AI"), ("映画", "电影"), ("地震", "地震"),
+    ("株価", "股价"), ("サッカー", "足球"), ("音楽", "音乐"), ("医療", "医疗"),
+    ("気候", "气候"), ("移民", "移民"), ("税金", "税金"), ("桜", "樱花"),
+]
+
 def build_index(articles):
-    # ProPublica 式叙事链: 头条(1 大 + 4-5 小) → 注目ストーリー横向滚动
-    # → 主题标签 + 搜索 → 栏目横向滚动 → 系列聚合 → 数据/工具与影响 → 页尾三层
     lead = next((a for a in articles if a.get("isTop")), articles[0] if articles else None)
     rest = [a for a in articles if lead is None or a["id"] != lead["id"]]
-    subs = distinct(rest, 5, seed=[lead] if lead else ())
+    stories = distinct(rest, 3, seed=[lead] if lead else ())
     used_ids = {lead["id"]} if lead else set()
-    used_ids |= {a["id"] for a in subs}
+    used_ids |= {a["id"] for a in stories}
 
-    def _related(a):
+    def _related(a, n=2):
+        out = []
         for x in articles:
-            if x["id"] != a["id"] and x.get("category") == a.get("category") and x["id"] not in used_ids:
-                return x
-        return None
+            if len(out) >= n:
+                break
+            if x["id"] != a["id"] and x.get("category") == a.get("category") and x["id"] not in used_ids and x not in out:
+                out.append(x)
+        return out
 
+    # 头条: 左文右图 (5fr / 7.4fr), 大标题 + 摘要 + 全大写灰色 byline + 2 条相关链接
     lead_html = ""
     if lead:
         cat = CATEGORIES.get(lead.get("category"), CATEGORIES["trend"])
-        lead_html = f"""<div class="lead-main">
+        rels = _related(lead)
+        rel_html = ""
+        if rels:
+            rel_html = '<div class="rel-links">' + "".join(
+                f'<a href="article-{r["id"]}.html">◷ {esc(r.get("titleJa"))}</a>' for r in rels) + "</div>"
+        lead_html = f"""<div class="lead2"><div>
 <div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
-<h2><a href="article-{lead['id']}.html">{esc(lead.get('titleJa'))}</a></h2>
+<h1><a href="article-{lead['id']}.html">{esc(lead.get('titleJa'))}</a></h1>
 <div class="zh zh-title serif">{esc(lead.get('titleZh'))}</div>
-<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True)}</a>
-{('<div class="photo-credit">' + esc(photo_of(lead).get('credit') or '') + '</div>') if photo_of(lead) else ''}
 <p class="summary ja">{esc(lead.get('summaryJa'))}</p>
 <p class="summary zh">{esc(lead.get('summaryZh'))}</p>
-<div class="meta">{fmt_time(lead.get('publishedAt'))}</div>
-</div>"""
-    sub_html = ""
-    for a in subs:
+<div class="byline">{cat['ja'].upper()} · {fmt_time(lead.get('publishedAt'))}</div>
+{rel_html}
+</div><div>
+<a class="art" href="article-{lead['id']}.html">{cover_html(lead, eager=True)}</a>
+{('<div class="lead-cap">' + esc(photo_of(lead).get('credit') or '') + '</div>') if photo_of(lead) else ''}
+</div></div>"""
+
+    # 故事行: 3 篇, 每篇 5fr / 3.4fr / 3.1fr (标题+摘要 / 3:2 图 / 侧链 2 条)
+    story_html = ""
+    for i, a in enumerate(stories):
         cat = CATEGORIES.get(a.get("category"), CATEGORIES["trend"])
-        rel = _related(a)
-        rel_html = ""
-        if rel:
-            rel_html = (f'<div class="rel"><span class="ja">関連: </span><span class="zh">相关: </span>'
-                        f'<a href="article-{rel["id"]}.html">{esc(rel.get("titleJa"))}</a></div>')
-        sub_html += f"""<div class="sub-item">
-<div class="kicker"><span class="ja">{cat['ja']}</span><span class="zh">{cat['zh']}</span></div>
-<h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
+        rels = _related(a)
+        side = ""
+        if rels:
+            side = ('<div class="side-links"><div class="lbl"><span class="ja">関連記事</span>'
+                    '<span class="zh">相关文章</span></div>' + "".join(
+                        f'<a href="article-{r["id"]}.html">{esc(r.get("titleJa"))}</a>' for r in rels) + "</div>")
+        tag = ""
+        if a.get("youtubeVideoId") or a.get("youtube_video_id"):
+            tag = '<span class="pod-tag">▶ <span class="ja">動画</span><span class="zh">视频</span></span>'
+        else:
+            tag = (f'<span class="pod-tag"><span class="ja">{cat["ja"]}</span>'
+                   f'<span class="zh">{cat["zh"]}</span></span>')
+        story_html += f"""<div class="story-row"><div>
+{tag}
+<h2><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h2>
 <div class="zh zh-title">{esc(a.get('titleZh'))}</div>
 <p class="summary ja">{esc(a.get('summaryJa'))}</p>
 <p class="summary zh">{esc(a.get('summaryZh'))}</p>
 <div class="meta">{fmt_time(a.get('publishedAt'))}</div>
-{rel_html}
-</div>"""
-    lead_zone = f"""<div class="lead-zone">{lead_html}<div class="sub-list">{sub_html}</div></div>""" if lead else ""
+</div><div><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a></div>{side}</div>"""
 
-    # 注目ストーリー: 排行前 8 横向滚动
+    # 使命带: 浅灰绿底、衬线大段、蓝内链、pill 按钮
+    mission_html = """<div class="mission"><div class="mission-in">
+<p><span class="ja">速報特集ニュースは、編集部の独自原稿で日本の今を伝えます。速報も、深掘りも、<a href="about.html">事実の要点を自分の言葉で</a>。日本語と中文の両方で読めます。</span><span class="zh">速报特集新闻以编辑部原创稿件传递日本当下——无论速报还是深挖，都<a href="about.html">用自己的话讲清事实要点</a>，提供日文与中文双语阅读。</span></p>
+<p><a class="pill-btn" href="about.html"><span class="ja">続きを読む</span><span class="zh">了解更多</span></a></p>
+</div></div>"""
+
+    # 代表作横向滚动: 排行前 8, 方形图, 圆形箭头
     big = _ranked_articles(articles, 8)
     big_html = ""
     if big:
         big_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">注目のストーリー</span><span class="zh">编辑精选</span></h2>
 <div class="scroll-btns"><button type="button" onclick="document.getElementById('row-big').scrollBy({{left:-320,behavior:'smooth'}})" aria-label="前へ / 上一批">‹</button><button type="button" onclick="document.getElementById('row-big').scrollBy({{left:320,behavior:'smooth'}})" aria-label="次へ / 下一批">›</button></div></div>
-<div class="hscroll" id="row-big">{''.join(card(a) for a in big)}</div></section>"""
+<div class="hscroll" id="row-big">{''.join(_rail_card(a, square=True) for a in big)}</div></section>"""
 
-    # 主题标签区: 6 分类纯文字链接 + 站内搜索框
-    topics = "".join(
-        f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
-        for k, v in CATEGORIES.items())
-    topics_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">トピックを探す</span><span class="zh">浏览主题</span></h2></div>
-<div class="topics">{topics}
-<form class="search-inline" action="search.html" method="get"><input type="search" name="q" placeholder="キーワード / 关键词" aria-label="検索 / 搜索"><button type="submit"><span class="ja">検索</span><span class="zh">搜索</span></button></form>
-</div></section>"""
+    # 主题标签墙: 6 分类 + 12 关键词 tile, 居中搜索框实时过滤
+    tiles = ""
+    for k, v in CATEGORIES.items():
+        tiles += (f'<a class="tile" data-name="{v["ja"]} {v["zh"]}" href="category-{k}.html">'
+                  f'<span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span>'
+                  f'<small><span class="ja">カテゴリー</span><span class="zh">分类</span></small></a>')
+    for ja, zh in TOPIC_KEYWORDS:
+        tiles += (f'<a class="tile" data-name="{ja} {zh}" href="search.html?q={ja}">'
+                  f'<span class="ja">{ja}</span><span class="zh">{zh}</span>'
+                  f'<small><span class="ja">キーワード</span><span class="zh">关键词</span></small></a>')
+    topics_html = f"""<div class="topics-band"><div class="wrap">
+<section class="sec" style="margin-top:0"><div class="sec-head"><h2><span class="ja">トピックを探す</span><span class="zh">浏览主题</span></h2></div>
+<div class="topics-search"><form action="search.html" method="get"><input id="topicFilter" type="search" name="q" placeholder="キーワードで探す / 输入关键词搜索" aria-label="検索 / 搜索"><button type="submit"><span class="ja">検索</span><span class="zh">搜索</span></button></form></div>
+<div class="tiles">{tiles}</div>
+<div class="tiles-empty" id="tilesEmpty"><span class="ja">該当するトピックがありません。</span><span class="zh">没有匹配的主题。</span></div>
+</section></div></div>"""
 
-    # 栏目横向滚动区: 每栏目独立区块、标题 + 左右箭头、图上文下卡
-    sections = ""
-    for key in CAT_ORDER:
-        cat_articles = distinct([a for a in articles if a.get("category") == key], 6)
-        if not cat_articles:
-            continue
-        v = CATEGORIES[key]
-        sections += f"""<section class="sec" id="cat-{key}"><div class="sec-head"><h2><a href="category-{key}.html"><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></a></h2>
-<div class="scroll-btns"><button type="button" onclick="document.getElementById('row-{key}').scrollBy({{left:-320,behavior:'smooth'}})" aria-label="前へ / 上一批">‹</button><button type="button" onclick="document.getElementById('row-{key}').scrollBy({{left:320,behavior:'smooth'}})" aria-label="次へ / 下一批">›</button></div>
-<a class="more" href="category-{key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
-<div class="hscroll" id="row-{key}">{''.join(card(a) for a in cat_articles)}</div></section>"""
+    # 国内横向滚动 (样板"政治"栏位): 3:2 图
+    dom = distinct([a for a in articles if a.get("category") == "domestic"], 5)
+    dom_html = ""
+    if dom:
+        dom_html = f"""<section class="sec"><div class="sec-head"><h2><a href="category-domestic.html"><span class="ja">国内</span><span class="zh">国内</span></a></h2>
+<div class="scroll-btns"><button type="button" onclick="document.getElementById('row-domestic').scrollBy({{left:-320,behavior:'smooth'}})" aria-label="前へ / 上一批">‹</button><button type="button" onclick="document.getElementById('row-domestic').scrollBy({{left:320,behavior:'smooth'}})" aria-label="次へ / 下一批">›</button></div>
+<a class="more" href="category-domestic.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
+<div class="hscroll" id="row-domestic">{''.join(_rail_card(a) for a in dom)}</div></section>"""
 
-    # 系列聚合: 近 30 篇中出现最多的分类作追踪系列, 1 主视觉 + 4 条子文
+    # 系列聚合: 近 30 篇出现最多的分类, 三栏 (主文 / 次文 / 侧链 3 条)
     counts = {}
     for a in articles[:30]:
         counts[a.get("category")] = counts.get(a.get("category"), 0) + 1
@@ -1146,46 +1315,82 @@ def build_index(articles):
     series_html = ""
     if len(series_items) >= 2:
         sv = CATEGORIES[series_key]
-        sm = series_items[0]
-        ssubs = "".join(list_item(a) for a in series_items[1:])
+        sm, sm2 = series_items[0], series_items[1]
+        ssubs = "".join(
+            f'<a href="article-{a["id"]}.html">{esc(a.get("titleJa"))}</a>' for a in series_items[2:])
         series_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">追跡報道: {sv['ja']}</span><span class="zh">追踪报道：{sv['zh']}</span></h2>
 <a class="more" href="category-{series_key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
-<div class="series"><div class="series-main">
+<div class="series3"><div>
 <div class="kicker"><span class="ja">{sv['ja']}</span><span class="zh">{sv['zh']}</span></div>
+<a class="art" href="article-{sm['id']}.html">{cover_html(sm)}</a>
 <h3><a href="article-{sm['id']}.html">{esc(sm.get('titleJa'))}</a></h3>
 <div class="zh zh-title">{esc(sm.get('titleZh'))}</div>
-<a class="art" href="article-{sm['id']}.html">{cover_html(sm)}</a>
 <p class="summary ja">{esc(sm.get('summaryJa'))}</p>
 <p class="summary zh">{esc(sm.get('summaryZh'))}</p>
 <div class="meta">{fmt_time(sm.get('publishedAt'))}</div>
-</div><div>{ssubs}</div></div></section>"""
+</div><div>
+<a class="art" href="article-{sm2['id']}.html">{cover_html(sm2)}</a>
+<h3><a href="article-{sm2['id']}.html">{esc(sm2.get('titleJa'))}</a></h3>
+<div class="zh zh-title">{esc(sm2.get('titleZh'))}</div>
+<p class="summary ja">{esc(sm2.get('summaryJa'))}</p>
+<p class="summary zh">{esc(sm2.get('summaryZh'))}</p>
+<div class="meta">{fmt_time(sm2.get('publishedAt'))}</div>
+</div><div class="side-links"><div class="lbl"><span class="ja">このシリーズをもっと読む</span><span class="zh">更多系列文章</span></div>{ssubs}</div></div></section>"""
 
-    # 数据/工具与影响: 两栏
-    duo_html = """<section class="sec"><div class="duo">
-<div class="cell"><h3><span class="ja">データで読む</span><span class="zh">用数据读新闻</span></h3>
-<p class="ja">キーワードで過去記事を探したり、RSS で新着を受け取ったりできます。</p>
-<p class="zh">用关键词检索往期文章，或用 RSS 订阅最新动态。</p>
-<p><a class="more" href="search.html"><span class="ja">記事検索 →</span><span class="zh">站内搜索 →</span></a>　<a class="more" href="rss.html" target="_blank" rel="noopener">RSS →</a></p></div>
-<div class="cell"><h3><span class="ja">編集部のこだわり</span><span class="zh">编辑部的坚持</span></h3>
-<p class="ja">速報特集ニュースは、編集部が独自に書き直したオリジナル原稿です。出典リンクを載せず、事実の要点を自分の言葉で伝えます。</p>
-<p class="zh">本站文章均为编辑部独立改写的原创稿件，不转载原文，用自己的话讲清事实要点。</p>
-<p><a class="more" href="about.html"><span class="ja">サイトについて →</span><span class="zh">关于本站 →</span></a></p></div>
-</div></section>"""
+    # 数据区: 主卡 16:9 + 右侧 2x2 小卡
+    data_main = next((a for a in articles if a.get("youtubeVideoId") or a.get("youtube_video_id")), articles[0] if articles else None)
+    data_html = ""
+    if data_main:
+        data_rest = distinct([a for a in articles if a["id"] != data_main["id"]], 4)
+        small = "".join(
+            f"""<div><a class="art" href="article-{a['id']}.html">{cover_html(a)}</a>
+<h3><a href="article-{a['id']}.html">{esc(a.get('titleJa'))}</a></h3>
+<div class="meta">{fmt_time(a.get('publishedAt'))}</div></div>""" for a in data_rest)
+        data_html = f"""<section class="sec"><div class="sec-head"><h2><span class="ja">データで読む</span><span class="zh">用数据读新闻</span></h2>
+<a class="more" href="search.html"><span class="ja">記事検索 →</span><span class="zh">站内搜索 →</span></a></div>
+<div class="data-zone"><div class="data-main">
+<a class="art" href="article-{data_main['id']}.html">{cover_html(data_main)}</a>
+<h3><a href="article-{data_main['id']}.html">{esc(data_main.get('titleJa'))}</a></h3>
+<div class="zh zh-title">{esc(data_main.get('titleZh'))}</div>
+<p class="summary ja">{esc(data_main.get('summaryJa'))}</p>
+<p class="summary zh">{esc(data_main.get('summaryZh'))}</p>
+</div><div class="data-grid">{small}</div></div></section>"""
+
+    # 其余分类最新: 国内栏与系列栏已展示过的分类不再重复
+    other_html = ""
+    other_keys = [k for k in CAT_ORDER if k not in ("domestic", series_key)]
+    cells = ""
+    for key in other_keys:
+        cat_articles = distinct([a for a in articles if a.get("category") == key], 3)
+        if not cat_articles:
+            continue
+        v = CATEGORIES[key]
+        cells += f"""<div class="cell"><div class="sec-head"><h2><a href="category-{key}.html"><span class="ja">{v['ja']}</span><span class="zh">{v['zh']}</span></a></h2>
+<a class="more" href="category-{key}.html"><span class="ja">すべて見る →</span><span class="zh">查看全部 →</span></a></div>
+{''.join(list_item(a) for a in cat_articles)}</div>"""
+    if cells:
+        other_html = f"""<section class="sec"><div class="catlist">{cells}</div></section>"""
 
     return (head("速報特集ニュース | SCGC NEWS",
                  "日本の国内・海外・経済・スポーツ・芸能・トレンドを速報するニュースサイト。日本語・中文対応。",
                  DOMAIN + "/")
             + masthead(articles)
             + f"""<main class="wrap">
-{lead_zone}
+{lead_html}
+{story_html}
+</main>
+{mission_html}
+<main class="wrap">
 {big_html}
+</main>
 {topics_html}
-{sections}
+<main class="wrap">
+{dom_html}
 {series_html}
-{duo_html}
+{data_html}
+{other_html}
 </main>"""
             + footer())
-
 def paragraphs(body):
     return [p.strip() for p in str(body or "").split("\n\n") if p.strip()]
 
