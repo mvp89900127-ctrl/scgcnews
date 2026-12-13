@@ -466,6 +466,10 @@ article.page .back-row{margin:0 0 16px}
 .info-page h2{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:20px;margin:26px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:5px}
 .info-page p,.info-page li{font-size:15.5px;line-height:1.9;color:var(--summary)}
 .info-page ul{margin:0 0 12px 22px}
+.copyrow{display:flex;gap:8px;align-items:center;margin:12px 0 24px;flex-wrap:wrap}
+.copyrow code{background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:4px;word-break:break-all;font-size:13px}
+.copyrow button{background:#C8102E;color:#fff;border:0;border-radius:4px;padding:8px 16px;font-size:14px;cursor:pointer}
+.copyrow button:active{background:#9c0c24}
 footer nav.foot{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
 footer nav.foot a{padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;border-radius:999px}
 footer nav.foot a:hover{background:var(--ink);color:var(--paper)}
@@ -726,7 +730,7 @@ def masthead(articles):
         f'<a href="category-{k}.html"><span class="ja">{v["ja"]}</span><span class="zh">{v["zh"]}</span></a>'
         for k, v in CATEGORIES.items())
     return f"""<header class="site"><div class="wrap">
-<div class="header-tools"><a href="feed.xml" target="_blank" rel="noopener" aria-label="RSS"><span class="ja">RSS</span><span class="zh">RSS</span></a><a href="search.html" aria-label="検索 / 搜索"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button" aria-label="更新 / 刷新"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
+<div class="header-tools"><a href="rss.html" target="_blank" rel="noopener" aria-label="RSS"><span class="ja">RSS</span><span class="zh">RSS</span></a><a href="search.html" aria-label="検索 / 搜索"><span class="ja">検索</span><span class="zh">搜索</span></a><button class="refresh-btn" type="button" aria-label="更新 / 刷新"><span class="ja">更新</span><span class="zh">刷新</span></button></div>
 <div class="lang-toggle"><button class="btn-ja" data-set="ja" aria-label="日本語">日本語</button><button class="btn-zh" data-set="zh" aria-label="中文">中文</button></div>
 <div class="masthead">
   <a href="index.html"><img class="logo" src="logo.jpg" alt="速報特集ニュース" width="74" height="74"></a>
@@ -754,7 +758,7 @@ def footer():
 <nav class="foot" aria-label="footer">{cat_links}
 <a href="about.html"><span class="ja">サイトについて</span><span class="zh">关于本站</span></a>
 <a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="zh">隐私政策</span></a>
-<a href="feed.xml" target="_blank" rel="noopener">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></nav>
+<a href="rss.html" target="_blank" rel="noopener">RSS</a><a href="search.html"><span class="ja">検索</span><span class="zh">搜索</span></a></nav>
 <div class="install-row">
 <button class="install-btn" type="button" aria-label="アプリをインストール / 安装到桌面"><span class="ico" aria-hidden="true">⬇</span><span class="ja">アプリをインストール</span><span class="zh">安装到桌面</span></button>
 <p class="install-hint"><span class="ja">ホーム画面に追加して、アプリのように読めます</span><span class="zh">添加到主屏幕，像 App 一样打开</span></p>
@@ -1228,6 +1232,36 @@ def build_privacy(articles):
 </main>"""
             + footer())
 
+def build_rss_page(articles):
+    # RSS 订阅说明页（普通 HTML，不依赖 XSLT 渲染）：浏览器点 RSS 入口
+    # 进来看到的是排版好的订阅页；feed.xml 本身仍是原始 RSS，供阅读器订阅。
+    latest = distinct(articles, 30)
+    items = "".join(list_item(a) for a in latest)
+    return (head("RSS購読 | 速報特集ニュース", "速報特集ニュースの RSS フィード購読ページ。購読用 URL と最新記事一覧。",
+                 DOMAIN + "/rss.html")
+            + masthead(articles)
+            + """<main class="info-page">""" + back_button() + """
+<h1><span class="ja">RSSフィード</span><span class="zh">RSS 订阅</span></h1>
+<div class="ja">
+<p><strong>これは RSS フィードの購読ページです。</strong>下の URL をお使いの RSS リーダー（Feedly、Inoreader など）に登録すると、新着記事を自動で受け取れます。</p>
+</div>
+<div class="zh">
+<p><strong>这是本站的 RSS 订阅页。</strong>把下面的链接复制到 RSS 阅读器（如 Feedly、Inoreader）里订阅，有新文章就会自动推送给你。</p>
+</div>
+<div class="copyrow"><code id="feed-url">https://scgcnews.com/feed.xml</code><button type="button" onclick="navigator.clipboard.writeText('https://scgcnews.com/feed.xml').then(function(){this.textContent='コピーしました ✓ / 已复制 ✓'}.bind(this))">URLをコピー / 复制链接</button></div>
+<h2><span class="ja">おすすめのリーダー</span><span class="zh">推荐阅读器</span></h2>
+<ul>
+<li><a href="https://feedly.com/" target="_blank" rel="noopener">Feedly</a><span class="ja">（ブラウザ / アプリ）</span><span class="zh">（网页 / App）</span></li>
+<li><a href="https://www.inoreader.com/" target="_blank" rel="noopener">Inoreader</a><span class="ja">（ブラウザ / アプリ）</span><span class="zh">（网页 / App）</span></li>
+<li><a href="https://netnewswire.com/" target="_blank" rel="noopener">NetNewsWire</a><span class="ja">（iOS / macOS）</span><span class="zh">（iOS / macOS）</span></li>
+<li><a href="https://feedbin.com/" target="_blank" rel="noopener">Feedbin</a><span class="ja">（ブラウザ）</span><span class="zh">（网页）</span></li>
+</ul>
+<p><span class="ja">購読用の生データはこちら：</span><span class="zh">订阅源原始数据：</span><a href="feed.xml" target="_blank" rel="noopener">feed.xml</a></p>
+<h2><span class="ja">最新記事</span><span class="zh">最新文章</span></h2>
+""" + items + """
+</main>"""
+            + footer())
+
 def _rfc822(iso):
     try:
         dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
@@ -1376,6 +1410,7 @@ def main():
     (SITE / "privacy.html").write_text(build_privacy(articles), encoding="utf-8")
     (SITE / "feed.xml").write_text(build_feed(articles), encoding="utf-8")
     (SITE / "feed.xsl").write_text(FEED_XSL, encoding="utf-8")
+    (SITE / "rss.html").write_text(build_rss_page(articles), encoding="utf-8")
     (SITE / "news-sitemap.xml").write_text(build_news_sitemap(articles), encoding="utf-8")
     (SITE / "search.html").write_text(build_search(articles), encoding="utf-8")
     (SITE / "search-index.json").write_text(build_search_index(articles), encoding="utf-8")
@@ -1392,7 +1427,8 @@ def main():
             return datetime.now(JST).strftime("%Y-%m-%d")
     latest_mod = _lastmod(articles[0].get("publishedAt")) if articles else _lastmod(None)
     entries = [(DOMAIN + "/", latest_mod), (DOMAIN + "/search.html", latest_mod),
-               (DOMAIN + "/about.html", latest_mod), (DOMAIN + "/privacy.html", latest_mod)]
+               (DOMAIN + "/about.html", latest_mod), (DOMAIN + "/privacy.html", latest_mod),
+               (DOMAIN + "/rss.html", latest_mod)]
     entries += [(f"{DOMAIN}/category-{k}.html", latest_mod) for k in CAT_ORDER]
     entries += [(f"{DOMAIN}/article-{a['id']}.html", _lastmod(a.get("publishedAt"))) for a in articles]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
