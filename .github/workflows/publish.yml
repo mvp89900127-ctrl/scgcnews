@@ -1,0 +1,94 @@
+name: scgcnews auto publish
+
+# scgcnews.com 全自动发布：取材(RSS) -> Gemini 改写 -> 配图(Openverse CC)
+# -> build.py 生成静态站 -> GitHub Pages 部署。
+# 不再经过 Muse 的 github push_files，因此不再弹审批卡。
+#
+# 【2026-12-13 Node 24 升级版】以下 4 个 Action 从 Node 20 版升到首个
+# Node 24 版，消除“Node.js 20 is deprecated”警告；步骤逻辑、定时、
+# 权限、Python 版本一字未动：
+#   actions/checkout@v4            -> @v5
+#   actions/setup-python@v5        -> @v6
+#   actions/upload-pages-artifact@v3 -> @v5
+#   actions/deploy-pages@v4        -> @v5
+# 应用方法（Muse 的 GitHub App 推不了 workflow 文件，只能走网页）：
+# GitHub 仓库 mvp89900127-ctrl/scgcnews → .github/workflows/publish.yml
+# → 右上角铅笔 Edit → 全选替换为本文件内容 → Commit changes。
+# 替换后手动跑一轮 Actions，确认全绿且无 Node 20 警告。
+#
+# 【2026-12-13 定时不触发修复】cron 从 */15 改为 3,18,33,48（仍每 15 分钟一次），
+# 错开整点/刻钟高峰；并需在网页 Actions 里先 Disable 再 Enable 该 workflow，
+# 让 GitHub 重新注册 schedule。其他内容与 Node 24 版一字未动。
+#
+# 状态说明：articles.json / photos.json 是“数据状态”，每轮由 Actions 自己
+# 用 GITHUB_TOKEN 提交回 main（[skip ci]，不触发新一轮）。这不是“用 push
+# 部署网站”——网站本身走下面的 upload-pages-artifact + deploy-pages，
+# main 分支里不再放编译后的站（index.html 等由 artifact 直接部署）。
+# 若不想让 Actions 写 main，可改走 actions/cache，但缓存可能被回收丢状态，
+# 不推荐。
+on:
+  schedule:
+    - cron: "3,18,33,48 * * * *"   # 每 15 分钟一次，错开 :00/:15/:30/:45 高峰（UTC）
+  workflow_dispatch:        # 手动跑一轮
+
+permissions:
+  contents: write   # 提交 articles.json / photos.json 回 main
+  pages: write      # deploy-pages
+  id-token: write   # deploy-pages
+
+concurrency:
+  group: scgcnews-publish
+  cancel-in-progress: false   # 正在跑的一轮不要被下一轮打断（避免状态冲突）
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Fetch news (RSS)
+        id: fetch
+        run: |
+          python3 fetch_news.py --max-new 8 --hours 48
+          echo "items=$(python3 -c "import json;print(len(json.load(open('raw_items.json'))['items']))")" >> "$GITHUB_OUTPUT"
+
+      - name: Rewrite with Gemini (free tier)
+        if: steps.fetch.outputs.items != '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 rewrite.py --backend rest
+
+      - name: Fetch photos (Openverse CC, non-blocking)
+        if: steps.fetch.outputs.items != '0'
+        run: python3 fetch_photos.py || echo "fetch_photos failed, continue with existing photos.json"
+
+      - name: Build static site
+        if: steps.fetch.outputs.items != '0'
+        run: python3 build.py
+
+      - name: Commit data back to main ([skip ci])
+        if: steps.fetch.outputs.items != '0'
+        run: |
+          git config user.name "scgcnews-bot"
+          git config user.email "scgcnews-bot@users.noreply.github.com"
+          git add articles.json photos.json
+          git diff --cached --quiet && echo "no data change" || git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') [skip ci]"
+          git push
+
+      - name: Upload Pages artifact
+        if: steps.fetch.outputs.items != '0'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: steps.fetch.outputs.items != '0'
+        id: deployment
+        uses: actions/deploy-pages@v5
