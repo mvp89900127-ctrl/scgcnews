@@ -7,9 +7,13 @@
                     query, photo_title, width, height}}
 封面与正文图一律用真实照片：
 
-- 尺寸统一 3:2：只收 w>=800 且 h>=500 的横图，优先 w>=1200、
-  宽高比接近 3:2 的大图；build.py 里 img.photo 统一 aspect-ratio:3/2
-  + object-fit:cover 裁切（1200x800），不拉伸不变形。
+- 尺寸统一 3:2：只收 w>=800 且 h>=500 的横图，宽高比硬门槛 1.3–1.7
+  （竖图、方形图、超宽全景图直接不要），优先 w>=1200、宽高比接近 3:2
+  的大图；入选前再实测文件真实宽高（只信 Openverse 元数据不够——
+  个别源站实际下发尺寸与元数据不符），实测不符也不要。显示层 build.py
+  里 .photo-box 容器 aspect-ratio:3/2 + overflow:hidden 裁切，img 用
+  height:100% + object-fit:cover 填满画框，两层保障，任何原图方向都
+  只能显示为 3:2 横图，不拉伸不变形。
 - 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
   description 三处核对（只看标题太严，tags 常含准确主题词）。
 - 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
@@ -323,15 +327,79 @@ def _haystack(r):
 
 
 def _score(r):
-    """尺寸分：横图、短边达标、越接近 3:2 越大图越优先。"""
+    """尺寸分：横图、短边达标、越接近 3:2 越大图越优先。
+    宽高比硬门槛 1.3–1.7：竖图、方形图、超宽全景图直接不要（返回 None）。"""
     w, h = r.get("width") or 0, r.get("height") or 0
     if not w or not h or w < h:
         return None
     ratio = w / h
+    if not (1.3 <= ratio <= 1.7):
+        return None
     ratio_score = 1.0 - min(abs(ratio - TARGET_RATIO) / TARGET_RATIO, 1.0)
     size_score = min(w / 1600.0, 1.0)
     big = 1.0 if w >= PREF_W else 0.5
     return ratio_score * 0.5 + size_score * 0.3 + big * 0.2
+
+
+def _parse_image_size(data):
+    """只用标准库解析图片文件头真实宽高（JPEG/PNG/GIF/WebP），失败返回 None。
+    元数据可能撒谎（个别源站实际下发尺寸与 Openverse 记录不符），以文件为准。"""
+    if not data or len(data) < 12:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        import struct
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h) if w and h else None
+    if data[:6] in (b"GIF87a", b"GIF89a") and len(data) >= 10:
+        import struct
+        w, h = struct.unpack("<HH", data[6:10])
+        return (w, h) if w and h else None
+    if data[:2] == b"\xff\xd8":  # JPEG：扫段找 SOF0/1/2
+        import struct
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            seg_len = struct.unpack(">H", data[i + 2:i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2) and i + 9 < len(data):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return (w, h) if w and h else None
+            i += 2 + seg_len
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        if data[12:16] == b"VP8X":
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h) if w and h else None
+        if data[12:16] == b"VP8L" and len(data) >= 25:
+            v = int.from_bytes(data[21:25], "little")
+            return (1 + (v & 0x3FFF), 1 + ((v >> 14) & 0x3FFF))
+        if data[12:16] == b"VP8 " and len(data) >= 30:
+            v = int.from_bytes(data[26:30], "little")
+            w, h = v & 0x3FFF, (v >> 14) & 0x3FFF
+            return (w, h) if w and h else None
+    return None
+
+
+def _actual_dims(url):
+    """实测图片文件真实宽高：Range 只取前 64KB 解析文件头。
+    下载失败/格式未知返回 None（不断言，由元数据门槛 + 显示层容器裁切兜底）。"""
+    try:
+        req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-65535"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = resp.read(65536)
+        return _parse_image_size(data)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _ratio_ok(w, h):
+    return bool(w and h and w > h and 1.3 <= w / h <= 1.7)
 
 
 def pick(results, used_urls, core_terms=()):
@@ -361,9 +429,15 @@ def pick(results, used_urls, core_terms=()):
         candidates.append((s, w, r))
     candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
     for _, _, r in candidates[:12]:
-        if url_ok(r["url"]):
-            return r
-        time.sleep(0.3)
+        if not url_ok(r["url"]):
+            time.sleep(0.3)
+            continue
+        # 实测文件真实宽高：元数据与实际下发不符时以文件为准，不符直接淘汰
+        dims = _actual_dims(r["url"])
+        if dims is not None and not _ratio_ok(*dims):
+            print(f"  ! reject actual size {dims} url={r['url'][:80]}", file=sys.stderr)
+            continue
+        return r
     return None
 
 
@@ -382,9 +456,16 @@ def main():
         if old:
             (BASE / "photos.json.bak").write_text(old, encoding="utf-8")
         photos = {}
-    # 只保留当前文章的记录
+    # 只保留当前文章的记录；同时清掉宽高比不合规的旧记录（竖图/方形/超宽），
+    # 让它们在本轮重取（0 条也正常——此前已全是横图）。
     photos = {k: v for k, v in photos.items()
               if any(str(a.get("id")) == k for a in articles)}
+    pruned = [k for k, v in list(photos.items())
+              if isinstance(v, dict) and not _ratio_ok(v.get("width"), v.get("height"))]
+    for k in pruned:
+        del photos[k]
+    if pruned:
+        print(f"  pruned off-ratio records: {pruned}")
     used_urls = {v.get("url") for v in photos.values() if isinstance(v, dict)}
     todo = [a for a in articles if str(a.get("id")) not in photos]
     print(f"articles={len(articles)} already={len(photos)} todo={len(todo)} force={force}")

@@ -330,13 +330,18 @@ def photo_of(article):
 def cover_html(article, lang_title=None, with_credit=False, eager=False):
     """封面图：CC 真实照片（统一 3:2、1200x800、object-fit:cover 裁切）。
     无照片时用中性灰色占位块（.photo-fallback），不再用代码 SVG 插画作封面；
-    图片加载失败时 JS 把 img 换成同一占位块。with_credit 时图下显示 CC 署名小字。"""
+    图片加载失败时 JS 把 img 换成同一占位块。with_credit 时图下显示 CC 署名小字。
+    关键：图片装在 .photo-box 容器里——容器本身 aspect-ratio:3/2 +
+    overflow:hidden，img 用 height:100% + object-fit:cover 填满容器裁切。
+    只靠 img 自身的 aspect-ratio 不够：实测竖版来源图在部分浏览器里仍按
+    原比例撑高（width/height 属性与 height:auto 规则会干扰），容器裁切
+    让任何方向的原图都只能显示为 3:2 横图。"""
     photo = photo_of(article)
     title = lang_title or article.get("titleJa") or ""
     fallback = ('<span class="photo-fallback" aria-hidden="true">'
                 '<span>速報特集</span></span>')
     if not photo:
-        return fallback
+        return f'<span class="photo-box">{fallback}</span>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     src_line = ""
     if photo.get("credit"):
@@ -350,8 +355,9 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False):
            f'alt="{html.escape(title, quote=True)}" width="1200" height="800" decoding="async" {load} '
            f'referrerpolicy="no-referrer" '
            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">')
-    inner = src_line + img + fallback.replace('class="photo-fallback"',
-                                    'class="photo-fallback" style="display:none"')
+    box = ('<span class="photo-box">' + img + fallback.replace('class="photo-fallback"',
+                                    'class="photo-fallback" style="display:none"') + '</span>')
+    inner = src_line + box
     if not with_credit:
         return inner
     return inner
@@ -402,6 +408,15 @@ img.photo{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radi
 /* 无图/加载失败占位：中性灰块，统一 3:2，与真实照片同尺寸，不用 SVG 插画作封面 */
 .photo-fallback{width:100%;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#E4E4E7,#F4F4F5);color:var(--faint);border-radius:10px;font-family:'Noto Serif JP',serif;font-size:15px;letter-spacing:.35em}
 .photo-fallback span{opacity:.8}
+/* 图片容器裁切（3:2 统一尺寸的核心保障）：容器本身定 3:2 画框并裁掉溢出，
+   img 用 height:100% + object-fit:cover 填满画框。只靠 img 自身 aspect-ratio
+   在部分浏览器里会被 width/height 属性或 height:auto 规则顶掉，导致竖图
+   按原比例撑高；容器画框不依赖图片自身，任何原图都只能显示为 3:2。 */
+.photo-box{display:block;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:var(--hair)}
+.photo-box img.photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.photo-box .photo-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+a.art{display:block}
+.rank .photo-box .photo-fallback{font-size:8px;letter-spacing:.05em}
 /* 图片来源小字（灰色，图片上方） */
 .photo-src{font-size:10.5px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
 /* 卡片间细灰线分隔；系列/数据区标题衬线 */
@@ -446,11 +461,11 @@ img.photo{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radi
 section.cat{margin:48px 0}
 section.cat>h2{font-family:'Noto Serif JP',serif;font-size:20px;letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
 .list-item{display:block;padding:20px 0;border-bottom:1px solid var(--line)}
-.list-item .thumb{width:100%;margin-bottom:12px}
+.list-item .thumb{width:100%;margin-bottom:12px;display:block}
 .list-item .thumb svg{width:100%;height:auto;display:block;border-radius:8px}
 .list-item .thumb img.photo{border-radius:8px}
-.rank .rthumb{width:64px;flex:none}
-.rank .rthumb svg,.rank .rthumb img.photo{width:100%;height:auto;display:block;border-radius:8px}
+.rank .rthumb{width:64px;flex:none;display:block}
+.rank .rthumb svg{width:100%;height:auto;display:block;border-radius:8px}
 .list-item h3{font-family:'Noto Serif JP','Noto Serif SC',serif;font-size:17px;line-height:1.5;text-wrap:balance}
 .list-item h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 /* 右栏排行 */
