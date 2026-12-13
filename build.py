@@ -550,6 +550,12 @@ article.page .body p{margin:0 0 20px;font-size:17px;line-height:2}
 .share .copy{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
 .share a:hover,.share button:hover{opacity:.82;color:#fff}
 .share .copy:hover{color:var(--ink)}
+/* 分享图标: 内联 SVG, currentColor 跟随按钮文字颜色, 深色模式/手机端同样生效 */
+.share a,.share button{gap:6px}
+.share a svg,.share button svg{width:16px;height:16px;flex:none;display:block}
+.share svg text{font-family:Arial,'Helvetica Neue',sans-serif}
+/* 各设备图标尺寸: 16px 通用, 小屏按钮收窄内边距但触摸目标仍不小于 44px */
+@media(max-width:640px){.share a,.share button{padding:7px 12px;font-size:12px;min-height:44px}.share a svg,.share button svg{width:16px;height:16px}}
 .related{max-width:760px;margin:10px auto;padding:0 20px 20px}
 .related h2{font-family:'Noto Serif JP',serif;font-size:20px;letter-spacing:.06em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
 /* 页脚 */
@@ -941,7 +947,7 @@ JS = """
   document.querySelectorAll('.share .copy').forEach(function(b){
     b.addEventListener('click',function(){
       var url=b.dataset.url;
-      function done(){b.textContent='✓';setTimeout(function(){b.textContent=b.dataset.label},1600);}
+      function done(){var orig=b.innerHTML;b.innerHTML='✓';setTimeout(function(){b.innerHTML=orig},1600);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
       else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}
     });
@@ -1385,11 +1391,11 @@ def share_row(article):
     u = quote(url, safe="")
     return f"""<div class="share">
 <span class="label"><span class="ja">シェア</span><span class="zh">分享</span></span>
-<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}">X</a>
-<a class="line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url={u}">LINE</a>
-<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={u}">Facebook</a>
-<a class="hatena" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/{url}">はてなブックマーク</a>
-<button class="copy" data-url="{esc(url)}" data-label="URL"><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
+<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>X</a>
+<a class="line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3c-4.97 0-9 3.13-9 7 0 2.4 1.5 4.5 3.8 5.8-.3 1-1 2.4-1.7 3.2 1.3-.3 2.9-1.1 3.9-1.9.9.2 1.9.3 3 .3 4.97 0 9-3.13 9-7s-4.03-7-9-7z"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none" textLength="13" lengthAdjust="spacingAndGlyphs">LINE</text></svg>LINE</a>
+<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>
+<a class="hatena" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/{url}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="900">B!</text></svg>はてなブックマーク</a>
+<button class="copy" data-url="{esc(url)}" data-label="URL"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
 </div>"""
 
 def card(article):
