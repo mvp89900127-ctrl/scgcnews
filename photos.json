@@ -153,17 +153,6 @@
   "height": 2592,
   "hd": true
  },
- "402": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/SM_Supermarket_shops_%2812-18-2022%29.jpg",
-  "credit": "撮影: PaulGorduiz106 / CC BY-SA 4.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=126756036",
-  "query": "supermarket shopping",
-  "photo_title": "SM Supermarket shops (12-18-2022)",
-  "width": 3264,
-  "height": 2176,
-  "hd": true
- },
  "421": {
   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTEzOS1pbWFnZS1rd3Z4NW43dy5qcGc.jpg",
   "credit": "撮影: Unknown / CC0 via Openverse",
@@ -658,5 +647,16 @@
   "width": 1024,
   "height": 683,
   "hd": false
+ },
+ "462": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Public_Diplomacy_Meeting_in_Barcelona_%282%29.JPG",
+  "credit": "撮影: Kippelboy / CC BY 3.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=33096474",
+  "query": "diplomacy meeting",
+  "photo_title": "File:Public Diplomacy Meeting in Barcelona (2).JPG",
+  "width": 2592,
+  "height": 1936,
+  "hd": true
  }
 }
