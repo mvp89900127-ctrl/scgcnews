@@ -15,17 +15,24 @@
   全程不接触 Key 明文；不要把 Key 写进任何文件、日志或汇报。
 
 备用链（按顺序，429 就切下一个并锁死在本场；未配的跳过）：
-1. Groq（免费档，OpenAI 兼容接口）：模型默认 qwen/qwen3-32b（可用环境
+1. 第二个 Gemini 号（mvp89900127@gmail.com）：Key 来自仓库 Secret
+   GEMINI_API_KEY_2（新项目=全新每日额度）。
+2. Z.AI 国际站（智谱 GLM 国际版，永久免费无上限，OpenAI 兼容接口）：
+   模型默认 glm-4.7-flash（可用环境变量 ZAI_MODEL 覆盖），端点
+   https://api.z.ai/api/paas/v4/chat/completions。Key 来自仓库 Secret
+   ZAI_API_KEY（环境变量）；workflow 的 env 里需加
+   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}（workflow 文件只能走网页改）。
+   注册只要邮箱（mvp89900127@gmail.com），不要实名、不要卡。
+3. Groq（免费档，OpenAI 兼容接口）：模型默认 qwen/qwen3-32b（可用环境
    变量 GROQ_MODEL 覆盖），端点 https://api.groq.com/openai/v1/chat/completions。
    Key 来自仓库 Secret GROQ_API_KEY（环境变量）；workflow 的 env 里需加
    GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}（workflow 文件只能走网页改）。
-   注册只要邮箱（89900127@qq.com），不要实名、不要卡。
-2. 第二个 Gemini 号（mvp89900127@gmail.com）：Key 来自仓库 Secret
-   GEMINI_API_KEY_2；Groq 也不够用时才切过去（新项目=全新每日额度）。
-3. 智谱 GLM（永久免费不限量，OpenAI 兼容接口）：模型默认 glm-4-flash，
+   注册只要邮箱（89900127@qq.com），不要实名、不要卡；2026-12-14 该邮箱
+   被 Groq 拒收（signup_blocked），改用 Gmail 再试。
+4. 智谱 GLM 国内（永久免费不限量，OpenAI 兼容接口）：模型默认 glm-4-flash，
    端点 https://open.bigmodel.cn/api/paas/v4/chat/completions；Key 来自
    GLM_API_KEY。2026-12-14 用户确认：GLM 要身份证实名做不了，此路已作废，
-   代码保留作第四级备用，只等 Key 到位再推。
+   代码保留作末级备用。
 
 改写规则（写进提示词并在落盘前校验）：
 - 保持原意；数字可约数但量级不变；不编造没有的事实、人名、引言。
@@ -67,6 +74,11 @@ GLM_MODEL = os.environ.get("GLM_MODEL", "glm-4-flash")
 GROQ_API_URL = os.environ.get(
     "GROQ_API_URL", "https://api.groq.com/openai/v1/chat/completions")
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3-32b")
+# Z.AI 备用：智谱 GLM 国际站，OpenAI 兼容接口；模型默认 glm-4.7-flash（永久免费无上限），
+# 可用环境变量 ZAI_MODEL 覆盖
+ZAI_API_URL = os.environ.get(
+    "ZAI_API_URL", "https://api.z.ai/api/paas/v4/chat/completions")
+ZAI_MODEL = os.environ.get("ZAI_MODEL", "glm-4.7-flash")
 MAX_KEEP = 60
 BODY_MIN, BODY_MAX = 250, 700   # 目标 300–600，校验放宽到 250–700
 FORBIDDEN = ("http://", "https://", "出典", "引用元", "ソース：", "情報源",
@@ -144,6 +156,11 @@ def call_glm_rest(prompt, api_key, timeout=60):
 def call_groq_rest(prompt, api_key, timeout=60):
     """Groq 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
     return call_openai_chat(prompt, GROQ_API_URL, GROQ_MODEL, api_key, "Groq", timeout)
+
+
+def call_zai_rest(prompt, api_key, timeout=60):
+    """Z.AI 备用：智谱 GLM 国际站，OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, ZAI_API_URL, ZAI_MODEL, api_key, "Z.AI", timeout)
 
 
 def call_gemini_connector(prompt, timeout=90):
@@ -258,12 +275,15 @@ def main():
             return 2
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         gemini_key2 = os.environ.get("GEMINI_API_KEY_2", "").strip()
+        zai_key = os.environ.get("ZAI_API_KEY", "").strip()
         glm_key = os.environ.get("GLM_API_KEY", "").strip()
         backends = [("Gemini", lambda p: call_gemini_rest(p, api_key))]
-        if groq_key:
-            backends.append(("Groq", lambda p: call_groq_rest(p, groq_key)))
         if gemini_key2:
             backends.append(("Gemini-2", lambda p: call_gemini_rest(p, gemini_key2)))
+        if zai_key:
+            backends.append(("Z.AI", lambda p: call_zai_rest(p, zai_key)))
+        if groq_key:
+            backends.append(("Groq", lambda p: call_groq_rest(p, groq_key)))
         if glm_key:
             backends.append(("GLM", lambda p: call_glm_rest(p, glm_key)))
         chain = " → ".join(n for n, _ in backends)
