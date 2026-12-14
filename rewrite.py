@@ -14,6 +14,19 @@
   （调 ~/workspace/custom-connectors/custom.gemini/bin/generate.py），
   全程不接触 Key 明文；不要把 Key 写进任何文件、日志或汇报。
 
+备用链（按顺序，429 就切下一个并锁死在本场；未配的跳过）：
+1. Groq（免费档，OpenAI 兼容接口）：模型默认 qwen/qwen3-32b（可用环境
+   变量 GROQ_MODEL 覆盖），端点 https://api.groq.com/openai/v1/chat/completions。
+   Key 来自仓库 Secret GROQ_API_KEY（环境变量）；workflow 的 env 里需加
+   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}（workflow 文件只能走网页改）。
+   注册只要邮箱（89900127@qq.com），不要实名、不要卡。
+2. 第二个 Gemini 号（mvp89900127@gmail.com）：Key 来自仓库 Secret
+   GEMINI_API_KEY_2；Groq 也不够用时才切过去（新项目=全新每日额度）。
+3. 智谱 GLM（永久免费不限量，OpenAI 兼容接口）：模型默认 glm-4-flash，
+   端点 https://open.bigmodel.cn/api/paas/v4/chat/completions；Key 来自
+   GLM_API_KEY。2026-12-14 用户确认：GLM 要身份证实名做不了，此路已作废，
+   代码保留作第四级备用，只等 Key 到位再推。
+
 改写规则（写进提示词并在落盘前校验）：
 - 保持原意；数字可约数但量级不变；不编造没有的事实、人名、引言。
 - 正文 bodyJa 约 300–600 日文字符（分 3 段）；bodyZh 为对应中文版。
@@ -45,6 +58,15 @@ MODEL = "gemini-4-hydrogen"
 API_URL = os.environ.get(
     "GEMINI_API_URL",
     f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent")
+# GLM 备用：智谱 BigModel，OpenAI 兼容接口；模型默认 glm-4-flash（永久免费），
+# 可用环境变量 GLM_MODEL 覆盖（如 glm-4.7-flash）
+GLM_API_URL = os.environ.get(
+    "GLM_API_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions")
+GLM_MODEL = os.environ.get("GLM_MODEL", "glm-4-flash")
+# Groq 备用：OpenAI 兼容接口；模型默认 qwen/qwen3-32b，可用环境变量覆盖
+GROQ_API_URL = os.environ.get(
+    "GROQ_API_URL", "https://api.groq.com/openai/v1/chat/completions")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3-32b")
 MAX_KEEP = 60
 BODY_MIN, BODY_MAX = 250, 700   # 目标 300–600，校验放宽到 250–700
 FORBIDDEN = ("http://", "https://", "出典", "引用元", "ソース：", "情報源",
@@ -90,6 +112,38 @@ def call_gemini_rest(prompt, api_key, timeout=60):
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "ignore")[:300]
         raise RuntimeError(f"Gemini HTTP {e.code}: {detail}") from e
+
+
+def call_openai_chat(prompt, api_url, model, api_key, label, timeout=60):
+    """OpenAI 兼容 chat completions（GLM / Groq 共用），强制 JSON 输出。"""
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.7,
+        "response_format": {"type": "json_object"},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        api_url, data=body,
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {api_key}"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "ignore")[:300]
+        raise RuntimeError(f"{label} HTTP {e.code}: {detail}") from e
+
+
+def call_glm_rest(prompt, api_key, timeout=60):
+    """智谱 GLM 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, GLM_API_URL, GLM_MODEL, api_key, "GLM", timeout)
+
+
+def call_groq_rest(prompt, api_key, timeout=60):
+    """Groq 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, GROQ_API_URL, GROQ_MODEL, api_key, "Groq", timeout)
 
 
 def call_gemini_connector(prompt, timeout=90):
@@ -150,6 +204,31 @@ def rewrite_one(item, call):
     raise RuntimeError(last_err)
 
 
+def make_chain_call(backends):
+    """按顺序尝试各后端；某后端报 429 就切下一个并锁死在本场。
+
+    backends: [(名字, 调用函数)]，名字只用于日志。
+    非 429 错误直接抛出；全部耗尽时抛出 RuntimeError。
+    """
+    state = {"idx": 0}
+
+    def call(prompt):
+        while state["idx"] < len(backends):
+            name, fn = backends[state["idx"]]
+            try:
+                return fn(prompt)
+            except Exception as e:  # noqa: BLE001
+                if "429" in str(e) and state["idx"] + 1 < len(backends):
+                    nxt = backends[state["idx"] + 1][0]
+                    state["idx"] += 1
+                    print(f"  ! {name} 429，本场切 {nxt} 备用", file=sys.stderr)
+                    continue
+                raise
+        raise RuntimeError("all backends exhausted")
+
+    return call
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=str(BASE / "raw_items.json"))
@@ -177,7 +256,20 @@ def main():
         if not api_key:
             print("GEMINI_API_KEY 未设置（Actions 里由仓库 Secret 注入）", file=sys.stderr)
             return 2
-        call = lambda p: call_gemini_rest(p, api_key)  # noqa: E731
+        groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+        gemini_key2 = os.environ.get("GEMINI_API_KEY_2", "").strip()
+        glm_key = os.environ.get("GLM_API_KEY", "").strip()
+        backends = [("Gemini", lambda p: call_gemini_rest(p, api_key))]
+        if groq_key:
+            backends.append(("Groq", lambda p: call_groq_rest(p, groq_key)))
+        if gemini_key2:
+            backends.append(("Gemini-2", lambda p: call_gemini_rest(p, gemini_key2)))
+        if glm_key:
+            backends.append(("GLM", lambda p: call_glm_rest(p, glm_key)))
+        chain = " → ".join(n for n, _ in backends)
+        extra = f"（Groq 模型 {GROQ_MODEL}）" if groq_key else ""
+        print(f"备用链：{chain}{extra}")
+        call = make_chain_call(backends)
     else:
         call = call_gemini_connector
 
