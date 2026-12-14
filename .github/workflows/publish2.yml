@@ -1,4 +1,4 @@
-name: scgcnews auto publish
+name: Publish v2
 
 # scgcnews.com 全自动发布：取材(RSS) -> Gemini 改写 -> 配图(Openverse CC)
 # -> build.py 生成静态站 -> GitHub Pages 部署。
