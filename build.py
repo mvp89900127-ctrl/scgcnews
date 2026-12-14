@@ -373,11 +373,19 @@ def photo_of(article):
 def hd_url(url):
     """超清图：原图走 images.weserv.nl 在线转码，统一裁成 1600x1067 的
     3:2、质量 q=90、webp 输出。weserv 只做实时转码、不存图；原图 URL
-    仍保留在 photos.json 里，加载失败时 img 的 onerror 会先回退到原图、
-    再不行才显示灰色占位块。"""
+    仍保留在 photos.json 里，加载失败时 img 的 onerror 会先换备用域名
+    wsrv.nl 再试、再回退到原图、再不行才显示灰色占位块。"""
     q = urlencode({"url": url, "w": 1600, "h": 1067, "fit": "cover",
                    "q": 90, "output": "webp"})
     return "https://images.weserv.nl/?" + q
+
+
+def hd_url2(url):
+    """备用转码：wsrv.nl，与 images.weserv.nl 同源服务、不同域名；
+    主域名在个别网络下打不开时，换这个域名再试一次。"""
+    q = urlencode({"url": url, "w": 1600, "h": 1067, "fit": "cover",
+                   "q": 90, "output": "webp"})
+    return "https://wsrv.nl/?" + q
 
 
 def cover_html(article, lang_title=None, with_credit=False, eager=False, no_credit=False, credit_link=True):
@@ -412,10 +420,12 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False, no_cred
                           f'rel="noopener nofollow">{credit_txt}</a>')
         src_line = f'<div class="photo-src">{credit_txt}</div>'
     img = (f'<img class="photo" src="{html.escape(hd_url(photo["url"]), quote=True)}" '
+           f'data-alt="{html.escape(hd_url2(photo["url"]), quote=True)}" '
            f'data-orig="{html.escape(photo["url"], quote=True)}" '
            f'alt="{html.escape(title, quote=True)}" width="1600" height="1067" decoding="async" {load} '
            f'referrerpolicy="no-referrer" '
-           f'onerror="if(!this.dataset.fb){{this.dataset.fb=1;this.src=this.dataset.orig;}}'
+           f'onerror="if(!this.dataset.fb){{this.dataset.fb=1;this.src=this.dataset.alt;}}'
+           f'else if(this.dataset.fb==1){{this.dataset.fb=2;this.src=this.dataset.orig;}}'
            f'else{{this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'}}">')
     box = ('<span class="photo-box">' + img + fallback.replace('class="photo-fallback"',
                                     'class="photo-fallback" style="display:none"') + '</span>')
@@ -557,17 +567,16 @@ article.page .body p{margin:0 0 20px;font-size:17px;line-height:2}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* 分享行 */
 .share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.share .label{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700}
-.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font-family:inherit;background:#111;transition:opacity .18s ease}
+.share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:0;width:44px;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-family:inherit;background:#111;transition:opacity .18s ease}
 .share .copy{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
 .share a:hover,.share button:hover{opacity:.82;color:#fff}
 .share .copy:hover{color:var(--ink)}
 /* 分享图标: 内联 SVG, currentColor 跟随按钮文字颜色, 深色模式/手机端同样生效 */
 .share a,.share button{gap:6px}
-.share a svg,.share button svg{width:16px;height:16px;flex:none;display:block}
+.share a svg,.share button svg{width:20px;height:20px;flex:none;display:block}
 .share svg text{font-family:Arial,'Helvetica Neue',sans-serif}
 /* 各设备图标尺寸: 16px 通用, 小屏按钮收窄内边距但触摸目标仍不小于 44px */
-@media(max-width:640px){.share a,.share button{padding:7px 12px;font-size:12px;min-height:44px}.share a svg,.share button svg{width:16px;height:16px}}
+@media(max-width:640px){.share a,.share button{padding:0;width:44px;height:44px;min-height:44px}.share a svg,.share button svg{width:20px;height:20px}}
 .related{max-width:760px;margin:10px auto;padding:0 20px 20px}
 .related h2{font-family:'Noto Serif JP',serif;font-size:20px;letter-spacing:.06em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
 /* 页脚 */
@@ -1417,12 +1426,11 @@ def share_row(article):
     text = quote(f"{title_ja} | 速報特集ニュース")
     u = quote(url, safe="")
     return f"""<div class="share">
-<span class="label"><span class="ja">シェア</span><span class="zh">分享</span></span>
-<a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>X</a>
-<a class="line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3c-4.97 0-9 3.13-9 7 0 2.4 1.5 4.5 3.8 5.8-.3 1-1 2.4-1.7 3.2 1.3-.3 2.9-1.1 3.9-1.9.9.2 1.9.3 3 .3 4.97 0 9-3.13 9-7s-4.03-7-9-7z"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none" textLength="13" lengthAdjust="spacingAndGlyphs">LINE</text></svg>LINE</a>
-<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={u}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>
-<a class="hatena" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/{url}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="900">B!</text></svg>はてなブックマーク</a>
-<button class="copy" data-url="{esc(url)}" data-label="URL"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="ja">リンクをコピー</span><span class="zh">复制链接</span></button>
+<a class="x" target="_blank" rel="noopener" aria-label="Xでシェア" title="X" href="https://twitter.com/intent/tweet?text={text}&amp;url={u}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></a>
+<a class="line" target="_blank" rel="noopener" aria-label="LINEでシェア" title="LINE" href="https://social-plugins.line.me/lineit/share?url={u}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3c-4.97 0-9 3.13-9 7 0 2.4 1.5 4.5 3.8 5.8-.3 1-1 2.4-1.7 3.2 1.3-.3 2.9-1.1 3.9-1.9.9.2 1.9.3 3 .3 4.97 0 9-3.13 9-7s-4.03-7-9-7z"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none" textLength="13" lengthAdjust="spacingAndGlyphs">LINE</text></svg></a>
+<a class="fb" target="_blank" rel="noopener" aria-label="Facebookでシェア" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u={u}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+<a class="hatena" target="_blank" rel="noopener" aria-label="はてなブックマーク" title="はてなブックマーク" href="https://b.hatena.ne.jp/entry/{url}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="900">B!</text></svg></a>
+<button class="copy" data-url="{esc(url)}" data-label="URL" aria-label="リンクをコピー" title="リンクをコピー"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
 </div>"""
 
 def card(article):
@@ -1509,7 +1517,7 @@ TOPIC_KEYWORDS = [
 ]
 
 def build_index(articles):
-    lead = next((a for a in articles if a.get("isTop")), articles[0] if articles else None)
+    lead = articles[0] if articles else None
     rest = [a for a in articles if lead is None or a["id"] != lead["id"]]
     subs = distinct(rest, 5, seed=[lead] if lead else ())
     used_ids = {lead["id"]} if lead else set()
