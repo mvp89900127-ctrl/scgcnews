@@ -64,6 +64,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
         run: python3 rewrite.py --backend rest
 
       - name: Fetch photos (Openverse CC, non-blocking)
