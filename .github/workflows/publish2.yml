@@ -20,7 +20,7 @@ name: Publish v2
 # 错开整点/刻钟高峰；并需在网页 Actions 里先 Disable 再 Enable 该 workflow，
 # 让 GitHub 重新注册 schedule。其他内容与 Node 24 版一字未动。
 #
-# 状态说明：articles.json / photos.json 是“数据状态”，每轮由 Actions 自己
+# 状态说明：articles.json / photos.json / x-queue.json 是“数据状态”，每轮由 Actions 自己
 # 用 GITHUB_TOKEN 提交回 main（[skip ci]，不触发新一轮）。这不是“用 push
 # 部署网站”——网站本身走下面的 upload-pages-artifact + deploy-pages，
 # main 分支里不再放编译后的站（index.html 等由 artifact 直接部署）。
@@ -76,12 +76,19 @@ jobs:
         if: steps.fetch.outputs.items != '0'
         run: python3 build.py
 
+      # 【2026-12-15 网站->X 免费联动】把当天前 3 篇新文章追加进 x-queue.json，
+      # 供 X 自动发帖助手轮询 raw.githubusercontent.com 取队列。
+      # 只追加步骤，不改上面任何一步；队列文件随下面 commit 一起回 main。
+      - name: Update X queue (x-queue.json)
+        if: steps.fetch.outputs.items != '0'
+        run: python3 tools/update_x_queue.py
+
       - name: Commit data back to main ([skip ci])
         if: steps.fetch.outputs.items != '0'
         run: |
           git config user.name "scgcnews-bot"
           git config user.email "scgcnews-bot@users.noreply.github.com"
-          git add articles.json photos.json
+          git add articles.json photos.json x-queue.json
           git diff --cached --quiet && echo "no data change" || git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') [skip ci]"
           git push
 
