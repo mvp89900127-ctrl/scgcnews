@@ -567,6 +567,8 @@ article.page .body p{margin:0 0 20px;font-size:17px;line-height:2}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* 分享行 */
 .share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+/* 首页 X 时间线：嵌套在 .wrap 里，限制宽度，手机端占满 */
+.x-timeline{max-width:560px;margin:8px 0}
 .share a,.share button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:700;padding:0;width:44px;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-family:inherit;background:#111;transition:opacity .18s ease}
 .share .copy{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
 .share a:hover,.share button:hover{opacity:.82;color:#fff}
@@ -1721,6 +1723,14 @@ def build_index(articles):
 <p class="series-lead"><span class="ja">一度報じて終わりではなく、続報で追い続けるテーマです。</span><span class="zh">不是报道一次就结束，而是持续跟进的主题。</span></p>
 <div class="hscroll" id="row-impact">{''.join(_rail_card(a) for a in impact_items)}</div></section>"""
 
+    # X 时间线（2026-12-15 网站 <-> X 免费联动）：官方嵌入，展示 @scgcnews_
+    # 最新帖子。widgets.js 由 X 官方提供，访客浏览器直接加载，不经过本站
+    # 服务器；X 挂了只影响这个区块，不影响新闻内容。
+    x_html = """<section class="sec"><div class="sec-head"><h2><span class="ja">X（旧Twitter）</span><span class="zh">X（原推特）</span></h2>
+<a class="more" href="https://x.com/scgcnews_" target="_blank" rel="noopener"><span class="ja">フォローする →</span><span class="zh">关注我们 →</span></a></div>
+<div class="x-timeline"><a class="twitter-timeline" data-height="600" data-chrome="noheader nofooter" href="https://twitter.com/scgcnews_?ref_src=twsrc%5Etfw">Tweets by scgcnews_</a>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></div></section>"""
+
     # 首页顺序（2026-12-13 速报+最新在最前）：速報条置顶 → 头条（1 大 + 5 小）
     # → 最新新闻列表（10 篇）→ 视频特集 → 编辑精选 → 11 个分类最新 → 系列聚合；
     # 线索条/使命带/主题墙/数据区/影响区这些非新闻板块全部移到新闻之后，
@@ -1740,6 +1750,7 @@ def build_index(articles):
 {cat_rest_html}
 {series_html}
 {series2_html}
+{x_html}
 </main>
 {tip_html}
 {mission_html}
