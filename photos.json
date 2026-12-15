@@ -54,17 +54,6 @@
   "height": 1624,
   "hd": true
  },
- "413": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Classic_Cinemas_movie_theater_sign_at_North_Riverside_Mall_in_Illinois%2C_US.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "credit": "撮影: SimLibrarian / CC0 via Openverse",
-  "license": "cc0",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=190580813",
-  "query": "cinema movie theater",
-  "photo_title": "Classic Cinemas movie theater sign at North Riverside Mall in Illinois, US",
-  "width": 4032,
-  "height": 3024,
-  "hd": true
- },
  "421": {
   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTEzOS1pbWFnZS1rd3Z4NW43dy5qcGc.jpg",
   "credit": "撮影: Unknown / CC0 via Openverse",
@@ -658,5 +647,16 @@
   "width": 1024,
   "height": 682,
   "hd": false
+ },
+ "473": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Stock_market_charts_illustration.jpg",
+  "credit": "撮影: Unknown authorUnknown author / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=162739807",
+  "query": "stock market chart",
+  "photo_title": "Stock market charts illustration",
+  "width": 1620,
+  "height": 1080,
+  "hd": true
  }
 }
