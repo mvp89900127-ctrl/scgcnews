@@ -1,0 +1,137 @@
+# X自动发帖助手 · livedoornews 投稿队列追加
+#
+# 这是什么：
+#   每小时定时任务把 livedoornews 新帖改好（日文正文 + 配图）之后，
+#   调这个 workflow 一次，把稿子推进仓库根目录的 x-queue-livedoor.json。
+#   电脑 Chrome 里的 X自动发帖助手 v0.2.1 每 5 分钟读一次这个文件，
+#   有稿子就自动发到 X 账号 @scgcnews_。全程不花钱、不用 X API。
+#
+# 怎么装（只要粘贴一次，以后不用再管）：
+#   GitHub 仓库 mvp89900127-ctrl/scgcnews → 点 Add file → Create new file
+#   → 文件名填 .github/workflows/append-livedoor-queue.yml
+#   → 把本文件全文粘贴进去 → Commit changes。
+#   注意：Muse 的 GitHub App 推不了 workflow 文件，所以必须走网页粘贴；
+#   数据文件（x-queue-livedoor.json）由这个 workflow 自己用 GITHUB_TOKEN
+#   提交，不弹审批卡。
+#
+# 每小时定时任务怎么调它（不用改本文件）：
+#   POST https://api.github.com/repos/mvp89900127-ctrl/scgcnews/actions/workflows/append-livedoor-queue.yml/dispatches
+#   Body: {"ref": "main", "inputs": {"id": "21326...", "text": "日文正文……",
+#          "image": "https://upload.wikimedia.org/……（可选，公开图片地址）",
+#          "source_url": "https://x.com/livedoornews/status/21326...（可选）"}}
+#   已有现成的 dispatch 凭证（custom.github-dispatch2，scgcnews 仓库专用 PAT），
+#   照 publish2.yml 的 dispatch.py 改一下 workflow 名、加上 inputs 就能用。
+#
+# 队列格式（插件 v0.2.1 认这个）：
+#   {"tasks": [{"id": "21326...", "text": "日文正文", "image": "https://…",
+#               "source": "https://x.com/livedoornews/status/…",
+#               "status": "pending", "queuedAt": "2026-12-15T07:00:00+09:00"}]}
+#   image 必须是公开 http(s) 地址（Wikimedia / Openverse 原图地址），
+#   插件会下载它再上传到 X；不要填本地文件路径。
+#   插件在本地记已发 id，只读队列不回写，所以同一 id 重复推进也不会重发；
+#   这里仍按 id 排重，重复的直接跳过不写。
+#
+# 安全：只追加队列文件，不碰网站文章、不改发布流程；队列只保留最近 30 天、
+# 最多 100 条，旧条自动清掉。
+
+name: Append livedoor queue
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "livedoornews 原帖 ID（排重用，如 2132607880599855557）"
+        required: true
+        type: string
+      text:
+        description: "要发的日文正文（全文，含最后一行图片署名）"
+        required: true
+        type: string
+      image:
+        description: "配图公开地址（Wikimedia/Openverse 原图 URL，可空）"
+        required: false
+        type: string
+      source_url:
+        description: "livedoornews 原帖链接（可空）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: livedoor-queue
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Append one draft to x-queue-livedoor.json
+        env:
+          Q_ID: ${{ inputs.id }}
+          Q_TEXT: ${{ inputs.text }}
+          Q_IMAGE: ${{ inputs.image }}
+          Q_SOURCE: ${{ inputs.source_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          JST = timezone(timedelta(hours=9))
+          qfile = Path("x-queue-livedoor.json")
+
+          # 读现有队列：认 {"tasks": [...]}，也兼容旧的 {"items": [...]} 和空文件
+          try:
+              data = json.loads(qfile.read_text(encoding="utf-8"))
+          except Exception:
+              data = {"tasks": []}
+          if not isinstance(data, dict):
+              data = {"tasks": []}
+          tasks = data.get("tasks")
+          if not isinstance(tasks, list):
+              tasks = data.get("items") or []
+          tasks = [t for t in tasks if isinstance(t, dict)]
+
+          qid = os.environ["Q_ID"].strip()
+          if any(str(t.get("id")) == qid for t in tasks):
+              print(f"skip: {qid} 已在队列里，不重复追加（共 {len(tasks)} 条）")
+              raise SystemExit(0)
+
+          item = {
+              "id": qid,
+              "text": os.environ["Q_TEXT"],
+              "status": "pending",
+              "queuedAt": datetime.now(JST).isoformat(timespec="seconds"),
+          }
+          if os.environ.get("Q_IMAGE", "").strip():
+              item["image"] = os.environ["Q_IMAGE"].strip()
+          if os.environ.get("Q_SOURCE", "").strip():
+              item["source"] = os.environ["Q_SOURCE"].strip()
+          tasks.append(item)
+
+          # 只保留最近 30 天、最多 100 条
+          cutoff = (datetime.now(JST).date() - timedelta(days=30)).isoformat()
+          def _d(t):
+              try:
+                  return datetime.fromisoformat(str(t.get("queuedAt", "")).replace("Z", "+00:00")).date().isoformat()
+              except Exception:
+                  return cutoff
+          tasks = [t for t in tasks if _d(t) >= cutoff][-100:]
+
+          qfile.write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"queued: {qid}（共 {len(tasks)} 条）")
+          PY
+
+      - name: Commit queue file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add x-queue-livedoor.json
+          git diff --cached --quiet && echo "no change, skip commit" || git commit -m "X queue: append livedoor draft ${{ inputs.id }} [skip ci]"
+          git push
