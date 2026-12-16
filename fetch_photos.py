@@ -27,6 +27,14 @@
   由 build.py 拷进站内 images/upscaled/（本站直出，不提交进仓库、不走 weserv）；
   每轮重建（工作目录每轮全新 checkout），失败回落 weserv/CC、绝不阻断。
   Pillow/OpenCV 缺失时运行时 pip 安装（仅在需要放大时装），装不上就回落。
+- CC 图站内托管（2026-12-16）：CC 图也下载后缩放到 1600x1067，存进
+  仓库 images/cc/<id>.jpg（本站直出），photos.json 记 local 字段；
+  build.py 有 local 时 og:image 与页面 <img> 都用站内地址，不再依赖
+  X 爬虫去第三方抓图，也不再走不稳定的 weserv 代理；失败回落 weserv、
+  绝不阻断。已不在 articles.json（60 篇窗口）里的图片定期清理，
+  防止仓库无限变大。图片提交：publish2.yml 的 Commit 步只 git add
+  三个 json 文件，这里顺手 git add -A images/cc/ 暂存，交给 workflow
+  的 commit 一并提交（不改 workflow 文件）。
 - 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
   description 三处核对（只看标题太严，tags 常含准确主题词）。
 - 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
@@ -40,6 +48,7 @@
 """
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -77,6 +86,11 @@ FSRCNN_MODEL_URLS = [
     "https://raw.githubusercontent.com/opencv/opencv_contrib/master/modules/dnn_superres/testdata/FSRCNN-small_x3.pb",
 ]
 FSRCNN_MODEL = BASE / "fsrcnn_x3.pb"   # 10KB，运行时按需下载，不提交
+
+# CC 图站内托管（2026-12-16）：CC 图下载后缩放到 1600x1067，存进仓库
+# images/cc/<id>.jpg（本站直出，提交进仓库）；与 upscaled/ 不同（原图
+# 放大文件每轮重建、不提交）。photos.json 记 local="images/cc/<id>.jpg"。
+CC_DIR = BASE / "images" / "cc"
 
 # 主题规则：(标题关键词, 英文搜索词[同义词多查询], 照片须命中的核心词)
 # 核心词在照片 title/tags/description 任一处命中即算相关。
@@ -621,6 +635,73 @@ def _upscale_to_1600(src_url, out_path):
         return False
 
 
+def _cc_local_file_ok(path):
+    """已有的 CC 站内图是否合格（1600x1067）：只读文件头校验尺寸，
+    不合格返回 False（调用方重新下载）。"""
+    try:
+        data = path.read_bytes()[:65536]
+    except Exception:
+        return False
+    return _parse_image_size(data) == (UP_OUT_W, UP_OUT_H)
+
+
+def _cc_localize(photos, articles):
+    """CC 图站内托管：为所有 CC 记录生成 images/cc/<id>.jpg（1600x1067）。
+    新文章按 id 倒序（最新的先做，X 队列只发当天新文章）；已有合格文件
+    直接复用；失败去掉 local 字段、回落 weserv。绝不抛错、绝不阻断。
+    复用 _upscale_to_1600：大图缩小、小图 lanczos 放大，统一输出 1600x1067。"""
+    try:
+        CC_DIR.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return
+    live = {str(a.get("id")) for a in articles}
+    order = sorted(photos.keys(),
+                   key=lambda k: int(k) if str(k).isdigit() else 0, reverse=True)
+    for k in order:
+        if k not in live:
+            continue
+        v = photos.get(k)
+        if not isinstance(v, dict) or v.get("source") == "original":
+            continue
+        url = (v.get("url") or "").strip()
+        if not url:
+            continue
+        out_path = CC_DIR / f"{k}.jpg"
+        local = f"images/cc/{k}.jpg"
+        if v.get("local") == local and out_path.exists() and _cc_local_file_ok(out_path):
+            continue
+        if _upscale_to_1600(url, out_path):
+            v["local"] = local
+        else:
+            v.pop("local", None)
+            print(f"  ! cc localize failed id={k}, fallback to weserv", file=sys.stderr)
+
+
+def _cc_cleanup(articles):
+    """删掉已不在 articles.json（60 篇窗口）里的 CC 站内图，防止仓库无限变大。
+    对应 photos.json 记录已在 main() 开头 prune 掉；这里只清图片文件。"""
+    live = {str(a.get("id")) for a in articles}
+    if not CC_DIR.exists():
+        return
+    for f in CC_DIR.glob("*.jpg"):
+        if f.stem not in live:
+            try:
+                f.unlink()
+            except Exception:
+                pass
+
+
+def _cc_git_stage():
+    """把 images/cc/ 的新增/修改/删除暂存（git add -A），交给 workflow 的
+    Commit 步一并提交。publish2.yml 只 git add 三个 json 文件，不改它。
+    失败（非 git 仓库等）静默忽略，不阻断。"""
+    try:
+        subprocess.run(["git", "add", "-A", "images/cc"], cwd=BASE,
+                       capture_output=True, timeout=60)
+    except Exception:
+        pass
+
+
 def main():
     force = os.environ.get("FETCH_PHOTOS_ALL") == "1"
     data = json.loads(ARTICLES.read_text(encoding="utf-8"))
@@ -793,7 +874,14 @@ def main():
             v.pop("local", None)
             print(f"  ! upscaled regen failed id={k}, fallback to weserv", file=sys.stderr)
 
+    # CC 图站内托管：生成/补齐 images/cc/<id>.jpg，记 local 字段。
+    _cc_localize(photos, articles)
+    # 清理已出 60 篇窗口的 CC 站内图，防止仓库无限变大。
+    _cc_cleanup(articles)
+
     PHOTOS.write_text(json.dumps(photos, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 暂存 images/cc/ 的新增/删除，交给 workflow 的 Commit 步一并提交。
+    _cc_git_stage()
     covered = sum(1 for a in articles if str(a.get("id")) in photos)
     print(f"done: added={added} coverage={covered}/{len(articles)} -> {PHOTOS}")
     return 0

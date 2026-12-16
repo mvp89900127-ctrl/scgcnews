@@ -2274,18 +2274,27 @@ def main():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
 
-    # 放大后的原图：把 fetch_photos.py 暂存的 upscaled/<id>.jpg 拷进
-    # site/images/upscaled/，页面直接用本站地址；暂存文件缺失的文章去掉
-    # local 字段（本轮不再生成），回落 weserv 显示。
+    # 站内图：把 local 字段指向的图片拷进 site/，页面与 og:image 直接用
+    # 本站地址。原图放大文件暂存于 upscaled/<id>.jpg（每轮重建、不提交）；
+    # CC 图已提交于 images/cc/<id>.jpg（仓库直出）。暂存/提交文件缺失的
+    # 文章去掉 local 字段（本轮不再生成），回落 weserv 显示。
     up_src = BASE / "upscaled"
-    up_dst = SITE / "images" / "upscaled"
     for _id, _p in list(PHOTOS.items()):
         if not isinstance(_p, dict) or not _p.get("local"):
             continue
-        _f = up_src / f"{_id}.jpg"
+        _local = (_p.get("local") or "").strip()
+        # 只认站内相对路径，防止 local 字段被写成异常值时拷出站外
+        if not _local.startswith("images/") or ".." in _local:
+            _p.pop("local", None)
+            continue
+        if _local.startswith("images/upscaled/"):
+            _f = up_src / f"{_id}.jpg"
+        else:
+            _f = BASE / _local
         if _f.exists():
-            up_dst.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(_f, up_dst / f"{_id}.jpg")
+            _dst = SITE / _local
+            _dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(_f, _dst)
         else:
             _p.pop("local", None)
 
