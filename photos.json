@@ -1,15 +1,4 @@
 {
- "451": {
-  "url": "https://live.staticflickr.com/4110/4962825996_db60a8df56_b.jpg",
-  "credit": "撮影: martinluff / CC BY-SA 2.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://www.flickr.com/photos/23934380@N06/4962825996",
-  "query": "earthquake damage",
-  "photo_title": "Earthquake damage - gas station",
-  "width": 1024,
-  "height": 768,
-  "hd": false
- },
  "458": {
   "url": "https://live.staticflickr.com/227/518841549_f00884cd2c_b.jpg",
   "credit": "撮影: kla4067 / CC BY 2.0 via Openverse",
@@ -19,7 +8,8 @@
   "photo_title": "Mt. Fuji (Fuji-san), Japan",
   "width": 1024,
   "height": 708,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/458.jpg"
  },
  "457": {
   "url": "https://live.staticflickr.com/3143/2759525172_cdc061f6f5_b.jpg",
@@ -30,7 +20,8 @@
   "photo_title": "Japan - Kyoto",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/457.jpg"
  },
  "456": {
   "url": "https://live.staticflickr.com/5504/14226403104_3f14f55be7_b.jpg",
@@ -41,7 +32,8 @@
   "photo_title": "Starplex Cinemas Movie Theaters pics 5/2014 by Mike Mozart of TheToyChannel and JeepersMedia on YouTube. #Starplex #StarplexCinemas #StarplexMovieTheater",
   "width": 1024,
   "height": 765,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/456.jpg"
  },
  "455": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Hiroshima_Municipal_Baseball_Stadium_2008.JPG",
@@ -54,39 +46,6 @@
   "height": 2448,
   "hd": true
  },
- "454": {
-  "url": "https://live.staticflickr.com/8350/8202704277_43c213fb8a_b.jpg",
-  "credit": "撮影: VFS Digital Design / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/58816914@N05/8202704277",
-  "query": "business office meeting",
-  "photo_title": "Slam (Nov '12)",
-  "width": 1024,
-  "height": 683,
-  "hd": false
- },
- "453": {
-  "url": "https://live.staticflickr.com/7200/6899045184_27aabdb14e_b.jpg",
-  "credit": "撮影: MIKI Yoshihito. (#mikiyoshihito) / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/7940758@N07/6899045184",
-  "query": "baseball stadium japan",
-  "photo_title": "Baseball.",
-  "width": 1024,
-  "height": 683,
-  "hd": false
- },
- "452": {
-  "url": "https://live.staticflickr.com/5477/12495018363_6bc530a593_b.jpg",
-  "credit": "撮影: romainguy / CC0 via Openverse",
-  "license": "cc0",
-  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/12495018363",
-  "query": "japan city street",
-  "photo_title": "Shadow in the Rain",
-  "width": 1024,
-  "height": 683,
-  "hd": false
- },
  "460": {
   "url": "https://live.staticflickr.com/4111/4962185691_d1f4cce0a5_b.jpg",
   "credit": "撮影: martinluff / CC BY-SA 2.0 via Openverse",
@@ -96,7 +55,8 @@
   "photo_title": "Earthquake damage - dairy",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/460.jpg"
  },
  "459": {
   "url": "https://live.staticflickr.com/65535/52469185117_5a2b916bca_b.jpg",
@@ -107,7 +67,8 @@
   "photo_title": "Lights of a popular bar",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/459.jpg"
  },
  "461": {
   "url": "https://live.staticflickr.com/2833/11942455923_5209fd4557_b.jpg",
@@ -118,7 +79,8 @@
   "photo_title": "Rain",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/461.jpg"
  },
  "462": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Public_Diplomacy_Meeting_in_Barcelona_%282%29.JPG",
@@ -140,7 +102,8 @@
   "photo_title": "Midtown skyline looking east, NYC",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/463.jpg"
  },
  "464": {
   "url": "https://live.staticflickr.com/7743/18008661489_19813edf96_b.jpg",
@@ -151,7 +114,8 @@
   "photo_title": "Bookshelf detail, Groote Schuur Hospital Innovation Hub, Interior by Haldane Martin, photo by Micky Hoyle 19",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/464.jpg"
  },
  "465": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/A_supermarket_shopping_trolley_%5E_the_River_Taw_upstream_from_Barnstaple_Long_Bridge_-_geograph.org.uk_-_5378452.jpg",
@@ -173,7 +137,8 @@
   "photo_title": "Earthquake damage - road",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/467.jpg"
  },
  "466": {
   "url": "https://live.staticflickr.com/3211/2758689897_9acaeff66f_b.jpg",
@@ -184,7 +149,8 @@
   "photo_title": "Japan - Kyoto",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/466.jpg"
  },
  "468": {
   "url": "https://live.staticflickr.com/6018/5918845606_4d38933381_b.jpg",
@@ -195,7 +161,8 @@
   "photo_title": "SENRIGA-HAMA (Aso, Kumamoto, Japan)",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/468.jpg"
  },
  "469": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Tengis_Movie_Theater_-_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -217,7 +184,8 @@
   "photo_title": "Starplex Cinemas Movie Theaters pics 5/2014",
   "width": 1024,
   "height": 765,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/470.jpg"
  },
  "471": {
   "url": "https://live.staticflickr.com/5339/9710928353_6abfa90116_b.jpg",
@@ -228,7 +196,8 @@
   "photo_title": "Waves crashing at Iluka",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/471.jpg"
  },
  "472": {
   "url": "https://live.staticflickr.com/4103/4986057449_0c10a284ca_b.jpg",
@@ -239,7 +208,8 @@
   "photo_title": "Dark City",
   "width": 1024,
   "height": 682,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/472.jpg"
  },
  "473": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Stock_market_charts_illustration.jpg",
@@ -250,7 +220,8 @@
   "photo_title": "Stock market charts illustration",
   "width": 1620,
   "height": 1080,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/473.jpg"
  },
  "474": {
   "url": "https://live.staticflickr.com/7167/6632170197_3ee568c571_b.jpg",
@@ -261,7 +232,8 @@
   "photo_title": "Japanese Food",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/474.jpg"
  },
  "475": {
   "url": "https://live.staticflickr.com/8396/29409258523_c137e47755_b.jpg",
@@ -272,7 +244,8 @@
   "photo_title": "From Mount Fuji",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/475.jpg"
  },
  "476": {
   "url": "https://live.staticflickr.com/45/145083505_4b24c9d009_b.jpg",
@@ -283,7 +256,8 @@
   "photo_title": "Spilling Light",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/476.jpg"
  },
  "479": {
   "url": "https://live.staticflickr.com/5490/12232513476_fec34cd269_b.jpg",
@@ -294,7 +268,8 @@
   "photo_title": "Little Star",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/479.jpg"
  },
  "478": {
   "url": "https://live.staticflickr.com/2018/2454643300_d8cf068422_b.jpg",
@@ -305,7 +280,8 @@
   "photo_title": "'The Nippon' landscape at Tateyama - Kurobe Alpen Route.",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/478.jpg"
  },
  "477": {
   "url": "https://live.staticflickr.com/44/150354404_8963fbaaa4_b.jpg",
@@ -316,7 +292,8 @@
   "photo_title": "Would you like a beer?",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/477.jpg"
  },
  "482": {
   "url": "https://live.staticflickr.com/3500/3900622810_db16e1007c_b.jpg",
@@ -327,7 +304,8 @@
   "photo_title": "Mt. Fuji Challenge 2009",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/482.jpg"
  },
  "481": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/HEAVY_RAIN_STORM%281-1250s%29_%282011-07-04_17-33-52%29_-_panoramio.jpg",
@@ -349,7 +327,8 @@
   "photo_title": "From Mount Fuji",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/480.jpg"
  },
  "483": {
   "url": "https://live.staticflickr.com/713/22990143322_a5d6679ae5_b.jpg",
@@ -360,7 +339,8 @@
   "photo_title": "Sakura at Yokohama",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/483.jpg"
  },
  "484": {
   "url": "https://live.staticflickr.com/4606/25004886117_972ff717f5_b.jpg",
@@ -371,7 +351,8 @@
   "photo_title": "Mount Fuji - Fujiyoshida, Japan - Travel photography",
   "width": 1024,
   "height": 682,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/484.jpg"
  },
  "485": {
   "url": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261216-00000012-asahi-000-3-view.jpg",
@@ -395,7 +376,8 @@
   "photo_title": "Worcester Lunch Car Company factory manufacturing building in Worcester Massachusetts MA USA",
   "width": 2560,
   "height": 1920,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/486.jpg"
  },
  "491": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Protesting_Libya_outside_the_White_House%2C_Washington%2C_D.C..jpg",
@@ -406,7 +388,8 @@
   "photo_title": "Protesting Libya outside the White House, Washington, D.C.",
   "width": 2448,
   "height": 1624,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/491.jpg"
  },
  "490": {
   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTEzOS1pbWFnZS1rd3Z4NW43dy5qcGc.jpg",
@@ -417,7 +400,8 @@
   "photo_title": "View Tokyo streets night trails",
   "width": 4460,
   "height": 2974,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/490.jpg"
  },
  "489": {
   "url": "https://live.staticflickr.com/3661/3374522237_a7ef9c0713_b.jpg",
@@ -428,7 +412,8 @@
   "photo_title": "Japan Alps at Spring",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/489.jpg"
  },
  "488": {
   "url": "https://live.staticflickr.com/8149/7668627694_22a77d24ac_b.jpg",
@@ -439,7 +424,8 @@
   "photo_title": "Anti-nuke protesters surround Japanese parliament 7.29脱原発国会大包囲",
   "width": 1024,
   "height": 679,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/488.jpg"
  },
  "487": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/National_baseball_stadium_Managua.jpg",
@@ -450,7 +436,8 @@
   "photo_title": "National baseball stadium Managua",
   "width": 3777,
   "height": 2518,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/487.jpg"
  },
  "496": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/National_Diet_Building_-_Tokyo%2C_Japan_-_DSC06736.JPG",
@@ -461,7 +448,8 @@
   "photo_title": "File:National Diet Building - Tokyo, Japan - DSC06736.JPG",
   "width": 5472,
   "height": 3648,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/496.jpg"
  },
  "495": {
   "url": "https://live.staticflickr.com/3053/3037881706_2272300499_b.jpg",
@@ -472,7 +460,8 @@
   "photo_title": "Mt. Fuji",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/495.jpg"
  },
  "494": {
   "url": "https://live.staticflickr.com/3235/2758679705_67c56b3065_b.jpg",
@@ -483,7 +472,8 @@
   "photo_title": "Japan - Kyoto",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/494.jpg"
  },
  "493": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Thurston_County_Courthouse%2C_aka_Capitol_Court_Building%2C_Olympia%2C_Washington%2C_June_23%2C_2025.jpg",
@@ -494,7 +484,8 @@
   "photo_title": "Thurston County Courthouse, aka Capitol Court Building, Olympia, Washington, June 23, 2025",
   "width": 6240,
   "height": 4160,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/493.jpg"
  },
  "492": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Camag%C3%BCey_Cuba_Baseball_Stadium_2012.jpg",
@@ -505,7 +496,8 @@
   "photo_title": "Camagüey Cuba Baseball Stadium 2012",
   "width": 2048,
   "height": 1366,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/492.jpg"
  },
  "500": {
   "url": "https://live.staticflickr.com/3250/3031105813_80da3a8a09_b.jpg",
@@ -516,7 +508,8 @@
   "photo_title": "Mt. Fuji",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/500.jpg"
  },
  "499": {
   "url": "https://live.staticflickr.com/7116/7668682646_eb6c8eba9b_b.jpg",
@@ -527,7 +520,8 @@
   "photo_title": "Anti-nuke protesters surround Japanese parliament 7.29脱原発国会大包囲",
   "width": 1024,
   "height": 679,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/499.jpg"
  },
  "498": {
   "url": "https://live.staticflickr.com/2652/3960046815_4f3eb793a1_b.jpg",
@@ -538,7 +532,8 @@
   "photo_title": "assorted Japanese foods",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/498.jpg"
  },
  "497": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Fukushima_Azuma_Baseball_Stadium_180408.jpg",
@@ -549,7 +544,8 @@
   "photo_title": "Fukushima Azuma Baseball Stadium 180408",
   "width": 1600,
   "height": 1200,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/497.jpg"
  },
  "505": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/HK_SKD_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_%E5%9D%91%E5%8F%A3_Hang_Hau_%E9%87%8D%E8%8F%AF%E8%B7%AF_Chung_Wa_Road_%E5%8E%9A%E5%BE%B7%E5%95%86%E5%A0%B4_TKO_Gateway_mall_shop_Sushi_Japanese_food_restaurant_queue_visitors_customers_waiting_July_2022_Px3_03.jpg",
@@ -560,7 +556,8 @@
   "photo_title": "HK SKD TKO 將軍澳 Tseung Kwan O 坑口 Hang Hau 重華路 Chung Wa Road 厚德商場 TKO Gateway mall shop Sushi Japanese food restaurant queue visitors customers waiting July 2022 Px3 03",
   "width": 3264,
   "height": 2448,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/505.jpg"
  },
  "504": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Public_Diplomacy_Meeting_in_Barcelona.JPG",
@@ -571,7 +568,8 @@
   "photo_title": "File:Public Diplomacy Meeting in Barcelona.JPG",
   "width": 2592,
   "height": 1936,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/504.jpg"
  },
  "503": {
   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2FpYzcxMjA4LWltYWdlLmpwZw.jpg",
@@ -582,7 +580,8 @@
   "photo_title": "Casket Battersea Enamel Factory (Manufacturer)",
   "width": 3000,
   "height": 2000,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/503.jpg"
  },
  "502": {
   "url": "https://live.staticflickr.com/5456/9340915778_fd8bde2b15_b.jpg",
@@ -593,7 +592,8 @@
   "photo_title": "347/365 ~ Raku Sushi #japanese #food #roseville",
   "width": 1024,
   "height": 634,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/502.jpg"
  },
  "501": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Daejeon_Hanbat_Baseball_Stadium.jpg",
@@ -604,7 +604,8 @@
   "photo_title": "Daejeon Hanbat Baseball Stadium",
   "width": 1600,
   "height": 1200,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/501.jpg"
  },
  "510": {
   "url": "https://live.staticflickr.com/3010/3037881686_7d23ab2d02_b.jpg",
@@ -615,7 +616,8 @@
   "photo_title": "Mt. Fuji",
   "width": 1024,
   "height": 683,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/510.jpg"
  },
  "509": {
   "url": "https://live.staticflickr.com/7557/15197446593_8505e767e6_b.jpg",
@@ -626,7 +628,8 @@
   "photo_title": "Ace Roll, Haya Sushi #sushi #japanese #food",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/509.jpg"
  },
  "508": {
   "url": "https://live.staticflickr.com/3365/3452717374_29208138f4_b.jpg",
@@ -637,7 +640,8 @@
   "photo_title": "Japan landscape",
   "width": 1024,
   "height": 678,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/508.jpg"
  },
  "507": {
   "url": "https://live.staticflickr.com/4145/4962230403_625f3f0209_b.jpg",
@@ -648,7 +652,8 @@
   "photo_title": "Earthquake damage - road",
   "width": 1024,
   "height": 768,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/507.jpg"
  },
  "506": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Hualien_Baseball_Stadium_20160529.jpg",
@@ -659,6 +664,59 @@
   "photo_title": "Hualien Baseball Stadium 20160529",
   "width": 4000,
   "height": 2667,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/506.jpg"
+ },
+ "514": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/7dd6e425483ee82d755ee4b8ce6c4438c7d07cce498c6c410c05166640f65ec6.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606432?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/514.jpg"
+ },
+ "513": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/5/6/56d4f_203_05b07263_3ed6932e.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33071235/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/513.jpg"
+ },
+ "512": {
+  "url": "https://live.staticflickr.com/2578/3720075234_68b5e2b976_b.jpg",
+  "credit": "撮影: kntrty / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/39754177@N04/3720075234",
+  "query": "japan landscape",
+  "photo_title": "軍艦島 (Battleship Island) 2008",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/512.jpg"
+ },
+ "511": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Incheon_Soccer_Stadium_2.JPG",
+  "credit": "撮影: Waka77 / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=19524313",
+  "query": "soccer stadium",
+  "photo_title": "Incheon Soccer Stadium 2",
+  "width": 5184,
+  "height": 3456,
+  "hd": true,
+  "local": "images/cc/511.jpg"
  }
 }
