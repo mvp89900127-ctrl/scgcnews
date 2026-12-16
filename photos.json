@@ -47,18 +47,6 @@
   "hd": false,
   "local": "images/cc/488.jpg"
  },
- "487": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/National_baseball_stadium_Managua.jpg",
-  "credit": "撮影: Jorge Mejía Peralta / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=28533581",
-  "query": "baseball stadium",
-  "photo_title": "National baseball stadium Managua",
-  "width": 3777,
-  "height": 2518,
-  "hd": true,
-  "local": "images/cc/487.jpg"
- },
  "496": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/National_Diet_Building_-_Tokyo%2C_Japan_-_DSC06736.JPG",
   "credit": "撮影: Daderot / CC0 via Openverse",
@@ -758,5 +746,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/546.jpg"
+ },
+ "547": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015199841_2608090130_0809013353_01_03.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015199841000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/547.jpg"
  }
 }
