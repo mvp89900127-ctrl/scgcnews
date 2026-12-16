@@ -21,17 +21,6 @@
   "height": 634,
   "hd": false
  },
- "426": {
-  "url": "https://live.staticflickr.com/8254/8663318423_9253106495_b.jpg",
-  "credit": "撮影: gpoo / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/32593403@N00/8663318423",
-  "query": "concert stage lights",
-  "photo_title": "Neil Turpin playing drums",
-  "width": 1024,
-  "height": 683,
-  "hd": false
- },
  "433": {
   "url": "https://live.staticflickr.com/3053/3037881706_2272300499_b.jpg",
   "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
@@ -658,5 +647,16 @@
   "width": 1024,
   "height": 768,
   "hd": false
+ },
+ "486": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Worcester_Lunch_Car_Company_factory_manufacturing_building_in_Worcester_Massachusetts_MA_USA.jpg",
+  "credit": "撮影: Swampyank / CC BY-SA 3.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=22882823",
+  "query": "factory manufacturing",
+  "photo_title": "Worcester Lunch Car Company factory manufacturing building in Worcester Massachusetts MA USA",
+  "width": 2560,
+  "height": 1920,
+  "hd": true
  }
 }
