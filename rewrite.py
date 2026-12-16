@@ -324,6 +324,10 @@ def main():
             "bodyJa": obj["bodyJa"].strip(), "bodyZh": obj["bodyZh"].strip(),
             "category": item["category"], "publishedAt": now_iso,
             "isTop": False, "viewCount": 0, "youtubeVideoId": None,
+            # 内部字段：原新闻配图 URL 与原文章页 URL（不渲染、不写来源站名，
+            # 仅供 fetch_photos.py 取原图与备查）
+            "sourceImage": item.get("image") or None,
+            "sourceUrl": item.get("link") or None,
         })
         print(f"  + id={next_id} bodyJa={body_len}字 titleJa={done[-1]['titleJa'][:30]}")
         next_id += 1

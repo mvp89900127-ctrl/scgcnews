@@ -412,7 +412,10 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False, no_cred
         return f'<span class="photo-box">{fallback}</span>'
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     src_line = ""
-    if photo.get("credit") and not no_credit:
+    if photo.get("source") == "original" and not no_credit:
+        # 原新闻配图：通用文案，不写来源站名、不加外链（网站不标出处规矩）
+        src_line = '<div class="photo-src">原新闻配图</div>'
+    elif photo.get("credit") and not no_credit:
         landing = photo.get("foreign_landing_url") or ""
         credit_txt = html.escape(photo.get("credit") or "")
         if landing and credit_link:

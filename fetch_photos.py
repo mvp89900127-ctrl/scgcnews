@@ -17,6 +17,9 @@
   aspect-ratio:3/2 + overflow:hidden 裁切，img 用 height:100% +
   object-fit:cover 填满画框，两层保障，任何原图方向都只能显示为 3:2
   横图，不拉伸不变形。
+- 原图优先：文章带 sourceImage（原新闻配图）时先核验真实尺寸，
+  >=1600x1000 且比例 1.3-1.7 才采用，署名写“原新闻配图”、不链来源站；
+  不合格/不可达时走 CC 搜图。取图失败不阻断发布。
 - 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
   description 三处核对（只看标题太严，tags 常含准确主题词）。
 - 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
@@ -480,10 +483,11 @@ def main():
     photos = {k: v for k, v in photos.items()
               if any(str(a.get("id")) == k for a in articles)}
     pruned = [k for k, v in list(photos.items())
-              if isinstance(v, dict) and (not _ratio_ok(v.get("width"), v.get("height"))
-                                          or (v.get("width") or 0) < FALLBACK_MIN_W
-                                          or ((v.get("width") or 0) < MIN_W
-                                              and v.get("hd") is not False))]
+              if isinstance(v, dict) and v.get("source") != "original"
+              and (not _ratio_ok(v.get("width"), v.get("height"))
+                   or (v.get("width") or 0) < FALLBACK_MIN_W
+                   or ((v.get("width") or 0) < MIN_W
+                       and v.get("hd") is not False))]
     for k in pruned:
         del photos[k]
     if pruned:
@@ -500,6 +504,34 @@ def main():
         chosen = None
         used_query = None
         is_fallback = False
+        # 原图优先：文章自带原新闻配图时先核验——真实尺寸 >=1600x1000 且
+        # 比例 1.3-1.7 才采用（与 CC 图同一超清标准；不信元数据尺寸）。
+        # 不合格/不可达时落到下面的 CC 搜图，绝不阻断。
+        src = (article.get("sourceImage") or "").strip()
+        if src and src.lower().startswith("https://") and src not in used_urls:
+            dims = None
+            if url_ok(src):
+                dims = _actual_dims(src)
+            if dims is not None and dims[0] >= MIN_W and dims[1] >= MIN_H and _ratio_ok(*dims):
+                photos[str(article["id"])] = {
+                    "url": src,
+                    "credit": "原新闻配图",
+                    "license": "",
+                    "foreign_landing_url": "",
+                    "source": "original",
+                    "sourcePage": (article.get("sourceUrl") or "").strip(),
+                    "query": "",
+                    "photo_title": "",
+                    "width": dims[0],
+                    "height": dims[1],
+                    "hd": True,
+                }
+                used_urls.add(src)
+                added += 1
+                print(f"  + id={article['id']} original {dims[0]}x{dims[1]} {src[:80]}")
+                continue
+            print(f"  ! original rejected id={article['id']} dims={dims} url={src[:80]}",
+                  file=sys.stderr)
         for query, core in attempts_for(article):
             for _ in range(2):  # 当前池 → 翻页最多 1 次
                 if query not in pools:

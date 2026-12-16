@@ -3,6 +3,10 @@
 
 从日本新闻站的 RSS 取标题+摘要+链接，只做改写输入：
 - 不搬运原文、不下载正文、不留出处链接（改写后的文章不标注来源）。
+- 配图：优先取原新闻自带图（RSS 的 media:thumbnail/content/enclosure，
+  没有的对入选文章抓原页 og:image），只把图片 URL 存进 raw_items.json，
+  由 rewrite.py 转存 articles.json 的 sourceImage 字段；尺寸核验在
+  fetch_photos.py 做（真实尺寸 >=1600 才采用），取不到图绝不阻断。
 - 每类每轮查 3 家（按小时轮换，避免总盯同一家）。
 - 去重：与现有 articles.json 比对，日文标题二元组 Jaccard >= 0.13 判同主题；
   48 小时内同主题拦截；本轮内也去重。
@@ -228,6 +232,31 @@ def clean(text):
     return text
 
 
+def _item_image(el):
+    """RSS 自带图：media:thumbnail / media:content / enclosure（image/*）。
+    只要 URL；尺寸核验在 fetch_photos.py 做（不信元数据尺寸）。"""
+    for ch in el.iter():
+        if ch is el:
+            continue
+        name = ch.tag.rsplit("}", 1)[-1] if "}" in ch.tag else ch.tag
+        if name == "thumbnail":
+            u = (ch.get("url") or "").strip()
+            if u:
+                return u
+        elif name == "content":
+            u = (ch.get("url") or "").strip()
+            medium = (ch.get("medium") or "").lower()
+            ctype = (ch.get("type") or "").lower()
+            if u and (medium == "image" or ctype.startswith("image/")
+                     or (not medium and not ctype)):
+                return u
+        elif name == "enclosure":
+            u = (ch.get("url") or "").strip()
+            if u and (ch.get("type") or "").lower().startswith("image/"):
+                return u
+    return ""
+
+
 def fetch_rss(url, timeout=20):
     """取一个 RSS，返回 [(title, summary, link, published_dt|None)]。失败返回 []。"""
     req = urllib.request.Request(url, headers=UA)
@@ -260,6 +289,7 @@ def fetch_rss(url, timeout=20):
         link = _child_text(el, ("link",)).strip()
         if not title or not link:
             continue
+        image = _item_image(el)
         # 摘要截到 300 字，只作改写输入，不搬运
         if len(desc) > 300:
             desc = desc[:300] + "…"
@@ -276,9 +306,60 @@ def fetch_rss(url, timeout=20):
                         break
                     except ValueError:
                         pass
-        items.append({"title": title, "summary": desc, "link": link,
-                      "published": pub.isoformat() if pub else None})
+        item = {"title": title, "summary": desc, "link": link,
+                "published": pub.isoformat() if pub else None}
+        if image:
+            item["image"] = image
+        items.append(item)
     return items
+
+
+def fetch_og_image(url, timeout=8):
+    """抓原文章页读 og:image（twitter:image 备选）。失败返回 ""。
+    只取 URL，不下载图片本身；尺寸核验在 fetch_photos.py 做。
+    Yahoo 画像 CDN 的 ?exp= 是限时参数，去掉后仍可访问，去掉避免图片几小时后失效。"""
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype:
+                return ""
+            raw = resp.read(300_000)
+    except Exception:  # noqa: BLE001 - 取不到图就当没有，绝不阻断
+        return ""
+    try:
+        text = raw.decode("utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001
+        return ""
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                  text, re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                      text, re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+                      text, re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+                      text, re.I)
+    if not m:
+        return ""
+    img = html_mod.unescape(m.group(1)).strip()
+    if not img.lower().startswith("https://"):
+        img = urllib.parse.urljoin(url, img)
+        if not img.lower().startswith("https://"):
+            return ""
+    try:
+        parts = urllib.parse.urlparse(img)
+        if "yimg.jp" in (parts.netloc or ""):
+            qs = [(k, v) for k, v in
+                  urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+                  if k != "exp"]
+            img = urllib.parse.urlunparse(parts._replace(
+                query=urllib.parse.urlencode(qs)))
+    except Exception:  # noqa: BLE001 - 参数处理失败就用原 URL
+        pass
+    return img
 
 
 def title_grams(title):
@@ -423,6 +504,16 @@ def main():
             continue
         selected.append(it)
     final = selected
+
+    # 原图兜底：RSS 没给图的入选文章，逐个抓原页面读 og:image（twitter:image 备选）。
+    # 只对本轮最终入选的 <=8 篇做，不逐条抓全部 RSS；失败就当没有图，绝不阻断。
+    for it in final:
+        if it.get("image"):
+            continue
+        img = fetch_og_image(it["link"])
+        if img:
+            it["image"] = img
+        time.sleep(0.3)
 
     Path(args.out).write_text(
         json.dumps({"fetchedAt": now.isoformat(), "items": final},
