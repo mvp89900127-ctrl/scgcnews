@@ -13,16 +13,23 @@
   顺序（最新在前），多了跳过；已在队列里的跳过。
 - 队列文件在仓库根目录 x-queue.json，格式：
     {"items": [{"id": 463, "title": "日文标题",
+                "text": "【分类】日文标题\n日文摘要\nhttps://scgcnews.com/article-463.html",
                 "link": "https://scgcnews.com/article-463.html",
-                "publishedAt": "2026-12-15T00:53:00.000Z",
-                "image": "https://...（有 CC 配图时才有）"}, ...]}
-  image 取 photos.json 里同篇文章的配图原图 URL（没有就不写字段）。
+                "publishedAt": "2026-12-15T00:53:00.000Z"}, ...]}
+  text 是发到 X 的完整文案（三行：【分类】标题、摘要、完整文章链接）；
+  摘要为空时只留标题+链接两行，不留空行。分类名取 CATEGORY_JA，
+  未知分类不写【】。
+- 条目不带 image：帖子不贴图，X 会按链接自动生成链接卡片（取文章页的
+  og:title / og:description / og:image），卡片下方显示“来自 scgcnews.com”。
+  贴了图时 X 不生成卡片，所以特意不带图。插件 v0.2.10 不用改：
+  网站条目有 text 字段就直接用，没 image 字段就跳过传图。
 - 队列只保留最近 30 天的条目，防止文件无限变大（每天最多 3 条，
   30 天最多 90 条）。
 
 本地测试：XQ_REPO_ROOT 指向一个临时 git 仓库目录（里面放好新旧两版
-articles.json / photos.json），跑 `python3 tools/update_x_queue.py`，
-看 x-queue.json 是否只进了当天前 3 篇新文章。
+articles.json，含 titleJa / summaryJa / category / publishedAt 当天），
+跑 `python3 tools/update_x_queue.py`，看 x-queue.json 是否只进了当天前 3 篇
+新文章，且条目 text 为三行格式、无 image 字段。
 """
 import json
 import os
@@ -36,6 +43,22 @@ DOMAIN = "https://scgcnews.com"
 MAX_PER_DAY = 3
 KEEP_DAYS = 30
 JST = timezone(timedelta(hours=9))
+
+# 分类的日文名（照抄 build.py 的 CATEGORIES 各分类 ja 值）；
+# 未知分类不在文案里写【】。
+CATEGORY_JA = {
+    "domestic": "国内",
+    "world": "海外",
+    "economy": "IT・経済",
+    "sports": "スポーツ",
+    "entertainment": "芸能",
+    "trend": "トレンド",
+    "politics": "政治",
+    "society": "社会",
+    "tech": "テクノロジー",
+    "weather": "天気",
+    "finance": "株価・金融",
+}
 
 
 def _load(name, default):
@@ -83,7 +106,6 @@ def _head_ids():
 def main():
     data = _load("articles.json", {})
     articles = data.get("articles", []) if isinstance(data, dict) else data
-    photos = _load("photos.json", {})
     queue = _load("x-queue.json", {"items": []})
     if not isinstance(queue, dict) or not isinstance(queue.get("items"), list):
         queue = {"items": []}
@@ -110,15 +132,21 @@ def main():
         title = (a.get("titleJa") or "").strip()
         if not title:
             continue
+        link = f"{DOMAIN}/article-{aid}.html"
+        cat_ja = CATEGORY_JA.get(a.get("category"), "")
+        title_line = f"【{cat_ja}】{title}" if cat_ja else title
+        lines = [title_line]
+        summary = (a.get("summaryJa") or "").strip()
+        if summary:
+            lines.append(summary)
+        lines.append(link)
         item = {
             "id": aid,
             "title": title,
-            "link": f"{DOMAIN}/article-{aid}.html",
+            "text": "\n".join(lines),
+            "link": link,
             "publishedAt": a.get("publishedAt"),
         }
-        ph = photos.get(str(aid)) if isinstance(photos, dict) else None
-        if isinstance(ph, dict) and ph.get("url"):
-            item["image"] = ph["url"]
         queue["items"].append(item)
         queued_ids.add(aid)
         added.append(item)
