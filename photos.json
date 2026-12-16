@@ -1,28 +1,4 @@
 {
- "475": {
-  "url": "https://live.staticflickr.com/8396/29409258523_c137e47755_b.jpg",
-  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/29409258523",
-  "query": "japan landscape",
-  "photo_title": "From Mount Fuji",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/475.jpg"
- },
- "476": {
-  "url": "https://live.staticflickr.com/45/145083505_4b24c9d009_b.jpg",
-  "credit": "撮影: OiMax / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/72396314@N00/145083505",
-  "query": "japan landscape",
-  "photo_title": "Spilling Light",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/476.jpg"
- },
  "479": {
   "url": "https://live.staticflickr.com/5490/12232513476_fec34cd269_b.jpg",
   "credit": "撮影: romainguy / CC0 via Openverse",
@@ -34,30 +10,6 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/479.jpg"
- },
- "478": {
-  "url": "https://live.staticflickr.com/2018/2454643300_d8cf068422_b.jpg",
-  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/2454643300",
-  "query": "japan landscape",
-  "photo_title": "'The Nippon' landscape at Tateyama - Kurobe Alpen Route.",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/478.jpg"
- },
- "477": {
-  "url": "https://live.staticflickr.com/44/150354404_8963fbaaa4_b.jpg",
-  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/150354404",
-  "query": "baseball stadium japan",
-  "photo_title": "Would you like a beer?",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/477.jpg"
  },
  "482": {
   "url": "https://live.staticflickr.com/3500/3900622810_db16e1007c_b.jpg",
@@ -743,5 +695,57 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/531.jpg"
+ },
+ "538": {
+  "url": "https://live.staticflickr.com/2833/11942455923_5209fd4557_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/11942455923",
+  "query": "japan city street",
+  "photo_title": "Rain",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/538.jpg"
+ },
+ "537": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200391_2608082309_0808232656_01_02.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015200391000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/537.jpg"
+ },
+ "536": {
+  "url": "https://live.staticflickr.com/5339/9710928353_6abfa90116_b.jpg",
+  "credit": "撮影: Graham Cook / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/35785593@N07/9710928353",
+  "query": "ocean sea waves",
+  "photo_title": "Waves crashing at Iluka",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/536.jpg"
+ },
+ "535": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/9e3c20e93f529085131e06aa386d92ca965c058f2cb0570ef47370cdfbc62fb6.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606421?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/535.jpg"
  }
 }
