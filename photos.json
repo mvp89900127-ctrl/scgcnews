@@ -35,18 +35,6 @@
   "hd": false,
   "local": "images/cc/489.jpg"
  },
- "488": {
-  "url": "https://live.staticflickr.com/8149/7668627694_22a77d24ac_b.jpg",
-  "credit": "撮影: jetalone / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/92203585@N00/7668627694",
-  "query": "japan parliament tokyo",
-  "photo_title": "Anti-nuke protesters surround Japanese parliament 7.29脱原発国会大包囲",
-  "width": 1024,
-  "height": 679,
-  "hd": false,
-  "local": "images/cc/488.jpg"
- },
  "496": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/National_Diet_Building_-_Tokyo%2C_Japan_-_DSC06736.JPG",
   "credit": "撮影: Daderot / CC0 via Openverse",
@@ -760,5 +748,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/547.jpg"
+ },
+ "548": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/7f6ab62374e5d4b957f4b3f3a490fa6c1e602bc519db9690b677794b8ade2ed1.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606499?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/548.jpg"
  }
 }
