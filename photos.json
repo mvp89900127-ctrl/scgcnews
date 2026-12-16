@@ -1,64 +1,4 @@
 {
- "463": {
-  "url": "https://live.staticflickr.com/2839/9636312625_6efaa2263f_b.jpg",
-  "credit": "撮影: Dimitry B / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/61533954@N00/9636312625",
-  "query": "world city skyline",
-  "photo_title": "Midtown skyline looking east, NYC",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/463.jpg"
- },
- "464": {
-  "url": "https://live.staticflickr.com/7743/18008661489_19813edf96_b.jpg",
-  "credit": "撮影: HALDANE MARTIN / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/52634191@N08/18008661489",
-  "query": "business office meeting",
-  "photo_title": "Bookshelf detail, Groote Schuur Hospital Innovation Hub, Interior by Haldane Martin, photo by Micky Hoyle 19",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/464.jpg"
- },
- "465": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/A_supermarket_shopping_trolley_%5E_the_River_Taw_upstream_from_Barnstaple_Long_Bridge_-_geograph.org.uk_-_5378452.jpg",
-  "credit": "撮影: Roger A Smith / CC BY-SA 2.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=136877160",
-  "query": "supermarket shopping",
-  "photo_title": "A supermarket shopping trolley ^ the River Taw upstream from Barnstaple Long Bridge - geograph.org.uk - 5378452",
-  "width": 6000,
-  "height": 4000,
-  "hd": false,
-  "local": "images/cc/465.jpg"
- },
- "467": {
-  "url": "https://live.staticflickr.com/4131/4962229615_be2a96f1fc_b.jpg",
-  "credit": "撮影: martinluff / CC BY-SA 2.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://www.flickr.com/photos/23934380@N06/4962229615",
-  "query": "earthquake damage",
-  "photo_title": "Earthquake damage - road",
-  "width": 1024,
-  "height": 768,
-  "hd": false,
-  "local": "images/cc/467.jpg"
- },
- "466": {
-  "url": "https://live.staticflickr.com/3211/2758689897_9acaeff66f_b.jpg",
-  "credit": "撮影: Marc Veraart / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/69049772@N00/2758689897",
-  "query": "japan landscape",
-  "photo_title": "Japan - Kyoto",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/466.jpg"
- },
  "468": {
   "url": "https://live.staticflickr.com/6018/5918845606_4d38933381_b.jpg",
   "credit": "撮影: t-mizo / CC BY 2.0 via Openverse",
@@ -731,5 +671,69 @@
   "height": 2176,
   "hd": true,
   "local": "images/cc/519.jpg"
+ },
+ "527": {
+  "url": "https://live.staticflickr.com/7332/11942459303_7cd4b58199_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/11942459303",
+  "query": "japan city street",
+  "photo_title": "Raining Light",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/527.jpg"
+ },
+ "526": {
+  "url": "https://live.staticflickr.com/3211/2758689897_9acaeff66f_b.jpg",
+  "credit": "撮影: Marc Veraart / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/69049772@N00/2758689897",
+  "query": "japan landscape",
+  "photo_title": "Japan - Kyoto",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/526.jpg"
+ },
+ "525": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200211_2608082310_0808231733_01_03.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015200211000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/525.jpg"
+ },
+ "524": {
+  "url": "https://live.staticflickr.com/7402/11942452943_f8446b500e_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/11942452943",
+  "query": "tokyo city street",
+  "photo_title": "Lurking",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/524.jpg"
+ },
+ "523": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/b8795e918aefed5272ad57a278476cac767ae3f4a7cdb8cf2044094c43e50e90.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606443?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/523.jpg"
  }
 }
