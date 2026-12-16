@@ -14,7 +14,8 @@
   （调 ~/workspace/custom-connectors/custom.gemini/bin/generate.py），
   全程不接触 Key 明文；不要把 Key 写进任何文件、日志或汇报。
 
-备用链（按顺序，429 就切下一个并锁死在本场；未配的跳过）：
+备用链（按顺序，429 或 402 就切下一个并锁死在本场；未配的跳过）：
+（2026-12-16：Gemini-2 曾报 402 预付款耗尽，402 也触发切换，否则免费的 Z.AI 永远轮不到。）
 1. 第二个 Gemini 号（mvp89900127@gmail.com）：Key 来自仓库 Secret
    GEMINI_API_KEY_2（新项目=全新每日额度）。
 2. Z.AI 国际站（智谱 GLM 国际版，永久免费无上限，OpenAI 兼容接口）：
@@ -226,10 +227,11 @@ def rewrite_one(item, call):
 
 
 def make_chain_call(backends):
-    """按顺序尝试各后端；某后端报 429 就切下一个并锁死在本场。
+    """按顺序尝试各后端；某后端报 429 或 402 就切下一个并锁死在本场。
 
     backends: [(名字, 调用函数)]，名字只用于日志。
-    非 429 错误直接抛出；全部耗尽时抛出 RuntimeError。
+    429=限额、402=预付款/额度耗尽（均可由下一免费后端接替）；其他错误直接抛出；
+    全部耗尽时抛出 RuntimeError。
     """
     state = {"idx": 0}
 
@@ -239,10 +241,12 @@ def make_chain_call(backends):
             try:
                 return fn(prompt)
             except Exception as e:  # noqa: BLE001
-                if "429" in str(e) and state["idx"] + 1 < len(backends):
+                code = ("429" if "429" in str(e) else
+                        "402" if "402" in str(e) else "")
+                if code and state["idx"] + 1 < len(backends):
                     nxt = backends[state["idx"] + 1][0]
                     state["idx"] += 1
-                    print(f"  ! {name} 429，本场切 {nxt} 备用", file=sys.stderr)
+                    print(f"  ! {name} {code}，本场切 {nxt} 备用", file=sys.stderr)
                     continue
                 raise
         raise RuntimeError("all backends exhausted")
