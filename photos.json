@@ -1,16 +1,4 @@
 {
- "486": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Worcester_Lunch_Car_Company_factory_manufacturing_building_in_Worcester_Massachusetts_MA_USA.jpg",
-  "credit": "撮影: Swampyank / CC BY-SA 3.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=22882823",
-  "query": "factory manufacturing",
-  "photo_title": "Worcester Lunch Car Company factory manufacturing building in Worcester Massachusetts MA USA",
-  "width": 2560,
-  "height": 1920,
-  "hd": true,
-  "local": "images/cc/486.jpg"
- },
  "491": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Protesting_Libya_outside_the_White_House%2C_Washington%2C_D.C..jpg",
   "credit": "撮影: Ted Eytan / CC BY-SA 2.0 via Openverse",
@@ -756,5 +744,19 @@
   "height": 4016,
   "hd": true,
   "local": "images/cc/539.jpg"
+ },
+ "546": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261216at19S_ogp.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026121600608&g=pol&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/546.jpg"
  }
 }
