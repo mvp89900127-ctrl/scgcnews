@@ -1,51 +1,4 @@
 {
- "458": {
-  "url": "https://live.staticflickr.com/227/518841549_f00884cd2c_b.jpg",
-  "credit": "撮影: kla4067 / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/84263554@N00/518841549",
-  "query": "japan landscape",
-  "photo_title": "Mt. Fuji (Fuji-san), Japan",
-  "width": 1024,
-  "height": 708,
-  "hd": false,
-  "local": "images/cc/458.jpg"
- },
- "457": {
-  "url": "https://live.staticflickr.com/3143/2759525172_cdc061f6f5_b.jpg",
-  "credit": "撮影: Marc Veraart / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/69049772@N00/2759525172",
-  "query": "japan landscape",
-  "photo_title": "Japan - Kyoto",
-  "width": 1024,
-  "height": 768,
-  "hd": false,
-  "local": "images/cc/457.jpg"
- },
- "456": {
-  "url": "https://live.staticflickr.com/5504/14226403104_3f14f55be7_b.jpg",
-  "credit": "撮影: JeepersMedia / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/39160147@N03/14226403104",
-  "query": "cinema movie theater",
-  "photo_title": "Starplex Cinemas Movie Theaters pics 5/2014 by Mike Mozart of TheToyChannel and JeepersMedia on YouTube. #Starplex #StarplexCinemas #StarplexMovieTheater",
-  "width": 1024,
-  "height": 765,
-  "hd": false,
-  "local": "images/cc/456.jpg"
- },
- "455": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Hiroshima_Municipal_Baseball_Stadium_2008.JPG",
-  "credit": "撮影: Taisyo / CC BY-SA 3.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=4242742",
-  "query": "baseball stadium",
-  "photo_title": "Hiroshima Municipal Baseball Stadium 2008",
-  "width": 3264,
-  "height": 2448,
-  "hd": true
- },
  "460": {
   "url": "https://live.staticflickr.com/4111/4962185691_d1f4cce0a5_b.jpg",
   "credit": "撮影: martinluff / CC BY-SA 2.0 via Openverse",
@@ -91,7 +44,8 @@
   "photo_title": "File:Public Diplomacy Meeting in Barcelona (2).JPG",
   "width": 2592,
   "height": 1936,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/462.jpg"
  },
  "463": {
   "url": "https://live.staticflickr.com/2839/9636312625_6efaa2263f_b.jpg",
@@ -126,7 +80,8 @@
   "photo_title": "A supermarket shopping trolley ^ the River Taw upstream from Barnstaple Long Bridge - geograph.org.uk - 5378452",
   "width": 6000,
   "height": 4000,
-  "hd": false
+  "hd": false,
+  "local": "images/cc/465.jpg"
  },
  "467": {
   "url": "https://live.staticflickr.com/4131/4962229615_be2a96f1fc_b.jpg",
@@ -173,7 +128,8 @@
   "photo_title": "Tengis Movie Theater - Screen",
   "width": 6000,
   "height": 4000,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/469.jpg"
  },
  "470": {
   "url": "https://live.staticflickr.com/2909/14246802823_5a34138165_b.jpg",
@@ -316,7 +272,8 @@
   "photo_title": "HEAVY RAIN STORM(1-1250s) (2011-07-04 17-33-52) - panoramio",
   "width": 3888,
   "height": 2592,
-  "hd": true
+  "hd": true,
+  "local": "images/cc/481.jpg"
  },
  "480": {
   "url": "https://live.staticflickr.com/3845/15111130360_dab543e5e1_b.jpg",
@@ -718,5 +675,59 @@
   "height": 3456,
   "hd": true,
   "local": "images/cc/511.jpg"
+ },
+ "518": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/397f72c6e7050ad1f4f77f1bf42177a45eb31b7a3fed586eb3c52e0392e17793.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606431?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/518.jpg"
+ },
+ "517": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/1/6/169dc_203_6f87c659_136c4941.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33071233/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/517.jpg"
+ },
+ "516": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI1im_95NA204h-430x323.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/pr/2026-12-16_4056908/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/516.jpg"
+ },
+ "515": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Hiroshima_Municipal_Baseball_Stadium_2008.JPG",
+  "credit": "撮影: Taisyo / CC BY-SA 3.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=4242742",
+  "query": "baseball stadium",
+  "photo_title": "Hiroshima Municipal Baseball Stadium 2008",
+  "width": 3264,
+  "height": 2448,
+  "hd": true,
+  "local": "images/cc/515.jpg"
  }
 }
