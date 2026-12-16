@@ -1,40 +1,4 @@
 {
- "468": {
-  "url": "https://live.staticflickr.com/6018/5918845606_4d38933381_b.jpg",
-  "credit": "撮影: t-mizo / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/47626742@N07/5918845606",
-  "query": "japan landscape",
-  "photo_title": "SENRIGA-HAMA (Aso, Kumamoto, Japan)",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/468.jpg"
- },
- "469": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Tengis_Movie_Theater_-_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "credit": "撮影: Fred Cherrygarden / CC BY-SA 4.0 via Openverse",
-  "license": "by-sa",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=192989172",
-  "query": "movie theater screen",
-  "photo_title": "Tengis Movie Theater - Screen",
-  "width": 6000,
-  "height": 4000,
-  "hd": true,
-  "local": "images/cc/469.jpg"
- },
- "470": {
-  "url": "https://live.staticflickr.com/2909/14246802823_5a34138165_b.jpg",
-  "credit": "撮影: JeepersMedia / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/39160147@N03/14246802823",
-  "query": "cinema movie theater",
-  "photo_title": "Starplex Cinemas Movie Theaters pics 5/2014",
-  "width": 1024,
-  "height": 765,
-  "hd": false,
-  "local": "images/cc/470.jpg"
- },
  "471": {
   "url": "https://live.staticflickr.com/5339/9710928353_6abfa90116_b.jpg",
   "credit": "撮影: Graham Cook / CC BY 2.0 via Openverse",
@@ -735,5 +699,45 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/523.jpg"
+ },
+ "530": {
+  "url": "https://live.staticflickr.com/5540/11976278434_63fdc24979_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/11976278434",
+  "query": "japan city street",
+  "photo_title": "Together",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/530.jpg"
+ },
+ "529": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200321_2608081953_0808201752_01_02.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015200321000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/529.jpg"
+ },
+ "528": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/96446450dd22bc4ddb398200cbe0ac6dc0467211f2cdccd574cc29ddbbf6196a.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606440?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/528.jpg"
  }
 }
