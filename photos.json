@@ -1,52 +1,4 @@
 {
- "471": {
-  "url": "https://live.staticflickr.com/5339/9710928353_6abfa90116_b.jpg",
-  "credit": "撮影: Graham Cook / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/35785593@N07/9710928353",
-  "query": "ocean sea waves",
-  "photo_title": "Waves crashing at Iluka",
-  "width": 1024,
-  "height": 683,
-  "hd": false,
-  "local": "images/cc/471.jpg"
- },
- "472": {
-  "url": "https://live.staticflickr.com/4103/4986057449_0c10a284ca_b.jpg",
-  "credit": "撮影: dennoit / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/48980448@N05/4986057449",
-  "query": "world city skyline",
-  "photo_title": "Dark City",
-  "width": 1024,
-  "height": 682,
-  "hd": false,
-  "local": "images/cc/472.jpg"
- },
- "473": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Stock_market_charts_illustration.jpg",
-  "credit": "撮影: Unknown authorUnknown author / CC0 via Openverse",
-  "license": "cc0",
-  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=162739807",
-  "query": "stock market chart",
-  "photo_title": "Stock market charts illustration",
-  "width": 1620,
-  "height": 1080,
-  "hd": true,
-  "local": "images/cc/473.jpg"
- },
- "474": {
-  "url": "https://live.staticflickr.com/7167/6632170197_3ee568c571_b.jpg",
-  "credit": "撮影: coolmikeol / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/44094498@N03/6632170197",
-  "query": "japanese food",
-  "photo_title": "Japanese Food",
-  "width": 1024,
-  "height": 768,
-  "hd": false,
-  "local": "images/cc/474.jpg"
- },
  "475": {
   "url": "https://live.staticflickr.com/8396/29409258523_c137e47755_b.jpg",
   "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
@@ -739,5 +691,57 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/528.jpg"
+ },
+ "534": {
+  "url": "https://live.staticflickr.com/5477/12495018363_6bc530a593_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/12495018363",
+  "query": "japan city street",
+  "photo_title": "Shadow in the Rain",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/534.jpg"
+ },
+ "533": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200361_2608082149_0808215903_01_02.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015200361000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/533.jpg"
+ },
+ "532": {
+  "url": "https://live.staticflickr.com/7200/6899045184_27aabdb14e_b.jpg",
+  "credit": "撮影: MIKI Yoshihito. (#mikiyoshihito) / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/7940758@N07/6899045184",
+  "query": "baseball stadium japan",
+  "photo_title": "Baseball.",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/532.jpg"
+ },
+ "531": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/16/572a45967813ccc9ddaaa4dde4c0f0277d14dc64a92acd090cf7261a0e4dd389.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606429?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/531.jpg"
  }
 }
