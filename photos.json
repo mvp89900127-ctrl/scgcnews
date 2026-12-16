@@ -638,15 +638,18 @@
   "hd": false
  },
  "485": {
-  "url": "https://live.staticflickr.com/3235/2758679705_67c56b3065_b.jpg",
-  "credit": "撮影: Marc Veraart / CC BY 2.0 via Openverse",
-  "license": "by",
-  "foreign_landing_url": "https://www.flickr.com/photos/69049772@N00/2758679705",
-  "query": "japan landscape",
-  "photo_title": "Japan - Kyoto",
-  "width": 1024,
-  "height": 768,
-  "hd": false
+  "url": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261216-00000012-asahi-000-3-view.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/articles/d36c9798f2fa20038a4560aa7a88dd827e63cbc0",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/485.jpg"
  },
  "486": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Worcester_Lunch_Car_Company_factory_manufacturing_building_in_Worcester_Massachusetts_MA_USA.jpg",

@@ -20,6 +20,13 @@
 - 原图优先：文章带 sourceImage（原新闻配图）时先核验真实尺寸，
   >=1600x1000 且比例 1.3-1.7 才采用，署名写“原新闻配图”、不链来源站；
   不合格/不可达时走 CC 搜图。取图失败不阻断发布。
+- 原图不够 1600 时本地放大到 1600x1067 再用（不放宽标准、不原样拉伸）：
+  宽度 >=1000 的用 Pillow lanczos 放大 + 锐化；400-999px 的优先 FSRCNN x3
+  超分（OpenCV DNN，CPU 跑，模型 10KB），超分不可用时退 Pillow；宽度 <400
+  或比例超出 1.2-2.0 的不放大、走 CC 搜图。放大文件写进工作目录 upscaled/，
+  由 build.py 拷进站内 images/upscaled/（本站直出，不提交进仓库、不走 weserv）；
+  每轮重建（工作目录每轮全新 checkout），失败回落 weserv/CC、绝不阻断。
+  Pillow/OpenCV 缺失时运行时 pip 安装（仅在需要放大时装），装不上就回落。
 - 相关性把关：标题核心词命中才配主题图；标题用 title+tags+
   description 三处核对（只看标题太严，tags 常含准确主题词）。
 - 覆盖率：主题配不上时按分类兜底（同分类通用高质量实景图），
@@ -59,6 +66,17 @@ MIN_W, MIN_H = 1600, 1000
 FALLBACK_MIN_W, FALLBACK_MIN_H = 1000, 625
 PREF_W = 1600
 TARGET_RATIO = 1.5  # 3:2
+
+# 原图放大到超清（2026-12-16）：不够 1600 的原新闻图本地放大后交付 1600x1067。
+UP_OUT_W, UP_OUT_H = 1600, 1067
+UP_DIR = BASE / "upscaled"          # 放大文件的暂存目录（每轮重建，不提交进仓库）
+UP_MIN_W = 400                      # 原图宽度 <400 不放大（信息太少），走 CC 兜底
+UP_RATIO_MIN, UP_RATIO_MAX = 1.2, 2.0  # 原图宽高比接受范围（16:9 的 og 图也可用）
+FSRCNN_MODEL_URLS = [
+    "https://github.com/Saafke/FSRCNN_Tensorflow/raw/master/models/FSRCNN-small_x3.pb",
+    "https://raw.githubusercontent.com/opencv/opencv_contrib/master/modules/dnn_superres/testdata/FSRCNN-small_x3.pb",
+]
+FSRCNN_MODEL = BASE / "fsrcnn_x3.pb"   # 10KB，运行时按需下载，不提交
 
 # 主题规则：(标题关键词, 英文搜索词[同义词多查询], 照片须命中的核心词)
 # 核心词在照片 title/tags/description 任一处命中即算相关。
@@ -461,6 +479,148 @@ def pick(results, used_urls, core_terms=(), min_w=None, min_h=None, strict_real=
     return None
 
 
+_PIL_MODS = None  # None=未试过，False=不可用，否则为 (Image, ImageFilter, ImageOps)
+_FSRCNN = None    # None=未试过，False=不可用，否则为 dnn_superres 对象
+
+
+def _ensure_pillow():
+    """Pillow（lanczos 放大 + 锐化）按需引入；装不上返回 None（调用方回落）。"""
+    global _PIL_MODS
+    if _PIL_MODS is not None:
+        return _PIL_MODS or None
+    try:
+        import PIL.Image as Image
+        import PIL.ImageFilter as ImageFilter
+        import PIL.ImageOps as ImageOps
+        _PIL_MODS = (Image, ImageFilter, ImageOps)
+    except Exception:
+        _PIL_MODS = False
+        try:
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "Pillow"],
+                               capture_output=True, timeout=180)
+            if r.returncode == 0:
+                import PIL.Image as Image
+                import PIL.ImageFilter as ImageFilter
+                import PIL.ImageOps as ImageOps
+                _PIL_MODS = (Image, ImageFilter, ImageOps)
+        except Exception:
+            pass
+    return _PIL_MODS or None
+
+
+def _ensure_fsrcnn():
+    """FSRCNN x3 超分（OpenCV DNN，CPU 跑）按需引入；不可用返回 None。
+    OpenCV 5.x 已移除 TF 导入器，须用 4.10 的 contrib 版（带 dnn_superres）。"""
+    global _FSRCNN
+    if _FSRCNN is not None:
+        return _FSRCNN or None
+    _FSRCNN = False
+    try:
+        import cv2
+        if not hasattr(cv2, "dnn_superres"):
+            raise ImportError("no dnn_superres")
+    except Exception:
+        try:
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet",
+                                "opencv-contrib-python-headless==4.10.0.84"],
+                               capture_output=True, timeout=600)
+            if r.returncode != 0:
+                return None
+            import cv2
+            if not hasattr(cv2, "dnn_superres"):
+                return None
+        except Exception:
+            return None
+    try:
+        if not FSRCNN_MODEL.exists() or FSRCNN_MODEL.stat().st_size < 1000:
+            ok = False
+            for u in FSRCNN_MODEL_URLS:
+                try:
+                    req = urllib.request.Request(u, headers=UA)
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        data = resp.read()
+                    if len(data) > 1000:
+                        FSRCNN_MODEL.write_bytes(data)
+                        ok = True
+                        break
+                except Exception:
+                    continue
+            if not ok:
+                return None
+        sr = cv2.dnn_superres.DnnSuperResImpl_create()
+        sr.readModel(str(FSRCNN_MODEL))
+        sr.setModel("fsrcnn", 3)
+        _FSRCNN = sr
+    except Exception:
+        return None
+    return _FSRCNN
+
+
+def _download_image(url, max_bytes=15 * 1024 * 1024, timeout=30):
+    """下载图片原字节；失败/超大/非图片返回 None。"""
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if resp.status != 200 or not ctype.startswith("image"):
+                return None
+            data = resp.read(max_bytes + 1)
+        return data if data and len(data) <= max_bytes else None
+    except Exception:
+        return None
+
+
+def _upscale_to_1600(src_url, out_path):
+    """原图放大到 1600x1067 JPEG：>=1000px 用 Pillow lanczos+锐化；
+    400-999px 优先 FSRCNN x3 超分（不可用时退 Pillow）。成功返回 True，
+    失败返回 False（调用方回落 CC 图）。输出校验通过才算成功。"""
+    data = _download_image(src_url)
+    if not data:
+        return False
+    dims = _parse_image_size(data)
+    if not dims:
+        return False
+    w, h = dims
+    if w < UP_MIN_W or not (UP_RATIO_MIN <= w / h <= UP_RATIO_MAX):
+        return False
+    mods = _ensure_pillow()
+    if not mods:
+        return False
+    Image, ImageFilter, ImageOps = mods
+    try:
+        import io
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+    except Exception:
+        return False
+    used_sr = False
+    if w < 1000:
+        sr = _ensure_fsrcnn()
+        if sr:
+            try:
+                import cv2
+                import numpy as np
+                bgr = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+                up = sr.upsample(bgr)
+                im = Image.fromarray(cv2.cvtColor(up, cv2.COLOR_BGR2RGB))
+                used_sr = True
+            except Exception:
+                pass  # 超分失败，继续用 Pillow 放大
+    try:
+        out = ImageOps.fit(im, (UP_OUT_W, UP_OUT_H), method=Image.LANCZOS)
+        out = out.filter(ImageFilter.UnsharpMask(
+            radius=2, percent=60 if used_sr else 80, threshold=2))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out.save(out_path, "JPEG", quality=88)
+        with Image.open(out_path) as chk:
+            return chk.size == (UP_OUT_W, UP_OUT_H)
+    except Exception:
+        try:
+            out_path.unlink(missing_ok=True)
+        except Exception:
+            pass
+        return False
+
+
 def main():
     force = os.environ.get("FETCH_PHOTOS_ALL") == "1"
     data = json.loads(ARTICLES.read_text(encoding="utf-8"))
@@ -504,32 +664,57 @@ def main():
         chosen = None
         used_query = None
         is_fallback = False
-        # 原图优先：文章自带原新闻配图时先核验——真实尺寸 >=1600x1000 且
-        # 比例 1.3-1.7 才采用（与 CC 图同一超清标准；不信元数据尺寸）。
-        # 不合格/不可达时落到下面的 CC 搜图，绝不阻断。
+        # 原图优先：文章自带原新闻配图时先核验真实尺寸（不信元数据）。
+        # >=1600x1000 且比例 1.3-1.7：原生超清，直接采用（weserv 显示）。
+        # 400-1599px 且比例 1.2-2.0：本地放大到 1600x1067 再用（本站直出）。
+        # 不合格/不可达/放大失败时落到下面的 CC 搜图，绝不阻断。
         src = (article.get("sourceImage") or "").strip()
         if src and src.lower().startswith("https://") and src not in used_urls:
             dims = None
             if url_ok(src):
                 dims = _actual_dims(src)
-            if dims is not None and dims[0] >= MIN_W and dims[1] >= MIN_H and _ratio_ok(*dims):
-                photos[str(article["id"])] = {
-                    "url": src,
-                    "credit": "原新闻配图",
-                    "license": "",
-                    "foreign_landing_url": "",
-                    "source": "original",
-                    "sourcePage": (article.get("sourceUrl") or "").strip(),
-                    "query": "",
-                    "photo_title": "",
-                    "width": dims[0],
-                    "height": dims[1],
-                    "hd": True,
-                }
-                used_urls.add(src)
-                added += 1
-                print(f"  + id={article['id']} original {dims[0]}x{dims[1]} {src[:80]}")
-                continue
+            if dims is not None:
+                w0, h0 = dims
+                if w0 >= MIN_W and h0 >= MIN_H and _ratio_ok(w0, h0):
+                    photos[str(article["id"])] = {
+                        "url": src,
+                        "credit": "原新闻配图",
+                        "license": "",
+                        "foreign_landing_url": "",
+                        "source": "original",
+                        "sourcePage": (article.get("sourceUrl") or "").strip(),
+                        "query": "",
+                        "photo_title": "",
+                        "width": w0,
+                        "height": h0,
+                        "hd": True,
+                    }
+                    used_urls.add(src)
+                    added += 1
+                    print(f"  + id={article['id']} original {w0}x{h0} {src[:80]}")
+                    continue
+                if w0 >= UP_MIN_W and UP_RATIO_MIN <= w0 / h0 <= UP_RATIO_MAX:
+                    out_path = UP_DIR / f"{article['id']}.jpg"
+                    if _upscale_to_1600(src, out_path):
+                        photos[str(article["id"])] = {
+                            "url": src,
+                            "credit": "原新闻配图",
+                            "license": "",
+                            "foreign_landing_url": "",
+                            "source": "original",
+                            "sourcePage": (article.get("sourceUrl") or "").strip(),
+                            "query": "",
+                            "photo_title": "",
+                            "width": UP_OUT_W,
+                            "height": UP_OUT_H,
+                            "hd": True,
+                            "local": f"images/upscaled/{article['id']}.jpg",
+                        }
+                        used_urls.add(src)
+                        added += 1
+                        print(f"  + id={article['id']} original-upscaled {w0}x{h0} "
+                              f"-> 1600x1067 {src[:80]}")
+                        continue
             print(f"  ! original rejected id={article['id']} dims={dims} url={src[:80]}",
                   file=sys.stderr)
         for query, core in attempts_for(article):
@@ -594,6 +779,19 @@ def main():
         added += 1
         print(f"  + id={article['id']} q={used_query!r} {chosen.get('width')}x{chosen.get('height')} "
               f"license={lic} {chosen['url'][:80]}")
+
+    # 每轮重建放大文件：工作目录每轮是全新 checkout，upscaled/ 不会留存；
+    # 凡 photos.json 里 source=original 且有 local 的文章，本轮都要重新生成一遍
+    #（只针对原图文章，通常只有几篇；失败则去掉 local 字段，回落 weserv 显示）。
+    for k, v in list(photos.items()):
+        if not isinstance(v, dict) or v.get("source") != "original" or not v.get("local"):
+            continue
+        out_path = UP_DIR / f"{k}.jpg"
+        if out_path.exists():
+            continue
+        if not _upscale_to_1600(v.get("url") or "", out_path):
+            v.pop("local", None)
+            print(f"  ! upscaled regen failed id={k}, fallback to weserv", file=sys.stderr)
 
     PHOTOS.write_text(json.dumps(photos, ensure_ascii=False, indent=1), encoding="utf-8")
     covered = sum(1 for a in articles if str(a.get("id")) in photos)

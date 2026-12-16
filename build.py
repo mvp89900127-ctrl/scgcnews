@@ -370,6 +370,16 @@ def photo_of(article):
     return p if isinstance(p, dict) and p.get("url") else None
 
 
+def photo_abs_url(photo):
+    """文章配图的绝对 URL：有本站放大文件时用它（同源、1600x1067），否则用原图 URL。"""
+    if not photo:
+        return None
+    local = (photo.get("local") or "").strip()
+    if local:
+        return DOMAIN + "/" + local.lstrip("/")
+    return photo.get("url") or None
+
+
 def hd_url(url):
     """超清图：原图走 images.weserv.nl 在线转码，统一裁成 1600x1067 的
     3:2、质量 q=90、webp 输出。weserv 只做实时转码、不存图；原图 URL
@@ -422,8 +432,14 @@ def cover_html(article, lang_title=None, with_credit=False, eager=False, no_cred
             credit_txt = (f'<a href="{html.escape(landing, quote=True)}" target="_blank" '
                           f'rel="noopener nofollow">{credit_txt}</a>')
         src_line = f'<div class="photo-src">{credit_txt}</div>'
-    img = (f'<img class="photo" src="{html.escape(hd_url(photo["url"]), quote=True)}" '
-           f'data-alt="{html.escape(hd_url2(photo["url"]), quote=True)}" '
+    local = (photo.get("local") or "").strip()
+    if local:
+        # 本站放大文件直出；加载失败时按原链路回退（wsrv 转码 -> 原图 -> 占位块）
+        img_src, img_alt = "/" + local.lstrip("/"), hd_url2(photo["url"])
+    else:
+        img_src, img_alt = hd_url(photo["url"]), hd_url2(photo["url"])
+    img = (f'<img class="photo" src="{html.escape(img_src, quote=True)}" '
+           f'data-alt="{html.escape(img_alt, quote=True)}" '
            f'data-orig="{html.escape(photo["url"], quote=True)}" '
            f'alt="{html.escape(title, quote=True)}" width="1600" height="1067" decoding="async" {load} '
            f'referrerpolicy="no-referrer" '
@@ -1821,12 +1837,13 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     prev_next = (f'<nav class="prev-next" aria-label="前後の記事 / 上下篇">'
                  f'{pn(older, "prev", "← 前の記事", "← 上一篇")}'
                  f'{pn(newer, "next", "次の記事 →", "下一篇 →")}</nav>')
+    _img = photo_abs_url(photo)
     json_ld = json.dumps({
         "@context": "https://schema.org", "@type": "NewsArticle",
         "headline": article.get("titleJa") or "",
         "alternativeHeadline": article.get("titleZh") or "",
         "description": article.get("summaryJa") or "",
-        "image": [photo["url"]] if photo else [DOMAIN + "/icon.svg"],
+        "image": [_img] if _img else [DOMAIN + "/icon.svg"],
         "datePublished": article.get("publishedAt") or "",
         "dateModified": article.get("publishedAt") or "",
         "inLanguage": ["ja", "zh-CN"],
@@ -1838,7 +1855,7 @@ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     }, ensure_ascii=False)
     return (head(f"{article.get('titleJa')} | 速報特集ニュース",
                  article.get("summaryJa") or "", url, "article",
-                 og_image=photo["url"] if photo else None, json_ld=json_ld)
+                 og_image=_img, json_ld=json_ld)
             + ticker_html(articles, top=True)
             + masthead(articles)
             + f"""<main><article class="page">
@@ -2256,6 +2273,21 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
+
+    # 放大后的原图：把 fetch_photos.py 暂存的 upscaled/<id>.jpg 拷进
+    # site/images/upscaled/，页面直接用本站地址；暂存文件缺失的文章去掉
+    # local 字段（本轮不再生成），回落 weserv 显示。
+    up_src = BASE / "upscaled"
+    up_dst = SITE / "images" / "upscaled"
+    for _id, _p in list(PHOTOS.items()):
+        if not isinstance(_p, dict) or not _p.get("local"):
+            continue
+        _f = up_src / f"{_id}.jpg"
+        if _f.exists():
+            up_dst.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(_f, up_dst / f"{_id}.jpg")
+        else:
+            _p.pop("local", None)
 
     # 头像已去掉: 不再引用/展示 logo.jpg(文件保留在仓库根目录, 不删除)。
     # PWA 图标改用纯文字矢量 icon.svg(黑底白字「速」)。
