@@ -5,7 +5,7 @@
 输出：合并进 articles.json（沿用 build.py 认的字段结构）
       id / titleJa / titleZh / summaryJa / summaryZh / bodyJa / bodyZh /
       category / publishedAt / isTop / viewCount / youtubeVideoId
-      新 id = 既有最大 id + 1；保留最近 60 篇。
+      新 id = 既有最大 id + 1；全部保留，不再截断（2026-12-17 改：保链接不死）。
 
 改写走 Gemini API（免费档模型 gemini-4-hydrogen）：
 - Actions 里：Key 来自仓库 Secret GEMINI_API_KEY（环境变量），经
@@ -84,7 +84,6 @@ SAMBANOVA_MODEL = os.environ.get("SAMBANOVA_MODEL", "Meta-Llama-3.3-70B-Instruct
 ZAI_API_URL = os.environ.get(
     "ZAI_API_URL", "https://api.z.ai/api/paas/v4/chat/completions")
 ZAI_MODEL = os.environ.get("ZAI_MODEL", "glm-4.7-flash")
-MAX_KEEP = 60
 BODY_MIN, BODY_MAX = 250, 700   # 目标 300–600，校验放宽到 250–700
 FORBIDDEN = ("http://", "https://", "出典", "引用元", "ソース：", "情報源",
              "によると", "によります", "発表しました", "発表した")
@@ -346,10 +345,10 @@ def main():
     if args.dry_run:
         print(json.dumps(done, ensure_ascii=False, indent=1))
         return 0
-    merged = sorted(existing + done, key=lambda a: a.get("id") or 0, reverse=True)[:MAX_KEEP]
+    merged = sorted(existing + done, key=lambda a: a.get("id") or 0, reverse=True)
     articles_path.write_text(
         json.dumps({"articles": merged}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"articles.json: {len(existing)} -> {len(merged)} 篇（保留最近 {MAX_KEEP} 篇）")
+    print(f"articles.json: {len(existing)} -> {len(merged)} 篇（全部保留，不再截断）")
     return 0
 
 
