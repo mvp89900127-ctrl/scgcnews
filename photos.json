@@ -848,5 +848,47 @@
   "height": 3024,
   "hd": true,
   "local": "images/cc/555.jpg"
+ },
+ "558": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/17/5252cfbc1237b2e1a8091ae3372c57c4938fd7cff16ba7deacc40a856b45c72e.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606623?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/558.jpg"
+ },
+ "557": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/18/1b5633d43e47bca11848365b8a9003fbac196f476e4145505b75e25c7aebfcc8.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606626?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/557.jpg"
+ },
+ "556": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4057523_TND_4758_03-430x287.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/entame/2026-12-17_4057523/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/556.jpg"
  }
 }
