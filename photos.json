@@ -1023,5 +1023,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/568.jpg"
+ },
+ "569": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Stock-exchange-trading-floor.jpg",
+  "credit": "撮影: S.aderogba / CC BY-SA 4.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=82528018",
+  "query": "stock exchange trading floor",
+  "photo_title": "Stock-exchange-trading-floor",
+  "width": 5760,
+  "height": 3840,
+  "hd": true,
+  "local": "images/cc/569.jpg"
  }
 }
