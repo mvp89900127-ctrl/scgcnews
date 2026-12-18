@@ -984,5 +984,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/564.jpg"
+ },
+ "566": {
+  "url": "https://www.itmedia.co.jp/news/article/ogp/2612/18/2000004188/10015250/2048",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.itmedia.co.jp/news/article/2612/18/2000004188/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/566.jpg"
  }
 }
