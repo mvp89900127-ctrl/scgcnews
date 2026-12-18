@@ -1035,5 +1035,17 @@
   "height": 3840,
   "hd": true,
   "local": "images/cc/569.jpg"
+ },
+ "570": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Rosa_%27Sunny_Sky%27_Volksgarten_1.jpg",
+  "credit": "撮影: Geolina163 / CC BY-SA 4.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=122603001",
+  "query": "sunny sky",
+  "photo_title": "Rosa 'Sunny Sky' Volksgarten 1",
+  "width": 3557,
+  "height": 2640,
+  "hd": true,
+  "local": "images/cc/570.jpg"
  }
 }
