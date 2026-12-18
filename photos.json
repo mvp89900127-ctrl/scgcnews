@@ -918,5 +918,31 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/559.jpg"
+ },
+ "562": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Electric_car_charging_Amsterdam.jpg",
+  "credit": "撮影: Ludovic Hirlimann / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=23129206",
+  "query": "electric car charging",
+  "photo_title": "Electric car charging Amsterdam",
+  "width": 2560,
+  "height": 1920,
+  "hd": true,
+  "local": "images/cc/562.jpg"
+ },
+ "561": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/18/dec5248ecbb4747716a17ba519edfa1203dc73e3245a2478281e61936f7eb611.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606653?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/561.jpg"
  }
 }
