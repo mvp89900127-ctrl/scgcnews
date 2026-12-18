@@ -1,0 +1,275 @@
+# X自动发帖助手 · 微博取材投稿队列追加
+#
+# 用途：第二个 X 号 @SongDynast3xjc 自动发帖流水线（微博取材）的队列追加。
+# 所属项目：第二个 X 号发帖流水线。
+#
+# 这是什么：
+#   每小时取材脚本把微博 @围脖情感语录 的新帖翻成英文之后，调这个 workflow
+#   一次。本 workflow 自己做三件事：① 把 sinaimg 原图下载下来（带微博
+#   referer，不带会被 403）；② 检查图片角落的水印（tesseract OCR），有就用
+#   OpenCV 修复掉、没有就原样用；③ 把处理好的图存到仓库 images/weibo/，
+#   再把稿子推进仓库根目录的 x-queue-weibo.json。Fork-3 上装的 X 自动发帖
+#   助手（微博取材）v0.1.0 每 10 分钟读一次这个文件，有稿子就自动发到 X
+#   账号 @SongDynast3xjc。全程不花钱、不用 X API。
+#   图片下载失败时不阻断：那条稿子按纯文字推进队列，插件发纯文字帖。
+#
+# 怎么装（只要粘贴一次，以后不用再管）：
+#   GitHub 仓库 mvp89900127-ctrl/scgcnews → 点 Add file → Create new file
+#   → 文件名填 .github/workflows/append-weibo-queue.yml
+#   → 把本文件全文粘贴进去 → Commit changes。
+#   注意：Muse 的 GitHub App 推不了 workflow 文件，所以必须走网页粘贴；
+#   数据文件（x-queue-weibo.json、images/weibo/）由这个 workflow 自己用
+#   GITHUB_TOKEN 提交，不弹审批卡。绝不要动现有的 append-livedoor-queue.yml、
+#   x-queue-livedoor.json 和 @scgcnews_ 的流水线。
+#
+# 每小时取材脚本怎么调它（不用改本文件）：
+#   POST https://api.github.com/repos/mvp89900127-ctrl/scgcnews/actions/workflows/append-weibo-queue.yml/dispatches
+#   Body: {"ref": "main", "inputs": {"id": "53774...",
+#          "text": "英文正文……",
+#          "image": "https://wx3.sinaimg.cn/large/....jpg（可选，sinaimg 原图地址）",
+#          "source_url": "https://m.weibo.cn/status/53774...（可选）"}}
+#   凭证与 livedoor 队列共用 custom.github-dispatch2（scgcnews 仓库专用 PAT）。
+#
+# 队列格式（插件 v0.1.0 认这个）：
+#   {"tasks": [{"id": "53774...", "text": "英文正文",
+#               "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/53774....jpg",
+#               "source": "https://m.weibo.cn/status/…",
+#               "status": "pending", "queuedAt": "2026-12-18T16:00:00+08:00"}]}
+#   image 是本站 raw.githubusercontent.com 地址（workflow 自己传上去的），
+#   插件会下载它再上传到 X；不要填本地文件路径，不要填 sinaimg 直链（403）。
+#   插件在本地记已发 id，只读队列不回写，所以同一 id 重复推进也不会重发；
+#   这里仍按 id 排重，重复的直接跳过不写。
+#
+# 安全：只追加队列文件和 images/weibo/ 下的图片，不碰网站文章、不改发布
+# 流程、不碰 livedoor 队列；队列只保留最近 30 天、最多 100 条，旧条自动清掉；
+# images/weibo/ 里不在队列里的旧图也会被清掉。
+
+name: Append weibo queue
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "微博原帖 ID（排重用，如 5377495420371479）"
+        required: true
+        type: string
+      text:
+        description: "要发的英文正文（全文）"
+        required: true
+        type: string
+      image:
+        description: "配图 sinaimg 原图地址（可空；下载失败时按纯文字发）"
+        required: false
+        type: string
+      source_url:
+        description: "微博原帖链接（可空）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weibo-queue
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install image tools (tesseract + opencv)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr python3-opencv > /tmp/apt.log 2>&1 || cat /tmp/apt.log
+          python3 -c "import cv2; print('cv2', cv2.__version__)"
+          tesseract --version | head -1
+
+      - name: Fetch image, remove watermark, save to images/weibo/
+        id: prep_image
+        env:
+          Q_ID: ${{ inputs.id }}
+          Q_IMAGE: ${{ inputs.image }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, urllib.request
+          from pathlib import Path
+
+          qid = os.environ["Q_ID"].strip()
+          url = os.environ.get("Q_IMAGE", "").strip()
+          out_dir = Path("images/weibo")
+          out_path = out_dir / f"{qid}.jpg"
+          has_image = False
+
+          def set_out(key, value):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write(f"{key}={value}\n")
+
+          if not url:
+              print("no image url, text-only post")
+              set_out("has_image", "false")
+              raise SystemExit(0)
+
+          # Download with a weibo referer (sinaimg 403s without one, and
+          # 403s Referer m.weibo.cn too — only weibo.com works, verified
+          # 2026-12-18 16:25 on wx1/wx3/wx4; m.weibo.cn kept as fallback).
+          data = None
+          for referer in ("https://weibo.com/", "https://m.weibo.cn/"):
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(url, headers={
+                          "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                         "AppleWebKit/537.36 (KHTML, like Gecko) "
+                                         "Chrome/120.0 Safari/537.36"),
+                          "Referer": referer})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          data = r.read()
+                      if len(data) > 5000:
+                          break
+                      print(f"download attempt ({referer}): too small ({len(data)} bytes)")
+                      data = None
+                  except Exception as e:
+                      print(f"download attempt ({referer}) failed: {e}")
+              if data is not None:
+                  break
+          if data is None:
+              print("IMAGE DOWNLOAD FAILED, continuing text-only")
+              set_out("has_image", "false")
+              raise SystemExit(0)
+
+          out_dir.mkdir(parents=True, exist_ok=True)
+          out_path.write_bytes(data)
+          print(f"downloaded {len(data)} bytes -> {out_path}")
+
+          # Watermark check: OCR the bottom strip, look for weibo/@ text.
+          try:
+              from PIL import Image
+              im = Image.open(out_path)
+              w, h = im.size
+              tsv = subprocess.run(
+                  ["tesseract", str(out_path), "stdout", "--psm", "11", "tsv"],
+                  capture_output=True, text=True, timeout=60).stdout
+              boxes = []
+              for line in tsv.splitlines()[1:]:
+                  parts = line.split("\t")
+                  if len(parts) < 12 or not parts[11].strip():
+                      continue
+                  try:
+                      x, y, bw, bh = int(parts[6]), int(parts[7]), int(parts[8]), int(parts[9])
+                      conf = float(parts[10])
+                  except ValueError:
+                      continue
+                  word = parts[11].strip()
+                  if conf < 30 or y < h * 0.82:
+                      continue
+                  if ("weibo" in word.lower() or word.startswith("@")
+                          or "微博" in word or re.search(r"\.(com|cn)$", word.lower())):
+                      boxes.append((max(0, x - 4), max(0, y - 4), bw + 8, bh + 8))
+              if boxes:
+                  print(f"watermark detected: {boxes}")
+                  try:
+                      import cv2
+                      import numpy as np
+                      img = cv2.imread(str(out_path))
+                      mask = np.zeros(img.shape[:2], dtype=np.uint8)
+                      for (x, y, bw, bh) in boxes:
+                          cv2.rectangle(mask, (x, y), (x + bw, y + bh), 255, -1)
+                      cv2.imwrite(str(out_path), cv2.inpaint(img, mask, 3, cv2.INPAINT_TELEA))
+                      print("watermark removed by inpainting")
+                  except ImportError:
+                      from PIL import ImageFilter
+                      im2 = Image.open(out_path).convert("RGB")
+                      for (x, y, bw, bh) in boxes:
+                          region = im2.crop((x, y, x + bw, y + bh)).filter(
+                              ImageFilter.GaussianBlur(8))
+                          im2.paste(region, (x, y))
+                      im2.save(out_path, quality=92)
+                      print("watermark blurred (no cv2)")
+              else:
+                  print("no watermark detected, image used as-is")
+          except Exception as e:
+              print(f"watermark step skipped ({e}), image used as-is")
+
+          has_image = True
+          set_out("has_image", "true")
+          PY
+
+      - name: Append one draft to x-queue-weibo.json
+        env:
+          Q_ID: ${{ inputs.id }}
+          Q_TEXT: ${{ inputs.text }}
+          Q_IMAGE: ${{ inputs.image }}
+          Q_SOURCE: ${{ inputs.source_url }}
+          HAS_IMAGE: ${{ steps.prep_image.outputs.has_image }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          CST = timezone(timedelta(hours=8))
+          qfile = Path("x-queue-weibo.json")
+
+          # 读现有队列：认 {"tasks": [...]}，也兼容旧的 {"items": [...]} 和空文件
+          try:
+              data = json.loads(qfile.read_text(encoding="utf-8"))
+          except Exception:
+              data = {"tasks": []}
+          if not isinstance(data, dict):
+              data = {"tasks": []}
+          tasks = data.get("tasks")
+          if not isinstance(tasks, list):
+              tasks = data.get("items") or []
+          tasks = [t for t in tasks if isinstance(t, dict)]
+
+          qid = os.environ["Q_ID"].strip()
+          if any(str(t.get("id")) == qid for t in tasks):
+              print(f"skip: {qid} 已在队列里，不重复追加（共 {len(tasks)} 条）")
+              raise SystemExit(0)
+
+          item = {
+              "id": qid,
+              "text": os.environ["Q_TEXT"],
+              "status": "pending",
+              "queuedAt": datetime.now(CST).isoformat(timespec="seconds"),
+          }
+          if os.environ.get("HAS_IMAGE", "") == "true":
+              item["image"] = (
+                  "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/"
+                  f"images/weibo/{qid}.jpg")
+          if os.environ.get("Q_SOURCE", "").strip():
+              item["source"] = os.environ["Q_SOURCE"].strip()
+          tasks.append(item)
+
+          # 只保留最近 30 天、最多 100 条
+          cutoff = (datetime.now(CST).date() - timedelta(days=30)).isoformat()
+          def _d(t):
+              try:
+                  return datetime.fromisoformat(str(t.get("queuedAt", "")).replace("Z", "+00:00")).date().isoformat()
+              except Exception:
+                  return cutoff
+          tasks = [t for t in tasks if _d(t) >= cutoff][-100:]
+
+          qfile.write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"queued: {qid}（共 {len(tasks)} 条），image={'yes' if 'image' in item else 'no'}")
+
+          # 清掉 images/weibo/ 里不在队列里的旧图
+          keep = {str(t.get("id")) for t in tasks}
+          img_dir = Path("images/weibo")
+          if img_dir.is_dir():
+              for f in img_dir.glob("*.jpg"):
+                  if f.stem not in keep:
+                      f.unlink()
+                      print(f"pruned old image {f.name}")
+          PY
+
+      - name: Commit queue file and image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add x-queue-weibo.json images/weibo/
+          git diff --cached --quiet && echo "no change, skip commit" || git commit -m "X queue: append weibo draft ${{ inputs.id }} [skip ci]"
+          git push
