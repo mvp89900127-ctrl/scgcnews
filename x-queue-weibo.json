@@ -37,6 +37,14 @@
       "status": "pending",
       "queuedAt": "2026-12-19T05:04:35+08:00",
       "source": "https://m.weibo.cn/status/5377616216850728"
+    },
+    {
+      "id": "5377631315820986",
+      "text": "Love yourself ❤️ Love yourself, you must get full marks this year🫶",
+      "status": "pending",
+      "queuedAt": "2026-12-19T06:04:19+08:00",
+      "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/5377631315820986.jpg",
+      "source": "https://m.weibo.cn/status/5377631315820986"
     }
   ]
 }
