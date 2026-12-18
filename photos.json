@@ -944,5 +944,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/561.jpg"
+ },
+ "563": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/National_baseball_stadium_Managua.jpg",
+  "credit": "撮影: Jorge Mejía Peralta / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=28533581",
+  "query": "baseball stadium",
+  "photo_title": "National baseball stadium Managua",
+  "width": 3777,
+  "height": 2518,
+  "hd": true,
+  "local": "images/cc/563.jpg"
  }
 }
