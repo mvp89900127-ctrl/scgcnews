@@ -169,6 +169,14 @@
       "status": "pending",
       "queuedAt": "2026-12-20T04:08:16+08:00",
       "source": "https://m.weibo.cn/status/5377978604978790"
+    },
+    {
+      "id": "5377993703686679",
+      "text": "May there be no illness and no misfortune — just a simple, carefree life!",
+      "status": "pending",
+      "queuedAt": "2026-12-20T04:09:09+08:00",
+      "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/5377993703686679.jpg",
+      "source": "https://m.weibo.cn/status/5377993703686679"
     }
   ]
 }
