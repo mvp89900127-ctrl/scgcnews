@@ -1115,5 +1115,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/572.jpg"
+ },
+ "576": {
+  "url": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200281_2608081909_0808215734_01_02.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "http://www3.nhk.or.jp/news/html/20260808/k10015200281000.html",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/576.jpg"
  }
 }
