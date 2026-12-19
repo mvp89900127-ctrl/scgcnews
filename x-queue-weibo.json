@@ -76,6 +76,14 @@
       "status": "pending",
       "queuedAt": "2026-12-19T08:07:50+08:00",
       "source": "https://m.weibo.cn/status/5377737012543830"
+    },
+    {
+      "id": "5377752112562488",
+      "text": "Along the way, there are no enemies, only teachers. Life has taught me one lesson after another. Each lesson is different. Each lesson adds knowledge. Each lesson will be remembered in my heart.",
+      "status": "pending",
+      "queuedAt": "2026-12-19T11:04:17+08:00",
+      "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/5377752112562488.jpg",
+      "source": "https://m.weibo.cn/status/5377752112562488"
     }
   ]
 }
