@@ -1061,5 +1061,59 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/571.jpg"
+ },
+ "575": {
+  "url": "https://live.staticflickr.com/1074/5159560621_7d3eb3da9a_b.jpg",
+  "credit": "撮影: kohane / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/52786697@N00/5159560621",
+  "query": "ocean sea waves",
+  "photo_title": "Whales",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/575.jpg"
+ },
+ "574": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/19/b772a4a303246793a7d929ebd56826f2bf99eff37683d657ff0712a5a8214e54.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6606810?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/574.jpg"
+ },
+ "573": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/5/e/5e7f0_203_c50d9398_950b2bce.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33102182/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/573.jpg"
+ },
+ "572": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261219ds50_o.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026121900177&g=soc&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/572.jpg"
  }
 }
