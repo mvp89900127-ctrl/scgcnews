@@ -309,8 +309,11 @@ def http_json(url, timeout=30):
 
 
 def search(query, page=1, page_size=20):
-    """Openverse 搜索，失败重试 ≤2 次；429 退避 30 秒再试一次。
-    注意：匿名请求 page_size 上限 20，超了会返回 401。"""
+    """Openverse 搜索，失败重试 ≤2 次；429 立即放弃本查询（下轮再试），不退避重试。
+    注意：匿名请求 page_size 上限 20，超了会返回 401。
+    2026-12-20 #604/#605 教训：429 时 30 秒退避重试 3 次，每查询烧约 90 秒，
+    多查询累积把配图步拖到 10 分钟以上、拖垮整轮；限流时直接放弃，
+    没配上图的文章下轮继续重试，本轮先保发布流程走完。"""
     params = urllib.parse.urlencode({
         "q": query,
         "license": "cc0,pdm,by,by-sa",
@@ -327,7 +330,9 @@ def search(query, page=1, page_size=20):
         except urllib.error.HTTPError as e:
             last_err = e
             if e.code == 429:
-                time.sleep(30)
+                # 限流立即放弃：30 秒退避重试会把单查询拖到约 90 秒，
+                # 多查询累积拖垮整轮（2026-12-20 #604/#605 实测）。
+                return []
             elif attempt < 2:
                 time.sleep(2 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
