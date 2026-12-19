@@ -146,6 +146,14 @@
       "status": "pending",
       "queuedAt": "2026-12-19T20:04:17+08:00",
       "source": "https://m.weibo.cn/status/5377918206478210"
+    },
+    {
+      "id": "5377933306233247",
+      "text": "Amidst the constant hustle and bustle, everyone feels the exhaustion—that’s just life: often difficult, and sometimes beyond words. As we journey on, weary and travel-worn, may we both eventually find our way home.",
+      "status": "pending",
+      "queuedAt": "2026-12-19T22:16:15+08:00",
+      "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/5377933306233247.jpg",
+      "source": "https://m.weibo.cn/status/5377933306233247"
     }
   ]
 }
