@@ -1407,5 +1407,45 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/597.jpg"
+ },
+ "600": {
+  "url": "https://tk.ismcdn.jp/mwimgs/7/d/1200w/img_7d69ffbf8bdff10f390d2d8bb38e2011624183.jpg?nextgen=false",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://toyokeizai.net/articles/-/966478?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/600.jpg"
+ },
+ "599": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/21/4b74bd5efdfbb8007f08b068fe88d08f970a50642be5a2d282a902e14cc1a842.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607014?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/599.jpg"
+ },
+ "598": {
+  "url": "https://live.staticflickr.com/3500/3900622810_db16e1007c_b.jpg",
+  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/3900622810",
+  "query": "japan landscape",
+  "photo_title": "Mt. Fuji Challenge 2009",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/598.jpg"
  }
 }
