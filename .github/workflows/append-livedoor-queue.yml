@@ -32,7 +32,7 @@
 #   这里仍按 id 排重，重复的直接跳过不写。
 #
 # 安全：只追加队列文件，不碰网站文章、不改发布流程；队列只保留最近 30 天、
-# 最多 100 条，旧条自动清掉。
+# 最多 300 条，旧条自动清掉。
 
 name: Append livedoor queue
 
@@ -115,14 +115,14 @@ jobs:
               item["source"] = os.environ["Q_SOURCE"].strip()
           tasks.append(item)
 
-          # 只保留最近 30 天、最多 100 条
+          # 只保留最近 30 天、最多 300 条
           cutoff = (datetime.now(JST).date() - timedelta(days=30)).isoformat()
           def _d(t):
               try:
                   return datetime.fromisoformat(str(t.get("queuedAt", "")).replace("Z", "+00:00")).date().isoformat()
               except Exception:
                   return cutoff
-          tasks = [t for t in tasks if _d(t) >= cutoff][-100:]
+          tasks = [t for t in tasks if _d(t) >= cutoff][-300:]
 
           qfile.write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"queued: {qid}（共 {len(tasks)} 条）")
