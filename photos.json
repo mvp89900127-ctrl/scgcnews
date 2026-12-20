@@ -1127,8 +1127,7 @@
   "photo_title": "",
   "width": 1600,
   "height": 1067,
-  "hd": true,
-  "local": "images/upscaled/576.jpg"
+  "hd": true
  },
  "577": {
   "url": "https://live.staticflickr.com/2839/9636312625_6efaa2263f_b.jpg",
@@ -1191,8 +1190,7 @@
   "photo_title": "",
   "width": 1600,
   "height": 1067,
-  "hd": true,
-  "local": "images/upscaled/582.jpg"
+  "hd": true
  },
  "581": {
   "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/19/57e8ab6e58d35892353e48acee2ee64fdcc24176c289a80b2e5c24029058e4f9.jpg",
