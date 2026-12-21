@@ -1529,5 +1529,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/606.jpg"
+ },
+ "607": {
+  "url": "https://live.staticflickr.com/4606/25004886117_972ff717f5_b.jpg",
+  "credit": "撮影: Giuseppe Milo (www.pixael.com) / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/87690240@N03/25004886117",
+  "query": "japan landscape",
+  "photo_title": "Mount Fuji - Fujiyoshida, Japan - Travel photography",
+  "width": 1024,
+  "height": 682,
+  "hd": false,
+  "local": "images/cc/607.jpg"
  }
 }
