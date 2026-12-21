@@ -1461,5 +1461,33 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/601.jpg"
+ },
+ "603": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/21/3815078f777ce82ce5d0d15bb210474104ac3a8a45bf4dc096286fa82b76a658.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607042?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/603.jpg"
+ },
+ "602": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_OI1im_lN0J7Gn3-430x268.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/pr/2026-12-21_4058241/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/602.jpg"
  }
 }
