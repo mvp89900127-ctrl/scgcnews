@@ -1503,5 +1503,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/604.jpg"
+ },
+ "605": {
+  "url": "https://live.staticflickr.com/3845/15111130360_dab543e5e1_b.jpg",
+  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/15111130360",
+  "query": "japan landscape",
+  "photo_title": "From Mount Fuji",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/605.jpg"
  }
 }
