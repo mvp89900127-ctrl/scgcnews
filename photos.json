@@ -1553,5 +1553,17 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/608.jpg"
+ },
+ "609": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Kashima_Soccer_Stadium_5.jpg",
+  "credit": "撮影: TAKA@P.P.R.S / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=12208139",
+  "query": "soccer stadium",
+  "photo_title": "Kashima Soccer Stadium 5",
+  "width": 1600,
+  "height": 1200,
+  "hd": true,
+  "local": "images/cc/609.jpg"
  }
 }
