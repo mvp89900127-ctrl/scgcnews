@@ -1679,5 +1679,19 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/614.jpg"
+ },
+ "619": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI1im_6Cw8p6Mb-430x354.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/pr/2026-12-22_4058520/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/619.jpg"
  }
 }
