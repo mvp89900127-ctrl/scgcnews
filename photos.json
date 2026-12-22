@@ -1945,5 +1945,45 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/634.jpg"
+ },
+ "641": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/21/be1c9ec0d59157fdfdf102ec517339e9a1b327bf2e67480b400724b6a354c79b.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607090?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/641.jpg"
+ },
+ "640": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/22/0de5089b177a4f8318ffaceef6bd42d79075256ead4445e6e729bb2c5292e766.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607183?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/640.jpg"
+ },
+ "639": {
+  "url": "https://live.staticflickr.com/107/299419187_ac814785b9_b.jpg",
+  "credit": "撮影: OiMax / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/72396314@N00/299419187",
+  "query": "tokyo city street",
+  "photo_title": "Street at Night",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/639.jpg"
  }
 }
