@@ -1835,5 +1835,19 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/630.jpg"
+ },
+ "631": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/22/322ba137b055ccb60382d7014fe33a442653226b5fd71d851a545fc091a14bda.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607251?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/631.jpg"
  }
 }
