@@ -1849,5 +1849,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/631.jpg"
+ },
+ "632": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Tengis_Movie_Theater_-_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "credit": "撮影: Fred Cherrygarden / CC BY-SA 4.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=192989172",
+  "query": "movie theater screen",
+  "photo_title": "Tengis Movie Theater - Screen",
+  "width": 6000,
+  "height": 4000,
+  "hd": true,
+  "local": "images/cc/632.jpg"
  }
 }
