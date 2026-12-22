@@ -1985,5 +1985,19 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/639.jpg"
+ },
+ "642": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/5/5/553a6_203_0b20f497_4006f8bd.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33129961/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/642.jpg"
  }
 }
