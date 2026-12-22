@@ -1615,5 +1615,69 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/613.jpg"
+ },
+ "618": {
+  "url": "https://live.staticflickr.com/4103/5191196585_640c5b7711_b.jpg",
+  "credit": "撮影: Alex Bellink / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/15309512@N04/5191196585",
+  "query": "concert stage lights",
+  "photo_title": "Do you need to Love",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/618.jpg"
+ },
+ "617": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Kashima_Soccer_Stadium_3.jpg",
+  "credit": "撮影: TAKA@P.P.R.S / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=12208134",
+  "query": "soccer stadium",
+  "photo_title": "Kashima Soccer Stadium 3",
+  "width": 1600,
+  "height": 1200,
+  "hd": true,
+  "local": "images/cc/617.jpg"
+ },
+ "616": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/22/a750ea4e8500a100118f80f1349767fa544437bd7ac016c490bab88455a94dfd.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607123?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/616.jpg"
+ },
+ "615": {
+  "url": "https://cdn.mainichi.jp/vol1/2026/12/22/20261222ddlk24040289000p/0c10.jpg?1",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://mainichi.jp/articles/20261222/k00/00m/310/042000c",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/615.jpg"
+ },
+ "614": {
+  "url": "https://live.staticflickr.com/6170/6151061591_1726931f23_b.jpg",
+  "credit": "撮影: NASA Goddard Photo and Video / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/24662369@N07/6151061591",
+  "query": "ocean sea waves",
+  "photo_title": "Sea Ice Patterns",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/614.jpg"
  }
 }
