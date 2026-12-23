@@ -2013,5 +2013,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/643.jpg"
+ },
+ "644": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_OI1im_4xoZiVO8-430x287.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/pr/2026-12-23_4058925/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/644.jpg"
  }
 }
