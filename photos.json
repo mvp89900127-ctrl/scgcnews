@@ -2240,5 +2240,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/660.jpg"
+ },
+ "661": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Incheon_Soccer_Stadium_3.JPG",
+  "credit": "撮影: Waka77 / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=19524318",
+  "query": "soccer stadium",
+  "photo_title": "Incheon Soccer Stadium 3",
+  "width": 5184,
+  "height": 3456,
+  "hd": true,
+  "local": "images/cc/661.jpg"
  }
 }
