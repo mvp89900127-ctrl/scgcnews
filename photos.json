@@ -2252,5 +2252,31 @@
   "height": 3456,
   "hd": true,
   "local": "images/cc/661.jpg"
+ },
+ "663": {
+  "url": "https://live.staticflickr.com/65535/49318958501_1bc46750e5_b.jpg",
+  "credit": "撮影: _Franck Michel_ / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/33634811@N07/49318958501",
+  "query": "tokyo street night",
+  "photo_title": "Tokyo Life - Shinjuku alley [Explored]",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/663.jpg"
+ },
+ "662": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/23/47a4dd45ac942ad126d1794ae2b35a6281e50f4fb75f0f1bcedafa3eb0ec0673.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607378?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/662.jpg"
  }
 }
