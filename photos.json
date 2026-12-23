@@ -2184,5 +2184,33 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/656.jpg"
+ },
+ "658": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/23/dd7a345b813c5f5269214f1ec9306918446435d9ff5eba910a21d2f8d15482a5.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607374?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/658.jpg"
+ },
+ "657": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/23/e3a6a284b768465b3089cd5b8de52c36487cf8ea37bf40d313e272667d5bec15.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607273?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/657.jpg"
  }
 }
