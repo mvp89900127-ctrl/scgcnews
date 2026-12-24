@@ -2424,5 +2424,31 @@
   "height": 2592,
   "hd": true,
   "local": "images/cc/674.jpg"
+ },
+ "676": {
+  "url": "https://live.staticflickr.com/7305/13936895462_ed036b75e5_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/13936895462",
+  "query": "tokyo city street",
+  "photo_title": "Chef",
+  "width": 1024,
+  "height": 684,
+  "hd": false,
+  "local": "images/cc/676.jpg"
+ },
+ "675": {
+  "url": "https://www.itmedia.co.jp/news/article/ogp/2612/24/2000004376/10015887/2048",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.itmedia.co.jp/news/article/2612/24/2000004376/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/675.jpg"
  }
 }
