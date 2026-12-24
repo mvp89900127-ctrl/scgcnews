@@ -2372,5 +2372,31 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/669.jpg"
+ },
+ "672": {
+  "url": "https://live.staticflickr.com/7190/6940877193_c94340c79a_b.jpg",
+  "credit": "撮影: ahisgett / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/37804979@N00/6940877193",
+  "query": "ocean sea waves",
+  "photo_title": "Waves",
+  "width": 1024,
+  "height": 665,
+  "hd": false,
+  "local": "images/cc/672.jpg"
+ },
+ "671": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261224at53S_ogp.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026122400715&g=soc&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/671.jpg"
  }
 }
