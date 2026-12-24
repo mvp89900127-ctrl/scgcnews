@@ -2566,5 +2566,17 @@
   "height": 3456,
   "hd": true,
   "local": "images/cc/684.jpg"
+ },
+ "686": {
+  "url": "https://live.staticflickr.com/3787/9109356334_eb32262af4_b.jpg",
+  "credit": "撮影: kyeniz / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/31085717@N00/9109356334",
+  "query": "concert stage lights",
+  "photo_title": "lightshow",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/686.jpg"
  }
 }
