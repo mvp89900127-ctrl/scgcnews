@@ -2412,5 +2412,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/673.jpg"
+ },
+ "674": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/HEAVY_RAIN_STORM%281-1250s%29_-_panoramio.jpg",
+  "credit": "撮影: NJCHCI / CC BY 3.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=53778319",
+  "query": "heavy rain storm",
+  "photo_title": "HEAVY RAIN STORM(1-1250s) - panoramio",
+  "width": 3888,
+  "height": 2592,
+  "hd": true,
+  "local": "images/cc/674.jpg"
  }
 }
