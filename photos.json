@@ -2334,5 +2334,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/666.jpg"
+ },
+ "668": {
+  "url": "https://live.staticflickr.com/46/150354403_b13720ca04_b.jpg",
+  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/150354403",
+  "query": "baseball stadium japan",
+  "photo_title": "Take me out to the ballgame.",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/668.jpg"
  }
 }
