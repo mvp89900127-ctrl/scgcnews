@@ -2530,5 +2530,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/682.jpg"
+ },
+ "683": {
+  "url": "https://live.staticflickr.com/3514/3908013145_d6718cdb03_b.jpg",
+  "credit": "撮影: romainguy / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/24046097@N00/3908013145",
+  "query": "japan city street",
+  "photo_title": "Rainbokeh",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/683.jpg"
  }
 }
