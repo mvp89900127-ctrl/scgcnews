@@ -2346,5 +2346,31 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/668.jpg"
+ },
+ "670": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Sunny_sky_over_Shihtiping.jpg",
+  "credit": "撮影: yudeLin / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=70002931",
+  "query": "sunny sky",
+  "photo_title": "Sunny sky over Shihtiping",
+  "width": 4928,
+  "height": 3264,
+  "hd": true,
+  "local": "images/cc/670.jpg"
+ },
+ "669": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/d/e/de3c0_203_0b226529_cc4f939f.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33144788/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/669.jpg"
  }
 }
