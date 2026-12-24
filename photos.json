@@ -2464,5 +2464,57 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/677.jpg"
+ },
+ "681": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Midway_drive-in_movie_theater_screen%2C_Sterling%2C_IL_%288233330033%29.jpg",
+  "credit": "撮影: Wayne Wilkinson / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=29525810",
+  "query": "movie theater screen",
+  "photo_title": "Midway drive-in movie theater screen, Sterling, IL (8233330033)",
+  "width": 1800,
+  "height": 1215,
+  "hd": true,
+  "local": "images/cc/681.jpg"
+ },
+ "680": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/24/31ff07c1cdbcd18fd0b33c856142cb666aa3b2b0278ab252c777ed8b49e168bd.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607455?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/680.jpg"
+ },
+ "679": {
+  "url": "https://live.staticflickr.com/5043/5305789475_2c2ee8d8a8_b.jpg",
+  "credit": "撮影: Metro Centric / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/16782093@N03/5305789475",
+  "query": "tokyo city street",
+  "photo_title": "Tokyo - 東京",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/679.jpg"
+ },
+ "678": {
+  "url": "https://www.itmedia.co.jp/news/article/ogp/2612/24/2000004280/10015578/2048",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.itmedia.co.jp/news/article/2612/24/2000004280/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/678.jpg"
  }
 }
