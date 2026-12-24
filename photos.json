@@ -2578,5 +2578,17 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/686.jpg"
+ },
+ "687": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Starplex_Cinemas_Movie_Theater_%2814226409294%29.jpg",
+  "credit": "撮影: Mike Mozart from Funny YouTube, USA / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=99772591",
+  "query": "cinema movie theater",
+  "photo_title": "Starplex Cinemas Movie Theater (14226409294)",
+  "width": 2592,
+  "height": 1560,
+  "hd": true,
+  "local": "images/cc/687.jpg"
  }
 }
