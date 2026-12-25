@@ -2618,5 +2618,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/689.jpg"
+ },
+ "690": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Tianjin_Tuanbo_Soccer_Stadium_2012.jpg",
+  "credit": "撮影: Craighong / CC BY-SA 3.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=19416076",
+  "query": "soccer stadium",
+  "photo_title": "Tianjin Tuanbo Soccer Stadium 2012",
+  "width": 2957,
+  "height": 1894,
+  "hd": true,
+  "local": "images/cc/690.jpg"
  }
 }
