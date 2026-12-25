@@ -912,6 +912,14 @@
       "status": "pending",
       "queuedAt": "2026-12-25T12:08:41+08:00",
       "source": "https://m.weibo.cn/status/5379971737453039"
+    },
+    {
+      "id": "5379986837734115",
+      "text": "🌻゙ \"After you try your best, just choose to let it happen; your hands are only so big, and there are too many things that you can't hold. You have to learn to reconcile with yourself...\"",
+      "status": "pending",
+      "queuedAt": "2026-12-25T13:04:43+08:00",
+      "image": "https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/weibo/5379986837734115.jpg",
+      "source": "https://m.weibo.cn/status/5379986837734115"
     }
   ]
 }
