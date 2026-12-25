@@ -2698,5 +2698,31 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/696.jpg"
+ },
+ "698": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261225ds66_ogp.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026122500232&g=pol&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/698.jpg"
+ },
+ "695": {
+  "url": "https://live.staticflickr.com/478/31830990056_02211418e9_b.jpg",
+  "credit": "撮影: szeke / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/43355249@N00/31830990056",
+  "query": "japan city street",
+  "photo_title": "Osaka, Japan",
+  "width": 1024,
+  "height": 684,
+  "hd": false,
+  "local": "images/cc/695.jpg"
  }
 }
