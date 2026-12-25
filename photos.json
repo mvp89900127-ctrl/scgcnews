@@ -2672,5 +2672,31 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/693.jpg"
+ },
+ "697": {
+  "url": "https://live.staticflickr.com/5064/5684017543_567268980e_b.jpg",
+  "credit": "撮影: infomatique / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/80824546@N00/5684017543",
+  "query": "stock exchange trading floor",
+  "photo_title": "Nice To See That Someone Still Has A Job At The Irish Stock Exchange",
+  "width": 1024,
+  "height": 681,
+  "hd": false,
+  "local": "images/cc/697.jpg"
+ },
+ "696": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/25/3c9d0f75d35f938814c18b7ae1b1a8a67cc971b83842859678ee2ba9aea080f3.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607507?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/696.jpg"
  }
 }
