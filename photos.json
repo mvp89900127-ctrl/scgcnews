@@ -2738,5 +2738,45 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/699.jpg"
+ },
+ "702": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/d/9/d9cf5_760_2502567_20261225_180550_size640wh_18834090.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33155648/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/702.jpg"
+ },
+ "701": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/25/5c169ccae10c0cada7689cb80c46895999b55b926fa8fe41610be3c74bf5f8e9.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607579?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/701.jpg"
+ },
+ "700": {
+  "url": "https://live.staticflickr.com/4/6829934_3da1e4d42a_b.jpg",
+  "credit": "撮影: skyseeker / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/40422902@N00/6829934",
+  "query": "baseball stadium japan",
+  "photo_title": "Let's enjoy baseball with beer!",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/700.jpg"
  }
 }
