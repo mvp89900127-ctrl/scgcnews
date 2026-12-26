@@ -2882,5 +2882,17 @@
   "height": 1366,
   "hd": true,
   "local": "images/cc/710.jpg"
+ },
+ "711": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Cueifong_Lake_under_sunny_sky_in_the_morning_on_6_July_2014_%28cropped%29.jpg",
+  "credit": "撮影: pang yu liu / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=147168393",
+  "query": "sunny sky",
+  "photo_title": "Cueifong Lake under sunny sky in the morning on 6 July 2014 (cropped)",
+  "width": 3200,
+  "height": 2000,
+  "hd": true,
+  "local": "images/cc/711.jpg"
  }
 }
