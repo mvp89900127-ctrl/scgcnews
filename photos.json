@@ -2997,5 +2997,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/718.jpg"
+ },
+ "720": {
+  "url": "https://image.news.livedoor.com/newsimage/stf/2/e/2ee2d_203_d90d8190_89deed59.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.livedoor.com/article/detail/33164036/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/720.jpg"
  }
 }
