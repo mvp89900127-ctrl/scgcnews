@@ -3095,5 +3095,31 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/726.jpg"
+ },
+ "728": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/27/283e8b52c19a560d63e2efb25371efebd83c095ba78fd478a0610cb09bf26d6a.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607787?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/728.jpg"
+ },
+ "727": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/HEAVY_RAIN_STORM%281-1250s%29_%282011-07-04_17-33-22%29_-_panoramio.jpg",
+  "credit": "撮影: NJCHCI / CC BY 3.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=53778482",
+  "query": "heavy rain storm",
+  "photo_title": "HEAVY RAIN STORM(1-1250s) (2011-07-04 17-33-22) - panoramio",
+  "width": 3888,
+  "height": 2592,
+  "hd": true,
+  "local": "images/cc/727.jpg"
  }
 }
