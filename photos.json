@@ -3862,5 +3862,43 @@
   "height": 768,
   "hd": false,
   "local": "images/cc/792.jpg"
+ },
+ "795": {
+  "url": "https://live.staticflickr.com/4103/4986057449_0c10a284ca_b.jpg",
+  "credit": "撮影: dennoit / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/48980448@N05/4986057449",
+  "query": "world city skyline",
+  "photo_title": "Dark City",
+  "width": 1024,
+  "height": 682,
+  "hd": false,
+  "local": "images/cc/795.jpg"
+ },
+ "794": {
+  "url": "https://live.staticflickr.com/111/314845827_1cbc5f100d_b.jpg",
+  "credit": "撮影: orange tuesday / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/63138333@N00/314845827",
+  "query": "world city skyline",
+  "photo_title": "Taipei at night, with dreamy sky",
+  "width": 1024,
+  "height": 679,
+  "hd": false,
+  "local": "images/cc/794.jpg"
+ },
+ "793": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/683a9e500742b816dc25c646ccc786e1031e0c024827e8ba057d8eeb6154b5ae.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607904?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/793.jpg"
  }
 }
