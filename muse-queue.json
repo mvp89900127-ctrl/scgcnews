@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T20:06:48.000Z",
+ "updatedAt": "2026-12-28T20:08:34.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2325,6 +2325,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-c945ca592d1e",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200391000.html",
+   "title": "サッカーJ3 ロアッソ熊本 大地震を乗り越え開幕戦 大きな拍手",
+   "summary": "サッカーJ3、ロアッソ熊本が8日夜にアウェーで開幕戦に臨み、熊本地震で大きな被害が出た宇城市出身のディフェンダー、薬師田澪選手をはじめ、選手たちが体を張った守備で苦しい展開を無失点でしのぎ、引き分けとしました。",
+   "category": "weather",
+   "source": "NHK科学・医療",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200391_2608082309_0808232656_01_02.jpg",
+   "enqueuedAt": "2026-12-28T20:08:34.000Z",
+   "firstSeenAt": "2026-12-28T20:08:34.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
