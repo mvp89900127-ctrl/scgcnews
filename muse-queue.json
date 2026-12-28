@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T09:53:27.000Z",
+ "updatedAt": "2026-12-28T10:00:05.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1145,6 +1145,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/93197a5fb99fcae86b58d8604298e3986650168a4b8d952d7bb1951759eee994.jpg",
    "enqueuedAt": "2026-12-28T09:53:27.000Z",
    "firstSeenAt": "2026-12-28T09:53:27.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e856d8ea1c4e",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200261000.html",
+   "title": "愛知県内で水難事故相次ぐ 2人死亡",
+   "summary": "8日、愛知県内の海と川で水難事故が相次ぎ、2人が死亡しました。",
+   "category": "society",
+   "source": "NHK社会",
+   "image": "",
+   "enqueuedAt": "2026-12-28T10:00:05.000Z",
+   "firstSeenAt": "2026-12-28T10:00:05.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
