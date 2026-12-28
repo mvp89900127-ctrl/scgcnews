@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T12:07:22.000Z",
+ "updatedAt": "2026-12-28T12:08:32.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1632,6 +1632,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-3b9a21ffc7e4",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5yckpGVEJFRy1UYldEU18wa3cxaFFrcUNRYnFYNzlURjJmTnZpd3M3YnNlNHZUWFE4R29lVnE4R0Y5bXVRV3MtRVJiT0pFeDAwVmtaX3UxQlVoQnJnMEMw?oc=5",
+   "title": "米 キューバへ軍事的圧力強める カリブ海諸国は懸念の声明発表 - NHKニュース",
+   "summary": "米 キューバへ軍事的圧力強める カリブ海諸国は懸念の声明発表 NHKニュース",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T12:08:32.000Z",
+   "firstSeenAt": "2026-12-28T12:08:32.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
