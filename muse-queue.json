@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T16:39:07.000Z",
+ "updatedAt": "2026-12-28T17:12:58.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 18,
-  "sent": 24,
+  "sent": 30,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T16:37:39.000Z"
+  "lastSentAt": "2026-12-28T17:12:58.000Z"
  },
  "items": [
   {
@@ -1350,13 +1350,14 @@
    "enqueuedAt": "2026-12-28T10:23:36.000Z",
    "firstSeenAt": "2026-12-28T10:23:36.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T17:12:58.000Z"
   },
   {
    "qid": "muse-25baf29482db",
@@ -1369,13 +1370,14 @@
    "enqueuedAt": "2026-12-28T10:23:36.000Z",
    "firstSeenAt": "2026-12-28T10:23:36.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T17:12:58.000Z"
   },
   {
    "qid": "muse-2649afe55420",
@@ -1388,13 +1390,14 @@
    "enqueuedAt": "2026-12-28T10:38:30.000Z",
    "firstSeenAt": "2026-12-28T10:38:30.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T17:12:58.000Z"
   },
   {
    "qid": "muse-f455bc5d46a7",
@@ -1407,13 +1410,14 @@
    "enqueuedAt": "2026-12-28T10:38:30.000Z",
    "firstSeenAt": "2026-12-28T10:38:30.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T17:12:58.000Z"
   },
   {
    "qid": "muse-45689b38708c",
@@ -1426,13 +1430,14 @@
    "enqueuedAt": "2026-12-28T10:53:24.000Z",
    "firstSeenAt": "2026-12-28T10:53:24.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T17:12:58.000Z"
   },
   {
    "qid": "muse-65a0f9b2a7c3",
@@ -1559,10 +1564,10 @@
    "enqueuedAt": "2026-12-28T11:37:42.000Z",
    "firstSeenAt": "2026-12-28T10:34:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T17:12:58.000Z",
+   "sentAt": "2026-12-28T17:12:58.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -1971,6 +1976,66 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-8961984bcdb6",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE10bWpiSW1qaWR6a29SQTl3ZTVwd2lwU0ZTTXEwMTZsMDJkRks1RjgyQmZfMEdSR2xyQkJPb0c2cjFpOC1wRTlsR3Z0azZzOG1nZmJUcQ?oc=5",
+   "title": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も - 時事通信ニュース",
+   "summary": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も 時事通信ニュース",
+   "category": "sports",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T17:12:58.000Z",
+   "firstSeenAt": "2026-12-28T17:12:58.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-315ca42d4f28",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8zTnN3YXRLTmxldjBEUEthUkdXY294VF9tdEI4SkJ2STlnaVFzc3VRMVJsRWpEVGIxN01kM1lSU1FXSkFBREY5TUVjWl9wZmxrZGFEZk1UUVRYS1U2cld6NWY5SkJkS1ktSUxZ?oc=5",
+   "title": "倍賞千恵子、芸能生活65周年 コンサート開催決定！ - PR TIMES",
+   "summary": "倍賞千恵子、芸能生活65周年 コンサート開催決定！ PR TIMES",
+   "category": "entertainment",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T17:12:58.000Z",
+   "firstSeenAt": "2026-12-28T17:12:58.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-c916fc02e990",
+   "link": "https://www.jiji.com/jc/article?k=2026122801020&g=int&m=rss",
+   "title": "キューバ、徹底抗戦の構え 体制転換につながるか不透明",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261228atH9S_o.jpg",
+   "enqueuedAt": "2026-12-28T17:12:58.000Z",
+   "firstSeenAt": "2026-12-28T12:52:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
