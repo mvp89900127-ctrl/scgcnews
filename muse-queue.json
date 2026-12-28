@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T15:15:58.000Z",
+ "updatedAt": "2026-12-28T15:38:32.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 5,
@@ -1874,6 +1874,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/d/8/d86e7_1815_d68a1ed3_642752b9.jpg",
    "enqueuedAt": "2026-12-28T15:08:23.000Z",
    "firstSeenAt": "2026-12-28T15:08:23.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0e1ff392fb93",
+   "link": "http://www.asahi.com/articles/ASVDX320ZVDXOXIE01SM.html?ref=rss",
+   "title": "3歳女児虐待死 大阪府が検証部会 児相の判断の妥当性が焦点 枚方",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-28T15:38:32.000Z",
+   "firstSeenAt": "2026-12-28T15:38:32.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
