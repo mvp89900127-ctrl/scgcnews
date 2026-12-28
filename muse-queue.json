@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T22:37:08.000Z",
+ "updatedAt": "2026-12-28T22:53:37.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2595,6 +2595,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-4365079e69d6",
+   "link": "https://news.livedoor.com/article/detail/33178232/",
+   "title": "脳出血で療養中・清原翔33歳、最新投稿に反響 眩しい笑顔に「さわやかで素敵」「カッコイイ」「大好きです」",
+   "summary": "一昨年5月23日にInstagramにて“4年ぶりの顔出し”をした俳優の清原翔が、29日までにInstagramを更新。笑顔のオフショットを披露した。【写真】脳出血で療養中・清原翔33歳、笑顔が素敵脳出血前の“豪華共演者”とのオフショも（9枚）2020年6月、感染性心内膜炎による脳出血を発症し、緊急手術を行った清原。その後、複数回の手術を経て体調は安定。脳に関しても異常はないとの診断を受けた。そして現在は、復帰に向け医師の指導を受けながらリハビリに専念している。 全文 クランクイン！ 12月29日06時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/d/5/d5d03_203_6e225dcd_e07a2b84.jpg",
+   "enqueuedAt": "2026-12-28T22:53:37.000Z",
+   "firstSeenAt": "2026-12-28T22:53:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3bc1e29c22bd",
+   "link": "https://news.livedoor.com/article/detail/33178231/",
+   "title": "フォロワー500万の165cm美女、タイトなトップス×デニムパンツ姿「スゴイです」 抜群プロポーション全開！",
+   "summary": "クリエイターのちゆうが28日までにTikTokを更新。美スタイル際立つ姿を披露すると、ファンから反響が集まった。【写真】フォロワー500万の165cm美女・ちゆうが「スタイル抜群すぎる」水着ショットも（18枚）“みんなのおねえさん”としてTikTokを中心に活動しているクリエイターちゆう。総フォロワーは500万人以上。圧倒的プロポーションが連日注目を集めている。そんな彼女が「私もいつかママチャリサンバイザーになる日が来るのかな」と投稿したのは、タイトなトップス×デ 全文 クランクイン！ 12月29日06時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/7/2/724dc_203_75173552_108d8ee5.jpg",
+   "enqueuedAt": "2026-12-28T22:53:37.000Z",
+   "firstSeenAt": "2026-12-28T22:53:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
