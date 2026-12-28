@@ -70,6 +70,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Append one draft to x-queue-livedoor.json
         env:
@@ -137,6 +139,6 @@ jobs:
           for i in 1 2 3 4 5; do
             if git push; then break; fi
             if [ "$i" = "5" ]; then echo "push failed after 5 attempts"; exit 1; fi
-            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+            git pull --rebase -X theirs origin main || { git rebase --abort || true; exit 1; }
             sleep $((i * 3))
           done
