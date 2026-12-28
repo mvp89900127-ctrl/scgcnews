@@ -88,7 +88,7 @@ jobs:
         run: |
           git config user.name "scgcnews-bot"
           git config user.email "scgcnews-bot@users.noreply.github.com"
-          git add articles.json photos.json x-queue.json
+          git add articles.json photos.json x-queue.json muse-queue.json
           git diff --cached --quiet && echo "no data change" || git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') [skip ci]"
           for i in 1 2 3 4 5; do
             if git push; then break; fi
