@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T09:20:21.000Z",
+ "updatedAt": "2026-12-28T09:37:10.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 23,
-  "sent": 26,
+  "sent": 30,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T09:10:26.000Z"
+  "lastSentAt": "2026-12-28T09:37:10.000Z"
  },
  "items": [
   {
@@ -165,10 +165,10 @@
    "enqueuedAt": "2026-12-28T06:40:42.000Z",
    "firstSeenAt": "2026-12-28T06:32:37.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T09:36:51.000Z",
+   "sentAt": "2026-12-28T09:37:10.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -837,13 +837,14 @@
    "enqueuedAt": "2026-12-28T08:51:23.000Z",
    "firstSeenAt": "2026-12-28T08:51:23.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T09:36:51.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T09:37:10.000Z"
   },
   {
    "qid": "muse-13f41d7de626",
@@ -856,13 +857,14 @@
    "enqueuedAt": "2026-12-28T08:51:23.000Z",
    "firstSeenAt": "2026-12-28T08:51:23.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T09:36:51.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T09:37:10.000Z"
   },
   {
    "qid": "muse-011097f1cb2a",
@@ -875,13 +877,14 @@
    "enqueuedAt": "2026-12-28T09:08:39.000Z",
    "firstSeenAt": "2026-12-28T09:08:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T09:36:51.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T09:37:10.000Z"
   },
   {
    "qid": "muse-84893c43ef46",
@@ -1046,13 +1049,53 @@
    "enqueuedAt": "2026-12-28T09:20:21.000Z",
    "firstSeenAt": "2026-12-28T09:20:21.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
+   "articleId": 580,
+   "finishedAt": "2026-12-28T09:36:51.000Z",
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-4fb67cb05f16",
+   "link": "http://www.asahi.com/articles/ASVDX32K3VDXULFA01PM.html?ref=rss",
+   "title": "政府職員名など個人情報6万件流出か 政府システムへの不正アクセス",
+   "summary": "",
+   "category": "world",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-28T09:36:51.000Z",
+   "firstSeenAt": "2026-12-28T09:25:21.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
+  },
+  {
+   "qid": "muse-1feaf5d883d3",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43dWZ4Q3l0Wl9ra2EzNXgtS3p3R1Rocl8tYURiRDMxU1FudDdNbmFfdlB0T1QyZE1PZW9tT2JpTDV2aC1GZGlFMEZTNldRbXNPZWZvTkh4cjZBdHJvMXRsVnRB?oc=5",
+   "title": "【道スポ×チケットぴあ】道内エンタメ情報 FILM MUSIC ORCHESTRA CONCERT 映画音楽フルオーケストラコンサート 札幌公演 - 道新スポーツ",
+   "summary": "【道スポ×チケットぴあ】道内エンタメ情報 FILM MUSIC ORCHESTRA CONCERT 映画音楽フルオーケストラコンサート 札幌公演 道新スポーツ",
+   "category": "entertainment",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T09:36:51.000Z",
+   "firstSeenAt": "2026-12-28T09:36:51.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
