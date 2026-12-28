@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T11:08:24.000Z",
+ "updatedAt": "2026-12-28T11:23:29.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1507,6 +1507,25 @@
    "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015199831_2608081039_0808103936_01_03.jpg",
    "enqueuedAt": "2026-12-28T11:08:24.000Z",
    "firstSeenAt": "2026-12-28T11:08:24.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9f4d54d3973a",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9SR0tYOTkxQzN6TThBbWpSOWdPalBPS09lMzVYUGdPUXNzZ3pyRUp5V1NaZWN1dmFsV2hUcWtUQmFRa0oyTzVnVWZRd25Jakw0V01mRkNzZTM3Sk8zdkZVb0hPVQ?oc=5",
+   "title": "「野球選手になりたかった」少年がサッカーに専念 中1の宮市亮を突き動かした刺激に満ちた環境 - Infoseek",
+   "summary": "「野球選手になりたかった」少年がサッカーに専念 中1の宮市亮を突き動かした刺激に満ちた環境 Infoseek",
+   "category": "sports",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T11:23:29.000Z",
+   "firstSeenAt": "2026-12-28T11:23:29.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
