@@ -1407,6 +1407,14 @@
       "queuedAt": "2026-12-29T06:05:56+09:00",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Yves_Corbeil_voice_recording_L%27Entrevue.jpg",
       "source": "https://x.com/livedoornews/status/2135340825773273426"
+    },
+    {
+      "id": "2135344608607355276",
+      "text": "真夜中、あなたのNHK ONEのアカウントが、誰かに動かされていたかもしれない。\n\n21日深夜、あるIPアドレスからのアクセスが急増。NHKが異常に気づいた。\n\n22日の調査で判明したのは、1937件のアカウントのパスワードが不正に再設定され、1871件から個人情報が漏えいしていたこと。\n\n漏れたのは、メールアドレス、ログインID、電話番号、お気に入りの番組、視聴した番組のURL。\n\n幸い、氏名や住所を管理する受信料システムへの不正アクセスは確認されていない。\n\n12月22日午後1時までに「パスワード再設定完了のお知らせ【NHK ONE】」が届いていなければ、あなたは対象外だ。\n\n届いた人は、アカウントが削除され、作り直すしかない。貯めてきたお気に入りも、消えてしまう。誰だって、心が痛む。\n\n見えないところで起きる被害ほど、気づいたときには遅い。まずは今、自分のメールを確認してほしい。\n\n#NHKONE #個人情報漏えい #不正アクセス\n📷 Florian Hirzinger / CC BY-SA 3.0\n",
+      "status": "pending",
+      "queuedAt": "2026-12-29T07:11:40+09:00",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1920px-CERN_Server_03.jpg",
+      "source": "https://x.com/livedoornews/status/2135344608607355276"
     }
   ]
 }
