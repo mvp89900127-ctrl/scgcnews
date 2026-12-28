@@ -3606,5 +3606,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/766.jpg"
+ },
+ "765": {
+  "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZyamFwYW5fbmlra29femVuX2VubGlnaHRlbm1lbnQtaW1hZ2Uta3liYmF4ZW4uanBn.jpg",
+  "credit": "撮影: Unknown / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.rawpixel.com/image/6023029/photo-image-public-domain-free-history",
+  "query": "buddha statue japan",
+  "photo_title": "Buddha statue Japan",
+  "width": 5184,
+  "height": 3456,
+  "hd": false,
+  "local": "images/cc/765.jpg"
  }
 }
