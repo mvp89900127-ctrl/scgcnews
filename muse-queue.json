@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T10:53:24.000Z",
+ "updatedAt": "2026-12-28T11:07:39.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1458,6 +1458,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-d373a4c4c6bb",
+   "link": "https://www.kyodo.co.jp/pr/2026-12-28_4059795/",
+   "title": "宇都宮市内初、HYROX公式認定ジムが誕生 1月4日からクラス開始",
+   "summary": "VERUS宇都宮店、全種目に対応した公式器具と全4レーンの公式ターフを備えた「HYROXゾーン」をオープン MESSI株式会社（所在地：栃木県宇都宮市、代表取締役社長：横山 翔太）が運営する24時間フィットネスジム「VE…",
+   "category": "domestic",
+   "source": "共同通信",
+   "image": "https://www.kyodo.co.jp/kyodopress_cms/wp-content/themes/kyodopress2/assets/img/kkkyodonews-site-logo_640x640.png",
+   "enqueuedAt": "2026-12-28T11:07:39.000Z",
+   "firstSeenAt": "2026-12-28T10:34:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-c5fb53e19a56",
+   "link": "https://news.yahoo.co.jp/pickup/6607955?source=rss",
+   "title": "乃木坂驚き 堺雅人とダンス共演へ",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/e2630607546e4aebdba86487a0ec2036b03b2c996daf328d69ac14a352b6d730.jpg",
+   "enqueuedAt": "2026-12-28T11:07:39.000Z",
+   "firstSeenAt": "2026-12-28T11:07:39.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
