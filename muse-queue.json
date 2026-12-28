@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-28T06:26:48.000Z",
+ "runner": "lulu",
+ "daily": {
+  "date": "2026-12-28",
+  "done": 0,
+  "cap": 30
+ },
+ "quota": {
+  "status": "ok",
+  "checkedAt": "2026-12-28T06:26:48.000Z",
+  "freeWeeklyUsedPct": 61,
+  "additionalLeft": "300亿",
+  "note": "种子：2026-12-28 14:28 建，噜噜这边周免费额度已用 61%，额外 token 剩 300 亿"
+ },
+ "items": []
+}

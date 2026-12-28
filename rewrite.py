@@ -338,6 +338,8 @@ def main():
                     help="rest=环境变量 GEMINI_API_KEY（Actions 用）；"
                          "connector=本地 custom.gemini 连接（实测用）")
     ap.add_argument("--dry-run", action="store_true", help="只改写打印，不写 articles.json")
+    ap.add_argument("--queue", default=str(BASE / "muse-queue.json"),
+                    help="Muse 改写线队列文件（存在时跳过已认领链接；不存在则忽略）")
     args = ap.parse_args()
 
     raw_path = Path(args.raw)
@@ -347,6 +349,20 @@ def main():
     items = json.loads(raw_path.read_text(encoding="utf-8")).get("items", [])
     if args.limit:
         items = items[: args.limit]
+    # Muse 改写线认领去重：取材后、改写前再读一次队列（认领可能在取材后才落下），
+    # 跳过 Muse 正在改（claimed 未满 90 分钟）的链接。队列不存在/读坏时不过滤。
+    try:
+        sys.path.insert(0, str(BASE))
+        from fetch_news import load_muse_blocked_links
+        blocked = load_muse_blocked_links(
+            Path(args.queue), datetime.now(timezone.utc))
+    except Exception as e:  # noqa: BLE001
+        print(f"! muse-queue 读取失败，跳过去重: {e}", file=sys.stderr)
+        blocked = set()
+    if blocked:
+        before = len(items)
+        items = [it for it in items if (it.get("link") or "") not in blocked]
+        print(f"muse-queue: 跳过 {before - len(items)} 条 Muse 已认领链接")
     if not items:
         print("rewrite: no items to rewrite")
         return 0

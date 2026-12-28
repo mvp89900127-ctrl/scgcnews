@@ -386,6 +386,34 @@ def load_existing(path):
         return []
 
 
+def load_muse_blocked_links(path, now):
+    """Muse 改写线认领去重：读仓库里的 muse-queue.json，返回本轮应跳过的链接集合。
+    只拦两类：claimed 且认领未满 90 分钟（Muse 正在改，别抢）；done 且
+    48 小时内完成（已发，别重复）。dropped 的 Muse 不再重试，但 API 线
+    可以接手，所以不拦。文件不存在/读坏时返回空集，绝不阻断取材。
+    （2026-12-28 Muse token 改写线新增；队列文件由 Muse 定时任务维护。）"""
+    blocked = set()
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return blocked
+    for it in data.get("items", []) or []:
+        link = (it.get("link") or "").strip()
+        if not link:
+            continue
+        status = it.get("status") or ""
+        ts = it.get("claimedAt") if status == "claimed" else it.get("finishedAt")
+        try:
+            dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00")) if ts else None
+        except Exception:  # noqa: BLE001
+            dt = None
+        if status == "claimed" and dt and (now - dt) < timedelta(minutes=90):
+            blocked.add(link)
+        elif status == "done" and dt and (now - dt) < timedelta(hours=48):
+            blocked.add(link)
+    return blocked
+
+
 # ---------------------------------------------------------------- 主流程
 def main():
     ap = argparse.ArgumentParser()
@@ -394,6 +422,8 @@ def main():
     ap.add_argument("--max-new", type=int, default=8)
     ap.add_argument("--hours", type=int, default=48, help="同主题拦截窗口（小时）")
     ap.add_argument("--per-source", type=int, default=6, help="每家源最多取几条")
+    ap.add_argument("--queue", default=str(BASE / "muse-queue.json"),
+                    help="Muse 改写线队列文件（存在时跳过已认领/已发链接；不存在则忽略）")
     args = ap.parse_args()
 
     existing = load_existing(Path(args.articles))
@@ -409,6 +439,10 @@ def main():
         if dt >= cutoff:
             recent_titles.append(a.get("titleJa") or "")
     seen_links = {}  # category -> set(link)：综合 feed 进多个类时不互相抢链接
+    # Muse 改写线认领去重：跳过 Muse 正在改 / 刚改完的链接，避免两边重复改同一篇。
+    blocked_links = load_muse_blocked_links(Path(args.queue), now)
+    if blocked_links:
+        print(f"  muse-queue: 跳过 {len(blocked_links)} 条已认领/已发链接", file=sys.stderr)
 
     hour = now.astimezone(timezone(timedelta(hours=9))).hour
     per_cat = {}   # category -> [候选]
@@ -427,6 +461,8 @@ def main():
                 for it in items[: args.per_source]:
                     if it["link"] in seen_links.setdefault(cat, set()):
                         continue
+                    if it["link"] in blocked_links:
+                        continue
                     seen_links[cat].add(it["link"])
                     cands.append({**it, "category": cat, "source": name})
             else:
@@ -441,6 +477,8 @@ def main():
                 ok_sources.append("Google News(兜底)")
                 for it in items[: args.per_source]:
                     if it["link"] in seen_links.setdefault(cat, set()):
+                        continue
+                    if it["link"] in blocked_links:
                         continue
                     seen_links[cat].add(it["link"])
                     cands.append({**it, "category": cat, "source": "Google News"})
