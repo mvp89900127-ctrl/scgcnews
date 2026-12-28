@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T21:07:10.000Z",
+ "updatedAt": "2026-12-28T21:08:33.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2442,24 +2442,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-393d6f9f137a",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xQ00tV3RQSlpLdURYZklBdUliMXd6QVMzOGd2ZWVxLXZEZHREVmpwbXdSUWpuWmZxWmk0QTZHY21Zalp2OWZ5cG9YT2Y1MTdFNFlrVlRLVG5FVHFmN3Z5OEp3ZUQxcF83ZzJNeFNSZ3VDdw?oc=5",
-   "title": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース - 読売新聞",
-   "summary": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース 読売新聞",
+   "qid": "muse-5e843f33c9de",
+   "link": "https://news.livedoor.com/article/detail/33176704/",
+   "title": "堺雅人、映画『VIVANT』50回鑑賞の人にびっくり「結構な熱意と経済力をお持ちの方のようで」",
+   "summary": "俳優の堺雅人が28日、都内で行われた主演映画『VIVANT』の公開御礼舞台あいさつに参加した。【写真】貫禄ある、、VIVANTロゴをバックに笑顔を見せた堺雅人公開（4日）から27日までの24日間までの観客動員943万人、興行収入146億円を記録し、歴代邦画実写第3位の興行成績となった。今年は『VIVANT』イヤーとなったが堺は「思った以上に、たくさんの方に楽しんでいただいた。今、数字を聞いたんですけど（943万人は）もう想像もつかなくて。 全文 オリコンニュース 12月28日21時10分",
    "category": "domestic",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-28T21:07:10.000Z",
-   "firstSeenAt": "2026-12-28T21:07:10.000Z",
-   "overflowSource": "rss",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/5/6/566e9_760_2503073_20261228_174517_size640wh_21993092.jpg",
+   "enqueuedAt": "2026-12-28T21:08:33.000Z",
+   "firstSeenAt": "2026-12-28T21:08:33.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
