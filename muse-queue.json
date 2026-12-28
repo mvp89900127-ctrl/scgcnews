@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T13:53:29.000Z",
+ "updatedAt": "2026-12-28T14:06:44.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1785,6 +1785,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9624fe85a46b",
+   "link": "https://news.yahoo.co.jp/pickup/6607978?source=rss",
+   "title": "不明児童を発見 生後9カ月狩猟犬",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/b84bc0be1dc98c24367ee0fd2b242b57056aacd803e2b7c373ee9afb06ccd720.jpg",
+   "enqueuedAt": "2026-12-28T14:06:44.000Z",
+   "firstSeenAt": "2026-12-28T14:06:44.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-3d339a910758",
+   "link": "https://news.yahoo.co.jp/pickup/6607972?source=rss",
+   "title": "バスケ男子 福岡大濠が3連覇逃す",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/72a188673dc369ebb992066c040a41fdf7856d7b146cae5c94c98f4c11049997.jpg",
+   "enqueuedAt": "2026-12-28T14:06:44.000Z",
+   "firstSeenAt": "2026-12-28T14:06:44.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
