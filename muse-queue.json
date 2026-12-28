@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T13:08:23.000Z",
+ "updatedAt": "2026-12-28T13:36:40.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1746,6 +1746,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-be77a22775b6",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE43aF91UWQ0bFc0ZkJ3ekh3NlJicndNZWx5Ym1Cb2ZJOFJzaXljYzE3czZ1TTFqNExtWl80cXdzTnVpZWNSS0p4QjJnRGhpVEZaVnJVcmMtY0Z4cXNhUU14YnpsZ2pPRENnQnR6VA?oc=5",
+   "title": "明石市の自殺対策、国のモデル事業に 子どものSOS対応へ協議会 教育、医療など分野横断で連携 - 神戸新聞",
+   "summary": "明石市の自殺対策、国のモデル事業に 子どものSOS対応へ協議会 教育、医療など分野横断で連携 神戸新聞",
+   "category": "society",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T13:36:40.000Z",
+   "firstSeenAt": "2026-12-28T13:36:40.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
