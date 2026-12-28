@@ -11,7 +11,7 @@
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T15:08:40.000Z"
+  "lastSentAt": "2026-12-28T15:39:00.000Z"
  },
  "items": [
   {
@@ -720,7 +720,7 @@
    "status": "done",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
+   "sentAt": "2026-12-28T15:39:00.000Z",
    "attempts": 0,
    "articleId": 793,
    "finishedAt": "2026-12-28T15:45:10.000Z",
@@ -740,7 +740,7 @@
    "status": "dropped",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
+   "sentAt": "2026-12-28T15:39:00.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -922,7 +922,8 @@
    "attempts": 0,
    "articleId": 794,
    "finishedAt": "2026-12-28T15:45:10.000Z",
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T15:39:00.000Z"
   },
   {
    "qid": "muse-be5dd1236ed3",
@@ -941,7 +942,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "superseded by published article-753（同一熊本地震、同一死者 39 人；新稿是 8/8 午前 7:30 快照，753 已是午後 6 時更新版）"
+   "lastError": "superseded by published article-753（同一熊本地震、同一死者 39 人；新稿是 8/8 午前 7:30 快照，753 已是午後 6 時更新版）",
+   "sentAt": "2026-12-28T15:39:00.000Z"
   },
   {
    "qid": "muse-4d208b71b0f6",
@@ -998,7 +1000,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "duplicate of published article-766（米軍、キューバに精密攻撃，同一事件；今日本線第 3 篇古巴稿）"
+   "lastError": "duplicate of published article-766（米軍、キューバに精密攻撃，同一事件；今日本線第 3 篇古巴稿）",
+   "sentAt": "2026-12-28T15:39:00.000Z"
   },
   {
    "qid": "muse-7c59a6f3b136",
@@ -1017,7 +1020,8 @@
    "attempts": 0,
    "articleId": 795,
    "finishedAt": "2026-12-28T15:45:10.000Z",
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T15:39:00.000Z"
   },
   {
    "qid": "muse-437156792a50",
