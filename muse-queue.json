@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T12:23:36.000Z",
+ "updatedAt": "2026-12-28T12:53:29.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1662,6 +1662,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/60cade710ea11d4f29a66dcab289e5c80e4851bc89a2cc9e420f4350bd12f745.jpg",
    "enqueuedAt": "2026-12-28T12:23:36.000Z",
    "firstSeenAt": "2026-12-28T12:23:36.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-d00cb52da810",
+   "link": "https://news.livedoor.com/article/detail/33176285/",
+   "title": "堺雅人「半沢直樹」役が子育て中の私生活に影響 赤ちゃんだった息子に「申し訳なかったな、ごめんね」【VIVANT】",
+   "summary": "【モデルプレス＝2026/12/28】俳優の堺雅人が2026年12月28日、都内で行われた映画『VIVANT』公開御礼舞台挨拶に出席。TBS系ドラマ「半沢直樹」（2013年・2020年）出演時の子育てエピソードを明かした。【写真】堺雅人「1番角度が難しかった」1人3役”で1番演じるのが難しかった役◆堺雅人「あまりの声の圧に僕も子どももびっくり」本作は、2023年7月より、TBS日曜劇場枠にて放送されたテレビドラマ「VIVANT」の完全新作映画。 全文 モデルプレス 12月28日19時35分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/b/8/b80ed_749_7aebe4dc_dbfbd408.jpg",
+   "enqueuedAt": "2026-12-28T12:53:29.000Z",
+   "firstSeenAt": "2026-12-28T12:53:29.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
