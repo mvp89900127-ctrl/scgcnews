@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T20:23:42.000Z",
+ "updatedAt": "2026-12-28T20:37:07.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -1815,13 +1815,13 @@
    "enqueuedAt": "2026-12-28T14:06:44.000Z",
    "firstSeenAt": "2026-12-28T14:06:44.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 818,
+   "finishedAt": "2026-12-28T20:37:07.000Z",
    "lastError": ""
   },
   {
@@ -1950,12 +1950,12 @@
    "enqueuedAt": "2026-12-28T16:08:30.000Z",
    "firstSeenAt": "2026-12-28T16:08:30.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 819,
+   "finishedAt": "2026-12-28T20:37:07.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2278,12 +2278,12 @@
    "enqueuedAt": "2026-12-28T19:53:44.000Z",
    "firstSeenAt": "2026-12-28T19:53:44.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 820,
+   "finishedAt": "2026-12-28T20:37:07.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2337,12 +2337,12 @@
    "enqueuedAt": "2026-12-28T20:08:34.000Z",
    "firstSeenAt": "2026-12-28T20:08:34.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 537,
+   "finishedAt": "2026-12-28T20:37:07.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2382,6 +2382,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3d9f7dbe929c",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9xbC1kWEJQSmpBVnNyV29VWFI1cFJua2llNXJlR0JjM2VuTXBWN1hQZmtPRDNfSEpJMHJwMW9rSnNTWmY4bkMxSWE0NnRtcFlMRkxxQlJtUjdWTl81b2x2V2dCaWNXR0txcXMzc2hSNmRCTkJDVjZFY21ONl9UeG8?oc=5",
+   "title": "「国際法に著しく違反」中国外務省がアメリカのキューバ攻撃を「強く非難」（TBS NEWS DIG Powered by JNN） - Yahoo!ニュース",
+   "summary": "「国際法に著しく違反」中国外務省がアメリカのキューバ攻撃を「強く非難」（TBS NEWS DIG Powered by JNN） Yahoo!ニュース",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T20:37:07.000Z",
+   "firstSeenAt": "2026-12-28T20:37:07.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
