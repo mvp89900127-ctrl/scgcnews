@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:23:39.000Z",
+ "updatedAt": "2026-12-28T07:38:41.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 1,
@@ -337,6 +337,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m050188000p/0c10.jpg?1",
    "enqueuedAt": "2026-12-28T07:23:39.000Z",
    "firstSeenAt": "2026-12-28T07:23:39.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-c5f1abf49227",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/050/185000c",
+   "title": "「50:22」のビッグプレーで自信 九州学院13大会ぶり勝利",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228mpj00m050092000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-28T07:38:41.000Z",
+   "firstSeenAt": "2026-12-28T07:38:41.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
