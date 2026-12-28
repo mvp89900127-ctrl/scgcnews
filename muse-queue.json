@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:50:46.000Z",
+ "updatedAt": "2026-12-28T07:56:02.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 7,
@@ -456,6 +456,25 @@
    "image": "",
    "enqueuedAt": "2026-12-28T07:50:46.000Z",
    "firstSeenAt": "2026-12-28T07:50:46.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0674af1f0cbd",
+   "link": "https://www.kyodo.co.jp/culture/2026-12-28_4059781/",
+   "title": "古代オリエント博物館で2027年春の特別展「古代黄金の物語 Tales of Ancient Gold」 3月20日から、4000年の時を超える黄金に輝く神像や器、アクセサリーを公開",
+   "summary": "東京・池袋のサンシャインシティにある「古代オリエント博物館」で、春の特別展「古代黄金の物語 Tales of Ancient Gold」が、2027年3月20日（土）～6月6日（日）の期間、開催される。開催時間は期間中…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059781_main-21-430x570.jpg",
+   "enqueuedAt": "2026-12-28T07:56:02.000Z",
+   "firstSeenAt": "2026-12-28T07:56:02.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
