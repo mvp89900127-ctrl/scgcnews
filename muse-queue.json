@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T13:36:40.000Z",
+ "updatedAt": "2026-12-28T13:53:29.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1766,6 +1766,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-41f45d26557c",
+   "link": "https://news.livedoor.com/article/detail/33176641/",
+   "title": "堺雅人、『VIVANT』キャラと温泉旅行を希望 黒須の「傷を癒してあげたい」",
+   "summary": "俳優の堺雅人が28日、都内で行われた主演映画『VIVANT』（4日公開）の公開御礼舞台あいさつに参加した。【全身ショット】VIVANTロゴをバックに！笑顔で手をふる堺雅人公開（4日）から27日までの24日間までの観客動員943万人、興行収入146億円を記録し、歴代邦画実写第3位の興行成績となった。今年は『VIVANT』イヤーとなったが堺は「思った以上に、たくさんの方に楽しんでいただいた。今、数字を聞いたんですけど（943万人は）もう想像もつかなくて。 全文 オリコンニュース 12月28日21時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/2/3/23fe7_760_2503072_20261228_193211_size640wh_85537668.jpg",
+   "enqueuedAt": "2026-12-28T13:53:29.000Z",
+   "firstSeenAt": "2026-12-28T13:53:29.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
