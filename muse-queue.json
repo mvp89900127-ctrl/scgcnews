@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T19:37:13.000Z",
+ "updatedAt": "2026-12-28T19:43:43.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2227,6 +2227,44 @@
    "attempts": 0,
    "articleId": 499,
    "finishedAt": "2026-12-28T19:37:13.000Z",
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-cf15d1e2cf0d",
+   "link": "http://www3.nhk.or.jp/news/html/20260807/k10015199621000.html",
+   "title": "食料品の消費税減税 ねらいは カギを握る片山財務相に聞く",
+   "summary": "暮らしに関わる食料品の消費税減税。カギを握る片山財務大臣が閣議決定後、NHKのインタビューに応じました。財源は確保できるのか。足元の財務省内に反対論はないのか。ニュースウオッチ9の広内キャスターが直撃しました。",
+   "category": "politics",
+   "source": "NHK政治",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260807/K10015199621_2608072145_0807215709_01_03.jpg",
+   "enqueuedAt": "2026-12-28T19:43:43.000Z",
+   "firstSeenAt": "2026-12-28T19:43:43.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-44d363fae960",
+   "link": "https://toyokeizai.net/articles/-/968123?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "｢ロマンスカーにDRC｣東の大手私鉄､昭和の記憶 看板特急から電気機関車まで､通勤電車も個性派揃い | ビジネス | 東洋経済オンライン",
+   "summary": "大都市圏の輸送を担う大手私鉄各社は､通勤電車から豪華さを競う特急列車まで､さまざまな個性ある車両を走らせてきました。鉄道写真家･南正時氏が撮影した､関東と東海の大手私鉄を走った｢昭和の名車｣の貴重な…",
+   "category": "economy",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/8/7/1200w/img_87fefea17b219ff6aa944c88cd7dcdb5188426.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-28T19:43:43.000Z",
+   "firstSeenAt": "2026-12-28T19:43:43.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
   }
  ]
