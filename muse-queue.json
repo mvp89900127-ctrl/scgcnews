@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T10:37:26.000Z",
+ "updatedAt": "2026-12-28T10:38:30.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1372,37 +1372,35 @@
    "category": "tech",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2612/28/2000004469/10016169/2048",
-   "enqueuedAt": "2026-12-28T10:37:26.000Z",
-   "firstSeenAt": "2026-12-28T10:04:15.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T10:38:30.000Z",
+   "firstSeenAt": "2026-12-28T10:38:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-18987a998b2c",
-   "link": "https://mainichi.jp/articles/20261228/k00/00m/030/284000c",
-   "title": "「爆発音で目が覚めた」キューバに空爆、付近住民が証言 米報道",
+   "qid": "muse-f455bc5d46a7",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/010/283000c",
+   "title": "高階新文科相が就任会見「政治資金パーティー開催したことない」",
    "summary": "",
    "category": "world",
    "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m030285000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-28T10:37:26.000Z",
-   "firstSeenAt": "2026-12-28T10:34:50.000Z",
-   "overflowSource": "rss",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m010286000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-28T10:38:30.000Z",
+   "firstSeenAt": "2026-12-28T10:38:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
