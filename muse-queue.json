@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T08:22:32.000Z",
+ "updatedAt": "2026-12-28T08:39:20.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 13,
-  "sent": 14,
+  "sent": 20,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T08:10:32.000Z"
+  "lastSentAt": "2026-12-28T08:39:20.000Z"
  },
  "items": [
   {
@@ -499,13 +499,14 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-4d65207525bf",
@@ -518,13 +519,14 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-2a635a5a22c5",
@@ -537,12 +539,12 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 694,
+   "finishedAt": "2026-12-28T08:38:26.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -556,13 +558,14 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-8f74c0f9ede3",
@@ -575,13 +578,14 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-3c58d65e3fb8",
@@ -594,13 +598,14 @@
    "enqueuedAt": "2026-12-28T08:08:48.000Z",
    "firstSeenAt": "2026-12-28T08:08:48.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-22db4ef7d228",
@@ -613,13 +618,14 @@
    "enqueuedAt": "2026-12-28T08:22:32.000Z",
    "firstSeenAt": "2026-12-28T08:22:32.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T08:38:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T08:39:20.000Z"
   },
   {
    "qid": "muse-18fc4508be0d",
@@ -651,13 +657,93 @@
    "enqueuedAt": "2026-12-28T08:22:32.000Z",
    "firstSeenAt": "2026-12-28T08:22:32.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
+   "articleId": 545,
+   "finishedAt": "2026-12-28T08:38:26.000Z",
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9787656945e9",
+   "link": "https://toyokeizai.net/articles/-/968428?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "高市政権の日本成長戦略には｢撤退戦略｣も必要だ……首相の｢やり抜く姿勢｣が｢退路を断つ｣につながる危険 | 政治・経済・投資 | 東洋経済オンライン",
+   "summary": "政府が掲げる370兆円超の成長戦略投資。その裏には過去の産業政策の失敗や､｢サンクコストのわな｣といった落とし穴も潜んでいます。成果が見込めぬ事業への固執は避けられるのか。成功に不可欠である柔軟な見…",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/b/2/1200w/img_b22c6b07ad24d74059083d177358126580656.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-28T08:38:26.000Z",
+   "firstSeenAt": "2026-12-28T07:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
+  },
+  {
+   "qid": "muse-33fe03852955",
+   "link": "https://news.yahoo.co.jp/pickup/6607829?source=rss",
+   "title": "イスラエルでデモ 暴徒100人逮捕",
+   "summary": "",
+   "category": "world",
+   "source": "Yahoo!ニュース国際",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/27/a0b86c1402123ce5f10640cfea81df178add4d388c4ca128a1cbac0d2498c3c8.jpg",
+   "enqueuedAt": "2026-12-28T08:38:26.000Z",
+   "firstSeenAt": "2026-12-28T08:38:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-d720adca36b8",
+   "link": "https://news.yahoo.co.jp/pickup/6607904?source=rss",
+   "title": "泉谷と亀田 25歳の騎手2人引退へ",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/683a9e500742b816dc25c646ccc786e1031e0c024827e8ba057d8eeb6154b5ae.jpg",
+   "enqueuedAt": "2026-12-28T08:38:26.000Z",
+   "firstSeenAt": "2026-12-28T08:38:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-49fa16bfd822",
+   "link": "https://news.yahoo.co.jp/pickup/6607924?source=rss",
+   "title": "関氏が辞任 地元「みっともない」",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/18adb80f7edf424d1db3539a4355b62d70388b06b84c311afb38432e2156015f.jpg",
+   "enqueuedAt": "2026-12-28T08:38:26.000Z",
+   "firstSeenAt": "2026-12-28T08:38:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
