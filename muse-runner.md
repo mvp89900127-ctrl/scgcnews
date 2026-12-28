@@ -115,6 +115,9 @@ python3 muse_queue.py prepare --articles articles.json --queue muse-queue.json -
   认领未发的）、`sendNow`（本轮能不能发）、`activationPending`。
 - `toSend` 为空 → 本轮无新溢出稿，记日志后结束（但第 2 步已收的改写稿
   仍按第 6–8 步处理）。
+- **`enqueuedNew > 0 时即使 0 认领也要推 `muse-queue.json`**（第 7 步，
+  只推队列）：入队时记的 `firstSeenAt` 必须落到仓库，下一轮才能接着算
+  年龄；不推的话，没发布时间的稿子每轮 firstSeen 都重置、永远等不到溢出。
 
 ### 第 5 步：发稿给噜妹（只在 sendNow=true 时）
 
