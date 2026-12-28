@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T15:38:32.000Z",
+ "updatedAt": "2026-12-28T15:45:10.000Z",
  "daily": {
   "date": "2026-12-29",
-  "done": 5,
+  "done": 8,
   "sent": 6,
   "cap": 30
  },
@@ -717,13 +717,13 @@
    "enqueuedAt": "2026-12-28T08:38:26.000Z",
    "firstSeenAt": "2026-12-28T08:38:26.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 793,
+   "finishedAt": "2026-12-28T15:45:10.000Z",
    "lastError": ""
   },
   {
@@ -737,14 +737,14 @@
    "enqueuedAt": "2026-12-28T08:38:26.000Z",
    "firstSeenAt": "2026-12-28T08:38:26.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "dropped",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "duplicate of published article-787（文科相辞任，関氏同一人同一事件；pickup 6607924 vs 787 的 6607912）"
   },
   {
    "qid": "muse-4280c88bd483",
@@ -916,12 +916,12 @@
    "enqueuedAt": "2026-12-28T09:08:39.000Z",
    "firstSeenAt": "2026-12-28T09:08:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 794,
+   "finishedAt": "2026-12-28T15:45:10.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -935,13 +935,13 @@
    "enqueuedAt": "2026-12-28T09:08:39.000Z",
    "firstSeenAt": "2026-12-28T09:08:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "dropped",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "superseded by published article-753（同一熊本地震、同一死者 39 人；新稿是 8/8 午前 7:30 快照，753 已是午後 6 時更新版）"
   },
   {
    "qid": "muse-4d208b71b0f6",
@@ -992,13 +992,13 @@
    "enqueuedAt": "2026-12-28T09:20:21.000Z",
    "firstSeenAt": "2026-12-28T09:20:21.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "dropped",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "duplicate of published article-766（米軍、キューバに精密攻撃，同一事件；今日本線第 3 篇古巴稿）"
   },
   {
    "qid": "muse-7c59a6f3b136",
@@ -1011,12 +1011,12 @@
    "enqueuedAt": "2026-12-28T09:20:21.000Z",
    "firstSeenAt": "2026-12-28T09:20:21.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 795,
+   "finishedAt": "2026-12-28T15:45:10.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
