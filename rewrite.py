@@ -14,8 +14,12 @@
   （调 ~/workspace/custom-connectors/custom.gemini/bin/generate.py），
   全程不接触 Key 明文；不要把 Key 写进任何文件、日志或汇报。
 
-备用链（按顺序，429 或 402 就切下一个并锁死在本场；未配的跳过）：
-（2026-12-16：Gemini-2 曾报 402 预付款耗尽，402 也触发切换，否则免费的 Z.AI 永远轮不到。）
+轮换链（2026-12-28 改：免费额度轮换使用，不再按顺序锁死）：
+每篇从轮换起点开始按环形顺序试各后端；本场内某后端报错（429 限额、
+402 额度耗尽、401/403/5xx）就标记死亡、本场不再试它；未配 Key 的后端跳过。
+起点按 (下一篇 id + 篇序号) % 环数轮换，每场起点不同，各家免费额度均匀消耗。
+顺序：Gemini → Gemini-2 → Z.AI → DeepSeek → MiniMax → Fireworks →
+Novita → SambaNova → Arli → GLM。
 1. 第二个 Gemini 号（mvp89900127@gmail.com）：Key 来自仓库 Secret
    GEMINI_API_KEY_2（新项目=全新每日额度）。
 2. Z.AI 国际站（智谱 GLM 国际版，永久免费无上限，OpenAI 兼容接口）：
@@ -24,16 +28,35 @@
    ZAI_API_KEY（环境变量）；workflow 的 env 里需加
    ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}（workflow 文件只能走网页改）。
    注册只要邮箱（mvp89900127@gmail.com），不要实名、不要卡。
-3. SambaNova Cloud（免费档，OpenAI 兼容接口）：模型默认 Meta-Llama-3.3-70B-
+3. DeepSeek（日文极强，OpenAI 兼容接口）：模型默认 deepseek-chat（可用
+   环境变量 DEEPSEEK_MODEL 覆盖），端点 https://api.deepseek.com/v1/
+   chat/completions。Key 来自仓库 Secret DEEPSEEK_API_KEY。
+   注册只要邮箱（mvp89900127@gmail.com），不要实名、不要卡；
+   注意：大陆 IP 打开注册页只给手机号注册，需换非大陆网络才有邮箱入口。
+4. MiniMax 国际站（OpenAI 兼容接口）：模型默认 MiniMax-M3.1-Flash（可用
+   环境变量 MINIMAX_MODEL 覆盖），端点 https://api.minimax.io/v1/
+   chat/completions。Key 来自仓库 Secret MINIMAX_API_KEY。
+5. Fireworks AI（OpenAI 兼容接口）：模型默认 gpt-oss-120b（可用环境变量
+   FIREWORKS_MODEL 覆盖），端点 https://api.fireworks.ai/inference/v1/
+   chat/completions。Key 来自仓库 Secret FIREWORKS_API_KEY。
+6. Novita AI（OpenAI 兼容接口）：模型默认 meta-llama/llama-3.3-70b-instruct，
+   注册后以控制台 $0 模型列表为准（可用环境变量 NOVITA_MODEL 覆盖），端点
+   https://api.novita.ai/openai/v1/chat/completions。Key 来自仓库 Secret
+   NOVITA_API_KEY。
+7. SambaNova Cloud（免费档，OpenAI 兼容接口）：模型默认 Meta-Llama-3.3-70B-
    Instruct（免费 Preview 模型，可用环境变量 SAMBANOVA_MODEL 覆盖，如
    Qwen2.5-72B-Instruct），端点 https://api.sambanova.ai/v1/chat/completions。
    Key 来自仓库 Secret SAMBANOVA_API_KEY（环境变量）；workflow 的 env 里需加
    SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}（workflow 文件只能走网页改）。
    注册只要邮箱（mvp89900127@gmail.com），不要实名、不要卡；免费 Preview
-   模型每模型 20 请求/天、200,000 token/天。
+   模型每模型 20 请求/天、200,000 token/天。注意：不绑卡时调 API 报 402，
+   本场跳过，不可当主力。
    Groq 已移除：2026-12-14 官方拒注册（signup_blocked），无 Key，2026-12-14
    晚由 SambaNova 接替第 3 环。
-4. 智谱 GLM 国内（永久免费不限量，OpenAI 兼容接口）：模型默认 glm-4-flash，
+8. Arli AI（滴水级备用，OpenAI 兼容接口）：模型默认 Qwen3.5-27B（可用环境
+   变量 ARLI_MODEL 覆盖），端点 https://api.arliai.com/v1/chat/completions。
+   Key 来自仓库 Secret ARLI_API_KEY；每模型每 2 天 5 次请求。
+9. 智谱 GLM 国内（永久免费不限量，OpenAI 兼容接口）：模型默认 glm-4-flash，
    端点 https://open.bigmodel.cn/api/paas/v4/chat/completions；Key 来自
    GLM_API_KEY。2026-12-14 用户确认：GLM 要身份证实名做不了，此路已作废，
    代码保留作末级备用。
@@ -84,6 +107,32 @@ SAMBANOVA_MODEL = os.environ.get("SAMBANOVA_MODEL", "Meta-Llama-3.3-70B-Instruct
 ZAI_API_URL = os.environ.get(
     "ZAI_API_URL", "https://api.z.ai/api/paas/v4/chat/completions")
 ZAI_MODEL = os.environ.get("ZAI_MODEL", "glm-4.7-flash")
+# DeepSeek 备用：OpenAI 兼容接口；模型默认 deepseek-chat（日文极强），
+# 可用环境变量 DEEPSEEK_MODEL 覆盖
+DEEPSEEK_API_URL = os.environ.get(
+    "DEEPSEEK_API_URL", "https://api.deepseek.com/v1/chat/completions")
+DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
+# MiniMax 国际站备用：OpenAI 兼容接口；模型默认 MiniMax-M3.1-Flash，
+# 可用环境变量 MINIMAX_MODEL 覆盖
+MINIMAX_API_URL = os.environ.get(
+    "MINIMAX_API_URL", "https://api.minimax.io/v1/chat/completions")
+MINIMAX_MODEL = os.environ.get("MINIMAX_MODEL", "MiniMax-M3.1-Flash")
+# Fireworks AI 备用：OpenAI 兼容接口；模型默认 gpt-oss-120b，
+# 可用环境变量 FIREWORKS_MODEL 覆盖
+FIREWORKS_API_URL = os.environ.get(
+    "FIREWORKS_API_URL", "https://api.fireworks.ai/inference/v1/chat/completions")
+FIREWORKS_MODEL = os.environ.get(
+    "FIREWORKS_MODEL", "accounts/fireworks/models/gpt-oss-120b")
+# Novita AI 备用：OpenAI 兼容接口；模型默认 meta-llama/llama-3.3-70b-instruct，
+# 注册后以控制台 $0 模型列表为准，可用环境变量 NOVITA_MODEL 覆盖
+NOVITA_API_URL = os.environ.get(
+    "NOVITA_API_URL", "https://api.novita.ai/openai/v1/chat/completions")
+NOVITA_MODEL = os.environ.get("NOVITA_MODEL", "meta-llama/llama-3.3-70b-instruct")
+# Arli AI 备用：OpenAI 兼容接口；模型默认 Qwen3.5-27B，
+# 可用环境变量 ARLI_MODEL 覆盖
+ARLI_API_URL = os.environ.get(
+    "ARLI_API_URL", "https://api.arliai.com/v1/chat/completions")
+ARLI_MODEL = os.environ.get("ARLI_MODEL", "Qwen3.5-27B")
 BODY_MIN, BODY_MAX = 250, 700   # 目标 300–600，校验放宽到 250–700
 FORBIDDEN = ("http://", "https://", "出典", "引用元", "ソース：", "情報源",
              "によると", "によります", "発表しました", "発表した")
@@ -167,6 +216,31 @@ def call_zai_rest(prompt, api_key, timeout=60):
     return call_openai_chat(prompt, ZAI_API_URL, ZAI_MODEL, api_key, "Z.AI", timeout)
 
 
+def call_deepseek_rest(prompt, api_key, timeout=60):
+    """DeepSeek 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, DEEPSEEK_API_URL, DEEPSEEK_MODEL, api_key, "DeepSeek", timeout)
+
+
+def call_minimax_rest(prompt, api_key, timeout=60):
+    """MiniMax 国际站备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, MINIMAX_API_URL, MINIMAX_MODEL, api_key, "MiniMax", timeout)
+
+
+def call_fireworks_rest(prompt, api_key, timeout=60):
+    """Fireworks AI 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, FIREWORKS_API_URL, FIREWORKS_MODEL, api_key, "Fireworks", timeout)
+
+
+def call_novita_rest(prompt, api_key, timeout=60):
+    """Novita AI 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, NOVITA_API_URL, NOVITA_MODEL, api_key, "Novita", timeout)
+
+
+def call_arli_rest(prompt, api_key, timeout=60):
+    """Arli AI 备用：OpenAI 兼容 chat completions，强制 JSON 输出。"""
+    return call_openai_chat(prompt, ARLI_API_URL, ARLI_MODEL, api_key, "Arli", timeout)
+
+
 def call_gemini_connector(prompt, timeout=90):
     """本地实测专用：走已注册的 custom.gemini 连接，不接触 Key 明文。"""
     if not HELPER.exists():
@@ -207,12 +281,12 @@ def validate(obj):
     return True, ""
 
 
-def rewrite_one(item, call):
+def rewrite_one(item, call, idx=0):
     prompt = PROMPT_TEMPLATE.format(title=item["title"], summary=item.get("summary") or "")
     last_err = ""
     for attempt in (1, 2):
         try:
-            obj = parse_json(call(prompt))
+            obj = parse_json(call(prompt, idx))
         except Exception as e:  # noqa: BLE001
             last_err = f"parse: {e}"
             time.sleep(2)
@@ -225,30 +299,32 @@ def rewrite_one(item, call):
     raise RuntimeError(last_err)
 
 
-def make_chain_call(backends):
-    """按顺序尝试各后端；某后端报 429 或 402 就切下一个并锁死在本场。
+def make_chain_call(backends, start_idx=0):
+    """轮换调用：每篇从轮换起点开始，按环形顺序尝试各后端。
 
     backends: [(名字, 调用函数)]，名字只用于日志。
-    429=限额、402=预付款/额度耗尽（均可由下一免费后端接替）；其他错误直接抛出；
-    全部耗尽时抛出 RuntimeError。
+    每篇的起点按 (start_idx + 篇序号) % 环数轮换；本场内某后端报错就
+    标记死亡、本场不再试它；单篇最多试遍全环；全部耗尽时抛出 RuntimeError。
+    429=限额、402=预付款/额度耗尽、401/403/5xx 也一样跳过（由下一免费后端接替）。
     """
-    state = {"idx": 0}
+    n = len(backends)
+    dead = [False] * n
 
-    def call(prompt):
-        while state["idx"] < len(backends):
-            name, fn = backends[state["idx"]]
+    def call(prompt, item_idx=0):
+        start = (start_idx + item_idx) % n
+        last_err = None
+        for step in range(n):
+            i = (start + step) % n
+            if dead[i]:
+                continue
+            name, fn = backends[i]
             try:
                 return fn(prompt)
             except Exception as e:  # noqa: BLE001
-                code = ("429" if "429" in str(e) else
-                        "402" if "402" in str(e) else "")
-                if code and state["idx"] + 1 < len(backends):
-                    nxt = backends[state["idx"] + 1][0]
-                    state["idx"] += 1
-                    print(f"  ! {name} {code}，本场切 {nxt} 备用", file=sys.stderr)
-                    continue
-                raise
-        raise RuntimeError("all backends exhausted")
+                dead[i] = True
+                last_err = e
+                print(f"  ! {name} 出错（{str(e)[:120]}），本场跳过", file=sys.stderr)
+        raise RuntimeError(f"all backends exhausted: {last_err}")
 
     return call
 
@@ -275,6 +351,13 @@ def main():
         print("rewrite: no items to rewrite")
         return 0
 
+    articles_path = Path(args.articles)
+    existing = []
+    if articles_path.exists():
+        data = json.loads(articles_path.read_text(encoding="utf-8"))
+        existing = data["articles"] if isinstance(data, dict) else data
+    next_id = (max((a.get("id") or 0) for a in existing) + 1) if existing else 1
+
     if args.backend == "rest":
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         if not api_key:
@@ -283,29 +366,37 @@ def main():
         sambanova_key = os.environ.get("SAMBANOVA_API_KEY", "").strip()
         gemini_key2 = os.environ.get("GEMINI_API_KEY_2", "").strip()
         zai_key = os.environ.get("ZAI_API_KEY", "").strip()
+        deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        minimax_key = os.environ.get("MINIMAX_API_KEY", "").strip()
+        fireworks_key = os.environ.get("FIREWORKS_API_KEY", "").strip()
+        novita_key = os.environ.get("NOVITA_API_KEY", "").strip()
+        arli_key = os.environ.get("ARLI_API_KEY", "").strip()
         glm_key = os.environ.get("GLM_API_KEY", "").strip()
         backends = [("Gemini", lambda p: call_gemini_rest(p, api_key))]
         if gemini_key2:
             backends.append(("Gemini-2", lambda p: call_gemini_rest(p, gemini_key2)))
         if zai_key:
             backends.append(("Z.AI", lambda p: call_zai_rest(p, zai_key)))
+        if deepseek_key:
+            backends.append(("DeepSeek", lambda p: call_deepseek_rest(p, deepseek_key)))
+        if minimax_key:
+            backends.append(("MiniMax", lambda p: call_minimax_rest(p, minimax_key)))
+        if fireworks_key:
+            backends.append(("Fireworks", lambda p: call_fireworks_rest(p, fireworks_key)))
+        if novita_key:
+            backends.append(("Novita", lambda p: call_novita_rest(p, novita_key)))
         if sambanova_key:
             backends.append(("SambaNova", lambda p: call_sambanova_rest(p, sambanova_key)))
+        if arli_key:
+            backends.append(("Arli", lambda p: call_arli_rest(p, arli_key)))
         if glm_key:
             backends.append(("GLM", lambda p: call_glm_rest(p, glm_key)))
         chain = " → ".join(n for n, _ in backends)
-        extra = f"（SambaNova 模型 {SAMBANOVA_MODEL}）" if sambanova_key else ""
-        print(f"备用链：{chain}{extra}")
-        call = make_chain_call(backends)
+        print(f"轮换链：{chain}")
+        call = make_chain_call(backends, start_idx=next_id % len(backends))
     else:
-        call = call_gemini_connector
+        call = lambda p, idx=0: call_gemini_connector(p)
 
-    articles_path = Path(args.articles)
-    existing = []
-    if articles_path.exists():
-        data = json.loads(articles_path.read_text(encoding="utf-8"))
-        existing = data["articles"] if isinstance(data, dict) else data
-    next_id = (max((a.get("id") or 0) for a in existing) + 1) if existing else 1
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
     done, failed = [], []
@@ -313,7 +404,7 @@ def main():
     for i, item in enumerate(items):
         print(f"[{i + 1}/{len(items)}] {item['category']} {item['title'][:36]}")
         try:
-            obj = rewrite_one(item, call)
+            obj = rewrite_one(item, call, i)
         except Exception as e:  # noqa: BLE001
             print(f"  ! dropped: {e}", file=sys.stderr)
             failed.append({"title": item["title"], "error": str(e)[:200]})
