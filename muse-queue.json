@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:38:41.000Z",
+ "updatedAt": "2026-12-28T07:43:44.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 1,
-  "sent": 2,
+  "sent": 8,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T07:09:24.000Z"
+  "lastSentAt": "2026-12-28T07:41:54.000Z"
  },
  "items": [
   {
@@ -105,10 +105,10 @@
    "enqueuedAt": "2026-12-28T06:40:42.000Z",
    "firstSeenAt": "2026-12-28T04:31:46.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
+   "sentAt": "2026-12-28T07:41:54.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -204,14 +204,14 @@
    "enqueuedAt": "2026-12-28T06:53:39.000Z",
    "firstSeenAt": "2026-12-28T06:53:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
    "attempts": 1,
    "articleId": null,
    "finishedAt": null,
    "lastError": "validate: forbidden token: '発表した'",
-   "sentAt": "2026-12-28T07:09:24.000Z"
+   "sentAt": "2026-12-28T07:41:54.000Z"
   },
   {
    "qid": "muse-82c01760a3df",
@@ -262,13 +262,14 @@
    "enqueuedAt": "2026-12-28T07:08:28.000Z",
    "firstSeenAt": "2026-12-28T07:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T07:41:54.000Z"
   },
   {
    "qid": "muse-74cb4e8a2a49",
@@ -281,13 +282,14 @@
    "enqueuedAt": "2026-12-28T07:08:28.000Z",
    "firstSeenAt": "2026-12-28T07:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T07:41:54.000Z"
   },
   {
    "qid": "muse-d32843fde62a",
@@ -300,13 +302,14 @@
    "enqueuedAt": "2026-12-28T07:08:28.000Z",
    "firstSeenAt": "2026-12-28T07:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T07:41:54.000Z"
   },
   {
    "qid": "muse-ac3c573fe11f",
@@ -319,12 +322,12 @@
    "enqueuedAt": "2026-12-28T07:08:28.000Z",
    "firstSeenAt": "2026-12-28T07:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 544,
+   "finishedAt": "2026-12-28T07:39:31.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -338,13 +341,14 @@
    "enqueuedAt": "2026-12-28T07:23:39.000Z",
    "firstSeenAt": "2026-12-28T07:23:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T07:39:31.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T07:41:54.000Z"
   },
   {
    "qid": "muse-c5f1abf49227",
@@ -364,6 +368,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6eddabdd074f",
+   "link": "https://news.yahoo.co.jp/pickup/6607938?source=rss",
+   "title": "米大統領 キューバへの攻撃を表明",
+   "summary": "",
+   "category": "world",
+   "source": "Yahoo!ニュース国際",
+   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
+   "enqueuedAt": "2026-12-28T07:39:31.000Z",
+   "firstSeenAt": "2026-12-28T07:39:31.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
