@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T19:09:49.000Z",
+ "updatedAt": "2026-12-28T19:37:13.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -1526,12 +1526,12 @@
    "enqueuedAt": "2026-12-28T11:08:24.000Z",
    "firstSeenAt": "2026-12-28T11:08:24.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 815,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -1855,12 +1855,12 @@
    "enqueuedAt": "2026-12-28T14:53:41.000Z",
    "firstSeenAt": "2026-12-28T14:53:41.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 816,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -1988,12 +1988,12 @@
    "enqueuedAt": "2026-12-28T17:08:28.000Z",
    "firstSeenAt": "2026-12-28T17:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 813,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2007,12 +2007,12 @@
    "enqueuedAt": "2026-12-28T17:08:28.000Z",
    "firstSeenAt": "2026-12-28T17:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 814,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2122,13 +2122,13 @@
    "enqueuedAt": "2026-12-28T18:06:38.000Z",
    "firstSeenAt": "2026-12-28T13:52:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 817,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": ""
   },
   {
@@ -2221,12 +2221,12 @@
    "enqueuedAt": "2026-12-28T19:09:49.000Z",
    "firstSeenAt": "2026-12-28T19:09:49.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 499,
+   "finishedAt": "2026-12-28T19:37:13.000Z",
    "lastError": "parse: all backends exhausted: None"
   }
  ]
