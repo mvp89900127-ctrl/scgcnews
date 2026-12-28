@@ -3388,5 +3388,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/748.jpg"
+ },
+ "749": {
+  "url": "https://live.staticflickr.com/5589/14494755526_f352e8e47e_b.jpg",
+  "credit": "撮影: Ken Lund / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/75683070@N00/14494755526",
+  "query": "baseball stadium japan",
+  "photo_title": "Dodger Stadium, Los Angeles, California",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/749.jpg"
  }
 }
