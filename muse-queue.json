@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:08:28.000Z",
+ "updatedAt": "2026-12-28T07:12:36.000Z",
  "daily": {
   "date": "2026-12-28",
-  "done": 0,
+  "done": 1,
   "sent": 2,
   "cap": 30
  },
@@ -204,13 +204,13 @@
    "enqueuedAt": "2026-12-28T06:53:39.000Z",
    "firstSeenAt": "2026-12-28T06:53:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-28T07:09:04.000Z",
-   "attempts": 0,
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 1,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None",
+   "lastError": "validate: forbidden token: '発表した'",
    "sentAt": "2026-12-28T07:09:24.000Z"
   },
   {
@@ -243,12 +243,12 @@
    "enqueuedAt": "2026-12-28T06:53:39.000Z",
    "firstSeenAt": "2026-12-28T06:53:39.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-28T07:09:04.000Z",
+   "status": "done",
+   "claimedBy": null,
+   "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 751,
+   "finishedAt": "2026-12-28T07:12:36.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
