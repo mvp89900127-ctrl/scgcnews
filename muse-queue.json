@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T19:43:43.000Z",
+ "updatedAt": "2026-12-28T19:53:44.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2258,6 +2258,25 @@
    "image": "https://tk.ismcdn.jp/mwimgs/8/7/1200w/img_87fefea17b219ff6aa944c88cd7dcdb5188426.jpg?nextgen=false",
    "enqueuedAt": "2026-12-28T19:43:43.000Z",
    "firstSeenAt": "2026-12-28T19:43:43.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-eeddc4dc204a",
+   "link": "https://news.livedoor.com/article/detail/33176114/",
+   "title": "ドラマ版ハリポタ第1話 ダーズリー夫妻の疑問に独自の答え",
+   "summary": "2026年12月25日よりついに配信開始となった、ドラマ版「ハリー・ポッターと賢者の石」。第1話『生き残った男の子』では、長年ファンの間で議論されてきた“ある疑問”にひとつの答えが示された。 この記事には、「ハリー・ポッターと賢者の石」第1話『生き残った男の子』のネタバレが含まれています。 © 2026 WarnerMedia Direct Asia Pacific, LLC. HBO Max and related elements are property of Home Box Office, Inc. All rights reserved. 『ハリー・ポッター』シリーズをめ 全文 T…",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/c/6/c6811_1815_ffdef2a8_445a8da1.jpg",
+   "enqueuedAt": "2026-12-28T19:53:44.000Z",
+   "firstSeenAt": "2026-12-28T19:53:44.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
