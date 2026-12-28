@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T17:24:07.000Z",
+ "updatedAt": "2026-12-28T17:37:04.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2090,6 +2090,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-c4f98126e6e4",
+   "link": "https://mainichi.jp/articles/20261229/k00/00m/030/005000c",
+   "title": "キューバが米と断交 軍事攻撃を受け表明、外相「国のため戦う」",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2023/05/19/20230519k0000m030159000p/0c10.jpg?2",
+   "enqueuedAt": "2026-12-28T17:37:04.000Z",
+   "firstSeenAt": "2026-12-28T16:07:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
