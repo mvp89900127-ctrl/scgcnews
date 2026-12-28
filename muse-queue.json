@@ -841,7 +841,7 @@
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": 776,
+   "articleId": 780,
    "finishedAt": "2026-12-28T09:48:53.000Z",
    "lastError": "parse: all backends exhausted: None",
    "sentAt": "2026-12-28T09:37:10.000Z"
