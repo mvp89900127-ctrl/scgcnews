@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T21:23:31.000Z",
+ "updatedAt": "2026-12-28T21:37:29.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2478,6 +2478,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-5b39e024e6b9",
+   "link": "https://toyokeizai.net/articles/-/968548?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "ヒヤッ…｢共有ファイル消したかも｣ 困る先輩の前でとっさにウソ…飲み屋でかけられた\"救いのひと言\" | ライフ | 東洋経済オンライン",
+   "summary": "真面目で仕事はできるものの、“何かがどうしようもなくズレている”若手社員、真締真一（まじめ・しんいち）。その教育係に任命された先輩の柔木美和（やわらき・みわ）は、彼に何かと翻弄される毎日を送っていま…",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/e/7/1200w/img_e7869c942dc337df2c18773db28a1d79139930.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-28T21:37:29.000Z",
+   "firstSeenAt": "2026-12-28T21:30:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-7cf44768732a",
+   "link": "https://toyokeizai.net/articles/-/968239?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "《AI詐欺》｢息子に電話で確かめたから大丈夫｣ではない…親に伝えたいスマホ術 人は\"何度も見た情報\"を信じやすい | ライフ | 東洋経済オンライン",
+   "summary": "家族から送金を頼まれたら､まず本人に電話して確かめる。それだけで安心していませんか。生成AIで偽の物件写真も警察官の顔も作れる今､確かめるべきは｢誰から来た連絡か｣だけではありません。",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/0/c/1200w/img_0c797f693176ed1c9786ba39a7540c01146272.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-28T21:37:29.000Z",
+   "firstSeenAt": "2026-12-28T21:30:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
