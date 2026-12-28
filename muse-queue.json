@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T09:42:25.000Z",
+ "updatedAt": "2026-12-28T09:38:47.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 25,
@@ -1096,6 +1096,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-5f4af9af7bed",
+   "link": "https://news.yahoo.co.jp/pickup/6607936?source=rss",
+   "title": "ハウステンボス 2年ぶり値上げへ",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
+   "enqueuedAt": "2026-12-28T09:38:47.000Z",
+   "firstSeenAt": "2026-12-28T09:38:47.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
