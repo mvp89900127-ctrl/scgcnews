@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T20:37:07.000Z",
+ "updatedAt": "2026-12-28T20:38:29.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2402,6 +2402,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-0ae238168a1a",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015199771000.html",
+   "title": "「なりすまし広告」詐欺対策強化を 政府がSNS事業者に要請",
+   "summary": "SNS上で有名人の写真などを無断で使った「なりすまし広告」による詐欺の被害が相次ぐなか、政府は、SNSの運営事業者に対して、広告主の本人確認といった対策を強化するよう文書で要請しました。",
+   "category": "politics",
+   "source": "NHK政治",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015199771_2608080945_0808100438_01_02.jpg",
+   "enqueuedAt": "2026-12-28T20:38:29.000Z",
+   "firstSeenAt": "2026-12-28T20:38:29.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1d55f082d87e",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200381000.html",
+   "title": "サッカーJ1 第1節 ヴィッセル神戸が白星スタート",
+   "summary": "7日に開幕したサッカーJ1は8日に第1節の6試合が行われ、特別大会に続いて優勝を目指すヴィッセル神戸がアビスパ福岡に勝って白星スタートを切りました。",
+   "category": "weather",
+   "source": "NHK科学・医療",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200381_2608082245_0808225701_01_02.jpg",
+   "enqueuedAt": "2026-12-28T20:38:29.000Z",
+   "firstSeenAt": "2026-12-28T20:38:29.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
