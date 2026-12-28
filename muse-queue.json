@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T21:08:33.000Z",
+ "updatedAt": "2026-12-28T21:23:31.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2451,6 +2451,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/5/6/566e9_760_2503073_20261228_174517_size640wh_21993092.jpg",
    "enqueuedAt": "2026-12-28T21:08:33.000Z",
    "firstSeenAt": "2026-12-28T21:08:33.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-308061743eca",
+   "link": "https://www.jiji.com/jc/article?k=2026122801069&g=int&m=rss",
+   "title": "米議会、承認ない攻撃批判 キューバ系議員は支持",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261228ds78_o.jpg",
+   "enqueuedAt": "2026-12-28T21:23:31.000Z",
+   "firstSeenAt": "2026-12-28T21:23:31.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
