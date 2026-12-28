@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T15:45:10.000Z",
+ "updatedAt": "2026-12-28T16:08:45.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 8,
-  "sent": 12,
+  "sent": 18,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-28T15:39:00.000Z"
+  "lastSentAt": "2026-12-28T16:08:45.000Z"
  },
  "items": [
   {
@@ -1034,13 +1034,14 @@
    "enqueuedAt": "2026-12-28T09:20:21.000Z",
    "firstSeenAt": "2026-12-28T09:20:21.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T16:08:45.000Z"
   },
   {
    "qid": "muse-adc9a9b4256e",
@@ -1072,10 +1073,10 @@
    "enqueuedAt": "2026-12-28T09:36:51.000Z",
    "firstSeenAt": "2026-12-28T09:25:21.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
+   "sentAt": "2026-12-28T16:08:45.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -1092,10 +1093,10 @@
    "enqueuedAt": "2026-12-28T09:36:51.000Z",
    "firstSeenAt": "2026-12-28T09:36:51.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
+   "sentAt": "2026-12-28T16:08:45.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -1112,13 +1113,14 @@
    "enqueuedAt": "2026-12-28T09:38:47.000Z",
    "firstSeenAt": "2026-12-28T09:38:47.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T16:08:45.000Z"
   },
   {
    "qid": "muse-d0fa97c81d8a",
@@ -1150,13 +1152,14 @@
    "enqueuedAt": "2026-12-28T09:53:27.000Z",
    "firstSeenAt": "2026-12-28T09:53:27.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T16:08:45.000Z"
   },
   {
    "qid": "muse-e856d8ea1c4e",
@@ -1227,13 +1230,14 @@
    "enqueuedAt": "2026-12-28T10:06:45.000Z",
    "firstSeenAt": "2026-12-28T10:06:45.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-28T16:07:22.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-28T16:08:45.000Z"
   },
   {
    "qid": "muse-439ad87976a5",
@@ -1905,6 +1909,66 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-5e7eaeece00e",
+   "link": "https://news.yahoo.co.jp/pickup/6607988?source=rss",
+   "title": "藤井風の兄・藤井空 紅白で演奏へ",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/9b5261d3e974c13c0d04f1a527f2663185e02f73786de613b3851c96f2d1894d.jpg",
+   "enqueuedAt": "2026-12-28T16:07:22.000Z",
+   "firstSeenAt": "2026-12-28T16:07:22.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-0adc12491363",
+   "link": "https://www.kyodo.co.jp/pr/2026-12-29_4059799/",
+   "title": "CHILL JAPAN 2026年プログラム終了",
+   "summary": "スノーボード・スケートボード・スラックライン・SUP・サーフィンなど年間33プログラムを実施 特定非営利活動法人CHILL（以下、CHILL）の2026年プログラムが、各開催施設・会場関係者やご支援いただいているパートナ…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI7im_8Nw5LsrZ-430x347.jpg",
+   "enqueuedAt": "2026-12-28T16:07:22.000Z",
+   "firstSeenAt": "2026-12-28T15:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-94f14b963e2c",
+   "link": "https://news.yahoo.co.jp/pickup/6607986?source=rss",
+   "title": "広島のカキ大量死 水質改善影響か",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/e7387ef396fc7019f74e4def6528cd8ea032c54ef093dc079682ad3f04e0dbcc.jpg",
+   "enqueuedAt": "2026-12-28T16:07:22.000Z",
+   "firstSeenAt": "2026-12-28T16:07:22.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
