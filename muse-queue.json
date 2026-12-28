@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T11:38:27.000Z",
+ "updatedAt": "2026-12-28T11:53:29.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1565,6 +1565,25 @@
    "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200361_2608082149_0808215903_01_02.jpg",
    "enqueuedAt": "2026-12-28T11:38:27.000Z",
    "firstSeenAt": "2026-12-28T11:38:27.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-77680fe10112",
+   "link": "https://news.livedoor.com/article/detail/33176159/",
+   "title": "堺雅人、『VIVANT』さらなる続編に意欲「『やれ』って言われたら何でもやりますんで」",
+   "summary": "俳優の堺雅人が28日、都内で開催された映画『VIVANT』公開御礼舞台あいさつに出席。本作のさらなる続編への意欲を口にした。【写真】スーツ姿が格好いい！出雲大社でお参りをする堺＆阿部＆富栄本作は、2023年にTBS日曜劇場枠で放送され、2026年には第2シーズンが放送されたドラマ『VIVANT』の完全新作映画。福澤克雄が監督・原作・脚本・プロデュースを務め、主演を務める堺のほか、阿部寛、二階堂ふみ、二宮和也、松坂桃李、役所広司らが出演する。 全文 クランクイン！ 12月28日19時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/f/5/f5149_203_08446db0_0ef3bd15.jpg",
+   "enqueuedAt": "2026-12-28T11:53:29.000Z",
+   "firstSeenAt": "2026-12-28T11:53:29.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
