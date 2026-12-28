@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T16:10:37.000Z",
+ "updatedAt": "2026-12-28T16:08:30.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 12,
@@ -1918,17 +1918,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/9b5261d3e974c13c0d04f1a527f2663185e02f73786de613b3851c96f2d1894d.jpg",
-   "enqueuedAt": "2026-12-28T16:07:22.000Z",
-   "firstSeenAt": "2026-12-28T16:07:22.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T16:08:30.000Z",
+   "firstSeenAt": "2026-12-28T16:08:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-0adc12491363",
@@ -1938,17 +1937,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI7im_8Nw5LsrZ-430x347.jpg",
-   "enqueuedAt": "2026-12-28T16:07:22.000Z",
-   "firstSeenAt": "2026-12-28T15:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T16:08:30.000Z",
+   "firstSeenAt": "2026-12-28T16:08:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-94f14b963e2c",
@@ -1958,17 +1956,16 @@
    "category": "weather",
    "source": "Yahoo!ニュース科学",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/e7387ef396fc7019f74e4def6528cd8ea032c54ef093dc079682ad3f04e0dbcc.jpg",
-   "enqueuedAt": "2026-12-28T16:07:22.000Z",
-   "firstSeenAt": "2026-12-28T16:07:22.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T16:08:30.000Z",
+   "firstSeenAt": "2026-12-28T16:08:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
