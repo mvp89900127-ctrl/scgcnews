@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T14:06:44.000Z",
+ "updatedAt": "2026-12-28T14:53:41.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1825,6 +1825,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-957bc005ff4e",
+   "link": "https://news.yahoo.co.jp/pickup/6607989?source=rss",
+   "title": "キューバ外相 米との外交断絶表明",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/1eebbae87394c516ff7eb38d9c1eebcb10ef0435734e32c1ffa9d886e5279fbd.jpg",
+   "enqueuedAt": "2026-12-28T14:53:41.000Z",
+   "firstSeenAt": "2026-12-28T14:53:41.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
