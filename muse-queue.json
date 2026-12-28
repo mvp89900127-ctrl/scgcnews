@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:12:36.000Z",
+ "updatedAt": "2026-12-28T07:23:39.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 1,
@@ -318,6 +318,25 @@
    "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200331_2608082033_0808205550_01_02.jpg",
    "enqueuedAt": "2026-12-28T07:08:28.000Z",
    "firstSeenAt": "2026-12-28T07:08:28.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-ee5cbfd96a07",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/050/181000c",
+   "title": "リンクサイド:あゆルカ、けがで悩んだ「フリーに出るか…」 全日本フィギュア",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m050188000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-28T07:23:39.000Z",
+   "firstSeenAt": "2026-12-28T07:23:39.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
