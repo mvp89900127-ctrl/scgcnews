@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T13:08:06.000Z",
+ "updatedAt": "2026-12-28T13:08:23.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1691,24 +1691,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-8961984bcdb6",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE10bWpiSW1qaWR6a29SQTl3ZTVwd2lwU0ZTTXEwMTZsMDJkRks1RjgyQmZfMEdSR2xyQkJPb0c2cjFpOC1wRTlsR3Z0azZzOG1nZmJUcQ?oc=5",
-   "title": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も - 時事通信ニュース",
-   "summary": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も 時事通信ニュース",
-   "category": "sports",
-   "source": "Google News",
+   "qid": "muse-492731f0c9e1",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html",
+   "title": "「韓国サッカー協会が外国人審判員に性的接待」韓国メディア",
+   "summary": "韓国のサッカー協会が、代表チームの国際試合を担当した日本を含む外国の審判員などに「性的な接待を行っていた」と複数のメディアが伝え、協会は8日、組織運営に批判が高まっていることなどを含め、一連の騒動を謝罪しました。",
+   "category": "world",
+   "source": "NHK国際",
    "image": "",
-   "enqueuedAt": "2026-12-28T13:08:06.000Z",
-   "firstSeenAt": "2026-12-28T13:08:06.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T13:08:23.000Z",
+   "firstSeenAt": "2026-12-28T13:08:23.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-277ac8649eda",
@@ -1718,17 +1717,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/dcd9b50151f9229d405c84d88479c21d286877c0e389a326278954e5c73f7b3e.jpg",
-   "enqueuedAt": "2026-12-28T13:08:06.000Z",
-   "firstSeenAt": "2026-12-28T13:08:06.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T13:08:23.000Z",
+   "firstSeenAt": "2026-12-28T13:08:23.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-e252c2e82333",
@@ -1738,37 +1736,16 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261228at91S_ogp.jpg",
-   "enqueuedAt": "2026-12-28T13:08:06.000Z",
-   "firstSeenAt": "2026-12-28T08:20:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T13:08:23.000Z",
+   "firstSeenAt": "2026-12-28T13:08:23.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-0bfb54c2f910",
-   "link": "https://news.yahoo.co.jp/pickup/6607969?source=rss",
-   "title": "文科相辞任 野党側から批判の声",
-   "summary": "",
-   "category": "weather",
-   "source": "Yahoo!ニュース トピックス",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/532507eb6bc5103264f807c41dd3363ddbe197b55793f2d2dff7bf06f33e43c9.jpg",
-   "enqueuedAt": "2026-12-28T13:08:06.000Z",
-   "firstSeenAt": "2026-12-28T13:08:06.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
