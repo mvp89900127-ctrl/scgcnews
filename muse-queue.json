@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T07:09:24.000Z",
+ "updatedAt": "2026-12-28T07:08:28.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 0,
@@ -249,8 +249,7 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None",
-   "sentAt": "2026-12-28T07:09:24.000Z"
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-d7269a8c45c7",
@@ -260,17 +259,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://www.kyodo.co.jp/kyodopress_cms/wp-content/themes/kyodopress2/assets/img/kkkyodonews-site-logo_640x640.png",
-   "enqueuedAt": "2026-12-28T07:09:04.000Z",
-   "firstSeenAt": "2026-12-28T06:45:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T07:08:28.000Z",
+   "firstSeenAt": "2026-12-28T07:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-74cb4e8a2a49",
@@ -280,17 +278,16 @@
    "category": "tech",
    "source": "Yahoo!ニュース IT",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/288a674b1bfad3a78d3561c44a7c4616b399a58c483bb87227a419acaec466b6.jpg",
-   "enqueuedAt": "2026-12-28T07:09:04.000Z",
-   "firstSeenAt": "2026-12-28T07:09:04.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T07:08:28.000Z",
+   "firstSeenAt": "2026-12-28T07:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-d32843fde62a",
@@ -300,37 +297,35 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m050150000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-28T07:09:04.000Z",
-   "firstSeenAt": "2026-12-28T07:00:12.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T07:08:28.000Z",
+   "firstSeenAt": "2026-12-28T07:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-dd31c00380b0",
-   "link": "https://news.yahoo.co.jp/pickup/6607905?source=rss",
-   "title": "米大統領 キューバ解放の機会ある",
-   "summary": "",
+   "qid": "muse-ac3c573fe11f",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html",
+   "title": "イチローさん マリナーズOBのホームラン競争でファンわかせる",
+   "summary": "大リーグ、マリナーズなどで活躍し去年アメリカで野球殿堂入りしたイチローさんが、マリナーズの創設50周年を記念したOBによるホームラン競争に参加し、フェンスを越える当たりを連発して多くのファンをわかせました。",
    "category": "world",
-   "source": "Yahoo!ニュース国際",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/1d44b0851fc6ddb9fc5565e6fb1f5f0ca9246cb6e9061bca50343fa1fc61e210.jpg",
-   "enqueuedAt": "2026-12-28T07:09:04.000Z",
-   "firstSeenAt": "2026-12-28T07:09:04.000Z",
-   "overflowSource": "rss",
+   "source": "NHK国際",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200331_2608082033_0808205550_01_02.jpg",
+   "enqueuedAt": "2026-12-28T07:08:28.000Z",
+   "firstSeenAt": "2026-12-28T07:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
