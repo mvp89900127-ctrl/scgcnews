@@ -83,7 +83,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -423,7 +423,12 @@ def main():
             obj = rewrite_one(item, call, i)
         except Exception as e:  # noqa: BLE001
             print(f"  ! dropped: {e}", file=sys.stderr)
-            failed.append({"title": item["title"], "error": str(e)[:200]})
+            failed.append({"title": item["title"], "link": item.get("link") or "",
+                           "summary": item.get("summary") or "",
+                           "category": item["category"],
+                           "source": item.get("source") or "",
+                           "image": item.get("image") or "",
+                           "error": str(e)[:200]})
             continue
         body_len = len(re.sub(r"\s", "", obj["bodyJa"]))
         done.append({
@@ -448,6 +453,57 @@ def main():
           f"elapsed={elapsed:.1f}s avg={elapsed/max(len(items),1):.1f}s/item")
     for f in failed:
         print(f"  x dropped: {f['title'][:36]} ({f['error']})", file=sys.stderr)
+
+    # 溢出落盘（2026-12-28 新设计）：谷歌轮换全挂掉下来的稿子，追加进
+    # muse-queue.json（pending，overflowSource=api-overflow），供噜妹备用线认领。
+    # 注意：publish2.yml 的 Commit 步骤目前只 git add articles.json photos.json
+    # x-queue.json，这份写入在 Actions 里跑完就丢了、进不了仓库；要爸爸在浏览器
+    # 里把 muse-queue.json 加进 git add 后才真正生效。在那之前 runner 靠
+    # “RSS 首次见到 3 小时仍未发表”自己判断溢出。写队列失败绝不能影响主流程。
+    if failed:
+        try:
+            import hashlib
+            qpath = Path(args.queue)
+            if qpath.exists():
+                qdata = json.loads(qpath.read_text(encoding="utf-8"))
+                if not isinstance(qdata, dict) or "items" not in qdata:
+                    qdata = {"version": 1, "items": []}
+            else:
+                qdata = {"version": 1, "items": []}
+            qdata.setdefault("daily", {"date": datetime.now(
+                timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
+                "done": 0, "cap": 30})
+            qdata.setdefault("backup", {"status": "ok", "checkedAt": None,
+                                        "note": ""})
+            known = {(it.get("link") or "") for it in qdata["items"]}
+            appended = 0
+            for f in failed:
+                link = (f.get("link") or "").strip()
+                if not link or link in known:
+                    continue
+                qdata["items"].append({
+                    "qid": "muse-" + hashlib.sha1(
+                        link.encode("utf-8")).hexdigest()[:12],
+                    "link": link, "title": f.get("title") or "",
+                    "summary": f.get("summary") or "",
+                    "category": f.get("category") or "",
+                    "source": f.get("source") or "",
+                    "image": f.get("image") or "",
+                    "enqueuedAt": now_iso, "firstSeenAt": now_iso,
+                    "overflowSource": "api-overflow", "status": "pending",
+                    "claimedBy": None, "claimedAt": None, "attempts": 0,
+                    "articleId": None, "finishedAt": None,
+                    "lastError": f.get("error") or ""})
+                known.add(link)
+                appended += 1
+            if appended:
+                qdata["updatedAt"] = now_iso
+                qpath.write_text(json.dumps(qdata, ensure_ascii=False, indent=1),
+                                 encoding="utf-8")
+            print(f"overflow: {appended} 篇掉队稿写进 muse-queue.json "
+                  f"（需 workflow git add 生效）")
+        except Exception as e:  # noqa: BLE001
+            print(f"! overflow 写队列失败（不影响主流程）: {e}", file=sys.stderr)
 
     if args.dry_run:
         print(json.dumps(done, ensure_ascii=False, indent=1))

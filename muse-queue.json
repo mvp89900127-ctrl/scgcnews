@@ -1,18 +1,18 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T06:26:48.000Z",
- "runner": "lulu",
+ "updatedAt": "2026-12-28T06:38:19.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 0,
+  "sent": 0,
   "cap": 30
  },
- "quota": {
+ "backup": {
   "status": "ok",
-  "checkedAt": "2026-12-28T06:26:48.000Z",
-  "freeWeeklyUsedPct": 61,
-  "additionalLeft": "300亿",
-  "note": "种子：2026-12-28 14:28 建，噜噜这边周免费额度已用 61%，额外 token 剩 300 亿"
+  "checkedAt": "2026-12-28T06:38:19.000Z",
+  "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换先通知爸爸再切，不用再等确认。",
+  "activationPending": false,
+  "lastSentAt": null
  },
  "items": []
 }
