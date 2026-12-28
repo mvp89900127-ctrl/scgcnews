@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T20:38:29.000Z",
+ "updatedAt": "2026-12-28T21:07:10.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2414,12 +2414,12 @@
    "enqueuedAt": "2026-12-28T20:38:29.000Z",
    "firstSeenAt": "2026-12-28T20:38:29.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 489,
+   "finishedAt": "2026-12-28T21:07:10.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2440,6 +2440,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-393d6f9f137a",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xQ00tV3RQSlpLdURYZklBdUliMXd6QVMzOGd2ZWVxLXZEZHREVmpwbXdSUWpuWmZxWmk0QTZHY21Zalp2OWZ5cG9YT2Y1MTdFNFlrVlRLVG5FVHFmN3Z5OEp3ZUQxcF83ZzJNeFNSZ3VDdw?oc=5",
+   "title": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース - 読売新聞",
+   "summary": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース 読売新聞",
+   "category": "domestic",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T21:07:10.000Z",
+   "firstSeenAt": "2026-12-28T21:07:10.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
