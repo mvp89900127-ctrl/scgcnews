@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T12:08:32.000Z",
+ "updatedAt": "2026-12-28T12:23:36.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1643,6 +1643,25 @@
    "image": "",
    "enqueuedAt": "2026-12-28T12:08:32.000Z",
    "firstSeenAt": "2026-12-28T12:08:32.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-019dd94a13e3",
+   "link": "https://news.yahoo.co.jp/pickup/6607971?source=rss",
+   "title": "円下落 一時1ドル162円台後半に",
+   "summary": "",
+   "category": "finance",
+   "source": "Yahoo!ファイナンス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/60cade710ea11d4f29a66dcab289e5c80e4851bc89a2cc9e420f4350bd12f745.jpg",
+   "enqueuedAt": "2026-12-28T12:23:36.000Z",
+   "firstSeenAt": "2026-12-28T12:23:36.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
