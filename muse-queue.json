@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T17:12:58.000Z",
+ "updatedAt": "2026-12-28T17:08:28.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 18,
@@ -1978,24 +1978,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-8961984bcdb6",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE10bWpiSW1qaWR6a29SQTl3ZTVwd2lwU0ZTTXEwMTZsMDJkRks1RjgyQmZfMEdSR2xyQkJPb0c2cjFpOC1wRTlsR3Z0azZzOG1nZmJUcQ?oc=5",
-   "title": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も - 時事通信ニュース",
-   "summary": "２７年のスポーツ、プロ野球セ・リーグは新監督対決から＝女子サッカー、ラグビーのＷ杯も 時事通信ニュース",
+   "qid": "muse-60778cd73d88",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE04ZUxKTVRSSDVQelRrNXYwTjFoS2J0cEJ2SnExeWFtVmVkZWpLbHR4UF9xR2ZNeEJYU0prVVV4VXlOS21LUF9Xdm5LN0YtSVEwVndiQThUSDRVZDI5cEE?oc=5",
+   "title": "NHK大阪、スポーツの貴重映像公開 フィギュア＆サッカー＆野球＆マラソン 増田明美は43年前のアクシデントの真相語る【見どころ】 - 山陽新聞",
+   "summary": "NHK大阪、スポーツの貴重映像公開 フィギュア＆サッカー＆野球＆マラソン 増田明美は43年前のアクシデントの真相語る【見どころ】 山陽新聞",
    "category": "sports",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-28T17:12:58.000Z",
-   "firstSeenAt": "2026-12-28T17:12:58.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T17:08:28.000Z",
+   "firstSeenAt": "2026-12-28T17:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-315ca42d4f28",
@@ -2005,17 +2004,16 @@
    "category": "entertainment",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-28T17:12:58.000Z",
-   "firstSeenAt": "2026-12-28T17:12:58.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T17:08:28.000Z",
+   "firstSeenAt": "2026-12-28T17:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-c916fc02e990",
@@ -2025,17 +2023,16 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261228atH9S_o.jpg",
-   "enqueuedAt": "2026-12-28T17:12:58.000Z",
-   "firstSeenAt": "2026-12-28T12:52:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T17:08:28.000Z",
+   "firstSeenAt": "2026-12-28T17:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
