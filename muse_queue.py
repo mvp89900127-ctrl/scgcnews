@@ -7,16 +7,18 @@
 耗尽、掉下来的稿子，才进这个溢出队列走备用；备用由噜妹 LuMei 改写——
 噜噜把稿子发给她，她改完，噜噜写回仓库再部署。噜噜这边账号的 token
 不进这条线，不接线。爸爸已去噜妹那边亲口确认过备用安排，确认已完成。
-耗尽切换（备用首次启动）时先通知爸爸一声再切，不用再等确认：
-首次启动分两轮——第一轮只认领、落队列、通知爸爸，不发稿；下一轮
-再发给噜妹；中间 30 分钟是爸爸叫停的窗口。启动后连续发稿不再逐批通知。
+耗尽切换时直接切，不用爸爸确认（2026-12-28 14:45 爸爸新定，两步启动
+作废）：溢出稿出现当轮就发给噜妹，不等确认、不留叫停窗口；切换发生
+时通知爸爸一声（主聊天报一句“已切到噜妹”，是通知不是请示）。安静
+超过 90 分钟后的下一次发稿视为一次新的切换，只通知这一次，启动后
+连续发稿不再逐批通知。
 
 本脚本是队列的机械部分：取材结果入队、溢出判定、认领防重、改写校验、
 合并落盘。改写本身由噜妹做（不在脚本里），脚本只做校验、合并与状态管理。
 
 队列文件 muse-queue.json（仓库根目录，与 API 轮换共享）：
   version / updatedAt / daily{date(JST), done, sent, cap} /
-  backup{status(ok|paused), checkedAt, note, activationPending, lastSentAt} /
+  backup{status(ok|paused), checkedAt, note, lastSentAt} /
   items[] 每项：qid / link / title / summary / category / source /
   image / enqueuedAt / firstSeenAt / overflowSource(rss|api-overflow) /
   status(pending|claimed|done|dropped) / claimedBy /
@@ -36,14 +38,17 @@
   满 3 次进 dropped（不再发给噜妹，API 线仍可通过 RSS 接手）。
 - API 线（fetch_news.py / rewrite.py）读同一队列文件，跳过已认领
   （90 分钟内）与 48 小时内已发的链接，两边不重复改同一篇。
-- 备用首次启动分两轮（见上）；启动后连续发稿不再逐批通知。噜妹说停 /
-  没额度 / 爸爸叫停时，backup 记 paused，只入队、不认领、不发稿。
+- 耗尽切换直接切：溢出稿出现当轮就发给噜妹，不等确认、不留叫停窗口；
+  切换发生时通知爸爸一声（“已切到噜妹”，通知不是请示）。安静超过
+  90 分钟后的下一次发稿视为新的切换，只通知这一次。噜妹说停 /
+  没额度时，backup 记 paused，只入队、不认领、不发稿。
 
 用法（本地跑，BASE 为本文件所在目录）：
   python3 muse_queue.py prepare --articles live-articles.json \
       --queue muse-queue.json --raw raw_items.json --max 6
-      # 入队 + 认领溢出稿，stdout 打印 claimed / toSend / sendNow
-      # （sendNow=false 时只认领不发稿，等下一轮；见上）
+      # 入队 + 认领溢出稿，stdout 打印 claimed / toSend / sendNow / switched
+      # （toSend 非空时 sendNow=true，当轮就发；switched=true 表示本轮是
+      # 一次新的切换，runner 须通知爸爸“已切到噜妹”）
   python3 muse_queue.py sent --queue muse-queue.json [--qids q1,q2]
       # 发稿给噜妹后标记已发送（默认标记全部待发送的），更新 lastSentAt
   python3 muse_queue.py finish --articles live-articles.json \
@@ -71,7 +76,7 @@ CLAIM_TTL_MIN = 90      # 认领过期：90 分钟未完成可重新认领
 DONE_WINDOW_H = 48      # 已发链接的防重复窗口（与 fetch 去重窗口一致）
 MAX_ATTEMPTS = 3        # 改写失败重试上限
 OVERFLOW_AGE_H = 3       # 溢出判定：RSS 首次见到超过 3 小时仍未发表
-ACTIVATION_QUIET_MIN = 90  # 备用启动判定：上次发稿超过 90 分钟，视为新一轮启动
+SWITCH_QUIET_MIN = 90      # 切换通知判定：上次发稿超过 90 分钟后的下一次发稿，视为新的切换（只用于通知，不做门控）
 DAILY_CAP = 30          # 每天发给噜妹的上限（JST 日期计，按已发送数）
 PRUNE_DONE_DAYS = 7     # 已发记录保留 7 天后清理
 PRUNE_PENDING_H = 48    # 待办超过 48 小时清理（RSS 窗口已过）
@@ -100,7 +105,7 @@ def empty_queue():
     return {"version": 1, "updatedAt": now_iso(),
             "daily": {"date": today_jst(), "done": 0, "sent": 0, "cap": DAILY_CAP},
             "backup": {"status": "ok", "checkedAt": None, "note": "",
-                       "activationPending": False, "lastSentAt": None},
+                       "lastSentAt": None},
             "items": []}
 
 
@@ -115,10 +120,9 @@ def load_queue(path):
         data.setdefault("daily", {"date": today_jst(), "done": 0, "sent": 0,
                                   "cap": DAILY_CAP})
         data.setdefault("backup", {"status": "ok", "checkedAt": None, "note": "",
-                                   "activationPending": False,
                                    "lastSentAt": None})
         data["daily"].setdefault("sent", 0)
-        data["backup"].setdefault("activationPending", False)
+        data["backup"].pop("activationPending", None)  # 旧字段，两步启动已作废
         data["backup"].setdefault("lastSentAt", None)
         return data
     except Exception as e:  # noqa: BLE001
@@ -185,7 +189,7 @@ def release_stale(queue, now):
 def cmd_prepare(args):
     now = datetime.now(timezone.utc)
     queue = load_queue(args.queue)
-    # 备用暂停（噜妹说没额度 / 没回应 / 爸爸叫停）时只入队、不认领、不发稿。
+    # 备用暂停（噜妹说没额度 / 没回应）时只入队、不认领、不发稿。
     backup_paused = (queue.get("backup") or {}).get("status") == "paused"
     if backup_paused:
         print("prepare: 备用已暂停，只入队不认领", file=sys.stderr)
@@ -262,30 +266,19 @@ def cmd_prepare(args):
                 "lastError": it.get("lastError") or ""}
                for it in queue["items"]
                if it.get("status") == "claimed" and not it.get("sentAt")]
-    # 两步启动：备用首次启动（上次发稿超过 90 分钟，或上一轮留了待启动标记）
-    # 时，本轮只认领不发稿（sendNow=false），由 runner 通知爸爸，下一轮再发。
+    # 切换检测（只做通知判断，不做门控）：上次发稿超过 90 分钟（或从未
+    # 发过）且本轮有待发送的稿子，就是一次新的切换——本轮直接发稿，
+    # runner 同时通知爸爸“已切到噜妹”（通知不是请示，不等确认、不留
+    # 叫停窗口）。安静期内的连续发稿 switched=false，不再逐批通知。
     backup = queue.setdefault("backup", {})
     last_sent = parse_iso(backup.get("lastSentAt"))
-    already_active = bool(last_sent
-                          and (now - last_sent)
-                          <= timedelta(minutes=ACTIVATION_QUIET_MIN))
-    pending_activation = bool(backup.get("activationPending"))
-    if not to_send:
-        # 没有待发送的，启动标记作废（上一轮认领的可能已被 API 线发出），
-        # 下一批溢出重新走“先通知”流程。
-        backup["activationPending"] = False
-        send_now = False
-    elif not already_active and not pending_activation:
-        backup["activationPending"] = True
-        send_now = False
-        print("prepare: 备用首次启动，本轮只认领不发稿（先通知爸爸）",
-              file=sys.stderr)
-    else:
-        send_now = True
+    switched = bool(to_send and (last_sent is None or (now - last_sent)
+                                 > timedelta(minutes=SWITCH_QUIET_MIN)))
+    send_now = bool(to_send)
     save_queue(args.queue, queue)
     print(json.dumps({"claimed": claimed, "toSend": to_send,
                       "sendNow": send_now,
-                      "activationPending": bool(backup.get("activationPending")),
+                      "switched": switched,
                       "enqueuedNew": added,
                       "pendingTotal": sum(1 for it in queue["items"]
                                           if it.get("status") == "pending"),
@@ -384,7 +377,7 @@ def cmd_finish(args):
 
 def cmd_sent(args):
     """发稿给噜妹后调用：把待发送的稿子标记已发送，更新 lastSentAt、
-    清掉启动标记、累计今日已发送数。默认标记全部已认领未发送的；
+    累计今日已发送数。默认标记全部已认领未发送的；
     --qids 可只标记其中几篇。"""
     queue = load_queue(args.queue)
     now = datetime.now(timezone.utc)
@@ -401,7 +394,6 @@ def cmd_sent(args):
         marked.append(it["qid"])
     backup = queue.setdefault("backup", {})
     backup["lastSentAt"] = now_iso()
-    backup["activationPending"] = False
     queue["daily"]["sent"] = queue["daily"].get("sent", 0) + len(marked)
     save_queue(args.queue, queue)
     print(json.dumps({"sent": marked,
@@ -413,8 +405,8 @@ def cmd_sent(args):
 
 def cmd_backup(args):
     """更新队列里的备用（噜妹）状态：ok=可发稿，paused=停发（她说没额度 /
-    没回应 / 爸爸叫停时）。runner 读到 paused 就只入队、不认领、不发稿。
-    只改 status/checkedAt/note，保留 activationPending/lastSentAt。"""
+    没回应时）。runner 读到 paused 就只入队、不认领、不发稿。
+    只改 status/checkedAt/note，保留 lastSentAt。"""
     queue = load_queue(args.queue)
     backup = queue.setdefault("backup", {})
     backup.update({"status": args.status, "checkedAt": now_iso(),

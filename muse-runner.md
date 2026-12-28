@@ -18,22 +18,19 @@
   爸爸亲口告诉她）。正常认领发稿，不用再等确认。
 - 噜妹的额度、VM、仓库写操作，永远不要替她做主；她说停就停。
 
-## 耗尽切换：先通知爸爸，再切（两步走）
+## 耗尽切换：直接切，通知一声（不用确认）
 
-> 爸爸定的规矩：备用首次启动（谷歌掉下来、开始往噜妹那边发稿）时，
-> 先通知爸爸一声再切，不用再等他确认。定时任务给爸爸的通知是本轮结束
-> 时的最终消息，而发稿动作发生在同一轮内、会抢在通知送达之前，所以
-> 必须拆开：第一轮只认领、落队列、通知爸爸，不发稿；第二轮再发给噜妹。
-> 中间 30 分钟是爸爸叫停的窗口。
+> 爸爸定的规矩（2026-12-28 14:45 新定，两步启动作废）：谷歌额度耗尽、
+> 溢出稿出现，就当轮直接发给噜妹，不等确认、不留叫停窗口。切换发生时
+> 通知爸爸一声（主聊天报一句“已切到噜妹”，是通知不是请示）。
 
-- 判定由 `muse_queue.py prepare` 做：它输出 `sendNow`（本轮能不能发）
-  与 `toSend`（待发送的稿子）。`sendNow=false` 时只认领、不发稿；
-  `sendNow=true` 时发 `toSend` 里的稿子。
-- 启动后连续发稿（上次发稿在 90 分钟内）不再逐批通知；安静超过 90 分钟
-  后的下一次启动，重新走“先通知”流程。
-- 爸爸在两步之间的 30 分钟里叫停 → 不发稿，把 `backup` 记 paused
-  （`python3 muse_queue.py backup --queue muse-queue.json --status paused
-  --note "爸爸叫停"`）并推送，之后按他说的办。
+- 判定由 `muse_queue.py prepare` 做：它输出 `sendNow`（本轮能不能发，
+  `toSend` 非空时就是 true）、`toSend`（待发送的稿子）与 `switched`
+  （本轮是不是一次新的切换）。`switched=true` 时本轮发稿，同时在本轮
+  最终消息里通知爸爸（原话可用）：“爸爸，已切到噜妹，谷歌额度耗尽掉
+  下来的 N 篇溢出稿这轮发给她改了。”
+- 启动后连续发稿（上次发稿在 90 分钟内）`switched=false`，不再逐批通知；
+  安静超过 90 分钟后的下一次发稿，重新视为一次切换并通知一声。
 
 ## 关键数字
 
@@ -112,7 +109,8 @@ python3 muse_queue.py prepare --articles articles.json --queue muse-queue.json -
 ```
 
 - stdout 是 JSON：`claimed`（本轮新认领的）、`toSend`（待发送的，含上轮
-  认领未发的）、`sendNow`（本轮能不能发）、`activationPending`。
+  认领未发的）、`sendNow`（本轮能不能发，`toSend` 非空时就是 true）、
+  `switched`（本轮是不是一次新的切换，是则通知爸爸）。
 - `toSend` 为空 → 本轮无新溢出稿，记日志后结束（但第 2 步已收的改写稿
   仍按第 6–8 步处理）。
 - **`enqueuedNew > 0 时即使 0 认领也要推 `muse-queue.json`**（第 7 步，
@@ -148,15 +146,13 @@ python3 muse_queue.py prepare --articles articles.json --queue muse-queue.json -
 ```
 
 - 发稿成功后立即标记：`python3 muse_queue.py sent --queue muse-queue.json`
-  （更新 lastSentAt、清启动标记、累计今日已发送数）。
+  （更新 lastSentAt、累计今日已发送数）。
 - 发稿失败（消息没发出去）→ 不要标记 `sent`，记日志；认领 90 分钟后过期，
   下一轮重新认领再发；不要自己改写顶上。
-- **`sendNow=false` 时不发稿**：这是备用首次启动的第一轮，本轮只把认领
-  推上仓库（第 7 步），并在本轮最终消息里通知爸爸（原话可用）：
-  “爸爸，谷歌改写轮换掉了（N 篇稿子 3 小时没发出来），溢出稿已认领，
-  下一轮（约 30 分钟后）开始发给噜妹，不用再等你确认；你要是想叫停，
-  30 分钟内说一声就行。”
-  通知完本轮结束；下一轮 `sendNow` 会是 true，再发。
+- **`switched=true` 时通知爸爸**：本轮发稿的同时，在本轮最终消息里通知
+  爸爸一声（原话可用）：“爸爸，已切到噜妹，谷歌额度耗尽掉下来的 N 篇
+  溢出稿这轮发给她改了。”这是通知不是请示，不等他确认、不留叫停窗口。
+  `switched=false` 的轮次（启动后连续发稿）不再逐批通知。
 
 ### 第 6 步：校验与合并（先重拉，再合并）
 
@@ -231,7 +227,7 @@ python3 ~/workspace/custom-connectors/custom.github-dispatch/bin/dispatch.py
 
 每轮往 `~/workspace/goals/scgcnews-com/hidden_files/muse-runner.log`
 追加一行（UTC 时间 + 入队数 + 认领数 + 发稿数 + 合并 id + 每日累计 + 备注）。
-正常轮次只记日志，**不在主聊天发消息**（备用首次启动的通知除外，见第 5 步）。
+正常轮次只记日志，**不在主聊天发消息**（切换通知除外，见第 5 步）。
 
 ## 备用停发（噜妹说停 / 没额度 / 连续 6 轮没回）
 
@@ -254,8 +250,8 @@ python3 ~/workspace/custom-connectors/custom.github-dispatch/bin/dispatch.py
   才在主聊天报一声。
 - 连续 3 轮合并为 0 且网站 2 小时无新文章 → 在主聊天报一声（只报一次）。
 - 任何情况下都不要：用噜噜这边账号的 token 改写、替噜妹做主、
-  在备用首次启动的第一轮就发稿（必须先通知爸爸）、改 workflow 文件、
-  动 X/头条/微信公众号/微博/YouTube 的流水线、花钱、绑卡、实名。
+  改 workflow 文件、动 X/头条/微信公众号/微博/YouTube 的流水线、
+  花钱、绑卡、实名。
 
 ## 待办（不在本轮做）
 
