@@ -1,0 +1,115 @@
+# X自动发帖助手 · 抖音取材投稿队列追加
+#
+# 用途：第二个 X 号 @SongDynast3xjc 自动发帖流水线（抖音取材）的队列追加。
+# 所属项目：第二个 X 号（抖音取材）发帖流水线。
+
+name: Append douyin queue
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "抖音视频 ID（aweme_id，排重用，如 7724006191048202993）"
+        required: true
+        type: string
+      text:
+        description: "要发的中文正文（全文，约 140 字）"
+        required: true
+        type: string
+      video:
+        description: "视频文件地址（仓库 raw 地址，如 https://raw.githubusercontent.com/mvp89900127-ctrl/scgcnews/main/images/douyin/<id>.mp4）"
+        required: true
+        type: string
+      source_url:
+        description: "抖音原视频链接（可空）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: douyin-queue
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check video file is in the repo
+        env:
+          Q_ID: ${{ inputs.id }}
+        run: |
+          if [ ! -f "images/douyin/${Q_ID}.mp4" ]; then
+            echo "video file images/douyin/${Q_ID}.mp4 not in repo yet; push it first, then dispatch again" >&2
+            exit 1
+          fi
+          ls -l "images/douyin/${Q_ID}.mp4"
+
+      - name: Append task to x-queue-douyin.json
+        env:
+          Q_ID: ${{ inputs.id }}
+          Q_TEXT: ${{ inputs.text }}
+          Q_VIDEO: ${{ inputs.video }}
+          Q_SOURCE: ${{ inputs.source_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          qid = os.environ["Q_ID"].strip()
+          text = os.environ["Q_TEXT"]
+          video = os.environ["Q_VIDEO"].strip()
+          source = os.environ.get("Q_SOURCE", "").strip()
+          CST = timezone(timedelta(hours=8))
+
+          qfile = Path("x-queue-douyin.json")
+          data = json.loads(qfile.read_text(encoding="utf-8")) if qfile.exists() else {"tasks": []}
+          tasks = data.get("tasks", [])
+          if any(str(t.get("id")) == qid for t in tasks):
+              print(f"duplicate id {qid}, skip")
+              raise SystemExit(0)
+
+          item = {
+              "id": qid,
+              "text": text,
+              "video": video,
+              "status": "pending",
+              "queuedAt": datetime.now(CST).isoformat(timespec="seconds"),
+          }
+          if source:
+              item["source"] = source
+          tasks.append(item)
+
+          cutoff = (datetime.now(CST).date() - timedelta(days=30)).isoformat()
+          def _d(t):
+              try:
+                  return datetime.fromisoformat(str(t.get("queuedAt", "")).replace("Z", "+00:00")).date().isoformat()
+              except Exception:
+                  return cutoff
+          tasks = [t for t in tasks if _d(t) >= cutoff][-300:]
+
+          qfile.write_text(json.dumps({"tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"queued: {qid}（共 {len(tasks)} 条），video={video}")
+
+          keep = {str(t.get("id")) for t in tasks}
+          img_dir = Path("images/douyin")
+          if img_dir.is_dir():
+              for f in img_dir.glob("*.mp4"):
+                  if f.stem not in keep:
+                      f.unlink()
+                      print(f"pruned old video {f.name}")
+          PY
+
+      - name: Commit queue file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add x-queue-douyin.json images/douyin/
+          git diff --cached --quiet && echo "no change, skip commit" || git commit -m "X queue: append douyin draft ${{ inputs.id }} [skip ci]"
+          git push || (git pull --rebase && git push)
