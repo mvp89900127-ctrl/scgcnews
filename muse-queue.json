@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T11:37:42.000Z",
+ "updatedAt": "2026-12-28T11:38:27.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -1553,47 +1553,26 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-8d6c527dd0f7",
-   "link": "https://news.yahoo.co.jp/pickup/6607964?source=rss",
-   "title": "CDジャーナル休刊へ 3月発売号で",
-   "summary": "",
-   "category": "entertainment",
-   "source": "Yahoo!ニュースエンタメ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/bcb62759627d76ef9b89ca99494a9541dbaf1dd1df2ee57acd45cceca052d176.jpg",
-   "enqueuedAt": "2026-12-28T11:37:42.000Z",
-   "firstSeenAt": "2026-12-28T11:37:42.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-8254e5386606",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200361000.html",
+   "title": "ラグビー日本代表 3点及ばず テストマッチで豪州に競り負ける",
+   "summary": "ラグビー日本代表は8日夜、大阪で行われたテストマッチで来年のワールドカップの開催国のオーストラリア代表と対戦し、32対35で競り負けました。",
+   "category": "weather",
+   "source": "NHK科学・医療",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200361_2608082149_0808215903_01_02.jpg",
+   "enqueuedAt": "2026-12-28T11:38:27.000Z",
+   "firstSeenAt": "2026-12-28T11:38:27.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-e252c2e82333",
-   "link": "https://www.jiji.com/jc/article?k=2026122800746&g=pol&m=rss",
-   "title": "中道、クラファン１億円国庫納付",
-   "summary": "",
-   "category": "politics",
-   "source": "時事通信",
-   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261228at91S_ogp.jpg",
-   "enqueuedAt": "2026-12-28T11:37:42.000Z",
-   "firstSeenAt": "2026-12-28T08:20:00.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
