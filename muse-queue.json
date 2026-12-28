@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T15:08:40.000Z",
+ "updatedAt": "2026-12-28T15:08:23.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 0,
@@ -1853,17 +1853,35 @@
    "category": "domestic",
    "source": "Yahoo!ニュース国内",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/a4c5b24b78a9fe3ce25131d50354ec205247d089ad9f5cb5ab62090ede6b56c5.jpg",
-   "enqueuedAt": "2026-12-28T15:06:56.000Z",
-   "firstSeenAt": "2026-12-28T15:06:56.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-28T15:08:23.000Z",
+   "firstSeenAt": "2026-12-28T15:08:23.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-abcf769f6be0",
+   "link": "https://news.livedoor.com/article/detail/33172766/",
+   "title": "『スター・ウォーズ』キャリー・フィッシャー没後10年、娘ビリーが追悼「悲しみに期限はない」「10年経っても、悲しみのエキスパートにはなれない」",
+   "summary": "『スター・ウォーズ』シリーズのレイア・オーガナ役で知られるキャリー・フィッシャーが亡くなってから、2026年12月27日で10年が経過した。娘で俳優のビリー・ラードが、自身のに亡き母への思いをつづっている。 フィッシャーは2016年12月27日に60歳で死去。その翌日には、ラードの祖母で『雨に唄えば』（1952）などで知られるデビー・レイノルズも亡くなった。ラード自身も『スター・ウォーズ／フォースの覚醒』（2015）よりコニックス役でシリーズに参加し、母との共演を果たして 全文 THE RIVER 12月28日21時18分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/d/8/d86e7_1815_d68a1ed3_642752b9.jpg",
+   "enqueuedAt": "2026-12-28T15:08:23.000Z",
+   "firstSeenAt": "2026-12-28T15:08:23.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
