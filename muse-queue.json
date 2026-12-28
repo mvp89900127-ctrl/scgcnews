@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T19:53:44.000Z",
+ "updatedAt": "2026-12-28T20:06:48.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2240,12 +2240,12 @@
    "enqueuedAt": "2026-12-28T19:43:43.000Z",
    "firstSeenAt": "2026-12-28T19:43:43.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 502,
+   "finishedAt": "2026-12-28T20:06:48.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -2285,6 +2285,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3ec6b56e0324",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83QXY3bEIzbG1JX0dsREJzUVlfODhfRU15YUR2LV8zdHFpZVBRLV9mb2FmLTJPUXM1V09DODRhNVMxbGNRb1VUd25BNTVfaDRic3VMbUc0dWZBa1Q3ZlUtMlFnUFZHdW9pR0xCemdROXplQ085aW4xcFR2V2NVaGc?oc=5",
+   "title": "駐日キューバ大使館「国際法に違反 正当化できず」（ABEMA TIMES） - Yahoo!ニュース",
+   "summary": "駐日キューバ大使館「国際法に違反 正当化できず」（ABEMA TIMES） Yahoo!ニュース",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T20:06:48.000Z",
+   "firstSeenAt": "2026-12-28T20:06:48.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-ff80e6428a93",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjNUtSeTRZXzBWU1JWT2ZMUEVTOVk1empBOEdBck5QNktTU1dPcXhHdmpPWjFrdWU4WFppMkpqaHlBaHlEbG9aN3ZQc21NOGhpaWtFYV9PdkNBMG9qYkVN?oc=5",
+   "title": "2040年の日経平均株価は「24万円」に到達する可能性があると予想 その根拠は？ 野村アセットマネジメント・石黒英之 - 野村證券",
+   "summary": "2040年の日経平均株価は「24万円」に到達する可能性があると予想 その根拠は？ 野村アセットマネジメント・石黒英之 野村證券",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-28T20:06:48.000Z",
+   "firstSeenAt": "2026-12-28T20:06:48.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
