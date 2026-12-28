@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T10:23:36.000Z",
+ "updatedAt": "2026-12-28T10:37:26.000Z",
  "daily": {
   "date": "2026-12-28",
   "done": 26,
@@ -145,13 +145,13 @@
    "enqueuedAt": "2026-12-28T06:40:42.000Z",
    "firstSeenAt": "2026-12-28T06:40:42.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 784,
+   "finishedAt": "2026-12-28T10:37:26.000Z",
    "lastError": ""
   },
   {
@@ -1127,12 +1127,12 @@
    "enqueuedAt": "2026-12-28T09:53:27.000Z",
    "firstSeenAt": "2026-12-28T09:53:27.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 781,
+   "finishedAt": "2026-12-28T10:37:26.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -1204,12 +1204,12 @@
    "enqueuedAt": "2026-12-28T10:06:45.000Z",
    "firstSeenAt": "2026-12-28T10:06:45.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 783,
+   "finishedAt": "2026-12-28T10:37:26.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -1363,6 +1363,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-2649afe55420",
+   "link": "https://www.itmedia.co.jp/news/article/2612/28/2000004469/",
+   "title": "「広告を見ただけ」でiPhoneを乗っ取られる？ 古いiOS狙う攻撃、なぜ急増 専門家に聞く",
+   "summary": "三菱UFJ銀行などが、広告の表示やクリックでiPhoneが不正プログラムに感染する可能性に注意を促している。見ただけで乗っ取りは本当に起こり得るのか、どう備えればよいのかを、セキュリティ企業ラックの専門家に聞いた。",
+   "category": "tech",
+   "source": "ITmedia",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/28/2000004469/10016169/2048",
+   "enqueuedAt": "2026-12-28T10:37:26.000Z",
+   "firstSeenAt": "2026-12-28T10:04:15.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-18987a998b2c",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/030/284000c",
+   "title": "「爆発音で目が覚めた」キューバに空爆、付近住民が証言 米報道",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m030285000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-28T10:37:26.000Z",
+   "firstSeenAt": "2026-12-28T10:34:50.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
