@@ -4217,5 +4217,19 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/818.jpg"
+ },
+ "821": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059819_KZ8_6228-430x287.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/entame/2026-12-29_4059819/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/821.jpg"
  }
 }
