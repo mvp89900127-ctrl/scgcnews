@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T02:38:32.000Z",
+ "updatedAt": "2026-12-29T02:38:37.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3134,26 +3134,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-f388452f7237",
-   "link": "https://news.yahoo.co.jp/pickup/6608012?source=rss",
-   "title": "C・ロナ 通算1000得点へ「重圧」",
-   "summary": "",
-   "category": "sports",
-   "source": "Yahoo!ニューススポーツ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/847433a165aafc13819d96e629493cfaa8c173e7624e35678169885e2cff98a3.jpg",
-   "enqueuedAt": "2026-12-29T02:38:22.000Z",
-   "firstSeenAt": "2026-12-29T02:38:22.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-af915dbf885c",
    "link": "https://news.yahoo.co.jp/pickup/6608020?source=rss",
    "title": "キューバ邦人約40人 全員安全確認",
@@ -3161,37 +3141,16 @@
    "category": "society",
    "source": "Yahoo!ニュース国内",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/90009f31510df6f0220b3e490eaa088d239fd2ec35aaf11c0869b8ec58d20480.jpg",
-   "enqueuedAt": "2026-12-29T02:38:22.000Z",
-   "firstSeenAt": "2026-12-29T02:38:22.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T02:38:37.000Z",
+   "firstSeenAt": "2026-12-29T02:38:37.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-ccae4dc40aa0",
-   "link": "https://news.yahoo.co.jp/pickup/6608010?source=rss",
-   "title": "マイナポータル1/4朝まで全て停止",
-   "summary": "",
-   "category": "tech",
-   "source": "Yahoo!ニュース IT",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/48a80b2cecafb0d8db8c65935b3139981d29db15ba994f5d0b52c306d512cfd5.jpg",
-   "enqueuedAt": "2026-12-29T02:38:22.000Z",
-   "firstSeenAt": "2026-12-29T02:38:22.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
