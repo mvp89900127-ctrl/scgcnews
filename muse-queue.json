@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T10:23:25.000Z",
+ "updatedAt": "2026-12-29T10:37:43.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3339,13 +3339,13 @@
    "enqueuedAt": "2026-12-29T04:07:26.000Z",
    "firstSeenAt": "2026-12-29T03:00:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 826,
+   "finishedAt": "2026-12-29T10:37:43.000Z",
    "lastError": ""
   },
   {
@@ -3512,12 +3512,12 @@
    "enqueuedAt": "2026-12-29T05:08:28.000Z",
    "firstSeenAt": "2026-12-29T05:08:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 827,
+   "finishedAt": "2026-12-29T10:37:43.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -4000,6 +4000,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-aeff7dae8448",
+   "link": "https://mainichi.jp/articles/20261229/k00/00m/310/219000c",
+   "title": "北海道・岩内の新聞販売店火災、焼け跡から5人目の遺体発見",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m310217000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-29T10:37:43.000Z",
+   "firstSeenAt": "2026-12-29T10:22:21.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
