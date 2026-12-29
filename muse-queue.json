@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T23:37:08.000Z",
+ "updatedAt": "2026-12-29T23:38:30.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5194,6 +5194,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/f56e812f22b09935c75ea7aacecceab271297b33e16c299441787ec18090e03a.jpg",
    "enqueuedAt": "2026-12-29T23:23:24.000Z",
    "firstSeenAt": "2026-12-29T23:23:24.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-4049876ff816",
+   "link": "https://toyokeizai.net/articles/-/967499?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "｢利益を追求したら仕事になる､そんなのゾッとする｣39年会社に尽くした男性が､定年後に見つけた《でたらめ》という居場所 | ライフ | 東洋経済オンライン",
+   "summary": "39年間勤めた会社を辞めた川原千明さんは､定年後に｢でたらめ編み｣という独自の趣味に人生の居場所を見出しました。現在は､会社員時代の\"きっちり\"から解放され､自由気ままに創作を楽しむ日々。川原さんが…",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/a/d/1200w/img_ad8333abad5703450df72f698c49f982297126.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-29T23:38:30.000Z",
+   "firstSeenAt": "2026-12-29T23:38:30.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
