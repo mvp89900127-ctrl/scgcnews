@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T03:53:28.000Z",
+ "updatedAt": "2026-12-29T04:07:26.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3327,6 +3327,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1b6fa5b0a3e0",
+   "link": "https://www.itmedia.co.jp/news/article/2612/29/2000004459/",
+   "title": "AIに200万円渡してネットショップを1年運営させてみた──Alibabaの研究者らがシミュレーション 資産14倍の例も",
+   "summary": "中国AlibabaのQwenチームや香港科技大学（HKUST）などに所属する研究者らが発表した論文「E-Commerce Bench: Evaluating LLM Agents on Long-Horizon Autonomous Business Operation」は、AIモデルに1年間のネットショップ経営を任せ、その長期的なビジネス運用能力を検証した研究報告だ。",
+   "category": "economy",
+   "source": "ITmedia",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/29/2000004459/10009910/2048",
+   "enqueuedAt": "2026-12-29T04:07:26.000Z",
+   "firstSeenAt": "2026-12-29T03:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-c416d29a2818",
+   "link": "https://news.yahoo.co.jp/pickup/6608023?source=rss",
+   "title": "新浜レオン 会見場で膝スラ3連発",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/2ae854ac0d4417726b297600babec445cea4f7e06868b909d6f3b96280aa6198.jpg",
+   "enqueuedAt": "2026-12-29T04:07:26.000Z",
+   "firstSeenAt": "2026-12-29T04:07:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
