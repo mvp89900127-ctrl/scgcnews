@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T20:08:31.000Z",
+ "updatedAt": "2026-12-29T20:23:32.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -4866,6 +4866,25 @@
    "image": "",
    "enqueuedAt": "2026-12-29T20:08:31.000Z",
    "firstSeenAt": "2026-12-29T20:08:31.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e9be2b78b006",
+   "link": "https://www.jiji.com/jc/article?k=2026122900146&g=pol&m=rss",
+   "title": "外務省、外交機密の保全強化 ＬＡＮ３系統、米英水準目指す",
+   "summary": "",
+   "category": "domestic",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229ax02S_o.jpg",
+   "enqueuedAt": "2026-12-29T20:23:32.000Z",
+   "firstSeenAt": "2026-12-29T20:23:32.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
