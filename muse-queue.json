@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T13:23:31.000Z",
+ "updatedAt": "2026-12-29T13:37:16.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4282,13 +4282,13 @@
    "enqueuedAt": "2026-12-29T13:06:41.000Z",
    "firstSeenAt": "2026-12-29T13:06:41.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 830,
+   "finishedAt": "2026-12-29T13:37:16.000Z",
    "lastError": ""
   },
   {
