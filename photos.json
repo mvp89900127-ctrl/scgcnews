@@ -4602,5 +4602,43 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/851.jpg"
+ },
+ "857": {
+  "url": "https://live.staticflickr.com/24/66296057_a7aac27011_b.jpg",
+  "credit": "撮影: Ken Lund / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/75683070@N00/66296057",
+  "query": "world city skyline",
+  "photo_title": "Dallas, Texas Skyline from I-35 Eastbound",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/857.jpg"
+ },
+ "855": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/e5ca172f762fee6d74b8c8904782400b33ce197f7b49840c23c1b48e0cfcb04a.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607990?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/855.jpg"
+ },
+ "854": {
+  "url": "https://live.staticflickr.com/2949/15479505345_1028c7588f_b.jpg",
+  "credit": "撮影: slp07 / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/128413581@N05/15479505345",
+  "query": "world city skyline",
+  "photo_title": "Dubai City",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/854.jpg"
  }
 }

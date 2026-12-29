@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T17:47:53.000Z",
+ "updatedAt": "2026-12-29T17:49:45.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 24,
@@ -4705,6 +4705,25 @@
    "image": "",
    "enqueuedAt": "2026-12-29T17:21:37.000Z",
    "firstSeenAt": "2026-12-29T17:21:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-36d05b6b2751",
+   "link": "https://www.jiji.com/jc/article?k=2026122900843&g=flash&m=rss",
+   "title": "ロシア大統領はキューバ大統領と電話会談し、米国の攻撃は「国際法の基本原則に反する」との見方を示した",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image-flash.jpg",
+   "enqueuedAt": "2026-12-29T17:49:45.000Z",
+   "firstSeenAt": "2026-12-29T17:49:45.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
