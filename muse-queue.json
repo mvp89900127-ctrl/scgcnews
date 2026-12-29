@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T04:37:38.000Z",
+ "updatedAt": "2026-12-29T04:38:31.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3414,37 +3414,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/437afb73041d0d19363570a0af740233fb161fe2fc75fdc6c8483650ea9f6bf2.jpg",
-   "enqueuedAt": "2026-12-29T04:37:38.000Z",
-   "firstSeenAt": "2026-12-29T04:37:38.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T04:38:31.000Z",
+   "firstSeenAt": "2026-12-29T04:38:31.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-6d5a5dac20fa",
-   "link": "https://news.yahoo.co.jp/pickup/6608029?source=rss",
-   "title": "きゃりー 紅白は「びっくり」衣装",
-   "summary": "",
-   "category": "entertainment",
-   "source": "Yahoo!ニュースエンタメ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/161a4c9974cd65665c149e42354061fb90240408599d41c8ec0872af6f182313.jpg",
-   "enqueuedAt": "2026-12-29T04:37:38.000Z",
-   "firstSeenAt": "2026-12-29T04:37:38.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
