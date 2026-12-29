@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T14:06:57.000Z",
+ "updatedAt": "2026-12-29T14:23:27.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4485,6 +4485,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-c1ade21c56ef",
+   "link": "https://news.yahoo.co.jp/pickup/6608099?source=rss",
+   "title": "外務省 キューバ危険情報引き上げ",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/e7c932426549130fa2b625ae01f20757fb21bbc5d87465c42ae9a0a7bcea3dcb.jpg",
+   "enqueuedAt": "2026-12-29T14:23:27.000Z",
+   "firstSeenAt": "2026-12-29T14:23:27.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
