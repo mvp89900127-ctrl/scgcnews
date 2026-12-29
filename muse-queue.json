@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T10:07:42.000Z",
+ "updatedAt": "2026-12-29T10:08:35.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3923,27 +3923,26 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-a39b72e9fa43",
-   "link": "https://news.yahoo.co.jp/pickup/6608074?source=rss",
-   "title": "なぜ円安は続く 日本経済の現状",
-   "summary": "",
-   "category": "finance",
-   "source": "Yahoo!ファイナンス",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/efe6d3c1d5bb9ebff70e1a28733a01f09db94aa7ba7a7b6854fe9f7394796ee0.jpg",
-   "enqueuedAt": "2026-12-29T10:07:42.000Z",
-   "firstSeenAt": "2026-12-29T10:07:42.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-ce292cee285a",
+   "link": "https://news.livedoor.com/article/detail/33180327/",
+   "title": "『アベンジャーズ』出演俳優たちの驚きのギャラ！",
+   "summary": "ヒーローたちが大集結する『アベンジャーズ／ドゥームズデイ』が、金曜公開の洋画として史上最高の初日興行収入を記録した。「アベンジャーズ」シリーズ7年ぶりの新作となる本作は、アイアンマン役で知られるロバート・ダウニー・Jr.が、新たな脅威〈ドクター・ドゥーム〉としてカムバックすることでも注目を集めている。本作の大ヒットを記念して、シリーズ出演俳優たちの驚きのギャラを紹介する。 全文 クランクイン！ 12月29日12時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/2/d/2df7d_203_e06df6d2_10e37d32.jpg",
+   "enqueuedAt": "2026-12-29T10:08:35.000Z",
+   "firstSeenAt": "2026-12-29T10:08:35.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-50e76b75bf39",
@@ -3953,17 +3952,16 @@
    "category": "world",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/02/21/20260221k0000m030113000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-29T10:07:42.000Z",
-   "firstSeenAt": "2026-12-29T09:46:28.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T10:08:35.000Z",
+   "firstSeenAt": "2026-12-29T10:08:35.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-141da877cbc9",
@@ -3973,17 +3971,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/771e2e2ee8ee38d6efcce729bb546a2a8e8c7a15cef6f9fe20c5c2dda31e30d3.jpg",
-   "enqueuedAt": "2026-12-29T10:07:42.000Z",
-   "firstSeenAt": "2026-12-29T10:07:42.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T10:08:35.000Z",
+   "firstSeenAt": "2026-12-29T10:08:35.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
