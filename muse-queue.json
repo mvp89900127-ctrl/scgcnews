@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T08:07:00.000Z",
+ "updatedAt": "2026-12-29T08:23:57.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3752,6 +3752,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-6b6618888f99",
+   "link": "https://news.yahoo.co.jp/pickup/6608060?source=rss",
+   "title": "仮設住宅に骨箱4個 残された夫婦",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/29/1a29194d08accf120e881e1749e8a3a49b7467946ba2c908bb6c58c9e5d51a44.jpg",
+   "enqueuedAt": "2026-12-29T08:23:57.000Z",
+   "firstSeenAt": "2026-12-29T08:23:57.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
