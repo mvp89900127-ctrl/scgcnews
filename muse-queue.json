@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T05:08:28.000Z",
+ "updatedAt": "2026-12-29T05:37:20.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3538,6 +3538,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6d5a5dac20fa",
+   "link": "https://news.yahoo.co.jp/pickup/6608029?source=rss",
+   "title": "きゃりー 紅白は「びっくり」衣装",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/161a4c9974cd65665c149e42354061fb90240408599d41c8ec0872af6f182313.jpg",
+   "enqueuedAt": "2026-12-29T05:37:20.000Z",
+   "firstSeenAt": "2026-12-29T05:37:20.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-134c7ce7739a",
+   "link": "https://news.yahoo.co.jp/pickup/6608026?source=rss",
+   "title": "店頭から水族館に ホテイウオ人気",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/a10f5066aa8944959932017ab68528a09fc3317ffe7e7f1da0047f1d9b2cd2c0.jpg",
+   "enqueuedAt": "2026-12-29T05:37:20.000Z",
+   "firstSeenAt": "2026-12-29T05:37:20.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
