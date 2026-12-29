@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T02:38:37.000Z",
+ "updatedAt": "2026-12-29T02:53:31.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3143,6 +3143,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/90009f31510df6f0220b3e490eaa088d239fd2ec35aaf11c0869b8ec58d20480.jpg",
    "enqueuedAt": "2026-12-29T02:38:37.000Z",
    "firstSeenAt": "2026-12-29T02:38:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-2440bf893ea8",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/310/156000c",
+   "title": "個性豊かな4コマ漫画が並ぶ 北九州国際漫画大賞の受賞作を展示",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m310182000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-29T02:53:31.000Z",
+   "firstSeenAt": "2026-12-29T02:53:31.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
