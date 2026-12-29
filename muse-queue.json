@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T18:09:10.000Z",
+ "updatedAt": "2026-12-29T18:17:20.000Z",
  "daily": {
   "date": "2026-12-30",
-  "done": 24,
+  "done": 25,
   "sent": 28,
   "cap": 30
  },
@@ -2451,12 +2451,12 @@
    "enqueuedAt": "2026-12-28T20:38:29.000Z",
    "firstSeenAt": "2026-12-28T20:38:29.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T18:06:42.000Z",
+   "status": "done",
+   "claimedBy": null,
+   "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 859,
+   "finishedAt": "2026-12-29T18:17:20.000Z",
    "lastError": "parse: all backends exhausted: None",
    "sentAt": "2026-12-29T18:08:03.000Z"
   },
