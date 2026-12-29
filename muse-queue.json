@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T12:08:42.000Z",
+ "updatedAt": "2026-12-29T12:23:30.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4204,6 +4204,25 @@
    "image": "",
    "enqueuedAt": "2026-12-29T12:08:42.000Z",
    "firstSeenAt": "2026-12-29T12:08:42.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6cff3e517550",
+   "link": "https://news.yahoo.co.jp/pickup/6608089?source=rss",
+   "title": "不正生コン マンション40件で使用",
+   "summary": "",
+   "category": "economy",
+   "source": "Yahoo!ニュース経済",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/73f4fb83823bff0d00fcbeeb959af6b6d4b997d744282de72002501c2cd5a2c5.jpg",
+   "enqueuedAt": "2026-12-29T12:23:30.000Z",
+   "firstSeenAt": "2026-12-29T12:23:30.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
