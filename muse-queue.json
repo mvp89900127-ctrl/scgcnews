@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T13:53:27.000Z",
+ "updatedAt": "2026-12-29T14:06:57.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4445,6 +4445,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e86d3b34e12e",
+   "link": "https://toyokeizai.net/articles/-/968735?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "利上げか？円安か？【唐鎌大輔氏】 | ビジネス | 東洋経済オンライン",
+   "summary": "【出演者】 唐鎌 大輔（からかま・だいすけ） みずほ銀行 チーフマーケット・エコノミスト 2004年慶応義塾大学経済学部卒。JETRO、日本経済研究センター、欧州委員会経済金融総局（ベルギー）を経て…",
+   "category": "economy",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/b/c/1200w/img_bc1e43ac37b163e3f64550694ee763c5136320.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-29T14:06:57.000Z",
+   "firstSeenAt": "2026-12-29T12:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-cf1022350af9",
+   "link": "https://news.yahoo.co.jp/pickup/6608102?source=rss",
+   "title": "小学館 約228万人分情報漏えいか",
+   "summary": "",
+   "category": "tech",
+   "source": "Yahoo!ニュース IT",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/11448421b5d388406391373ee4131f3646310d9df8bae4c27ceec677cd7d9baf.jpg",
+   "enqueuedAt": "2026-12-29T14:06:57.000Z",
+   "firstSeenAt": "2026-12-29T14:06:57.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
