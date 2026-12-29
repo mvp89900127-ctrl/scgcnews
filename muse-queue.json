@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T15:44:00.000Z",
+ "updatedAt": "2026-12-29T15:45:20.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 10,
@@ -4542,6 +4542,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/7ff945933158e5e399ee8a5262bc027da2f29c49ba352cf2888e986f4676f6a4.jpg",
    "enqueuedAt": "2026-12-29T15:08:30.000Z",
    "firstSeenAt": "2026-12-29T15:08:30.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0e3fe3c862f6",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015192491000.html",
+   "title": "【詳細】ロシア ウクライナに軍事侵攻（8月8日の動き）",
+   "summary": "ロシアによるウクライナに対する軍事侵攻が続いています。ウクライナの各地でロシア軍とウクライナ軍が戦闘を続けていて、大勢の市民が国外へ避難しています。戦闘の状況や関係各国の外交など、ウクライナ情勢をめぐる8日（日本時間）の動きを随時更新でお伝えします。（日本とウクライナ、およびロシアのモスクワとは6時間の時差があります）",
+   "category": "world",
+   "source": "NHK国際",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015192491_2607311858_0808162543_01_02.jpg",
+   "enqueuedAt": "2026-12-29T15:45:20.000Z",
+   "firstSeenAt": "2026-12-29T15:45:20.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,

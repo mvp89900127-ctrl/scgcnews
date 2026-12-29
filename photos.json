@@ -4426,5 +4426,71 @@
   "height": 1200,
   "hd": true,
   "local": "images/cc/833.jpg"
+ },
+ "842": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261228at91S_ogp.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026122800746&g=pol&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/842.jpg"
+ },
+ "841": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/dcd9b50151f9229d405c84d88479c21d286877c0e389a326278954e5c73f7b3e.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607973?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/841.jpg"
+ },
+ "840": {
+  "url": "https://live.staticflickr.com/4131/5203688754_ab989419e8_b.jpg",
+  "credit": "撮影: martha_chapa95 / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/56192190@N05/5203688754",
+  "query": "soccer stadium",
+  "photo_title": "Soccer Stadium",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/840.jpg"
+ },
+ "839": {
+  "url": "https://live.staticflickr.com/2383/1816831388_f535761734_b.jpg",
+  "credit": "撮影: Andre Deak / CC0 via Openverse",
+  "license": "cc0",
+  "foreign_landing_url": "https://www.flickr.com/photos/30578078@N00/1816831388",
+  "query": "world city skyline",
+  "photo_title": "São Paulo - Skyline by night",
+  "width": 1024,
+  "height": 669,
+  "hd": false,
+  "local": "images/cc/839.jpg"
+ },
+ "838": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/28/f847d23025f1e06d6a3c3db5f6bbe80b29e861c0602e89121d70fcdaf6e1ac4c.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6607945?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/838.jpg"
  }
 }
