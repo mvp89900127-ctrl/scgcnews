@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T20:06:57.000Z",
+ "updatedAt": "2026-12-29T20:08:31.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -4845,17 +4845,16 @@
    "category": "domestic",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229ds44_o.jpg",
-   "enqueuedAt": "2026-12-29T20:06:57.000Z",
-   "firstSeenAt": "2026-12-29T06:14:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T20:08:31.000Z",
+   "firstSeenAt": "2026-12-29T20:08:31.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-22a9fc861a09",
@@ -4865,17 +4864,16 @@
    "category": "economy",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-29T20:06:57.000Z",
-   "firstSeenAt": "2026-12-29T20:06:57.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T20:08:31.000Z",
+   "firstSeenAt": "2026-12-29T20:08:31.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
