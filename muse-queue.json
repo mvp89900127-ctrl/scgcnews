@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T00:07:04.000Z",
+ "updatedAt": "2026-12-29T00:53:33.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2902,6 +2902,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-e41a03ff606f",
+   "link": "https://news.livedoor.com/article/detail/33178644/",
+   "title": "『ビリーと魔法のはじまり』にアースラや魔法のじゅうたん、『ズートピア2』のゲイリーも 制作陣が明かす隠れキャラクター＆オマージュ",
+   "summary": "ディズニー・アニメーション・スタジオの劇場最新作『ビリーと魔法のはじまり』（公開中）には、歴代のディズニー作品にちなんだキャラクターやアイテム、音楽が随所に隠されている。ファウン・ヴィーラスンソーン監督、ジェイソン・ハンド監督、脚本を担当したジャレド・ブッシュが、ディズニーファンに向けて仕掛けた遊び心あふれる演出の数々を明かした。【動画】『ビリーと魔法のはじまり』日本版本予告本作は、ディズニー100周年後初のオリジナル作品。 全文 オリコンニュース 12月29日08時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/f/1/f1790_760_2503131_20261229_074950_size640wh_91220070.jpg",
+   "enqueuedAt": "2026-12-29T00:53:33.000Z",
+   "firstSeenAt": "2026-12-29T00:53:33.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
