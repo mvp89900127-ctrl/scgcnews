@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T07:53:35.000Z",
+ "updatedAt": "2026-12-29T08:07:00.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3712,6 +3712,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-b677e9d4a461",
+   "link": "https://news.yahoo.co.jp/pickup/6608052?source=rss",
+   "title": "地震で娘ら失う 家再建目指す夫婦",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/29/1a29194d08accf120e881e1749e8a3a49b7467946ba2c908bb6c58c9e5d51a44.jpg",
+   "enqueuedAt": "2026-12-29T08:07:00.000Z",
+   "firstSeenAt": "2026-12-29T08:07:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-6b677cf253c8",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PQl9Jb3Zrd3RtRTJQblFyRUN3UldhUGRmaFJJVmlWOHVDbmZtdE9oRDBianlGRHpuSXoyNFNFTGozQzBFOUgyNVdFMGNtclphN3BGNzNMQS1vcG8?oc=5",
+   "title": "キューバ情勢で日経平均株価は上昇 外国為替市場では円安進む 最新の経済ニュース【随時更新】 - ABEMA",
+   "summary": "キューバ情勢で日経平均株価は上昇 外国為替市場では円安進む 最新の経済ニュース【随時更新】 ABEMA",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T08:07:00.000Z",
+   "firstSeenAt": "2026-12-29T08:07:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
