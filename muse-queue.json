@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T18:30:43.000Z",
+ "updatedAt": "2026-12-29T18:38:51.000Z",
  "daily": {
   "date": "2026-12-30",
-  "done": 25,
-  "sent": 28,
+  "done": 26,
+  "sent": 29,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-29T18:08:03.000Z"
+  "lastSentAt": "2026-12-29T18:38:51.000Z"
  },
  "items": [
   {
@@ -1711,7 +1711,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-492731f0c9e1",
@@ -1810,7 +1811,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-9624fe85a46b",
@@ -2065,7 +2067,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-a09ef285dde5",
@@ -2084,7 +2087,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-4cc527086f44",
@@ -2399,7 +2403,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-3d9f7dbe929c",
@@ -2471,13 +2476,14 @@
    "enqueuedAt": "2026-12-28T21:08:33.000Z",
    "firstSeenAt": "2026-12-28T21:08:33.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T18:36:45.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": null
   },
   {
    "qid": "muse-308061743eca",
@@ -2490,13 +2496,14 @@
    "enqueuedAt": "2026-12-28T21:23:31.000Z",
    "firstSeenAt": "2026-12-28T21:23:31.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 862,
+   "finishedAt": "2026-12-29T18:38:51.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-29T18:38:51.000Z"
   },
   {
    "qid": "muse-cdb1d7799582",
@@ -4127,12 +4134,12 @@
    "enqueuedAt": "2026-12-29T11:08:29.000Z",
    "firstSeenAt": "2026-12-29T11:08:29.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 860,
+   "finishedAt": "2026-12-29T18:36:45.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -4321,13 +4328,13 @@
    "enqueuedAt": "2026-12-29T13:06:41.000Z",
    "firstSeenAt": "2026-12-29T13:06:41.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 858,
+   "finishedAt": "2026-12-29T18:36:45.000Z",
    "lastError": ""
   },
   {
@@ -4763,25 +4770,6 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m030247000p/0c10.jpg?1",
    "enqueuedAt": "2026-12-29T18:09:10.000Z",
    "firstSeenAt": "2026-12-29T18:09:10.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-53c126aef343",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE55MUQxcVhZdFlVWFdyV3dxZWJhWXFSRUhheFR5SUphM0I1WkNhQjNjQld6TFd2bDRqT2lXTlowVGdCV0t0WUEzRk10aXItOXJkSGRmMzhLSnNDUVRBYkJMX3NGLWt3akhVaTZhMllObmliRXcxcXM3Rm5KZENORmM?oc=5",
-   "title": "最も“難しいスポーツ”ってどれ？ 野球は９位でサッカーは10位、バスケ４位、テニス７位…ESPNの60競技ランキングが話題に - Yahoo!ニュース",
-   "summary": "最も“難しいスポーツ”ってどれ？ 野球は９位でサッカーは10位、バスケ４位、テニス７位…ESPNの60競技ランキングが話題に Yahoo!ニュース",
-   "category": "sports",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-29T18:30:43.000Z",
-   "firstSeenAt": "2026-12-29T18:30:43.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
