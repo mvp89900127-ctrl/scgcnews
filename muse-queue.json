@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T02:08:37.000Z",
+ "updatedAt": "2026-12-29T02:15:47.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3067,6 +3067,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/da08fa295dbc1aed65640f5f2bb46310056703863fbafaea88ebbe0a4107556a.jpg",
    "enqueuedAt": "2026-12-29T02:08:37.000Z",
    "firstSeenAt": "2026-12-29T02:08:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3abe53913acb",
+   "link": "https://news.yahoo.co.jp/pickup/6608022?source=rss",
+   "title": "食品値上げ 来年1-4月に4919品目",
+   "summary": "",
+   "category": "economy",
+   "source": "Yahoo!ニュース経済",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/b5f4c514044bff060ab805c2cdcf1ee953b10fe03a2c2f7b37c7f71b784a3f60.jpg",
+   "enqueuedAt": "2026-12-29T02:15:47.000Z",
+   "firstSeenAt": "2026-12-29T02:15:47.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
