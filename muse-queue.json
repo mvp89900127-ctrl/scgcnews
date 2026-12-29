@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T11:08:29.000Z",
+ "updatedAt": "2026-12-29T11:37:14.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4115,6 +4115,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-7937cf8b0346",
+   "link": "https://news.yahoo.co.jp/pickup/6608083?source=rss",
+   "title": "みな実が出産「少しずつ母親に」",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/10a9a46af8631b55b287eb672e82c558fceab617ef727802daad9cdf6c830085.jpg",
+   "enqueuedAt": "2026-12-29T11:37:14.000Z",
+   "firstSeenAt": "2026-12-29T11:37:14.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-a2d90f6547a2",
+   "link": "https://www.kyodo.co.jp/pr/2026-12-29_4059825/",
+   "title": "【2026東進調査③】 2026年ダブル合格者の進学先分析 「関関同立」ダブル合格者 同志社選択が97％超",
+   "summary": "昨年逆転した関西と関西学院、今年の結果は？ キャンパス立地の影響も 2026年12月29日株式会社ナガセ東進ハイスクール・東進衛星予備校 東進ハイスクール・東進衛星予備校などを運営する株式会社ナガセ（本社：東京都武蔵野市…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI3im_5McUn8iL-430x142.png",
+   "enqueuedAt": "2026-12-29T11:37:14.000Z",
+   "firstSeenAt": "2026-12-29T03:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
