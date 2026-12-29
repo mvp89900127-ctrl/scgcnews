@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T10:08:35.000Z",
+ "updatedAt": "2026-12-29T10:23:25.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3973,6 +3973,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/771e2e2ee8ee38d6efcce729bb546a2a8e8c7a15cef6f9fe20c5c2dda31e30d3.jpg",
    "enqueuedAt": "2026-12-29T10:08:35.000Z",
    "firstSeenAt": "2026-12-29T10:08:35.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-364dbf187a1d",
+   "link": "https://news.livedoor.com/article/detail/33180326/",
+   "title": "矢田亜希子、変わらぬ若々しさに「48歳に見えない」 誕生日の装いに反響",
+   "summary": "女優・矢田亜希子が、29日までにInstagramを更新。誕生日を迎えた近影を公開すると、その若々しさに「可愛い」「すごく綺麗」などの反響が集まっている。【写真】48歳とはおもえないほどかわいい矢田亜希子12月23日生まれの矢田は今年で48歳になり、Instagramへ動画を投稿。ハッピーバースデーのバルーンが飾られた部屋をバックに撮影されたムービーに映る彼女は、イエローのセーターを着用し、ファンへ「こんばんわ。 全文 クランクイン！ 12月29日12時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/3/e/3e6cf_203_631b0dda_e83e89d2.jpg",
+   "enqueuedAt": "2026-12-29T10:23:25.000Z",
+   "firstSeenAt": "2026-12-29T10:23:25.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
