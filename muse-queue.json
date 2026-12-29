@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T03:37:09.000Z",
+ "updatedAt": "2026-12-29T03:53:28.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3308,6 +3308,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-1b9b98da1963",
+   "link": "https://news.livedoor.com/article/detail/33179824/",
+   "title": "ホロライブ・星街すいせい、“人生のバイブル”と語るゲームのリメイクに興奮して早口オタクに「珍しいすいちゃんが見れて嬉しいw」",
+   "summary": "「ホロライブ」所属VTuber・星街すいせいさんが、自身のYouTubeチャンネルの雑談配信で、“人生のバイブル”と語る大好きなゲーム『テイルズ オブ ジ アビス』の魅力を早口で熱弁。リスナーから反響が寄せられている。【動画】大好きな『ジ アビス』など「テイルズ」の話しをするすいせいさん（59：45ごろ）本作は2005年発売のRPGで、今月にはリメイク版となる『テイルズ オブ ジ アビス リプライズ』の発売が発表され、ゲームファンの間で大きな話題となっていた。 全文 クランクイン！ 12月29日11時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/d/c/dc09f_203_0c960096_6bf15bc4.jpg",
+   "enqueuedAt": "2026-12-29T03:53:28.000Z",
+   "firstSeenAt": "2026-12-29T03:53:28.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
