@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T02:22:26.000Z",
+ "updatedAt": "2026-12-29T02:29:11.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3105,6 +3105,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/23/20261223k0000m310250000p/0c10.jpg?1",
    "enqueuedAt": "2026-12-29T02:22:26.000Z",
    "firstSeenAt": "2026-12-29T02:22:26.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-aaae441ae905",
+   "link": "https://mainichi.jp/articles/20261229/k00/00m/030/030000c",
+   "title": "トランプ政権:強硬派のルビオ国務長官もルーツ 変革の日を待つ在米キューバ系",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m030016000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-29T02:29:11.000Z",
+   "firstSeenAt": "2026-12-29T02:29:11.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
