@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T20:37:42.000Z",
+ "updatedAt": "2026-12-29T20:53:35.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -4885,6 +4885,25 @@
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229ax02S_o.jpg",
    "enqueuedAt": "2026-12-29T20:23:32.000Z",
    "firstSeenAt": "2026-12-29T20:23:32.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-f6ebd3dd2b8d",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015199761000.html",
+   "title": "カリブ海のトリニダード・トバゴと協力推進で一致 茂木外相",
+   "summary": "中南米を歴訪中の茂木外務大臣は、カリブ海のトリニダード・トバゴでソバース外相と会談し、エネルギー分野を含む幅広い分野で協力を推進していくことで一致しました。",
+   "category": "politics",
+   "source": "NHK政治",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015199761_2608080714_0808074828_01_02.jpg",
+   "enqueuedAt": "2026-12-29T20:53:35.000Z",
+   "firstSeenAt": "2026-12-29T20:53:35.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
