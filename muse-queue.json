@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T11:53:25.000Z",
+ "updatedAt": "2026-12-29T12:07:29.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4167,12 +4167,12 @@
    "enqueuedAt": "2026-12-29T11:53:25.000Z",
    "firstSeenAt": "2026-12-29T11:53:25.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 576,
+   "finishedAt": "2026-12-29T12:07:29.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -4193,6 +4193,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-56b651c3865f",
+   "link": "https://www.jiji.com/jc/article?k=2026122900706&g=obt&m=rss",
+   "title": "岡三証券グループ元会長の加藤哲夫さん死去",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image.png",
+   "enqueuedAt": "2026-12-29T12:07:29.000Z",
+   "firstSeenAt": "2026-12-29T10:09:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
