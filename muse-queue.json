@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T17:01:44.000Z",
+ "updatedAt": "2026-12-29T17:12:19.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 17,
-  "sent": 20,
+  "sent": 23,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-29T16:37:35.000Z"
+  "lastSentAt": "2026-12-29T17:12:19.000Z"
  },
  "items": [
   {
@@ -1707,7 +1707,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T15:36:54.000Z",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2059,9 +2059,9 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2078,9 +2078,9 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2097,13 +2097,14 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-29T17:12:19.000Z"
   },
   {
    "qid": "muse-c4f98126e6e4",
@@ -2216,13 +2217,14 @@
    "enqueuedAt": "2026-12-28T19:09:49.000Z",
    "firstSeenAt": "2026-12-28T19:09:49.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-29T17:12:19.000Z"
   },
   {
    "qid": "muse-dba9a981c5a1",
@@ -2273,13 +2275,14 @@
    "enqueuedAt": "2026-12-28T19:43:43.000Z",
    "firstSeenAt": "2026-12-28T19:43:43.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-29T17:12:02.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-29T17:12:19.000Z"
   },
   {
    "qid": "muse-eeddc4dc204a",
@@ -4632,6 +4635,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-65da51fff6ed",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE02YVZoWVlSY1hhNjFsTkx6czNnOFFUUXVhVGFEeHFaWkhZbkxLWktUN1Z2SUljejRYNlIzNGpZbHhXS2dON0Y2WnRtMlRLLU40d3VCWkdCVEw3Qjk3OVlFLVl3UjRLb1BWT0Mw?oc=5",
+   "title": "9月30日「交通事故死ゼロを目指す日」に合わせ、久留米市の西鉄安武駅周辺で交通安全活動を実施 - PR TIMES",
+   "summary": "9月30日「交通事故死ゼロを目指す日」に合わせ、久留米市の西鉄安武駅周辺で交通安全活動を実施 PR TIMES",
+   "category": "society",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T17:12:02.000Z",
+   "firstSeenAt": "2026-12-29T17:12:02.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
