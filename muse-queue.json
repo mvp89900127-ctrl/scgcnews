@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T05:08:23.000Z",
+ "updatedAt": "2026-12-29T05:08:28.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3426,24 +3426,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-6d5a5dac20fa",
-   "link": "https://news.yahoo.co.jp/pickup/6608029?source=rss",
-   "title": "きゃりー 紅白は「びっくり」衣装",
-   "summary": "",
-   "category": "entertainment",
-   "source": "Yahoo!ニュースエンタメ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/161a4c9974cd65665c149e42354061fb90240408599d41c8ec0872af6f182313.jpg",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T05:08:23.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-0ce701afa55f",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNnZHT1VwdWVXOVdfT1ZMV205QUk2Vlk0b3kzTndPenpBeWp6NE05WmFpUWRpOFloQXU0c0xsbGlkc3VxVUU5WHU5UnNKLXpmTFdIeEtHckF0VHEzVnRzWGlXejh0VXJWTTNVZU5yRng3TkJ1RC1qNnlna2lTbUttbHpmSTU3RmZvWV9iTFdxcDVNNnV1OFRUUlNDSTFIUTQ?oc=5",
+   "title": "2027年のスポーツ予定は？サッカー・野球・バレーボール・ラグビーの大会は何がある？ - Goal.com",
+   "summary": "2027年のスポーツ予定は？サッカー・野球・バレーボール・ラグビーの大会は何がある？ Goal.com",
+   "category": "sports",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-568df70b3afc",
@@ -3453,17 +3452,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059833_img_648651_5-430x270.jpg",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T03:59:10.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-3c122cb64f14",
@@ -3473,17 +3471,16 @@
    "category": "society",
    "source": "Yahoo!ニュース国内",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/653431221e9a4a71b3c942edf025138e6d1a8440bc258c6a0da4fa5f6ff214e9.jpg",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T05:08:23.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-6bd8cbcc3cf8",
@@ -3493,17 +3490,16 @@
    "category": "tech",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2612/29/2000004472/10016189/2048",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T02:54:02.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-a053ebc2714c",
@@ -3512,18 +3508,17 @@
    "summary": "モデルの梨花が、29日までに自身のInstagramを更新。15歳の長男と撮影した写真を公開すると、「イケメン」「大きく逞しく育たれた」などファンから反響が寄せられた。【写真】まるで恋人みたいな梨花＆長男の仲睦まじい2ショットプライベートでは2010年1月に一般男性と結婚。2011年11月に第1子男児を出産している梨花。今回の投稿では「愛する息子へ生まれてきてくれて、ありがとう。私を母親にしてくれて、ありがとう」とつづり、長男との写真をアップ。 全文 クランクイン！ 12月29日12時05分",
    "category": "weather",
    "source": "livedoorニュース国内",
-   "image": "",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T03:05:00.000Z",
-   "overflowSource": "rss",
+   "image": "https://image.news.livedoor.com/newsimage/stf/8/1/81c24_203_6c289a99_60c84ed9.jpg",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-39f290b94283",
@@ -3533,17 +3528,16 @@
    "category": "finance",
    "source": "Yahoo!ファイナンス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/450448ad3eba0c90970b79d49d0bb527ef9e7bb504497254dfdd1792df18de51.jpg",
-   "enqueuedAt": "2026-12-29T05:08:23.000Z",
-   "firstSeenAt": "2026-12-29T05:08:23.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T05:08:28.000Z",
+   "firstSeenAt": "2026-12-29T05:08:28.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
