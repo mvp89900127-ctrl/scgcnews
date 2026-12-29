@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T15:09:43.000Z",
+ "updatedAt": "2026-12-29T15:08:30.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 0,
@@ -4510,26 +4510,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-f92f8f8a4ba4",
-   "link": "https://news.yahoo.co.jp/pickup/6608100?source=rss",
-   "title": "元日は冬の嵐 道路への影響に注意",
-   "summary": "",
-   "category": "domestic",
-   "source": "Yahoo!ニュース国内",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/8144cf82bf03e915551dff9250d806adbbffd00a2b8cdee7313e945b54a24087.jpg",
-   "enqueuedAt": "2026-12-29T15:07:57.000Z",
-   "firstSeenAt": "2026-12-29T15:07:57.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-995a2d01350a",
    "link": "https://news.yahoo.co.jp/pickup/6608086?source=rss",
    "title": "維新与党入り1年「次の一手」語る",
@@ -4537,17 +4517,16 @@
    "category": "trend",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/d1f1356af20bc03e2c5dd372f39a199c438a79048b427407f8d2a00deeebf40c.jpg",
-   "enqueuedAt": "2026-12-29T15:07:57.000Z",
-   "firstSeenAt": "2026-12-29T15:07:57.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T15:08:30.000Z",
+   "firstSeenAt": "2026-12-29T15:08:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-961486fe3763",
@@ -4557,17 +4536,16 @@
    "category": "society",
    "source": "Yahoo!ニュース国内",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/7ff945933158e5e399ee8a5262bc027da2f29c49ba352cf2888e986f4676f6a4.jpg",
-   "enqueuedAt": "2026-12-29T15:07:57.000Z",
-   "firstSeenAt": "2026-12-29T15:07:57.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T15:08:30.000Z",
+   "firstSeenAt": "2026-12-29T15:08:30.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
