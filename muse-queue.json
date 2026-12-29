@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T08:23:57.000Z",
+ "updatedAt": "2026-12-29T08:37:22.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3281,12 +3281,12 @@
    "enqueuedAt": "2026-12-29T03:23:28.000Z",
    "firstSeenAt": "2026-12-29T03:23:28.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 823,
+   "finishedAt": "2026-12-29T08:37:22.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -3771,6 +3771,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-fb2301394767",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9uZTgyT2FWWG5KYVNfekpqZFU2cFZjWFRtVXhOVmIwLW5Ib2tucU9HNmdCQzB2Nk5oQkpaOEtsRDhRVmltNGdrazZLdkJTQQ?oc=5",
+   "title": "【速報】日経平均株価 東証大納会前日は808円高 アメリカのキューバ攻撃の影響なく大幅に値上がり - FNNプライムオンライン",
+   "summary": "【速報】日経平均株価 東証大納会前日は808円高 アメリカのキューバ攻撃の影響なく大幅に値上がり FNNプライムオンライン",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T08:37:22.000Z",
+   "firstSeenAt": "2026-12-29T08:37:22.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
