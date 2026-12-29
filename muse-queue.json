@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T11:06:54.000Z",
+ "updatedAt": "2026-12-29T11:08:29.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4098,26 +4098,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-10e452fb35e3",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFAyZHRQYjM3dk9mQ0kyMXlJVFV2ZHN2anhCcFNrWFVhQnVKR016aDJsRmFqcVYzWGQtTjhMcTBrdXc5RHgx?oc=5",
-   "title": "日本国内の経験者は推計33万人に！ピックルボールジャパン「ピックルボール」【DIMEトレンド大賞/レジャー・リテール部門賞】 - @DIME アットダイム",
-   "summary": "日本国内の経験者は推計33万人に！ピックルボールジャパン「ピックルボール」【DIMEトレンド大賞/レジャー・リテール部門賞】 @DIME アットダイム",
-   "category": "domestic",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-29T11:06:54.000Z",
-   "firstSeenAt": "2026-12-29T11:06:54.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-26181107ecfa",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oS3J3MkhyUkYyWk80YVpWazZKZXVEcWpuUmRQOUNqTnhwOU03cC0wWTBDUVgzMm02OVR5M2dfTVdRZXFxck95LUNjRzdMS1lOejRQaHBfU0JHa3RZTktNVUpoeFJLbVpkRmczZ9IBckFVX3lxTFBLNFVSLVNLS3hYQnFrVnNTY3ZqbVBodkMtSUF1NVFHa3NpbDFCdFI0RUdwb2xfNHpybEVkSmFfU2xqNWVkWEtNaE9jVjBRLWY4Q3pJVTAxWE5DMzNZVlI1MDBwRWNpcEp0NW52MlFra0tLUQ?oc=5",
    "title": "【高校サッカー】高校野球担当記者も仰天の選手宣誓 80万インプ記録の佐賀東「感動スピーチ」誕生の裏側 - Infoseek",
@@ -4125,17 +4105,16 @@
    "category": "sports",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-29T11:06:54.000Z",
-   "firstSeenAt": "2026-12-29T11:06:54.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T11:08:29.000Z",
+   "firstSeenAt": "2026-12-29T11:08:29.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
