@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T11:37:14.000Z",
+ "updatedAt": "2026-12-29T11:53:25.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4155,6 +4155,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-e1ad32641c3b",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200281000.html",
+   "title": "【プロ野球結果】中日 首位阪神に勝利 今シーズン初の5連勝",
+   "summary": "プロ野球は6試合が行われ、セ・リーグの中日が首位・阪神に勝って今シーズン初の5連勝です。",
+   "category": "weather",
+   "source": "NHK科学・医療",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200281_2608081909_0808215734_01_02.jpg",
+   "enqueuedAt": "2026-12-29T11:53:25.000Z",
+   "firstSeenAt": "2026-12-29T11:53:25.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-ee66e1831bd9",
+   "link": "https://news.livedoor.com/article/detail/33182874/",
+   "title": "このあと7時から放送『アベンジャーズ／エンドゲーム』の前に 前作『インフィニティ・ウォー』のあらすじをおさらい【消えたヒーロー一覧】",
+   "summary": "マーベル・スタジオの映画『アベンジャーズ／エンドゲーム』（2019年）が、きょう29日午後7時からフジテレビ系で地上波初放送される。2008年公開の『アイアンマン』から始まったマーベル・シネマティック・ユニバース（MCU）の22作品に及ぶ物語の集大成として、世界中の観客を熱狂させた作品だ。7年ぶりのシリーズ最新作『アベンジャーズ／ドゥームズデイ』が劇場公開中の今、改めて観ておきたい一作でもある。 全文 オリコンニュース 12月29日18時38分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/8/f/8f935_760_2503253_20261207_012757_size640wh_47539513.jpg",
+   "enqueuedAt": "2026-12-29T11:53:25.000Z",
+   "firstSeenAt": "2026-12-29T11:53:25.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
