@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T22:07:24.000Z",
+ "updatedAt": "2026-12-29T22:08:27.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -4954,26 +4954,6 @@
    "lastError": ""
   },
   {
-   "qid": "muse-d2f62ac93141",
-   "link": "https://toyokeizai.net/articles/-/967109?utm_source=rss&utm_medium=http&utm_campaign=link_back",
-   "title": "サステナ開示で問われる経営者の｢当事者能力｣､投資家がAIで企業を見極める時代に日本企業は何を示すべきか | ビジネス | 東洋経済オンライン",
-   "summary": "2027年から大手上場企業に義務化されるSSBJ（サステナビリティ基準委員会）基準による情報開示は､日本企業に100年ぶりの大改革をもたらします。財務指標に加え､持続可能性やリスク対応能力が厳しく問…",
-   "category": "finance",
-   "source": "東洋経済",
-   "image": "https://tk.ismcdn.jp/mwimgs/d/5/1200w/img_d5e5e3e89770a3a77b1dd1745c47f350159326.jpg?nextgen=false",
-   "enqueuedAt": "2026-12-29T22:07:24.000Z",
-   "firstSeenAt": "2026-12-29T22:00:00.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-5dc98abeef46",
    "link": "https://news.yahoo.co.jp/pickup/6608095?source=rss",
    "title": "木村萌那がプロ初黒星 SAHOがV4",
@@ -4981,17 +4961,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/4c62b6d1ced7ee5b47cedc03bf64251a452989a46b8efc6ea40fb891842bf801.jpg",
-   "enqueuedAt": "2026-12-29T22:07:24.000Z",
-   "firstSeenAt": "2026-12-29T22:07:24.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T22:08:27.000Z",
+   "firstSeenAt": "2026-12-29T22:08:27.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
