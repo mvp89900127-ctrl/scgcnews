@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T17:19:55.000Z",
+ "updatedAt": "2026-12-29T17:21:37.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 20,
@@ -4655,6 +4655,63 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-1c3c94181c77",
+   "link": "https://www.jiji.com/jc/article?k=2026123000007&g=int&m=rss",
+   "title": "米国のキューバ攻撃「国際法に反する」 プーチン氏",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image.png",
+   "enqueuedAt": "2026-12-29T17:21:37.000Z",
+   "firstSeenAt": "2026-12-29T17:21:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-280fdfaf9d50",
+   "link": "http://www3.nhk.or.jp/news/html/20260807/k10015199711000.html",
+   "title": "石油元売りに新交付金案 原油の代替調達促す 経産省会合で",
+   "summary": "原油の調達先を多角化するため、石油元売り会社がホルムズ海峡をはじめリスクの高いルートを避けて調達する場合、会社に対して交付金を支給するという案が7日に開かれた経済産業省の会合で新たに示されました。",
+   "category": "finance",
+   "source": "NHK経済",
+   "image": "",
+   "enqueuedAt": "2026-12-29T17:21:37.000Z",
+   "firstSeenAt": "2026-12-29T17:21:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-7c1a08d6a3f0",
+   "link": "http://www.asahi.com/articles/ASVDY5GG8VDYTIPE00ZM.html?ref=rss",
+   "title": "男女2人はねられ死亡 別の事故で路上にいたか 大分・宇佐市の国道",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-29T17:21:37.000Z",
+   "firstSeenAt": "2026-12-29T17:21:37.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
