@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T12:37:12.000Z",
+ "updatedAt": "2026-12-29T12:53:34.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4251,6 +4251,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-d09c962b8d5b",
+   "link": "https://news.livedoor.com/article/detail/33183299/",
+   "title": "年末年始は眠る黒猫に癒やされて ピクサー最新作、暖炉の前で過ごす2時間の動画公開",
+   "summary": "『リメンバー・ミー』などを手がけたディズニー＆ピクサーの劇場最新作『水の都のネロ』（2027年3月19日公開）。同作の主人公である黒猫のネロが、暖炉の前で眠る姿を約2時間にわたって楽しめる動画が、ピクサーの公式YouTubeチャンネルで公開されている。【動画】ネロと一緒に暖炉のそばでゆったりとくつろいで12月19日に公開された動画のタイトルは「Gatto | Cozy Cat」。 全文 オリコンニュース 12月29日20時03分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/b/7/b7e25_760_2503268_20261229_195555_size640wh_75614760.jpg",
+   "enqueuedAt": "2026-12-29T12:53:34.000Z",
+   "firstSeenAt": "2026-12-29T12:53:34.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
