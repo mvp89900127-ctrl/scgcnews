@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T06:07:44.000Z",
+ "updatedAt": "2026-12-29T06:08:42.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3580,24 +3580,23 @@
    "lastError": ""
   },
   {
-   "qid": "muse-29c6a1268843",
-   "link": "https://mainichi.jp/articles/20261228/k00/00m/010/103000c",
-   "title": "「眼中にないのか」 騒音軽減の約束ほご 不信募る米軍基地の町",
+   "qid": "muse-ef83181380bf",
+   "link": "http://www.asahi.com/articles/ASVDY11Y5VDYOIPE004M.html?ref=rss",
+   "title": "三重・熊野で住宅全焼、2人の遺体 90代の姉妹と連絡取れず",
    "summary": "",
    "category": "domestic",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m010104000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-29T06:07:44.000Z",
-   "firstSeenAt": "2026-12-29T06:00:20.000Z",
-   "overflowSource": "rss",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-29T06:08:42.000Z",
+   "firstSeenAt": "2026-12-29T06:08:42.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
