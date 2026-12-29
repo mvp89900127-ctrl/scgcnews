@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T01:06:47.000Z",
+ "updatedAt": "2026-12-29T01:08:40.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2961,6 +2961,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-f91c6bc6cbd7",
+   "link": "http://www.asahi.com/articles/ASVDX0G4WVDXUTIL00MM.html?ref=rss",
+   "title": "「私的訓練」企画か、元自衛官の人物像 階級社会とは異なる関係性",
+   "summary": "",
+   "category": "world",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-29T01:08:40.000Z",
+   "firstSeenAt": "2026-12-29T01:08:40.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
