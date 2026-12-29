@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T19:36:47.000Z",
+ "updatedAt": "2026-12-29T19:53:40.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -4817,6 +4817,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-e133832687c0",
+   "link": "https://news.livedoor.com/article/detail/33182734/",
+   "title": "ステイサム映画と3県警がタイアップ 闇バイト撲滅を訴える",
+   "summary": "日本の警察が、今年もジェイソン・ステイサムとタッグを組む。神奈川県警察、埼玉県警察、大阪府警察が、ステイサム主演のアクション映画『ビーキーパー2』とのタイアップポスターを制作した。 2025年1月公開の前作『ビーキーパー』は、詐欺集団によって恩人の命を奪われた元極秘工作員の養蜂家が、怒りに任せて犯罪組織を壊滅させる痛快リベンジアクション。前作でも日本の警察とのタイアップが実現していたが、続編でもステイサムが日本の治安維持に一役買うこととなった。 全文 THE RIVER 12月30日03時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/6/d/6d732_1815_282ea5f6_35545548.jpg",
+   "enqueuedAt": "2026-12-29T19:53:40.000Z",
+   "firstSeenAt": "2026-12-29T19:53:40.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
