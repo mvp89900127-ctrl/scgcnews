@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T03:07:02.000Z",
+ "updatedAt": "2026-12-29T03:23:28.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -3250,6 +3250,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-9b4344a78ace",
+   "link": "https://www.kyodo.co.jp/culture/2026-12-29_4059816/",
+   "title": "独ミステリー小説が “三冠” の快挙 法廷の常識を覆す『暗黒の瞬間』、続編刊行も決定",
+   "summary": "年末恒例の主要ミステリーランキングで、ドイツ発の話題作が快挙を成し遂げた。東京創元社が刊行するエリーザ・ホーフェン著『暗黒の瞬間』（浅井晶子訳）が、「このミステリーがすごい！2027年版」海外編、「週刊文春ミステリーベ…",
+   "category": "world",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059816_9527-295-45dacd41d8d8e157da467291db953c3a-1833x2673-1-430x627.jpg",
+   "enqueuedAt": "2026-12-29T03:23:28.000Z",
+   "firstSeenAt": "2026-12-29T03:23:28.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-602107917ea4",
+   "link": "https://www.jiji.com/jc/article?k=2026122900236&g=spo&m=rss",
+   "title": "高梨、悔しい飛躍 Ｗ杯ジャンプ",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229at04S_o.jpg",
+   "enqueuedAt": "2026-12-29T03:23:28.000Z",
+   "firstSeenAt": "2026-12-29T03:23:28.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
