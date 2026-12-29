@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T13:37:16.000Z",
+ "updatedAt": "2026-12-29T13:38:34.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4361,6 +4361,25 @@
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229at03S_o.jpg",
    "enqueuedAt": "2026-12-29T13:23:31.000Z",
    "firstSeenAt": "2026-12-29T13:23:31.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-10e452fb35e3",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFAyZHRQYjM3dk9mQ0kyMXlJVFV2ZHN2anhCcFNrWFVhQnVKR016aDJsRmFqcVYzWGQtTjhMcTBrdXc5RHgx?oc=5",
+   "title": "日本国内の経験者は推計33万人に！ピックルボールジャパン「ピックルボール」【DIMEトレンド大賞/レジャー・リテール部門賞】 - @DIME アットダイム",
+   "summary": "日本国内の経験者は推計33万人に！ピックルボールジャパン「ピックルボール」【DIMEトレンド大賞/レジャー・リテール部門賞】 @DIME アットダイム",
+   "category": "domestic",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T13:38:34.000Z",
+   "firstSeenAt": "2026-12-29T13:38:34.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
