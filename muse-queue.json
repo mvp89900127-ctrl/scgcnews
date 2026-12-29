@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T00:53:33.000Z",
+ "updatedAt": "2026-12-29T01:06:47.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -2921,6 +2921,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-43ec23203f58",
+   "link": "http://www.asahi.com/articles/ASVDX349MVDXUTNB01RM.html?ref=rss",
+   "title": "「希望の星」が性加害 治療始めた専門家、3500人と向き合い本に",
+   "summary": "",
+   "category": "world",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-29T01:06:47.000Z",
+   "firstSeenAt": "2026-12-28T23:20:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-8dd97351e515",
+   "link": "https://www.kyodo.co.jp/entame/2026-12-29_4059813/",
+   "title": "剛力彩芽「自分に負けるのが一番嫌」 復讐劇に挑む2027年は「たくましく生きようかな」【インタビュー】",
+   "summary": "剛力彩芽が主演するドラマ「逆襲シンデレラ～毒妹のすべてを奪うまで～」が、1月6日深夜0時30分からテレ東ほかで放送がスタートする。本作は、さいマサ氏の同名漫画を原作に、幸せの絶頂からどん底へと突き落とされた主人公が、自…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059813_03ff80c2d9b41cccd965952d29ceb23f-430x286.jpg",
+   "enqueuedAt": "2026-12-29T01:06:47.000Z",
+   "firstSeenAt": "2026-12-29T01:00:03.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
