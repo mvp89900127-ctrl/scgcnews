@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T20:53:35.000Z",
+ "updatedAt": "2026-12-29T21:07:26.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -1707,7 +1707,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T19:11:44.000Z",
+   "claimedAt": "2026-12-29T21:07:26.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -1805,9 +1805,9 @@
    "enqueuedAt": "2026-12-28T13:53:29.000Z",
    "firstSeenAt": "2026-12-28T13:53:29.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T19:36:47.000Z",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -4809,13 +4809,13 @@
    "enqueuedAt": "2026-12-29T19:36:47.000Z",
    "firstSeenAt": "2026-12-29T19:36:47.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 867,
+   "finishedAt": "2026-12-29T21:07:26.000Z",
    "lastError": ""
   },
   {
@@ -4905,13 +4905,33 @@
    "enqueuedAt": "2026-12-29T20:53:35.000Z",
    "firstSeenAt": "2026-12-29T20:53:35.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
+   "articleId": 494,
+   "finishedAt": "2026-12-29T21:07:26.000Z",
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1539c31b9a70",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsazN1TDRzTmFWLVZGcmVRN3lCaGY2NEVHMlhZWmpsT3A3VWRIOVNNNVMxV1Z3b183ZFM4OGMyMV9iSE00Y2gxLXVLRnBHYXZZQ1RzSTZOdnhubzA?oc=5",
+   "title": "日本国内で抗議、非難 - 下野新聞社",
+   "summary": "日本国内で抗議、非難 下野新聞社",
+   "category": "domestic",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T21:07:26.000Z",
+   "firstSeenAt": "2026-12-29T21:07:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   }
  ]
 }
