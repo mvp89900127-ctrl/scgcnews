@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T12:07:29.000Z",
+ "updatedAt": "2026-12-29T12:08:42.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4195,24 +4195,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-56b651c3865f",
-   "link": "https://www.jiji.com/jc/article?k=2026122900706&g=obt&m=rss",
-   "title": "岡三証券グループ元会長の加藤哲夫さん死去",
-   "summary": "",
-   "category": "politics",
-   "source": "時事通信",
-   "image": "https://www.jiji.com/img/jijicom_og_image.png",
-   "enqueuedAt": "2026-12-29T12:07:29.000Z",
-   "firstSeenAt": "2026-12-29T10:09:00.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-9b683c72d777",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9EMVpwY2x1dXlNaVp5YU1aQkJtNlhjNnVwUFltM1hUUWdHMmNMN1F6TnZQUHNqd2hpT28wOUdyeFdTVXgyVDh2bWMxX3ZLQjdzd0RHdFROTFJ5R1RjdmVXNXFkQjAyTnQtd3lvUzdqdmxMLXc5THFVZEU5YmRmZFE?oc=5",
+   "title": "アメリカのキューバ攻撃に中国・ロシアが強く反発 フランス マクロン大統領も「国際法違反」と批判 - Yahoo!ニュース",
+   "summary": "アメリカのキューバ攻撃に中国・ロシアが強く反発 フランス マクロン大統領も「国際法違反」と批判 Yahoo!ニュース",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-29T12:08:42.000Z",
+   "firstSeenAt": "2026-12-29T12:08:42.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
