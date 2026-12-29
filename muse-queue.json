@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T18:08:03.000Z",
+ "updatedAt": "2026-12-29T18:09:10.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 24,
@@ -4742,17 +4742,16 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/07/15/20260715k0000m040340000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-29T18:06:42.000Z",
-   "firstSeenAt": "2026-12-29T15:58:34.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T18:09:10.000Z",
+   "firstSeenAt": "2026-12-29T18:09:10.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-d9da8d1c8845",
@@ -4762,17 +4761,16 @@
    "category": "world",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m030247000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-29T18:06:42.000Z",
-   "firstSeenAt": "2026-12-29T11:58:44.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-29T18:09:10.000Z",
+   "firstSeenAt": "2026-12-29T18:09:10.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
