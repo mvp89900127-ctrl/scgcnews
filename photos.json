@@ -4243,5 +4243,19 @@
   "height": 768,
   "hd": false,
   "local": "images/cc/822.jpg"
+ },
+ "823": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261229at04S_o.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026122900236&g=spo&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/823.jpg"
  }
 }
