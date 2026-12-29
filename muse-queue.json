@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T12:23:30.000Z",
+ "updatedAt": "2026-12-29T12:37:12.000Z",
  "daily": {
   "date": "2026-12-29",
   "done": 24,
@@ -4231,6 +4231,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-d439d8f79523",
+   "link": "https://news.yahoo.co.jp/pickup/6608088?source=rss",
+   "title": "紅白 ミセス「そそうのないよう」",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/74b1f04ec88925584e1983e6f9f3234c8277af01d0eb6abd4af7c18d4b796e66.jpg",
+   "enqueuedAt": "2026-12-29T12:37:12.000Z",
+   "firstSeenAt": "2026-12-29T12:37:12.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
