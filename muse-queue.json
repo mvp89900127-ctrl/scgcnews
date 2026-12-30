@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T10:07:04.000Z",
+ "updatedAt": "2026-12-30T10:01:48.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6316,7 +6316,7 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-4cf10076d45e",
@@ -6326,17 +6326,16 @@
    "category": "world",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050053000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-30T10:07:04.000Z",
-   "firstSeenAt": "2026-12-30T10:00:11.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T10:01:48.000Z",
+   "firstSeenAt": "2026-12-30T10:01:48.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-7b5cf9a12dad",
@@ -6346,17 +6345,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/569f8fb146f0edfc3121f8e1e0cd43b0fde4452dc87ef34d3528b5f01674ddc1.jpg",
-   "enqueuedAt": "2026-12-30T10:07:04.000Z",
-   "firstSeenAt": "2026-12-30T10:07:04.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T10:01:48.000Z",
+   "firstSeenAt": "2026-12-30T10:01:48.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
