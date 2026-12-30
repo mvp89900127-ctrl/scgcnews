@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T01:09:06.000Z",
+ "updatedAt": "2026-12-30T01:08:39.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5383,17 +5383,16 @@
    "category": "world",
    "source": "朝日新聞",
    "image": "",
-   "enqueuedAt": "2026-12-30T01:09:06.000Z",
-   "firstSeenAt": "2026-12-29T23:30:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T01:08:39.000Z",
+   "firstSeenAt": "2026-12-30T01:08:39.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-60a8e72d89c4",
@@ -5403,17 +5402,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059844_1675s-430x287.jpg",
-   "enqueuedAt": "2026-12-30T01:09:06.000Z",
-   "firstSeenAt": "2026-12-30T01:00:28.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T01:08:39.000Z",
+   "firstSeenAt": "2026-12-30T01:08:39.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
