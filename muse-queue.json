@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T07:01:55.000Z",
+ "updatedAt": "2026-12-30T07:07:28.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -2081,9 +2081,9 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T07:07:28.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -5969,23 +5969,24 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-03d81b48299b",
-   "link": "https://news.yahoo.co.jp/pickup/6608177?source=rss",
-   "title": "年末終値6万1060円 初の6万円超",
+   "qid": "muse-9d92f8acf961",
+   "link": "https://news.yahoo.co.jp/pickup/6608178?source=rss",
+   "title": "年末終値6万1060円 年1万円超上昇",
    "summary": "",
    "category": "finance",
    "source": "Yahoo!ファイナンス",
-   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
-   "enqueuedAt": "2026-12-30T07:01:55.000Z",
-   "firstSeenAt": "2026-12-30T07:01:55.000Z",
-   "overflowSource": "api-overflow",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/8170410693395519e166647cb2e640a22a4ceca6e22a7f203410b81c96ec0599.jpg",
+   "enqueuedAt": "2026-12-30T07:07:28.000Z",
+   "firstSeenAt": "2026-12-30T07:07:28.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   },
   {
    "qid": "muse-e305a247b922",
@@ -5995,16 +5996,17 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/24/20261224k0000m100209000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-30T07:01:55.000Z",
-   "firstSeenAt": "2026-12-30T07:01:55.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2026-12-30T07:07:28.000Z",
+   "firstSeenAt": "2026-12-30T07:00:12.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   }
  ]
 }
