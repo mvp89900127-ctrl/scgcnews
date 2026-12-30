@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T00:53:27.000Z",
+ "updatedAt": "2026-12-30T01:09:06.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -1807,7 +1807,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T23:37:08.000Z",
+   "claimedAt": "2026-12-30T01:09:06.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -5374,6 +5374,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-d67b98b45ebf",
+   "link": "http://www.asahi.com/articles/ASVDY3DB1VDYPIHB00DM.html?ref=rss",
+   "title": "物価高の冬、炊き出しに若者も 支援者「生活に困っていたら来て」",
+   "summary": "",
+   "category": "world",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-30T01:09:06.000Z",
+   "firstSeenAt": "2026-12-29T23:30:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-60a8e72d89c4",
+   "link": "https://www.kyodo.co.jp/entame/2026-12-30_4059844/",
+   "title": "林遣都＆須賀健太、家族は「ずっと健康で、幸せでいてほしいと一番思っている存在」 「セールスマンの死」で兄弟役に「うれしい」",
+   "summary": "林遣都と須賀健太が兄弟役で出演する舞台、PARCO PRODUCE 2027「セールスマンの死」が、2027年3月8日から上演される。本作は、戦後のアメリカを舞台に、かつては敏腕セールスマンだった主人公ウィリー・ローマ…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059844_1675s-430x287.jpg",
+   "enqueuedAt": "2026-12-30T01:09:06.000Z",
+   "firstSeenAt": "2026-12-30T01:00:28.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
