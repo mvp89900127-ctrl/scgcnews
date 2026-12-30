@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T03:09:27.000Z",
+ "updatedAt": "2026-12-30T03:08:37.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5611,17 +5611,16 @@
    "category": "trend",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/789373576859cf9abcb534938f4d454a0c554616b06398b0b38aa4df6d19f2a2.jpg",
-   "enqueuedAt": "2026-12-30T03:09:14.000Z",
-   "firstSeenAt": "2026-12-30T03:09:14.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T03:08:37.000Z",
+   "firstSeenAt": "2026-12-30T03:08:37.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-50b904462689",
@@ -5631,37 +5630,16 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261230at12S_o.jpg",
-   "enqueuedAt": "2026-12-30T03:09:14.000Z",
-   "firstSeenAt": "2026-12-30T01:18:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T03:08:37.000Z",
+   "firstSeenAt": "2026-12-30T03:08:37.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-43112ab51e91",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44dzVXb0NQbVhndm5kLUtTcU5WbnlpQkxNa2VMbnZxV19EY2ZMY1k0U3VtNEE3Y1FfZkFpSjVJRjRWXzFiNGtwRkpuUFptU0xKbkVJNHlGUG4yUG5od214WW1wYmRHcl9teTlQeTlTOWtlOUlT?oc=5",
-   "title": "皇の国(57)|皇の国・暁の風 - 神戸新聞",
-   "summary": "皇の国(57)|皇の国・暁の風 神戸新聞",
-   "category": "society",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-30T03:09:14.000Z",
-   "firstSeenAt": "2026-12-30T03:09:14.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
