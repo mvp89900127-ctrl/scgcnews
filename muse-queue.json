@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T18:01:59.000Z",
+ "updatedAt": "2026-12-30T18:40:25.000Z",
  "daily": {
   "date": "2026-12-31",
-  "done": 24,
-  "sent": 24,
+  "done": 30,
+  "sent": 30,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-30T18:09:57.000Z"
+  "lastSentAt": "2026-12-30T18:40:19.000Z"
  },
  "items": [
   {
@@ -3054,13 +3054,14 @@
    "enqueuedAt": "2026-12-29T02:08:37.000Z",
    "firstSeenAt": "2026-12-29T02:08:37.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 898,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-eddacc5e62a4",
@@ -3073,13 +3074,14 @@
    "enqueuedAt": "2026-12-29T02:08:37.000Z",
    "firstSeenAt": "2026-12-29T02:08:37.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 899,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-a186d053959d",
@@ -3111,13 +3113,14 @@
    "enqueuedAt": "2026-12-29T02:08:37.000Z",
    "firstSeenAt": "2026-12-29T02:08:37.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 900,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-3abe53913acb",
@@ -3130,13 +3133,14 @@
    "enqueuedAt": "2026-12-29T02:15:47.000Z",
    "firstSeenAt": "2026-12-29T02:15:47.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 901,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-0048a82f52f9",
@@ -3149,13 +3153,14 @@
    "enqueuedAt": "2026-12-29T02:22:26.000Z",
    "firstSeenAt": "2026-12-29T02:22:26.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 902,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-aaae441ae905",
@@ -3168,13 +3173,14 @@
    "enqueuedAt": "2026-12-29T02:29:11.000Z",
    "firstSeenAt": "2026-12-29T02:29:11.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 903,
+   "finishedAt": "2026-12-30T18:40:25.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T18:40:19.000Z"
   },
   {
    "qid": "muse-af915dbf885c",
@@ -6928,6 +6934,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e2d8852d1bfd",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJREhoVkdnd3pZZVk5QlFHSjFXVENMSFgtcnlfdHdySXJiN2RuVVpjcjRoV25RMTZPdWlLeEJuRkV0Mk1FOHdDSl9hT0U5YzlMN0VxSjFSTjZ1MWN4OTV4V3dzZw?oc=5",
+   "title": "内閣・党人事、１６日にも 高市首相、総裁選へ基盤固め―臨時国会１０月初旬召集案 - 時事ドットコム",
+   "summary": "内閣・党人事、１６日にも 高市首相、総裁選へ基盤固め―臨時国会１０月初旬召集案 時事ドットコム",
+   "category": "politics",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-30T18:36:48.000Z",
+   "firstSeenAt": "2026-12-30T18:36:48.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
