@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T13:07:50.000Z",
+ "updatedAt": "2026-12-30T13:01:55.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6536,17 +6536,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/24b3cce4c29096b92aecd5c294746be80bec42072e9bc919f3c2f3cf508f54a1.jpg",
-   "enqueuedAt": "2026-12-30T13:07:50.000Z",
-   "firstSeenAt": "2026-12-30T13:07:50.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T13:01:55.000Z",
+   "firstSeenAt": "2026-12-30T13:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-d86e62e9d4d2",
@@ -6556,17 +6555,16 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261230at10S_ogp.jpg",
-   "enqueuedAt": "2026-12-30T13:07:50.000Z",
-   "firstSeenAt": "2026-12-30T10:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T13:01:55.000Z",
+   "firstSeenAt": "2026-12-30T13:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
