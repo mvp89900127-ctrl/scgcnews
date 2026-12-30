@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T17:09:20.000Z",
+ "updatedAt": "2026-12-30T17:03:19.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 16,
@@ -6829,6 +6829,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-a3de647ce2e9",
+   "link": "https://www.jiji.com/jc/article?k=2026123000795&g=spo&m=rss",
+   "title": "佐藤龍之介、２部エルデンセへ 今季終了までの期限付き―スペイン・サッカー",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image.png",
+   "enqueuedAt": "2026-12-30T17:03:19.000Z",
+   "firstSeenAt": "2026-12-30T17:03:19.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
