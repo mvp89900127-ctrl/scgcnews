@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T13:31:52.000Z",
+ "updatedAt": "2026-12-30T13:46:51.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6633,6 +6633,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/b4413df5c491fd461f62bed0c77e4b12656420ba25092f9484ad9372a7937bc8.jpg",
    "enqueuedAt": "2026-12-30T13:31:52.000Z",
    "firstSeenAt": "2026-12-30T13:31:52.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-462999a17673",
+   "link": "https://news.livedoor.com/article/detail/33187571/",
+   "title": "THE RIVER編集部が選ぶ2026年ベスト3作 ─ メンバーが「本当に良かった」作品を厳選",
+   "summary": "2026年も、数々の映画や海外ドラマが私たちを楽しませてくれた。待望のシリーズ最新作に胸を躍らせたり、思いがけない傑作に出会ったり、いつまでも忘れられない余韻に浸ったり。皆さんにとって、今年はどんな作品との出会いがあっただろうか。 年末にあわせ、THE RIVER編集部のメンバーがそれぞれの年間ベスト3作品を選出。日頃から映画や海外ドラマの情報を追い続けているメンバーが、今年とりわけ心を動かされた作品を振り返る。 全文 THE RIVER 12月30日21時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/7/3/73259_1815_0b74e405_e5adfbb0.jpg",
+   "enqueuedAt": "2026-12-30T13:46:51.000Z",
+   "firstSeenAt": "2026-12-30T13:46:51.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
