@@ -5233,5 +5233,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/898.jpg"
+ },
+ "904": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Vietnam_cinema_movie_theater.jpg",
+  "credit": "撮影: Unknown / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=1807808",
+  "query": "cinema movie theater",
+  "photo_title": "Vietnam cinema movie theater",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/904.jpg"
  }
 }
