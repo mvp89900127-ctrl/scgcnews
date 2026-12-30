@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T00:37:01.000Z",
+ "updatedAt": "2026-12-30T00:53:27.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5355,6 +5355,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-f58061ec3713",
+   "link": "https://news.livedoor.com/article/detail/33185793/",
+   "title": "ブルース・ウィリスさん 名セリフ「イピカイエー」が言えず 妻が告白",
+   "summary": "難病の前頭側頭型認知症と診断され、表舞台から退いたブルース・ウィリスさん。これまでも妻のエマ・ウィリスや元妻デミ・ムーア、娘たちによって近況が伝えられてきたが、最近は症状が進み、代表作『ダイ・ハード』の名セリフ「イピカイエー」を口にすることができなくなっていると、エマが明かした。【写真】孫娘にキスされるブルース・ウィリスさん元妻デミ・ムーアが公開71歳誕生日を祝福1988年に公開された『ダイ・ハード』は、ブルースさん演じる“世界一運の悪い男”ジ 全文 クランクイン！ 12月30日08時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/5/3/53395_203_b0e1ce8d_93992337.jpg",
+   "enqueuedAt": "2026-12-30T00:53:27.000Z",
+   "firstSeenAt": "2026-12-30T00:53:27.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
