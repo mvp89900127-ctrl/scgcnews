@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T20:07:12.000Z",
+ "updatedAt": "2026-12-30T20:01:56.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -6983,37 +6983,16 @@
    "category": "domestic",
    "source": "時事通信",
    "image": "https://www.jiji.com/img/jijicom_og_image-flash.jpg",
-   "enqueuedAt": "2026-12-30T20:07:12.000Z",
-   "firstSeenAt": "2026-12-30T14:05:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T20:01:56.000Z",
+   "firstSeenAt": "2026-12-30T20:01:56.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-f3fc000f383a",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOXlzQjJtQWNUeHlRdnhWQk1GUWNVX3N3SFZyUU1RNHhfQlFkTW5DWnpPUkJRR2dPdFQ5QTdZZzBOUlhqNXA3VVpGMG14RlQ5cW5ydmphTWk3S1luMm1tMnZrVE1uU21sR29DaU5DNmsxX25rS3lfUjloR1F3WnRiR3QyOXpDQmY1bGVnMUhB?oc=5",
-   "title": "米オラクル、オープンＡＩの半導体購入へ ブロードコムから巨額融資＝報道 - Reuters",
-   "summary": "米オラクル、オープンＡＩの半導体購入へ ブロードコムから巨額融資＝報道 Reuters",
-   "category": "world",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-30T20:07:12.000Z",
-   "firstSeenAt": "2026-12-30T20:07:12.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
