@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T08:16:49.000Z",
+ "updatedAt": "2026-12-30T08:37:42.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -2081,9 +2081,9 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T07:07:28.000Z",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2161,9 +2161,9 @@
    "enqueuedAt": "2026-12-28T18:06:38.000Z",
    "firstSeenAt": "2026-12-28T15:45:45.000Z",
    "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T08:37:42.000Z",
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
@@ -6182,6 +6182,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-a17c9fe35b60",
+   "link": "https://news.yahoo.co.jp/pickup/6608193?source=rss",
+   "title": "183-0で勝利→2回戦敗退 ラグビー",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/7df40f495ce97d4331f72d4f40a37617f4e05e64acd111aca61c755c006288de.jpg",
+   "enqueuedAt": "2026-12-30T08:37:42.000Z",
+   "firstSeenAt": "2026-12-30T08:37:42.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
