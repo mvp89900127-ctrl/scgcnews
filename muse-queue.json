@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T07:07:28.000Z",
+ "updatedAt": "2026-12-30T07:17:06.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6007,6 +6007,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-6fd68a50e12f",
+   "link": "https://mainichi.jp/articles/20261230/k00/00m/040/152000c",
+   "title": "世田谷一家殺害から26年 墓前で支援者らが事件解決願う",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m040158000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-30T07:17:06.000Z",
+   "firstSeenAt": "2026-12-30T07:17:06.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
