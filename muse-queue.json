@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T07:40:00.000Z",
+ "updatedAt": "2026-12-30T07:47:07.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6037,6 +6037,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050078000p/0c10.jpg?1",
    "enqueuedAt": "2026-12-30T07:31:51.000Z",
    "firstSeenAt": "2026-12-30T07:31:51.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6eeadd7e9528",
+   "link": "https://news.yahoo.co.jp/pickup/6608184?source=rss",
+   "title": "韓国の豚 日本の腎臓病患者救う?",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/ec17c4af996c34f7dad4f189bb9b192db9a36f2e32cc60b4b418a761da7c55ea.jpg",
+   "enqueuedAt": "2026-12-30T07:47:07.000Z",
+   "firstSeenAt": "2026-12-30T07:47:07.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
