@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T18:09:58.000Z",
+ "updatedAt": "2026-12-30T18:01:59.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 24,
@@ -6911,26 +6911,6 @@
    "lastError": ""
   },
   {
-   "qid": "muse-e2d8852d1bfd",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJREhoVkdnd3pZZVk5QlFHSjFXVENMSFgtcnlfdHdySXJiN2RuVVpjcjRoV25RMTZPdWlLeEJuRkV0Mk1FOHdDSl9hT0U5YzlMN0VxSjFSTjZ1MWN4OTV4V3dzZw?oc=5",
-   "title": "内閣・党人事、１６日にも 高市首相、総裁選へ基盤固め―臨時国会１０月初旬召集案 - 時事ドットコム",
-   "summary": "内閣・党人事、１６日にも 高市首相、総裁選へ基盤固め―臨時国会１０月初旬召集案 時事ドットコム",
-   "category": "politics",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-30T18:07:07.000Z",
-   "firstSeenAt": "2026-12-30T18:07:07.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-11768ed0c832",
    "link": "https://mainichi.jp/articles/20261230/k00/00m/200/225000c",
    "title": "Mrs.GREEN APPLEがレコード大賞4連覇 史上初",
@@ -6938,17 +6918,16 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m200336000p/0c10.jpg?2",
-   "enqueuedAt": "2026-12-30T18:07:07.000Z",
-   "firstSeenAt": "2026-12-30T13:06:25.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T18:01:59.000Z",
+   "firstSeenAt": "2026-12-30T18:01:59.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
