@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T10:41:16.000Z",
+ "updatedAt": "2026-12-30T10:46:47.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6394,6 +6394,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-3845cb171051",
+   "link": "https://news.livedoor.com/article/detail/33186304/",
+   "title": "ドラマ「ハリー・ポッター」記録的ヒット、3日間で世界4680万人が視聴",
+   "summary": "2026年12月25日に世界同時配信がスタートしたドラマ版「ハリー・ポッターと賢者の石」が、HBO史上最高の初回視聴者数を記録したことがわかった。第1話の配信開始から3日間で、全世界の視聴者数は4,680万人に達した。米。 これまで初回3日間の世界視聴者数で最高記録を保持していたのは、「ゲーム・オブ・スローンズ」の前日譚ドラマ「ハウス・オブ・ザ・ドラゴン」（2022-）の2,880万人。「ハリー・ポッター」はこの記録を1,800万人、率にして62.5％も上回った。 全文 THE RIVER 12月30日18時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/4/c/4cb64_1815_4a930500_445a8da1.jpg",
+   "enqueuedAt": "2026-12-30T10:46:47.000Z",
+   "firstSeenAt": "2026-12-30T10:46:47.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-338662b3466a",
+   "link": "https://news.livedoor.com/article/detail/33189191/",
+   "title": "『大みそかだよ！ドラえもん』行き先は画力次第!? 「出入口チョーク」あらすじ＆場面写真",
+   "summary": "12月31日8時より放送される『大みそかだよ！ドラえもん 1時間スペシャル』より、オリジナルエピソード「出入口チョーク」のあらすじと場面写真が到着した。【写真】藤子・F・不二雄が書き残したメモがアニメ化ドラえもん「出入口チョーク」場面写真放送されるのは、「川崎市 藤子・F・不二雄ミュージアム開館15周年記念 ドラえも～ん！願いをかなえるひみつ道具展」に展示されている、藤子・F・不二雄がアニメ用に書き残した“ひみつ道具メモ”に描かれたアイデアをもとに制作さ 全文 クランクイン！ 12月30日18時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/1/0/10984_203_85bae1db_369a8d61.jpg",
+   "enqueuedAt": "2026-12-30T10:46:47.000Z",
+   "firstSeenAt": "2026-12-30T10:46:47.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
