@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T05:37:57.000Z",
+ "updatedAt": "2026-12-30T05:46:48.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5843,6 +5843,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/9/4/9402e_203_90ff3751_8dc140e2.jpg",
    "enqueuedAt": "2026-12-30T05:01:55.000Z",
    "firstSeenAt": "2026-12-30T05:01:55.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-649665512138",
+   "link": "https://news.livedoor.com/article/detail/33187465/",
+   "title": "【映画ランキング】『VIVANT』首位返り咲き 興収146億円突破！ 『SUKIYAKI 上を向いて歩こう』は4位発進",
+   "summary": "12月25～27日の全国映画動員ランキングが興行通信社より発表され、公開4週目を迎えた『VIVANT』が、週末金土日動員55万9700人、興収8億8300万円をあげ、2週ぶりに1位へ返り咲いた。累計では動員943万人、興収146億円を突破している。【写真で見る】12月25～27日の全国映画動員ランキングを一気見！2位は、前週首位発進した『アベンジャーズ／ドゥームズデイ』が、週末金土日動員27万9500人、興収4億7000万円を記録しランクイン。累計成績は動員151万人、興収25億円を超えた。 全文 クランクイン！ 12月30日13時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/3/6/36729_203_d7ba895b_98ea77eb.jpg",
+   "enqueuedAt": "2026-12-30T05:46:48.000Z",
+   "firstSeenAt": "2026-12-30T05:46:48.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
