@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T03:37:08.000Z",
+ "updatedAt": "2026-12-30T03:47:53.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5660,6 +5660,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-aad5567c180f",
+   "link": "https://news.livedoor.com/article/detail/33186739/",
+   "title": "アンソニー・ホプキンス主演のカルトホラー『マジック』をサム・ライミがリメイク ディラン・オブライエンが主演交渉中",
+   "summary": "アンソニー・ホプキンス主演のカルトホラー『マジック』（1978）が、サム・ライミ監督のもとでリメイクされる。映画「メイズ・ランナー」シリーズで知られるディラン・オブライエンが主演に向けて交渉中だという。 ディランとライミ監督は、今年公開された大ヒットサバイバルホラー映画『HELP／復讐島』でもタッグを組んでいる。【写真】リメイク版『マジック』に出演交渉中のディラン・オブライエンDEADLINEによると、本作は、ウィリアム・ゴールドマンによる1976年の小説『マジ 全文 クランクイン！ 12月30日11時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/d/a/da19c_203_ed546b56_64a2dc27.jpg",
+   "enqueuedAt": "2026-12-30T03:47:53.000Z",
+   "firstSeenAt": "2026-12-30T03:47:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
