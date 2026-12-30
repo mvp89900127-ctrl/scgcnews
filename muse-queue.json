@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T02:07:04.000Z",
+ "updatedAt": "2026-12-30T02:08:38.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5459,17 +5459,16 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/23/20261223k0000m040084000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-30T02:07:04.000Z",
-   "firstSeenAt": "2026-12-30T02:00:19.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T02:08:38.000Z",
+   "firstSeenAt": "2026-12-30T02:08:38.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-3f67124a9845",
@@ -5479,37 +5478,35 @@
    "category": "world",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m050298000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-30T02:07:04.000Z",
-   "firstSeenAt": "2026-12-30T02:00:11.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T02:08:38.000Z",
+   "firstSeenAt": "2026-12-30T02:08:38.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-2e66c9e2c260",
    "link": "https://news.yahoo.co.jp/pickup/6608142?source=rss",
    "title": "都心 67年ぶり年越しに本降り雨か",
    "summary": "",
-   "category": "society",
-   "source": "Yahoo!ニュース国内",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
    "image": "https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/rpr/sugieyuji/02798723/title-1798589004610.jpeg",
-   "enqueuedAt": "2026-12-30T02:07:04.000Z",
-   "firstSeenAt": "2026-12-30T02:07:04.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T02:08:38.000Z",
+   "firstSeenAt": "2026-12-30T02:08:38.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-dd6df64d4080",
@@ -5519,17 +5516,16 @@
    "category": "tech",
    "source": "Yahoo!ニュース IT",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/4681d328cf92c3dd5284f95fe67395d29f192ad697344756502006cd476f5d91.jpg",
-   "enqueuedAt": "2026-12-30T02:07:04.000Z",
-   "firstSeenAt": "2026-12-30T02:07:04.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T02:08:38.000Z",
+   "firstSeenAt": "2026-12-30T02:08:38.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
