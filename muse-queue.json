@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T00:08:33.000Z",
+ "updatedAt": "2026-12-30T00:23:31.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5308,6 +5308,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/e710d08570d473cdab0e05407ab9357570e99dfc8d3c51ac9edee162a85406b7.jpg",
    "enqueuedAt": "2026-12-30T00:08:33.000Z",
    "firstSeenAt": "2026-12-30T00:08:33.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9eca50ace5fd",
+   "link": "https://news.yahoo.co.jp/pickup/6608130?source=rss",
+   "title": "中国海警船 一部を南シナ海に融通",
+   "summary": "",
+   "category": "world",
+   "source": "Yahoo!ニュース国際",
+   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
+   "enqueuedAt": "2026-12-30T00:23:31.000Z",
+   "firstSeenAt": "2026-12-30T00:23:31.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
