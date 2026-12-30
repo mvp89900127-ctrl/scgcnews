@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T06:37:15.000Z",
+ "updatedAt": "2026-12-30T06:47:01.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5940,6 +5940,25 @@
    "image": "",
    "enqueuedAt": "2026-12-30T06:17:02.000Z",
    "firstSeenAt": "2026-12-30T06:17:02.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-84d0775aee87",
+   "link": "http://www.asahi.com/articles/ASVDY245QVDYUTFL00CM.html?ref=rss",
+   "title": "秋葉原駅の名物ミルクスタンド営業終了 社長が事前告知しなかった訳",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-30T06:47:01.000Z",
+   "firstSeenAt": "2026-12-30T06:47:01.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
