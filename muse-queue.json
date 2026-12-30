@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T22:36:45.000Z",
+ "updatedAt": "2026-12-30T22:31:49.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -6933,6 +6933,25 @@
    "lastError": ""
   },
   {
+   "qid": "muse-af353da65078",
+   "link": "https://toyokeizai.net/articles/-/967467?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "年末年始に見たい《配信作品》アマプラの嵐ドキュメンタリーや､ネトフリのクドカン×役所広司など見どころ紹介 | ライフ | 東洋経済オンライン",
+   "summary": "ネトフリやアマプラなど､この年末年始におすすめの配信作品を紹介します。",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/1/6/1200w/img_16603b5e268f253305c335795d7f2344937278.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-30T22:31:49.000Z",
+   "firstSeenAt": "2026-12-30T22:31:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
    "qid": "muse-aa621cbe2af2",
    "link": "https://news.yahoo.co.jp/pickup/6608248?source=rss",
    "title": "阪神・湯浅京己 結婚していた",
@@ -6940,17 +6959,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/b8a09aa42679377dac1b9f8ff79790595375686257e4ae806ab47dd527465447.jpg",
-   "enqueuedAt": "2026-12-30T22:36:45.000Z",
-   "firstSeenAt": "2026-12-30T22:36:45.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T22:31:49.000Z",
+   "firstSeenAt": "2026-12-30T22:31:49.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
