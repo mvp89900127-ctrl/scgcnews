@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T00:23:31.000Z",
+ "updatedAt": "2026-12-30T00:37:01.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -1707,7 +1707,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T22:37:28.000Z",
+   "claimedAt": "2026-12-30T00:37:01.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2121,9 +2121,9 @@
    "enqueuedAt": "2026-12-28T17:37:04.000Z",
    "firstSeenAt": "2026-12-28T16:07:00.000Z",
    "overflowSource": "rss",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-29T23:06:57.000Z",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
@@ -5335,6 +5335,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-143c0290920c",
+   "link": "https://news.yahoo.co.jp/pickup/6608126?source=rss",
+   "title": "ダラダラ飲み注意 歯溶かす酸蝕症",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/f3a810678bfa9c780f263d187fa4571ed375b1ec11a16774f93accdebe82c498.jpg",
+   "enqueuedAt": "2026-12-30T00:37:01.000Z",
+   "firstSeenAt": "2026-12-30T00:37:01.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
