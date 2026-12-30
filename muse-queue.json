@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T05:06:55.000Z",
+ "updatedAt": "2026-12-30T05:01:55.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5784,17 +5784,16 @@
    "category": "sports",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-30T05:06:55.000Z",
-   "firstSeenAt": "2026-12-30T05:06:55.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T05:01:55.000Z",
+   "firstSeenAt": "2026-12-30T05:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-86299d026fdd",
@@ -5804,17 +5803,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059856_img_655566_2-430x242.jpg",
-   "enqueuedAt": "2026-12-30T05:06:55.000Z",
-   "firstSeenAt": "2026-12-30T03:42:05.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T05:01:55.000Z",
+   "firstSeenAt": "2026-12-30T05:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-be4473a4b98e",
@@ -5824,17 +5822,35 @@
    "category": "tech",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2612/30/2000004460/10012153/2048",
-   "enqueuedAt": "2026-12-30T05:06:55.000Z",
-   "firstSeenAt": "2026-12-30T03:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-30T05:01:55.000Z",
+   "firstSeenAt": "2026-12-30T05:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-508b84a2ea7c",
+   "link": "https://news.livedoor.com/article/detail/33187157/",
+   "title": "工藤静香、手作り弁当にネット絶賛！ 「めっちゃ美味しいそう」「素敵すぎます」",
+   "summary": "歌手の工藤静香が29日、自身のInstagramを更新し、「妹のように思っている」という友人のために作ったお手製の弁当を披露。ファンから反響が寄せられている。【写真】工藤静香、最新の“手作り弁当”が「美味しそう」完成までの様子（5枚）工藤は「今日は妹の様に思っている友人とお弁当ランチ！」「普段忙しくて外食が多い彼女に、野菜たっぷりお弁当を」「お野菜は全部味を変えていますが、素材の味を大切に仕上げました。 全文 クランクイン！ 12月30日12時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/9/4/9402e_203_90ff3751_8dc140e2.jpg",
+   "enqueuedAt": "2026-12-30T05:01:55.000Z",
+   "firstSeenAt": "2026-12-30T05:01:55.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
