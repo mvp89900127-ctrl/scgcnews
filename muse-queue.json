@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T09:37:10.000Z",
+ "updatedAt": "2026-12-30T09:46:57.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6270,6 +6270,25 @@
    "image": "",
    "enqueuedAt": "2026-12-30T09:17:00.000Z",
    "firstSeenAt": "2026-12-30T09:17:00.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3289729a30d1",
+   "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200211000.html",
+   "title": "北日本と東日本中心 9日も大気の状態が非常に不安定の見込み",
+   "summary": "8日は北日本から西日本にかけての広い範囲で大気の状態が非常に不安定になり、「記録的短時間大雨」の気象防災速報があわせて7回発表されるなど局地的な大雨となりました。9日も大気の状態が非常に不安定になる見込みで、低い土地の浸水や急な川の増水などに十分注意が必要です。",
+   "category": "society",
+   "source": "NHK社会",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260808/K10015200211_2608082310_0808231733_01_03.jpg",
+   "enqueuedAt": "2026-12-30T09:46:57.000Z",
+   "firstSeenAt": "2026-12-30T09:46:57.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
