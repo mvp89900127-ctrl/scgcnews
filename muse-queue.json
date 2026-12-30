@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T10:31:48.000Z",
+ "updatedAt": "2026-12-30T10:41:16.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -2121,9 +2121,9 @@
    "enqueuedAt": "2026-12-28T17:37:04.000Z",
    "firstSeenAt": "2026-12-28T16:07:00.000Z",
    "overflowSource": "rss",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T09:07:21.000Z",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
@@ -2163,7 +2163,7 @@
    "overflowSource": "rss",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T08:37:42.000Z",
+   "claimedAt": "2026-12-30T10:41:16.000Z",
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
@@ -5691,12 +5691,12 @@
    "enqueuedAt": "2026-12-30T04:04:44.000Z",
    "firstSeenAt": "2026-12-30T04:04:44.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 872,
+   "finishedAt": "2026-12-30T10:41:16.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -6309,13 +6309,13 @@
    "enqueuedAt": "2026-12-30T10:07:04.000Z",
    "firstSeenAt": "2026-12-30T09:06:58.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 871,
+   "finishedAt": "2026-12-30T10:41:16.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -6374,6 +6374,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9b9f1e5fc2f8",
+   "link": "https://mainichi.jp/articles/20261230/k00/00m/030/247000c",
+   "title": "キューバ攻撃への対応に違いも…ルビオ氏、バンス氏に見る共通点",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m030256000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-30T10:41:16.000Z",
+   "firstSeenAt": "2026-12-30T10:33:51.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
