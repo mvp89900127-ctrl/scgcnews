@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T04:04:44.000Z",
+ "updatedAt": "2026-12-30T04:39:04.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -2397,9 +2397,9 @@
    "enqueuedAt": "2026-12-28T20:23:42.000Z",
    "firstSeenAt": "2026-12-28T20:23:42.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T04:39:04.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -5755,6 +5755,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-57e087b4b4b9",
+   "link": "https://news.yahoo.co.jp/pickup/6608153?source=rss",
+   "title": "世田谷一家殺害26年 解決願う遺族",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/d90a526bddd0e2c3f5f0f9ae77c1de2b6402b023e82d3f9437174fd26353c9a8.jpg",
+   "enqueuedAt": "2026-12-30T04:39:04.000Z",
+   "firstSeenAt": "2026-12-30T04:39:04.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
