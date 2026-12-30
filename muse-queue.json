@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T16:02:45.000Z",
+ "updatedAt": "2026-12-30T16:10:27.000Z",
  "daily": {
   "date": "2026-12-31",
-  "done": 8,
-  "sent": 8,
+  "done": 14,
+  "sent": 14,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-30T15:41:32.000Z"
+  "lastSentAt": "2026-12-30T16:10:26.000Z"
  },
  "items": [
   {
@@ -2163,7 +2163,7 @@
    "overflowSource": "rss",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T14:36:56.000Z",
+   "claimedAt": "2026-12-30T16:07:12.000Z",
    "sentAt": null,
    "attempts": 0,
    "articleId": null,
@@ -2754,13 +2754,14 @@
    "enqueuedAt": "2026-12-28T23:23:25.000Z",
    "firstSeenAt": "2026-12-28T23:23:25.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 882,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T16:10:26.000Z"
   },
   {
    "qid": "muse-731c94375ca8",
@@ -2773,13 +2774,14 @@
    "enqueuedAt": "2026-12-28T23:23:25.000Z",
    "firstSeenAt": "2026-12-28T23:23:25.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 883,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T16:10:26.000Z"
   },
   {
    "qid": "muse-a937c85fa324",
@@ -2792,13 +2794,14 @@
    "enqueuedAt": "2026-12-28T23:38:26.000Z",
    "firstSeenAt": "2026-12-28T23:38:26.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "articleId": 884,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T16:10:26.000Z"
   },
   {
    "qid": "muse-133d218b0c81",
@@ -2927,13 +2930,13 @@
    "enqueuedAt": "2026-12-29T00:07:04.000Z",
    "firstSeenAt": "2026-12-28T22:30:00.000Z",
    "overflowSource": "rss",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T15:37:24.000Z",
-   "sentAt": null,
+   "status": "done",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": "2026-12-30T16:10:26.000Z",
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 887,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
    "lastError": ""
   },
   {
@@ -2966,13 +2969,13 @@
    "enqueuedAt": "2026-12-29T01:06:47.000Z",
    "firstSeenAt": "2026-12-28T23:20:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
+   "sentAt": "2026-12-30T16:10:26.000Z",
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 885,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
    "lastError": ""
   },
   {
@@ -3235,13 +3238,13 @@
    "enqueuedAt": "2026-12-29T03:07:02.000Z",
    "firstSeenAt": "2026-12-28T23:24:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
+   "sentAt": "2026-12-30T16:10:26.000Z",
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 886,
+   "finishedAt": "2026-12-30T16:10:27.000Z",
    "lastError": ""
   },
   {
@@ -6790,16 +6793,17 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/06231c3f1fe7765886ce80e53f0d6095bf46cd27f9924b562b7dfd7349b122e9.jpg",
-   "enqueuedAt": "2026-12-30T16:02:45.000Z",
-   "firstSeenAt": "2026-12-30T16:02:45.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2026-12-30T16:07:12.000Z",
+   "firstSeenAt": "2026-12-30T16:07:12.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   },
   {
    "qid": "muse-3b0b1fed02dd",
@@ -6809,16 +6813,17 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/cd52af27f91d91c2ab697e8709eabd932bc84d87877232ef5ae32071ac67c22b.jpg",
-   "enqueuedAt": "2026-12-30T16:02:45.000Z",
-   "firstSeenAt": "2026-12-30T16:02:45.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2026-12-30T16:07:12.000Z",
+   "firstSeenAt": "2026-12-30T16:07:12.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   }
  ]
 }
