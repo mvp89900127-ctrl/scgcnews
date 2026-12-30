@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T03:08:37.000Z",
+ "updatedAt": "2026-12-30T03:37:08.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -1707,7 +1707,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T02:07:04.000Z",
+   "claimedAt": "2026-12-30T03:37:08.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -5640,6 +5640,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-43112ab51e91",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44dzVXb0NQbVhndm5kLUtTcU5WbnlpQkxNa2VMbnZxV19EY2ZMY1k0U3VtNEE3Y1FfZkFpSjVJRjRWXzFiNGtwRkpuUFptU0xKbkVJNHlGUG4yUG5od214WW1wYmRHcl9teTlQeTlTOWtlOUlT?oc=5",
+   "title": "皇の国(57)|皇の国・暁の風 - 神戸新聞",
+   "summary": "皇の国(57)|皇の国・暁の風 神戸新聞",
+   "category": "society",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-30T03:37:08.000Z",
+   "firstSeenAt": "2026-12-30T03:37:08.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
