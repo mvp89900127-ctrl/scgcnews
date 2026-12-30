@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T14:57:18.000Z",
+ "updatedAt": "2026-12-30T15:08:29.000Z",
  "daily": {
-  "date": "2026-12-30",
-  "done": 26,
-  "sent": 29,
+  "date": "2026-12-31",
+  "done": 0,
+  "sent": 2,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2026-12-29T18:38:51.000Z"
+  "lastSentAt": "2026-12-30T15:08:29.000Z"
  },
  "items": [
   {
@@ -1707,7 +1707,7 @@
    "overflowSource": "api-overflow",
    "status": "claimed",
    "claimedBy": "lumei",
-   "claimedAt": "2026-12-30T13:07:50.000Z",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2081,9 +2081,9 @@
    "enqueuedAt": "2026-12-28T17:24:07.000Z",
    "firstSeenAt": "2026-12-28T17:24:07.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2397,9 +2397,9 @@
    "enqueuedAt": "2026-12-28T20:23:42.000Z",
    "firstSeenAt": "2026-12-28T20:23:42.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2476,9 +2476,9 @@
    "enqueuedAt": "2026-12-28T21:08:33.000Z",
    "firstSeenAt": "2026-12-28T21:08:33.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -2516,13 +2516,14 @@
    "enqueuedAt": "2026-12-28T21:38:34.000Z",
    "firstSeenAt": "2026-12-28T21:38:34.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T15:08:29.000Z"
   },
   {
    "qid": "muse-5f46c5d69006",
@@ -2535,13 +2536,14 @@
    "enqueuedAt": "2026-12-28T22:08:44.000Z",
    "firstSeenAt": "2026-12-28T22:08:44.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2026-12-30T15:06:42.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2026-12-30T15:08:29.000Z"
   },
   {
    "qid": "muse-22f532cb2f8c",
