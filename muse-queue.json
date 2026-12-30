@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T20:31:53.000Z",
+ "updatedAt": "2026-12-30T20:46:51.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -6924,6 +6924,25 @@
    "image": "",
    "enqueuedAt": "2026-12-30T20:31:53.000Z",
    "firstSeenAt": "2026-12-30T20:31:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-106263f15fc3",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNYWZRWnRVQXpWMVMxVkRKNnhxTWZzNU0tOUJUeDl5cDh3U0x5Wl9kVHhsZEJoTEtmQ2x0SDVqdjdxRVpwMXVpbU1pRmJBaDFsRFBSbFdNcENzemYtVmI1WUNOY2hsbEZXbmw1OU9XQl9ucWtJajJoX2c3bHNoajBrVGVrWTh2U181UzRtMThn?oc=5",
+   "title": "スペースＸ、アンソロピックのＡＩを秘密裏に利用 「Ｇｒｏｋ」学習に＝報道 - Reuters",
+   "summary": "スペースＸ、アンソロピックのＡＩを秘密裏に利用 「Ｇｒｏｋ」学習に＝報道 Reuters",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-30T20:46:51.000Z",
+   "firstSeenAt": "2026-12-30T20:46:51.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
