@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T23:36:51.000Z",
+ "updatedAt": "2026-12-30T23:46:50.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7028,6 +7028,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-d8bb948e2f88",
+   "link": "https://news.livedoor.com/article/detail/33191570/",
+   "title": "『プロジェクト・ヘイル・メアリー』『アベンジャーズ／ドゥームズデイ』出演のザンドラ・ヒュラー、主演作の日本公開決定",
+   "summary": "『プロジェクト・ヘイル・メアリー』『アベンジャーズ／ドゥームズデイ』などに出演したドイツの俳優ザンドラ・ヒュラーの主演映画『ローゼ』が、2027年2月26日よりTOHOシネマズ シャンテほか全国で順次公開されることが決定した。ヒュラーは本作で17世紀のドイツで男性として生きる元兵士を演じ、「第76回ベルリン国際映画祭」で銀熊賞（主演俳優賞）を受賞した。 全文 オリコンニュース 12月31日07時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/0/e/0ec4f_760_2503511_20261231_002922_size640wh_70708855.jpg",
+   "enqueuedAt": "2026-12-30T23:46:50.000Z",
+   "firstSeenAt": "2026-12-30T23:46:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
