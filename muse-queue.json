@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T17:20:33.000Z",
+ "updatedAt": "2026-12-30T17:16:50.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 22,
@@ -6840,6 +6840,25 @@
    "image": "https://www.jiji.com/img/jijicom_og_image.png",
    "enqueuedAt": "2026-12-30T17:03:19.000Z",
    "firstSeenAt": "2026-12-30T17:03:19.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-cdb843173d1e",
+   "link": "https://www.jiji.com/jc/article?k=2026123000815&g=soc&m=rss",
+   "title": "ミセスが史上初の４連覇 日本レコード大賞",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261230at54S_o.jpg",
+   "enqueuedAt": "2026-12-30T17:16:50.000Z",
+   "firstSeenAt": "2026-12-30T17:16:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
