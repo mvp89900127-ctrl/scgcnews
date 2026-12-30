@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T20:11:39.000Z",
+ "updatedAt": "2026-12-30T20:31:53.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -6913,6 +6913,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-18d6a8b060ad",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rQ2txcjRLVC1rMEwtMWs1a3h1QTlLOEJjd1YtQlZqX2Z4b2lsNVRCM3FmMDdBX1h6ZUd1VWxST0hzT2lNdjZ2LUxVTFpXb2NEVkQ1N0tULU8tT0lrQmMzb19zYUNWdUZrWXhjaGtQUml2QQ?oc=5",
+   "title": "日経平均株価 年末の終値が史上初の6万円超 来年「7万円台に回復」との見方も 日本取引所グループ「大納会」に高市総理や高木美帆さんら - テレ朝NEWS",
+   "summary": "日経平均株価 年末の終値が史上初の6万円超 来年「7万円台に回復」との見方も 日本取引所グループ「大納会」に高市総理や高木美帆さんら テレ朝NEWS",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-30T20:31:53.000Z",
+   "firstSeenAt": "2026-12-30T20:31:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
