@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T07:17:06.000Z",
+ "updatedAt": "2026-12-30T07:31:51.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6018,6 +6018,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m040158000p/0c10.jpg?1",
    "enqueuedAt": "2026-12-30T07:17:06.000Z",
    "firstSeenAt": "2026-12-30T07:17:06.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0ec24f9000a3",
+   "link": "https://mainichi.jp/articles/20261230/k00/00m/050/161000c",
+   "title": "茗渓学園1年生ウイングが鮮やか2トライ 狙うは「兄超え」",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050078000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-30T07:31:51.000Z",
+   "firstSeenAt": "2026-12-30T07:31:51.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
