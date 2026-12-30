@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T15:22:44.000Z",
+ "updatedAt": "2026-12-30T15:16:50.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 2,
@@ -6749,6 +6749,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/ca7b48dca2fdb9ba0cc3e41623cacabb4bebb70740019ec64a0d3a859cd52d23.jpg",
    "enqueuedAt": "2026-12-30T14:57:18.000Z",
    "firstSeenAt": "2026-12-30T14:57:18.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-fa7df290cbc7",
+   "link": "http://www3.nhk.or.jp/news/html/20260806/k10015198081000.html",
+   "title": "俳優 寿美花代さん死去 宝塚歌劇団で男役トップスター 94歳",
+   "summary": "宝塚歌劇団で男役のトップスターとして一世をふうびし、俳優の高島忠夫さんとのおしどり夫婦としても知られた、俳優の寿美花代さんが、8月3日、老衰のため亡くなりました。94歳でした。",
+   "category": "entertainment",
+   "source": "NHKエンタメ",
+   "image": "https://imgu.web.nhk/news/u/news/html/20260806/K10015198081_2608061338_0806142532_01_02.jpg",
+   "enqueuedAt": "2026-12-30T15:16:50.000Z",
+   "firstSeenAt": "2026-12-30T15:16:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
