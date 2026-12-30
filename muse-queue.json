@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T08:37:42.000Z",
+ "updatedAt": "2026-12-30T08:46:49.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6202,6 +6202,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-a7dacb884e55",
+   "link": "https://news.livedoor.com/article/detail/33187999/",
+   "title": "チョン・ジヒョンの出世作『猟奇的な彼女』約13分の追加シーンを収録した4K完全版、1月2日公開",
+   "summary": "2001年に韓国で公開され、社会現象を巻き起こした映画『猟奇的な彼女』が、日本公開から24年を経てスクリーンによみがえる。クァク・ジェヨン監督自らが再編集・監修した『猟奇的な彼女 4K完全版』が、2027年1月2日よりシネマート新宿ほか全国で公開。約13分の追加シーンを収録した完全版は劇場初上映となる。公開を前に、クァク監督から日本のファンに向けたメッセージ動画が到着した。 全文 オリコンニュース 12月30日15時17分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/c/1/c174b_760_2503357_20261230_151350_size640wh_21648081.jpg",
+   "enqueuedAt": "2026-12-30T08:46:49.000Z",
+   "firstSeenAt": "2026-12-30T08:46:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
