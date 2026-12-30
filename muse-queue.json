@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T11:36:55.000Z",
+ "updatedAt": "2026-12-30T11:46:52.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -6424,6 +6424,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/1/0/10984_203_85bae1db_369a8d61.jpg",
    "enqueuedAt": "2026-12-30T10:46:47.000Z",
    "firstSeenAt": "2026-12-30T10:46:47.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-994c17494682",
+   "link": "https://news.livedoor.com/article/detail/33189363/",
+   "title": "大橋和也主演『人生を変えたコント』副音声付き本編映像が解禁 撮影裏トークが満載",
+   "summary": "7人組グループ・なにわ男子の大橋和也が主演を務める、映画『人生を変えたコント』（18日公開）2バージョンの副音声上映の本編映像が解禁となった。【動画】撮影裏トークが満載！『人生を変えたコント』副音声付き本編映像12月25日から始まっている第1弾は大橋和也、桜田ひより、前田旺志郎、岩瀬洋志、櫻井海音の生徒キャストが大集合。撮影時の秘話など仲良しトークを披露する。今回解禁された映像でも、冒頭より和気あいあいとした雰囲気。 全文 オリコンニュース 12月30日19時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/b/1/b198f_760_2503341_20261230_130741_size640wh_63684734.jpg",
+   "enqueuedAt": "2026-12-30T11:46:52.000Z",
+   "firstSeenAt": "2026-12-30T11:46:52.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
