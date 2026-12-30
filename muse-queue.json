@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T20:01:56.000Z",
+ "updatedAt": "2026-12-30T20:11:39.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -1695,26 +1695,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-d00cb52da810",
-   "link": "https://news.livedoor.com/article/detail/33176285/",
-   "title": "堺雅人「半沢直樹」役が子育て中の私生活に影響 赤ちゃんだった息子に「申し訳なかったな、ごめんね」【VIVANT】",
-   "summary": "【モデルプレス＝2026/12/28】俳優の堺雅人が2026年12月28日、都内で行われた映画『VIVANT』公開御礼舞台挨拶に出席。TBS系ドラマ「半沢直樹」（2013年・2020年）出演時の子育てエピソードを明かした。【写真】堺雅人「1番角度が難しかった」1人3役”で1番演じるのが難しかった役◆堺雅人「あまりの声の圧に僕も子どももびっくり」本作は、2023年7月より、TBS日曜劇場枠にて放送されたテレビドラマ「VIVANT」の完全新作映画。 全文 モデルプレス 12月28日19時35分",
-   "category": "domestic",
-   "source": "livedoorニュース国内",
-   "image": "https://image.news.livedoor.com/newsimage/stf/b/8/b80ed_749_7aebe4dc_dbfbd408.jpg",
-   "enqueuedAt": "2026-12-28T12:53:29.000Z",
-   "firstSeenAt": "2026-12-28T12:53:29.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None",
-   "sentAt": null
-  },
-  {
    "qid": "muse-492731f0c9e1",
    "link": "http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html",
    "title": "「韓国サッカー協会が外国人審判員に性的接待」韓国メディア",
@@ -1793,26 +1773,6 @@
    "articleId": 844,
    "finishedAt": "2026-12-29T16:11:27.000Z",
    "lastError": ""
-  },
-  {
-   "qid": "muse-41f45d26557c",
-   "link": "https://news.livedoor.com/article/detail/33176641/",
-   "title": "堺雅人、『VIVANT』キャラと温泉旅行を希望 黒須の「傷を癒してあげたい」",
-   "summary": "俳優の堺雅人が28日、都内で行われた主演映画『VIVANT』（4日公開）の公開御礼舞台あいさつに参加した。【全身ショット】VIVANTロゴをバックに！笑顔で手をふる堺雅人公開（4日）から27日までの24日間までの観客動員943万人、興行収入146億円を記録し、歴代邦画実写第3位の興行成績となった。今年は『VIVANT』イヤーとなったが堺は「思った以上に、たくさんの方に楽しんでいただいた。今、数字を聞いたんですけど（943万人は）もう想像もつかなくて。 全文 オリコンニュース 12月28日21時00分",
-   "category": "society",
-   "source": "livedoorニュース国内",
-   "image": "https://image.news.livedoor.com/newsimage/stf/2/3/23fe7_760_2503072_20261228_193211_size640wh_85537668.jpg",
-   "enqueuedAt": "2026-12-28T13:53:29.000Z",
-   "firstSeenAt": "2026-12-28T13:53:29.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None",
-   "sentAt": null
   },
   {
    "qid": "muse-9624fe85a46b",
@@ -2071,26 +2031,6 @@
    "sentAt": null
   },
   {
-   "qid": "muse-a09ef285dde5",
-   "link": "https://www.jiji.com/jc/article?k=2026122801085&g=flash&m=rss",
-   "title": "キューバ外相は米国との外交関係を断絶すると発表した",
-   "summary": "",
-   "category": "politics",
-   "source": "時事通信",
-   "image": "https://www.jiji.com/img/jijicom_og_image-flash.jpg",
-   "enqueuedAt": "2026-12-28T17:24:07.000Z",
-   "firstSeenAt": "2026-12-28T17:24:07.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None",
-   "sentAt": null
-  },
-  {
    "qid": "muse-4cc527086f44",
    "link": "http://www3.nhk.or.jp/news/html/20260807/k10015199701000.html",
    "title": "米就業者 市場予想に反し減少 利上げ観測後退で円高ドル安進む",
@@ -2111,26 +2051,6 @@
    "sentAt": "2026-12-29T17:12:19.000Z"
   },
   {
-   "qid": "muse-c4f98126e6e4",
-   "link": "https://mainichi.jp/articles/20261229/k00/00m/030/005000c",
-   "title": "キューバが米と断交 軍事攻撃を受け表明、外相「国のため戦う」",
-   "summary": "",
-   "category": "world",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2023/05/19/20230519k0000m030159000p/0c10.jpg?2",
-   "enqueuedAt": "2026-12-28T17:37:04.000Z",
-   "firstSeenAt": "2026-12-28T16:07:00.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-ccd4686dc7cc",
    "link": "https://toyokeizai.net/articles/-/968711?utm_source=rss&utm_medium=http&utm_campaign=link_back",
    "title": "米軍がキューバを空爆､トランプ大統領は｢攻撃は完全に成功し､攻撃用兵器は全て排除､破壊された｣と声明 | 政治・経済・投資 | 東洋経済オンライン",
@@ -2148,26 +2068,6 @@
    "attempts": 0,
    "articleId": 817,
    "finishedAt": "2026-12-28T19:37:13.000Z",
-   "lastError": ""
-  },
-  {
-   "qid": "muse-7e255ff52e64",
-   "link": "https://mainichi.jp/articles/20261229/k00/00m/030/003000c",
-   "title": "キューバ攻撃巡りトランプ氏が会見 「あらゆる面で完全な成功」",
-   "summary": "",
-   "category": "domestic",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m030004000p/0c10.jpg?2",
-   "enqueuedAt": "2026-12-28T18:06:38.000Z",
-   "firstSeenAt": "2026-12-28T15:45:45.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
    "lastError": ""
   },
   {
@@ -6993,6 +6893,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-f3fc000f383a",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOXlzQjJtQWNUeHlRdnhWQk1GUWNVX3N3SFZyUU1RNHhfQlFkTW5DWnpPUkJRR2dPdFQ5QTdZZzBOUlhqNXA3VVpGMG14RlQ5cW5ydmphTWk3S1luMm1tMnZrVE1uU21sR29DaU5DNmsxX25rS3lfUjloR1F3WnRiR3QyOXpDQmY1bGVnMUhB?oc=5",
+   "title": "米オラクル、オープンＡＩの半導体購入へ ブロードコムから巨額融資＝報道 - Reuters",
+   "summary": "米オラクル、オープンＡＩの半導体購入へ ブロードコムから巨額融資＝報道 Reuters",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-30T20:11:39.000Z",
+   "firstSeenAt": "2026-12-30T20:11:39.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
