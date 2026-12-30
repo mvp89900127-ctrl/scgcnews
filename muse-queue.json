@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T06:07:12.000Z",
+ "updatedAt": "2026-12-30T06:17:02.000Z",
  "daily": {
   "date": "2026-12-30",
   "done": 26,
@@ -5910,6 +5910,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-07a2b59fda1f",
+   "link": "https://news.yahoo.co.jp/pickup/6608163?source=rss",
+   "title": "たむらけんじ 双子誕生を発表",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/f4214ed2ee652c719122eea1b1dfc5972e805c8d973a7642f8bde8848929a8ee.jpg",
+   "enqueuedAt": "2026-12-30T06:17:02.000Z",
+   "firstSeenAt": "2026-12-30T06:17:02.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e7bf24207444",
+   "link": "http://www.asahi.com/articles/ASVDZ1HRMVDZUTIL004M.html?ref=rss",
+   "title": "世田谷殺害事件から26年、一家眠る墓で解決願う 遺族「真相を」",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-30T06:17:02.000Z",
+   "firstSeenAt": "2026-12-30T06:17:02.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
