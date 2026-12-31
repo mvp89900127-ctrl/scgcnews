@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T20:01:49.000Z",
+ "updatedAt": "2026-12-31T20:17:06.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7289,6 +7289,25 @@
    "image": "https://www.jiji.com/img/jijicom_og_image.png",
    "enqueuedAt": "2026-12-31T20:01:49.000Z",
    "firstSeenAt": "2026-12-31T20:01:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-7b48e1f83ed0",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9IZmx4V1dFa28xRVRycDJOTnRIdWZzYzFTUVhyWkNieU5OdVloVFNfcGwxRElIb1pnNDFxaWozWHdHLWJlSkJQeC0zUHZBR2s0MFkxaUFuVUsxUmU5dnk3a0VpLU1rOFdfbWo5OEtXVWVoclhuby1z?oc=5",
+   "title": "国際報道 アンケート 皆さんの声 募集中‼️こちらをクリック - 解説記事・お知らせ - 国際報道 2027 - NHK",
+   "summary": "国際報道 アンケート 皆さんの声 募集中‼️こちらをクリック - 解説記事・お知らせ - 国際報道 2027 NHK",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T20:17:06.000Z",
+   "firstSeenAt": "2026-12-31T20:17:06.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
