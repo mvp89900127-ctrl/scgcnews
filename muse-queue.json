@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T23:46:50.000Z",
+ "updatedAt": "2026-12-30T23:57:07.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7039,6 +7039,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/0/e/0ec4f_760_2503511_20261231_002922_size640wh_70708855.jpg",
    "enqueuedAt": "2026-12-30T23:46:50.000Z",
    "firstSeenAt": "2026-12-30T23:46:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-b5b3e75465be",
+   "link": "https://news.yahoo.co.jp/pickup/6608259?source=rss",
+   "title": "紅白 3年連続のサプライズ演出は",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/b94988b9c65821bfc7d4e55290a6c257c97b8f52c87ab48448f68c9a85dc9a97.jpg",
+   "enqueuedAt": "2026-12-30T23:57:07.000Z",
+   "firstSeenAt": "2026-12-30T23:57:07.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
