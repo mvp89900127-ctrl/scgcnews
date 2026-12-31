@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T04:16:47.000Z",
+ "updatedAt": "2026-12-31T04:36:46.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -3061,44 +3061,6 @@
    "articleId": 826,
    "finishedAt": "2026-12-29T10:37:43.000Z",
    "lastError": ""
-  },
-  {
-   "qid": "muse-e762563e6aef",
-   "link": "https://news.yahoo.co.jp/pickup/6608030?source=rss",
-   "title": "ゴルフ小祝さくらと桂川有人 離婚",
-   "summary": "",
-   "category": "sports",
-   "source": "Yahoo!ニューススポーツ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/a0706bb061addb26bb78ee70d915dcf225acb6273c2cebac82887d98940c0e04.jpg",
-   "enqueuedAt": "2026-12-29T04:23:28.000Z",
-   "firstSeenAt": "2026-12-29T04:23:28.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-f50544474006",
-   "link": "https://toyokeizai.net/articles/-/967886?utm_source=rss&utm_medium=http&utm_campaign=link_back",
-   "title": "子どもの眼鏡､汚れやズレにどう気づく？眼科医が語る､家庭での手入れと成長に合わせた確認･声かけ | キャリア・教育 | 東洋経済オンライン",
-   "summary": "子どもの眼鏡は日々の生活に欠かせないものですが､家では気づかぬうちに汚れや歪み､不快感が生じていることも。忙しい保護者にとって､確認やメンテナンスのポイントは意外と見落としがちです。親子でできる簡単…",
-   "category": "finance",
-   "source": "東洋経済",
-   "image": "https://tk.ismcdn.jp/mwimgs/0/6/1200w/img_064f6c1b9a0d67b750b180cbab5f35ff530782.jpg?nextgen=false",
-   "enqueuedAt": "2026-12-29T04:23:28.000Z",
-   "firstSeenAt": "2026-12-29T04:23:28.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-ba1df5f22aef",
@@ -7235,6 +7197,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-a234a1439ea6",
+   "link": "https://news.yahoo.co.jp/pickup/6608288?source=rss",
+   "title": "環境激変 倒産「過去最多」相次ぐ",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2023/10/4/4fece8d401783f49f753bedf1beca89da437a2f20f863b93e9d5c63414841076.jpg",
+   "enqueuedAt": "2026-12-31T04:36:46.000Z",
+   "firstSeenAt": "2026-12-31T04:36:46.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
