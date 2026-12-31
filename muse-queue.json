@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T17:01:52.000Z",
+ "updatedAt": "2026-12-31T17:14:31.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 22,
@@ -7211,6 +7211,25 @@
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261231at42S_o.jpg",
    "enqueuedAt": "2026-12-31T17:01:52.000Z",
    "firstSeenAt": "2026-12-31T17:01:52.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6d951f5e4434",
+   "link": "https://www.jiji.com/jc/article?k=2027010100009&g=pol&m=rss",
+   "title": "「確かな実り」目指す 高市首相が年頭所感",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202701/20261231at19S_ogp.jpg",
+   "enqueuedAt": "2026-12-31T17:14:31.000Z",
+   "firstSeenAt": "2026-12-31T17:14:31.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
