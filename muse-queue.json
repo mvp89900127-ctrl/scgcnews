@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T07:06:43.000Z",
+ "updatedAt": "2026-12-31T07:02:05.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7129,17 +7129,16 @@
    "category": "politics",
    "source": "共同通信",
    "image": "https://www.kyodo.co.jp/kyodopress_cms/wp-content/themes/kyodopress2/assets/img/kkkyodonews-site-logo_640x640.png",
-   "enqueuedAt": "2026-12-31T07:06:43.000Z",
-   "firstSeenAt": "2026-12-31T06:30:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:02:05.000Z",
+   "firstSeenAt": "2026-12-31T07:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-9bca019e4fce",
@@ -7149,17 +7148,16 @@
    "category": "society",
    "source": "Yahoo!ニュース国内",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/fac273f270f690512aa5e1b998cbb292d11234e58832caca9be21d42db64c538.jpg",
-   "enqueuedAt": "2026-12-31T07:06:43.000Z",
-   "firstSeenAt": "2026-12-31T07:06:43.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:02:05.000Z",
+   "firstSeenAt": "2026-12-31T07:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-127a47d6357e",
@@ -7169,17 +7167,16 @@
    "category": "weather",
    "source": "Yahoo!ニュース科学",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/56913eb5ea097c771ed77ff215a5291e7e619ffff5f30dc904837d88792c9893.jpg",
-   "enqueuedAt": "2026-12-31T07:06:43.000Z",
-   "firstSeenAt": "2026-12-31T07:06:43.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:02:05.000Z",
+   "firstSeenAt": "2026-12-31T07:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-505248c16129",
@@ -7189,17 +7186,16 @@
    "category": "finance",
    "source": "Yahoo!ファイナンス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2024/12/12/b485d9da877086e40c8da9d7e58dafa6599d7449888a9d66aad92cb2caf0cb2a.jpg",
-   "enqueuedAt": "2026-12-31T07:06:43.000Z",
-   "firstSeenAt": "2026-12-31T07:06:43.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:02:05.000Z",
+   "firstSeenAt": "2026-12-31T07:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-129e73e5270f",
@@ -7209,17 +7205,16 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2026/12/31/20261231k0000m030072000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-31T07:06:43.000Z",
-   "firstSeenAt": "2026-12-31T07:00:19.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:02:05.000Z",
+   "firstSeenAt": "2026-12-31T07:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
