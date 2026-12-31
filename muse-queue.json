@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T04:01:54.000Z",
+ "updatedAt": "2026-12-31T04:16:47.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7208,6 +7208,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/85c1e87ba2e12db33002f1e0dc2156f151d8bec5e8a75fcbfa39fffd8efe063d.jpg",
    "enqueuedAt": "2026-12-31T04:01:54.000Z",
    "firstSeenAt": "2026-12-31T04:01:54.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-634f13f40bd8",
+   "link": "https://news.yahoo.co.jp/pickup/6608285?source=rss",
+   "title": "高校生の自殺増加 届かない支援",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/def18fbbaf8e87a8574c74983ff85b949030fd1ad0352038401f53f770813ce4.jpg",
+   "enqueuedAt": "2026-12-31T04:16:47.000Z",
+   "firstSeenAt": "2026-12-31T04:16:47.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
