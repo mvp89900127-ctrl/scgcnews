@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T12:02:05.000Z",
+ "updatedAt": "2026-12-31T12:36:39.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -3212,44 +3212,6 @@
    "attempts": 0,
    "articleId": 576,
    "finishedAt": "2026-12-29T12:07:29.000Z",
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-9b683c72d777",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9EMVpwY2x1dXlNaVp5YU1aQkJtNlhjNnVwUFltM1hUUWdHMmNMN1F6TnZQUHNqd2hpT28wOUdyeFdTVXgyVDh2bWMxX3ZLQjdzd0RHdFROTFJ5R1RjdmVXNXFkQjAyTnQtd3lvUzdqdmxMLXc5THFVZEU5YmRmZFE?oc=5",
-   "title": "アメリカのキューバ攻撃に中国・ロシアが強く反発 フランス マクロン大統領も「国際法違反」と批判 - Yahoo!ニュース",
-   "summary": "アメリカのキューバ攻撃に中国・ロシアが強く反発 フランス マクロン大統領も「国際法違反」と批判 Yahoo!ニュース",
-   "category": "world",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-29T12:08:42.000Z",
-   "firstSeenAt": "2026-12-29T12:08:42.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-6cff3e517550",
-   "link": "https://news.yahoo.co.jp/pickup/6608089?source=rss",
-   "title": "不正生コン マンション40件で使用",
-   "summary": "",
-   "category": "economy",
-   "source": "Yahoo!ニュース経済",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/73f4fb83823bff0d00fcbeeb959af6b6d4b997d744282de72002501c2cd5a2c5.jpg",
-   "enqueuedAt": "2026-12-29T12:23:30.000Z",
-   "firstSeenAt": "2026-12-29T12:23:30.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -7096,6 +7058,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-dd49e371a1c2",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UVHMtNjMtWWFUOHhoSGcxWjQ4cXJpVFBsa2Y0YmNjVWUwY01UNkpvR25DVF9QNXg4aHlOX2hLb1RxWlRfTzdPUDhlWWY4RVBFZ1hVejNmekpqUmRxVkdZ?oc=5",
+   "title": "“トランプ大統領がイランへの大規模攻撃再開検討”米メディア - NHKニュース",
+   "summary": "“トランプ大統領がイランへの大規模攻撃再開検討”米メディア NHKニュース",
+   "category": "world",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T12:36:39.000Z",
+   "firstSeenAt": "2026-12-31T12:36:39.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
