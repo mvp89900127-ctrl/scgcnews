@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T22:37:24.000Z",
+ "updatedAt": "2026-12-31T22:31:51.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7433,26 +7433,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-62a4f54fdce4",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mOHo4dXY2RzBfUlBsSlN3UDlQajlkXzBXdm9kaDFrTmFkaEhRcjRuQzN5djRSbmNuMjdScVNEaC1VVFhVVWIxRzZUaThiMFFvSnF6c1BENWUzUlpTMnVlSlNYSGdUMTVJU3drRkV0UWxhOTdS?oc=5",
-   "title": "皇の国(59)|皇の国・暁の風 - 神戸新聞",
-   "summary": "皇の国(59)|皇の国・暁の風 神戸新聞",
-   "category": "society",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-31T22:37:24.000Z",
-   "firstSeenAt": "2026-12-31T22:37:24.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-4aa9fd7edf97",
    "link": "https://news.yahoo.co.jp/pickup/6608398?source=rss",
    "title": "G松井監督 14年日本一なく危機的",
@@ -7460,17 +7440,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/a2faeed548ec2174393d06d291931c149aa27db72468d9ecb9ae5877de2cc300.jpg",
-   "enqueuedAt": "2026-12-31T22:37:24.000Z",
-   "firstSeenAt": "2026-12-31T22:37:24.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T22:31:51.000Z",
+   "firstSeenAt": "2026-12-31T22:31:51.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
