@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T07:36:43.000Z",
+ "updatedAt": "2026-12-31T07:32:01.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7204,17 +7204,16 @@
    "category": "domestic",
    "source": "毎日新聞",
    "image": "https://cdn.mainichi.jp/vol1/2025/11/17/20251117k0000m040360000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-31T07:36:43.000Z",
-   "firstSeenAt": "2026-12-31T07:27:49.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T07:32:01.000Z",
+   "firstSeenAt": "2026-12-31T07:32:01.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
