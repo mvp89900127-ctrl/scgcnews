@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T17:14:31.000Z",
+ "updatedAt": "2026-12-31T17:26:52.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 22,
@@ -7230,6 +7230,25 @@
    "image": "https://www.jiji.com/news2/kiji_photos/202701/20261231at19S_ogp.jpg",
    "enqueuedAt": "2026-12-31T17:14:31.000Z",
    "firstSeenAt": "2026-12-31T17:14:31.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1554335266df",
+   "link": "https://news.livedoor.com/article/detail/33193272/",
+   "title": "2026年洋画を振り返る スターの偏りと若手ホラー躍進",
+   "summary": "1年間お疲れさま！みんな、今年はどうだった？面白い映画はたくさん観られた？豊作だった？それとも物足りなかった？ というわけで今年の洋画界隈をゆるく語ろう。のんびり飲みながらでも、年間の振り返りのお供に。 個人的に気になったのは、洋画大作が見慣れた顔ばかりだったこと。スパイダーマン、マンダロリアン、オデュッセイア、DUNE、アベンジャーズ。 全文 THE RIVER 12月31日21時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/5/e/5e8fa_1815_388f85ed_8fd47aad.jpg",
+   "enqueuedAt": "2026-12-31T17:26:52.000Z",
+   "firstSeenAt": "2026-12-31T17:26:52.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
