@@ -5692,5 +5692,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/947.jpg"
+ },
+ "948": {
+  "url": "https://live.staticflickr.com/2910/14516544664_a67196837c_b.jpg",
+  "credit": "撮影: Ken Lund / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/75683070@N00/14516544664",
+  "query": "baseball stadium japan",
+  "photo_title": "St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/948.jpg"
  }
 }
