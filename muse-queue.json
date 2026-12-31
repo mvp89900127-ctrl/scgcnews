@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T23:16:51.000Z",
+ "updatedAt": "2026-12-31T23:37:05.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -6194,12 +6194,12 @@
    "enqueuedAt": "2026-12-31T02:32:06.000Z",
    "firstSeenAt": "2026-12-31T02:32:06.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 954,
+   "finishedAt": "2026-12-31T23:37:05.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -7545,6 +7545,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-384420cbb772",
+   "link": "https://toyokeizai.net/articles/-/968383?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "《出会いの繁忙期》相席ラウンジが1年で最も空く元日､マッチングアプリが主戦場に 恋人探し\"本当の勝負\"は｢1月第2週｣ | ライフ | 東洋経済オンライン",
+   "summary": "相席ラウンジは12月に来店者数がピークを迎え､1月は1年で最も客足が落ちます。その一方で伸びるのがマッチングアプリです。出会いには､年末年始ならではの\"流れ\"があるようです。",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/1/1/1200w/img_113cdb709734b105335d0b8bb4580c72287019.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-31T23:37:05.000Z",
+   "firstSeenAt": "2026-12-31T23:30:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
