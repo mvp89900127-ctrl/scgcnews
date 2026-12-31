@@ -5282,5 +5282,59 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/909.jpg"
+ },
+ "913": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/a2335f4c73c932487f26793ee343274eed2832e576c075b94923135768ab27c5.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6608327?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/913.jpg"
+ },
+ "912": {
+  "url": "https://cdn.mainichi.jp/vol1/2026/10/06/20261006k0000m040274000p/0c10.jpg?2",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://mainichi.jp/articles/20261224/k00/00m/040/225000c",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/912.jpg"
+ },
+ "911": {
+  "url": "https://live.staticflickr.com/4835/45790210571_c6f80c1983_b.jpg",
+  "credit": "撮影: Phillip Pessar / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/25955895@N03/45790210571",
+  "query": "cinema movie theater",
+  "photo_title": "Former Cinema Movie Theater South Beach",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/911.jpg"
+ },
+ "910": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2024/12/12/b485d9da877086e40c8da9d7e58dafa6599d7449888a9d66aad92cb2caf0cb2a.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6608303?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/910.jpg"
  }
 }
