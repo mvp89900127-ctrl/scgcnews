@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T02:01:56.000Z",
+ "updatedAt": "2026-12-31T02:16:58.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7212,6 +7212,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/17603f57501a3bde5c9cd556dcac5251ab99ba2bedc0a01c15a46c65fa89110c.jpg",
    "enqueuedAt": "2026-12-31T02:01:56.000Z",
    "firstSeenAt": "2026-12-31T02:01:56.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-5101abdd8fe7",
+   "link": "https://mainichi.jp/articles/20261226/k00/00m/310/225000c",
+   "title": "地域に根ざした南相馬の「クラフトサケ」 どぶろく部門で優勝",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/27/20261227k0000m310012000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-31T02:16:58.000Z",
+   "firstSeenAt": "2026-12-31T02:16:58.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
