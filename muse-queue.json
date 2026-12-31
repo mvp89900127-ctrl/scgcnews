@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T22:07:02.000Z",
+ "updatedAt": "2026-12-31T22:01:46.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7414,26 +7414,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-62a4f54fdce4",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mOHo4dXY2RzBfUlBsSlN3UDlQajlkXzBXdm9kaDFrTmFkaEhRcjRuQzN5djRSbmNuMjdScVNEaC1VVFhVVWIxRzZUaThiMFFvSnF6c1BENWUzUlpTMnVlSlNYSGdUMTVJU3drRkV0UWxhOTdS?oc=5",
-   "title": "皇の国(59)|皇の国・暁の風 - 神戸新聞",
-   "summary": "皇の国(59)|皇の国・暁の風 神戸新聞",
-   "category": "society",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-31T22:07:02.000Z",
-   "firstSeenAt": "2026-12-31T22:07:02.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-c786ec66f881",
    "link": "https://news.yahoo.co.jp/pickup/6608392?source=rss",
    "title": "森保氏 シントトロイデン監督内定",
@@ -7441,17 +7421,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/b9bc365e0c7e6f11067aa07ab9fcd314334c2072e65f01c3f7c4326db3ed2bfa.jpg",
-   "enqueuedAt": "2026-12-31T22:07:02.000Z",
-   "firstSeenAt": "2026-12-31T22:07:02.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T22:01:46.000Z",
+   "firstSeenAt": "2026-12-31T22:01:46.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
