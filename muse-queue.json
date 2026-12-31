@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T23:37:05.000Z",
+ "updatedAt": "2026-12-31T23:31:48.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7547,24 +7547,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-384420cbb772",
-   "link": "https://toyokeizai.net/articles/-/968383?utm_source=rss&utm_medium=http&utm_campaign=link_back",
-   "title": "《出会いの繁忙期》相席ラウンジが1年で最も空く元日､マッチングアプリが主戦場に 恋人探し\"本当の勝負\"は｢1月第2週｣ | ライフ | 東洋経済オンライン",
-   "summary": "相席ラウンジは12月に来店者数がピークを迎え､1月は1年で最も客足が落ちます。その一方で伸びるのがマッチングアプリです。出会いには､年末年始ならではの\"流れ\"があるようです。",
+   "qid": "muse-6535a8f2e819",
+   "link": "https://toyokeizai.net/articles/-/967345?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "｢4月までに｣と焦らなくて大丈夫…元ひきこもりの在宅医が､家から出られない子の親にあえて勧める\"ひと言\"とその理由 | ライフ | 東洋経済オンライン",
+   "summary": "外に出ようとすると､おなかが痛くなる。高校を辞めてから1年以上､家から出られずにいた少年は､ある日､医師の前で涙ながらに本音を打ち明けました。周りの大人がかけなくなった､彼が待っていたひと言とは――。",
    "category": "finance",
    "source": "東洋経済",
-   "image": "https://tk.ismcdn.jp/mwimgs/1/1/1200w/img_113cdb709734b105335d0b8bb4580c72287019.jpg?nextgen=false",
-   "enqueuedAt": "2026-12-31T23:37:05.000Z",
-   "firstSeenAt": "2026-12-31T23:30:00.000Z",
-   "overflowSource": "rss",
+   "image": "https://tk.ismcdn.jp/mwimgs/a/b/1200w/img_ab52b09a6147fd7f4d10e02f6b15331e113185.jpg?nextgen=false",
+   "enqueuedAt": "2026-12-31T23:31:48.000Z",
+   "firstSeenAt": "2026-12-31T23:31:48.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
