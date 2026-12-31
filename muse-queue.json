@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T03:06:51.000Z",
+ "updatedAt": "2026-12-31T03:01:55.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7248,17 +7248,35 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261231at01S_o.jpg",
-   "enqueuedAt": "2026-12-31T03:06:51.000Z",
-   "firstSeenAt": "2026-12-30T20:17:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T03:01:55.000Z",
+   "firstSeenAt": "2026-12-31T03:01:55.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-052e10e82687",
+   "link": "https://news.livedoor.com/article/detail/33192039/",
+   "title": "会わなくなっても、ふと思いだす人がいる――奈緒主演、唐田えりか共演の映画『あをの情』公開日決定",
+   "summary": "俳優の奈緒が主演を務める映画『あをの情』が、2027年4月23日よりテアトル新宿、ヒューマントラストシネマ渋谷ほか全国で公開されることが決定した。『好きだ、』『ペタル ダンス』などを手がけた石川寛監督の13年ぶりとなる長編映画で、唐田えりか、青木柚、中島歩が共演。特報映像とティザービジュアルが公開された。【動画】“だれか”のことを思い起させる特報映像本作は、学生時代に仲が良かったものの、数年間会っていない2人の女性を軸に、過去の記憶や新たな人との出会い 全文 オリコンニュース 12月31日09時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/5/a/5a463_760_2503491_20261230_204913_size640wh_93820452.jpg",
+   "enqueuedAt": "2026-12-31T03:01:55.000Z",
+   "firstSeenAt": "2026-12-31T03:01:55.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
