@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T04:08:27.000Z",
+ "updatedAt": "2026-12-31T04:01:54.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7187,17 +7187,16 @@
    "category": "economy",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004461/830627/2048",
-   "enqueuedAt": "2026-12-31T04:08:27.000Z",
-   "firstSeenAt": "2026-12-31T03:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T04:01:54.000Z",
+   "firstSeenAt": "2026-12-31T04:01:54.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-59c054b31db3",
@@ -7207,17 +7206,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/85c1e87ba2e12db33002f1e0dc2156f151d8bec5e8a75fcbfa39fffd8efe063d.jpg",
-   "enqueuedAt": "2026-12-31T04:08:27.000Z",
-   "firstSeenAt": "2026-12-31T04:08:27.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T04:01:54.000Z",
+   "firstSeenAt": "2026-12-31T04:01:54.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
