@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T13:16:53.000Z",
+ "updatedAt": "2026-12-31T13:37:14.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -3255,25 +3255,6 @@
    "lastError": ""
   },
   {
-   "qid": "muse-797ebfe679cb",
-   "link": "https://www.jiji.com/jc/article?k=2026122900164&g=int&m=rss",
-   "title": "日本のパックご飯に商機 先行する韓国勢に挑戦―米",
-   "summary": "",
-   "category": "politics",
-   "source": "時事通信",
-   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261229at03S_o.jpg",
-   "enqueuedAt": "2026-12-29T13:23:31.000Z",
-   "firstSeenAt": "2026-12-29T13:23:31.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-10e452fb35e3",
    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFAyZHRQYjM3dk9mQ0kyMXlJVFV2ZHN2anhCcFNrWFVhQnVKR016aDJsRmFqcVYzWGQtTjhMcTBrdXc5RHgx?oc=5",
    "title": "日本国内の経験者は推計33万人に！ピックルボールジャパン「ピックルボール」【DIMEトレンド大賞/レジャー・リテール部門賞】 - @DIME アットダイム",
@@ -3801,13 +3782,13 @@
    "enqueuedAt": "2026-12-29T21:07:26.000Z",
    "firstSeenAt": "2026-12-29T21:07:26.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 915,
+   "finishedAt": "2026-12-31T13:37:14.000Z",
    "lastError": ""
   },
   {
@@ -7114,6 +7095,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-cd29e1ffdfce",
+   "link": "https://news.yahoo.co.jp/pickup/6608370?source=rss",
+   "title": "俳優・伊勢谷友介が結婚を発表",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/220a3df06857ea53f065d12ce0ec814bf3c032d68074783de2ae3859add98fd1.jpg",
+   "enqueuedAt": "2026-12-31T13:37:14.000Z",
+   "firstSeenAt": "2026-12-31T13:37:14.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
