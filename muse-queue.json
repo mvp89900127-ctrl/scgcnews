@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T21:07:07.000Z",
+ "updatedAt": "2026-12-31T21:11:27.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7374,6 +7374,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-30330231598a",
+   "link": "https://news.livedoor.com/article/detail/33195428/",
+   "title": "THE RIVER AWARD 2026 洋画ベスト20 1位と2位はわずか10ポイント差",
+   "summary": "2026年、あなたにとって最高の映画は何だっただろうか？ 年末恒例の読者投票企画「THE RIVER AWARD 2026」の結果発表だ！今年もTHE RIVER読者の皆さんに、劇場公開された洋画の中からお気に入りの3作品を選んでいただいた。 人気シリーズの待望の最新作から、思いがけず心を奪われた作品まで、今年もバラエティ豊かな顔ぶれが揃った。上位では激しい争いが繰り広げられ、なんと第1位と第2位の差はわずか10ポイント。 全文 THE RIVER 01月01日04時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/9/7/97cf8_1815_5d8632a4_09f9bf53.jpg",
+   "enqueuedAt": "2026-12-31T21:11:27.000Z",
+   "firstSeenAt": "2026-12-31T21:11:27.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
