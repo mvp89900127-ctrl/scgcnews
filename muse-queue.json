@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T13:37:14.000Z",
+ "updatedAt": "2026-12-31T13:31:54.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7104,17 +7104,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/220a3df06857ea53f065d12ce0ec814bf3c032d68074783de2ae3859add98fd1.jpg",
-   "enqueuedAt": "2026-12-31T13:37:14.000Z",
-   "firstSeenAt": "2026-12-31T13:37:14.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T13:31:54.000Z",
+   "firstSeenAt": "2026-12-31T13:31:54.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
