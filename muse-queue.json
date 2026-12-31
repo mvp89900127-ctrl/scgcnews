@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T21:11:27.000Z",
+ "updatedAt": "2026-12-31T21:37:44.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7154,13 +7154,13 @@
    "enqueuedAt": "2026-12-31T15:36:52.000Z",
    "firstSeenAt": "2026-12-31T15:36:52.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 951,
+   "finishedAt": "2026-12-31T21:37:44.000Z",
    "lastError": ""
   },
   {
@@ -7366,13 +7366,13 @@
    "enqueuedAt": "2026-12-31T21:07:07.000Z",
    "firstSeenAt": "2026-12-31T21:00:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 953,
+   "finishedAt": "2026-12-31T21:37:44.000Z",
    "lastError": ""
   },
   {
@@ -7393,6 +7393,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6b9c66efce77",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPT2M4UnpYZEJtcVVKSTBXS3pZTUJXcngzZTBCcXQycUt1VVJURHNqcXA2SG9xbGZ3TlRWTWZVM000bDJhZTZLc0dTWWUyZjdBNENFRUJLdGcxcXd3dDBpQzFEczNrVDZZeDdZckx6bmYyWEtIWGFYdEVmdXBBdlFPSUhBX0tQQQ?oc=5",
+   "title": "26年の日経平均上げ幅は最大、高市首相「ロケットスタートで経済引っ張る」 - Reuters",
+   "summary": "26年の日経平均上げ幅は最大、高市首相「ロケットスタートで経済引っ張る」 Reuters",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T21:37:44.000Z",
+   "firstSeenAt": "2026-12-31T21:37:44.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
