@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T20:31:50.000Z",
+ "updatedAt": "2026-12-31T20:47:10.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7327,6 +7327,25 @@
    "image": "",
    "enqueuedAt": "2026-12-31T20:31:50.000Z",
    "firstSeenAt": "2026-12-31T20:31:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-24ef50957167",
+   "link": "https://news.yahoo.co.jp/pickup/6608335?source=rss",
+   "title": "選手の生体情報を管理 構想が浮上",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/d99445669da4c0a533dc5f162d875b474d7e00e056097e788e29d47b9a55f480.jpg",
+   "enqueuedAt": "2026-12-31T20:47:10.000Z",
+   "firstSeenAt": "2026-12-31T20:47:10.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
