@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T00:05:40.000Z",
+ "updatedAt": "2026-12-31T00:17:01.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7077,6 +7077,25 @@
    "image": "",
    "enqueuedAt": "2026-12-31T00:05:40.000Z",
    "firstSeenAt": "2026-12-31T00:05:40.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-02364cfbc335",
+   "link": "http://www.asahi.com/articles/ASVDY2136VDYUTIL00BM.html?ref=rss",
+   "title": "ニセ警察詐欺、1億円超被害が昨年の1.5倍 11月までに130件",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-31T00:17:01.000Z",
+   "firstSeenAt": "2026-12-31T00:17:01.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
