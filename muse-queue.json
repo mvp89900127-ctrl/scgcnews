@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T23:06:50.000Z",
+ "updatedAt": "2026-12-31T23:01:43.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7459,17 +7459,16 @@
    "category": "weather",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/47e631b1520942d033be786d995e3a317994915e9d67f2bb0d62a3ce72e5f2d9.jpg",
-   "enqueuedAt": "2026-12-31T23:06:50.000Z",
-   "firstSeenAt": "2026-12-31T23:06:50.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T23:01:43.000Z",
+   "firstSeenAt": "2026-12-31T23:01:43.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-49c01d56aaed",
@@ -7479,17 +7478,16 @@
    "category": "finance",
    "source": "東洋経済",
    "image": "https://tk.ismcdn.jp/mwimgs/7/3/1200w/img_732b127332ae2c753e39ca09ee989912441908.jpg?nextgen=false",
-   "enqueuedAt": "2026-12-31T23:06:50.000Z",
-   "firstSeenAt": "2026-12-31T22:45:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T23:01:43.000Z",
+   "firstSeenAt": "2026-12-31T23:01:43.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-4e50eb7911d0",
@@ -7499,17 +7497,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/09e52a89fa077ef5fa8afa7263354a4c5249c8653fdd7a61a8a1467c7d2cb434.jpg",
-   "enqueuedAt": "2026-12-31T23:06:50.000Z",
-   "firstSeenAt": "2026-12-31T23:06:50.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T23:01:43.000Z",
+   "firstSeenAt": "2026-12-31T23:01:43.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
