@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T01:36:41.000Z",
+ "updatedAt": "2026-12-31T01:32:02.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7172,17 +7172,16 @@
    "category": "trend",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004474/10016195/2048",
-   "enqueuedAt": "2026-12-31T01:36:41.000Z",
-   "firstSeenAt": "2026-12-31T01:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T01:32:02.000Z",
+   "firstSeenAt": "2026-12-31T01:32:02.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
