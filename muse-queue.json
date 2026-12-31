@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T23:57:07.000Z",
+ "updatedAt": "2026-12-31T00:05:40.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7058,6 +7058,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/b94988b9c65821bfc7d4e55290a6c257c97b8f52c87ab48448f68c9a85dc9a97.jpg",
    "enqueuedAt": "2026-12-30T23:57:07.000Z",
    "firstSeenAt": "2026-12-30T23:57:07.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-60a3395dd9e6",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WWHhHLS13LWRJeG45X01TSFEzbDU1RUNfaTM3XzNOMTdNZUNTWDNaMnExZzQ4ZHl0NTFtbTQwcnZWUDktVU1nVEFTWjBlOXhLOHVoRk1HQktGdlJwNzduMXh3?oc=5",
+   "title": "【2026年韓国芸能界総決算】（3）「BTS」426万枚、映画「王と生きる男」1693万人、ドラマ「キム部長」23.1％…数字で見る1年 - Infoseek",
+   "summary": "【2026年韓国芸能界総決算】（3）「BTS」426万枚、映画「王と生きる男」1693万人、ドラマ「キム部長」23.1％…数字で見る1年 Infoseek",
+   "category": "entertainment",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T00:05:40.000Z",
+   "firstSeenAt": "2026-12-31T00:05:40.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
