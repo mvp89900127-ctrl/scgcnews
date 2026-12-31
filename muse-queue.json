@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T12:46:46.000Z",
+ "updatedAt": "2026-12-31T13:01:50.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7088,6 +7088,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/8a83ac79bb4da6796ff91f0cf027ec85ba2a57841edd5a0b939e7deddc3de134.jpg",
    "enqueuedAt": "2026-12-31T12:46:46.000Z",
    "firstSeenAt": "2026-12-31T12:46:46.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-556638eb4abc",
+   "link": "https://news.yahoo.co.jp/pickup/6608369?source=rss",
+   "title": "国分太一 約1年半ぶりに活動再開",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/13a39c6821e9b37c4df86adef70d928d756ee3359594e58e1ad3ca4ac0b26bca.jpg",
+   "enqueuedAt": "2026-12-31T13:01:50.000Z",
+   "firstSeenAt": "2026-12-31T13:01:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
