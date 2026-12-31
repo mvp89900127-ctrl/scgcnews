@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T02:16:58.000Z",
+ "updatedAt": "2026-12-31T02:37:07.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7239,6 +7239,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-35ee3b3f743e",
+   "link": "https://mainichi.jp/articles/20261230/k00/00m/050/087000c",
+   "title": "駅伝365:箱根駅伝は「見ていない…」 早大・本田桜二郎がここにいる理由",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050111000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-31T02:37:07.000Z",
+   "firstSeenAt": "2026-12-31T02:30:14.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
