@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T07:02:05.000Z",
+ "updatedAt": "2026-12-31T07:36:43.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -3118,26 +3118,6 @@
    "articleId": 827,
    "finishedAt": "2026-12-29T10:37:43.000Z",
    "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-fc9761da0a1b",
-   "link": "https://mainichi.jp/articles/20261229/k00/00m/030/154000c",
-   "title": "中国の王毅外相「恣意的な武力行使に反対」 米のキューバ攻撃",
-   "summary": "",
-   "category": "domestic",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m030151000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-29T07:07:07.000Z",
-   "firstSeenAt": "2026-12-29T06:59:09.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
   },
   {
    "qid": "muse-fb4497562fa1",
@@ -7215,6 +7195,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-c808373de6af",
+   "link": "https://mainichi.jp/articles/20261231/k00/00m/040/080000c",
+   "title": "元日から1週間ほど大雪の恐れ 「ドカ雪」も Uターン時注意を",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2025/11/17/20251117k0000m040360000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-31T07:36:43.000Z",
+   "firstSeenAt": "2026-12-31T07:27:49.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
