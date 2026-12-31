@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T20:07:12.000Z",
+ "updatedAt": "2026-12-31T20:01:49.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7287,37 +7287,16 @@
    "category": "domestic",
    "source": "時事通信",
    "image": "https://www.jiji.com/img/jijicom_og_image.png",
-   "enqueuedAt": "2026-12-31T20:07:12.000Z",
-   "firstSeenAt": "2026-12-31T15:27:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T20:01:49.000Z",
+   "firstSeenAt": "2026-12-31T20:01:49.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-2a6c06c3eac2",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fenJjR2tGZmJJQXV3THhkTl9GbnRsZC1panBlbWhVdFpPdzVGd25zRGdsT0lWM2U5b2c5ZEowUFFMVW1vTFVYWHdIUTJWcGMtSXdMWThnTG1RTUNrSktEUVFNMkdfSjV0UTFRR2ZqTjVMUV8xSWRfajd4cHJNRWM?oc=5",
-   "title": "高市総理 大納会で「ロケットスタートで日本経済を引っ張る」 年末終値が初の6万円超（テレビ朝日系（ANN）） - Yahoo!ニュース",
-   "summary": "高市総理 大納会で「ロケットスタートで日本経済を引っ張る」 年末終値が初の6万円超（テレビ朝日系（ANN）） Yahoo!ニュース",
-   "category": "economy",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-31T20:07:12.000Z",
-   "firstSeenAt": "2026-12-31T20:07:12.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
