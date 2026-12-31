@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T20:37:20.000Z",
+ "updatedAt": "2026-12-31T20:31:50.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7318,24 +7318,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-24ef50957167",
-   "link": "https://news.yahoo.co.jp/pickup/6608335?source=rss",
-   "title": "選手の生体情報を管理 構想が浮上",
-   "summary": "",
-   "category": "weather",
-   "source": "Yahoo!ニュース科学",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/d99445669da4c0a533dc5f162d875b474d7e00e056097e788e29d47b9a55f480.jpg",
-   "enqueuedAt": "2026-12-31T20:37:20.000Z",
-   "firstSeenAt": "2026-12-31T20:37:20.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-2a6c06c3eac2",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fenJjR2tGZmJJQXV3THhkTl9GbnRsZC1panBlbWhVdFpPdzVGd25zRGdsT0lWM2U5b2c5ZEowUFFMVW1vTFVYWHdIUTJWcGMtSXdMWThnTG1RTUNrSktEUVFNMkdfSjV0UTFRR2ZqTjVMUV8xSWRfajd4cHJNRWM?oc=5",
+   "title": "高市総理 大納会で「ロケットスタートで日本経済を引っ張る」 年末終値が初の6万円超（テレビ朝日系（ANN）） - Yahoo!ニュース",
+   "summary": "高市総理 大納会で「ロケットスタートで日本経済を引っ張る」 年末終値が初の6万円超（テレビ朝日系（ANN）） Yahoo!ニュース",
+   "category": "economy",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T20:31:50.000Z",
+   "firstSeenAt": "2026-12-31T20:31:50.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
