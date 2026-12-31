@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T12:32:00.000Z",
+ "updatedAt": "2026-12-31T12:46:46.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7069,6 +7069,25 @@
    "image": "",
    "enqueuedAt": "2026-12-31T12:32:00.000Z",
    "firstSeenAt": "2026-12-31T12:32:00.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-39a947a299a6",
+   "link": "https://news.yahoo.co.jp/pickup/6608362?source=rss",
+   "title": "JR西 1日は特急など計画運休発表",
+   "summary": "",
+   "category": "finance",
+   "source": "Yahoo!ファイナンス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/8a83ac79bb4da6796ff91f0cf027ec85ba2a57841edd5a0b939e7deddc3de134.jpg",
+   "enqueuedAt": "2026-12-31T12:46:46.000Z",
+   "firstSeenAt": "2026-12-31T12:46:46.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
