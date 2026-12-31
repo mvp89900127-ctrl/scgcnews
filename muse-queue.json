@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T20:47:10.000Z",
+ "updatedAt": "2026-12-31T21:07:07.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7094,13 +7094,13 @@
    "enqueuedAt": "2026-12-31T15:36:52.000Z",
    "firstSeenAt": "2026-12-31T15:36:52.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 950,
+   "finishedAt": "2026-12-31T21:07:07.000Z",
    "lastError": ""
   },
   {
@@ -7354,6 +7354,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-bd1a1c6134a0",
+   "link": "https://www.kyodo.co.jp/pr/2027-01-01_4059888/",
+   "title": "安全地帯 45周年ツアー開催決定!!〜「玉置浩二が安全地帯になる最後の日。」",
+   "summary": "安全地帯 45周年ツアー開催決定!!〜「玉置浩二が安全地帯になる最後の日。」 安全地帯がデビュー45周年を記念した全国アリーナツアー「安全地帯 45th ANNIVERSARY LA…",
+   "category": "politics",
+   "source": "共同通信",
+   "image": "https://www.kyodo.co.jp/kyodopress_cms/wp-content/themes/kyodopress2/assets/img/kkkyodonews-site-logo_640x640.png",
+   "enqueuedAt": "2026-12-31T21:07:07.000Z",
+   "firstSeenAt": "2026-12-31T21:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
