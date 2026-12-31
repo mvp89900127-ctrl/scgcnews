@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T21:37:44.000Z",
+ "updatedAt": "2026-12-31T21:37:29.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7402,17 +7402,16 @@
    "category": "economy",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-31T21:37:44.000Z",
-   "firstSeenAt": "2026-12-31T21:37:44.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T21:37:29.000Z",
+   "firstSeenAt": "2026-12-31T21:37:29.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
