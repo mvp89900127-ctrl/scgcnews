@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T01:32:02.000Z",
+ "updatedAt": "2026-12-31T02:06:42.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7182,6 +7182,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-592043253b6b",
+   "link": "https://mainichi.jp/articles/20261229/k00/00m/020/031000c",
+   "title": "経済プラス:「5年も待てない」 データセンター電力争奪、成長戦略に潜む影",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m020092000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-31T02:06:42.000Z",
+   "firstSeenAt": "2026-12-31T02:00:15.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-7ef833a994f8",
+   "link": "https://news.yahoo.co.jp/pickup/6608265?source=rss",
+   "title": "浸水想定区域図に誤り 読売調査",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/17603f57501a3bde5c9cd556dcac5251ab99ba2bedc0a01c15a46c65fa89110c.jpg",
+   "enqueuedAt": "2026-12-31T02:06:42.000Z",
+   "firstSeenAt": "2026-12-31T02:06:42.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
