@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T13:07:06.000Z",
+ "updatedAt": "2026-12-31T13:16:53.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7057,6 +7057,63 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-393d6f9f137a",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xQ00tV3RQSlpLdURYZklBdUliMXd6QVMzOGd2ZWVxLXZEZHREVmpwbXdSUWpuWmZxWmk0QTZHY21Zalp2OWZ5cG9YT2Y1MTdFNFlrVlRLVG5FVHFmN3Z5OEp3ZUQxcF83ZzJNeFNSZ3VDdw?oc=5",
+   "title": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース - 読売新聞",
+   "summary": "２０２６年日本の主なニュース…あなたが選ぶ１０大ニュース 読売新聞",
+   "category": "domestic",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T13:16:53.000Z",
+   "firstSeenAt": "2026-12-31T13:16:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-63b3acbc23fa",
+   "link": "https://news.yahoo.co.jp/pickup/6608368?source=rss",
+   "title": "酒井「純烈若返る」紅白で言及",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/41f4348d26e6b7a2b30df24b8644c3abebc8f9b6a9287985f01dccd6fe342b35.jpg",
+   "enqueuedAt": "2026-12-31T13:16:53.000Z",
+   "firstSeenAt": "2026-12-31T13:16:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-971b205a54e6",
+   "link": "https://www.jiji.com/jc/article?k=2026123100329&g=int&m=rss",
+   "title": "レガシー追求、混乱要因に トランプ氏、米朝会談に固執―イラン、キューバに再攻撃も",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261231at13S_o.jpg",
+   "enqueuedAt": "2026-12-31T13:16:53.000Z",
+   "firstSeenAt": "2026-12-31T13:16:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
