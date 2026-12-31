@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T02:06:42.000Z",
+ "updatedAt": "2026-12-31T02:01:56.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7184,24 +7184,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-592043253b6b",
-   "link": "https://mainichi.jp/articles/20261229/k00/00m/020/031000c",
-   "title": "経済プラス:「5年も待てない」 データセンター電力争奪、成長戦略に潜む影",
+   "qid": "muse-e136c914b20b",
+   "link": "https://mainichi.jp/articles/20261228/k00/00m/040/176000c",
+   "title": "「おつかれさま」 伊豆半島唯一の観覧車、27年1月に営業終了",
    "summary": "",
    "category": "world",
    "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/29/20261229k0000m020092000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-31T02:06:42.000Z",
-   "firstSeenAt": "2026-12-31T02:00:15.000Z",
-   "overflowSource": "rss",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228k0000m040194000p/0c10.jpg?1",
+   "enqueuedAt": "2026-12-31T02:01:56.000Z",
+   "firstSeenAt": "2026-12-31T02:01:56.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-7ef833a994f8",
@@ -7211,17 +7210,16 @@
    "category": "trend",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/17603f57501a3bde5c9cd556dcac5251ab99ba2bedc0a01c15a46c65fa89110c.jpg",
-   "enqueuedAt": "2026-12-31T02:06:42.000Z",
-   "firstSeenAt": "2026-12-31T02:06:42.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T02:01:56.000Z",
+   "firstSeenAt": "2026-12-31T02:01:56.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
