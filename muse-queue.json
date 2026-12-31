@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T17:07:48.000Z",
+ "updatedAt": "2026-12-31T17:01:52.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 22,
@@ -7183,6 +7183,25 @@
    "lastError": ""
   },
   {
+   "qid": "muse-2be76dc760a0",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZ0kyQS1iTVJNRndqTTRmc3pnaWhJR3ZlNGRfOWFjaGlmUXRodnJ0SDZVUHI3bndrT1NCTUhtbWVtaWdZbnY2UkFYS2FYcEYxMHdLRXJfOFMyZTBXRVFOdzhGQ3NUYUtaNk95bDBPei0zcVR6dV84b09nTk5RSmdHaTB2TzlBZw?oc=5",
+   "title": "NHK大阪、スポーツの貴重映像公開 フィギュア＆サッカー＆野球＆マラソン 増田明美は43年前のアクシデントの真相語る【見どころ】 - 山陽新聞",
+   "summary": "NHK大阪、スポーツの貴重映像公開 フィギュア＆サッカー＆野球＆マラソン 増田明美は43年前のアクシデントの真相語る【見どころ】 山陽新聞",
+   "category": "sports",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2026-12-31T17:01:52.000Z",
+   "firstSeenAt": "2026-12-31T17:01:52.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
    "qid": "muse-001dd1427f68",
    "link": "https://www.jiji.com/jc/article?k=2026123100390&g=spo&m=rss",
    "title": "神村学園など３回戦進出 高校サッカー",
@@ -7190,17 +7209,16 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202612/20261231at42S_o.jpg",
-   "enqueuedAt": "2026-12-31T17:06:57.000Z",
-   "firstSeenAt": "2026-12-31T08:25:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T17:01:52.000Z",
+   "firstSeenAt": "2026-12-31T17:01:52.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
