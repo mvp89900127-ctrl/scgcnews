@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T13:31:54.000Z",
+ "updatedAt": "2026-12-31T13:46:48.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7106,6 +7106,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/220a3df06857ea53f065d12ce0ec814bf3c032d68074783de2ae3859add98fd1.jpg",
    "enqueuedAt": "2026-12-31T13:31:54.000Z",
    "firstSeenAt": "2026-12-31T13:31:54.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3e25cc195a6e",
+   "link": "https://news.yahoo.co.jp/pickup/6608374?source=rss",
+   "title": "紅白に吉田拓郎 ANNにも同時放送",
+   "summary": "",
+   "category": "entertainment",
+   "source": "Yahoo!ニュースエンタメ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/e927dafa81486c3545d4498a40f1b82de6ec63552c6aae9b4269404e89be9c37.jpg",
+   "enqueuedAt": "2026-12-31T13:46:48.000Z",
+   "firstSeenAt": "2026-12-31T13:46:48.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
