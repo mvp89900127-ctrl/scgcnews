@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T12:06:52.000Z",
+ "updatedAt": "2026-12-31T12:02:05.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7067,17 +7067,35 @@
    "category": "world",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2026-12-31T12:06:52.000Z",
-   "firstSeenAt": "2026-12-31T12:06:52.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T12:02:05.000Z",
+   "firstSeenAt": "2026-12-31T12:02:05.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-8f8bafeef68b",
+   "link": "https://news.yahoo.co.jp/pickup/6608348?source=rss",
+   "title": "北海道から北陸 警報級の大雪恐れ",
+   "summary": "",
+   "category": "society",
+   "source": "Yahoo!ニュース国内",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/5c0c7dfd817408a6ae2c86368c49b817b6917c33939a1668162741cabf66bf62.jpg",
+   "enqueuedAt": "2026-12-31T12:02:05.000Z",
+   "firstSeenAt": "2026-12-31T12:02:05.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
