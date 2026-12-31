@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T03:32:07.000Z",
+ "updatedAt": "2026-12-31T04:08:27.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -3043,25 +3043,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-1b9b98da1963",
-   "link": "https://news.livedoor.com/article/detail/33179824/",
-   "title": "ホロライブ・星街すいせい、“人生のバイブル”と語るゲームのリメイクに興奮して早口オタクに「珍しいすいちゃんが見れて嬉しいw」",
-   "summary": "「ホロライブ」所属VTuber・星街すいせいさんが、自身のYouTubeチャンネルの雑談配信で、“人生のバイブル”と語る大好きなゲーム『テイルズ オブ ジ アビス』の魅力を早口で熱弁。リスナーから反響が寄せられている。【動画】大好きな『ジ アビス』など「テイルズ」の話しをするすいせいさん（59：45ごろ）本作は2005年発売のRPGで、今月にはリメイク版となる『テイルズ オブ ジ アビス リプライズ』の発売が発表され、ゲームファンの間で大きな話題となっていた。 全文 クランクイン！ 12月29日11時00分",
-   "category": "society",
-   "source": "livedoorニュース国内",
-   "image": "https://image.news.livedoor.com/newsimage/stf/d/c/dc09f_203_0c960096_6bf15bc4.jpg",
-   "enqueuedAt": "2026-12-29T03:53:28.000Z",
-   "firstSeenAt": "2026-12-29T03:53:28.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-1b6fa5b0a3e0",
    "link": "https://www.itmedia.co.jp/news/article/2612/29/2000004459/",
    "title": "AIに200万円渡してネットショップを1年運営させてみた──Alibabaの研究者らがシミュレーション 資産14倍の例も",
@@ -3079,26 +3060,6 @@
    "attempts": 0,
    "articleId": 826,
    "finishedAt": "2026-12-29T10:37:43.000Z",
-   "lastError": ""
-  },
-  {
-   "qid": "muse-c416d29a2818",
-   "link": "https://news.yahoo.co.jp/pickup/6608023?source=rss",
-   "title": "新浜レオン 会見場で膝スラ3連発",
-   "summary": "",
-   "category": "entertainment",
-   "source": "Yahoo!ニュースエンタメ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/29/2ae854ac0d4417726b297600babec445cea4f7e06868b909d6f3b96280aa6198.jpg",
-   "enqueuedAt": "2026-12-29T04:07:26.000Z",
-   "firstSeenAt": "2026-12-29T04:07:26.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
    "lastError": ""
   },
   {
@@ -5686,13 +5647,13 @@
    "enqueuedAt": "2026-12-30T07:07:28.000Z",
    "firstSeenAt": "2026-12-30T07:07:28.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 907,
+   "finishedAt": "2026-12-31T04:08:27.000Z",
    "lastError": ""
   },
   {
@@ -7217,6 +7178,46 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e74fe69e3f95",
+   "link": "https://www.itmedia.co.jp/news/article/2612/31/2000004461/",
+   "title": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
+   "summary": "米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning」は、AIチャットbotと検索エンジンではどちらが学習効果が高いかを検証した研究報告だ。",
+   "category": "economy",
+   "source": "ITmedia",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004461/830627/2048",
+   "enqueuedAt": "2026-12-31T04:08:27.000Z",
+   "firstSeenAt": "2026-12-31T03:00:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
+  },
+  {
+   "qid": "muse-59c054b31db3",
+   "link": "https://news.yahoo.co.jp/pickup/6608282?source=rss",
+   "title": "代表DF鈴木淳之介 結婚を発表",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/85c1e87ba2e12db33002f1e0dc2156f151d8bec5e8a75fcbfa39fffd8efe063d.jpg",
+   "enqueuedAt": "2026-12-31T04:08:27.000Z",
+   "firstSeenAt": "2026-12-31T04:08:27.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
