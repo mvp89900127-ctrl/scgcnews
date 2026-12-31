@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T06:07:20.000Z",
+ "updatedAt": "2026-12-31T06:06:59.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7148,17 +7148,16 @@
    "category": "entertainment",
    "source": "Yahoo!ニュースエンタメ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/98c516b6d0de3548d77ae0cde43104aecdade002e5ae83aaf1e6b8d6078c1cb0.jpg",
-   "enqueuedAt": "2026-12-31T06:07:20.000Z",
-   "firstSeenAt": "2026-12-31T06:07:20.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T06:06:59.000Z",
+   "firstSeenAt": "2026-12-31T06:06:59.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-132ba688d760",
@@ -7168,17 +7167,16 @@
    "category": "domestic",
    "source": "朝日新聞",
    "image": "",
-   "enqueuedAt": "2026-12-31T06:07:20.000Z",
-   "firstSeenAt": "2026-12-31T04:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2026-12-31T06:06:59.000Z",
+   "firstSeenAt": "2026-12-31T06:06:59.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
