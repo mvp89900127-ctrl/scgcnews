@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T01:07:19.000Z",
+ "updatedAt": "2026-12-31T01:01:59.000Z",
  "daily": {
   "date": "2026-12-31",
   "done": 30,
@@ -7146,24 +7146,23 @@
    "lastError": ""
   },
   {
-   "qid": "muse-f7799ec90d2e",
-   "link": "https://mainichi.jp/articles/20261226/k00/00m/020/065000c",
-   "title": "冬ごもり特選集:ちぐはぐ情報発信で迷走「ロシア訪問団」 政府主導、嘆いた企業",
+   "qid": "muse-a64364d25a64",
+   "link": "http://www.asahi.com/articles/ASVDY32NMVDYUQIP00BM.html?ref=rss",
+   "title": "物価高の年の瀬に買うもの、見送るもの 全国で聞いた譲れない一品",
    "summary": "",
    "category": "world",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2025/01/21/20250121k0000m020173000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-31T01:07:19.000Z",
-   "firstSeenAt": "2026-12-31T01:00:12.000Z",
-   "overflowSource": "rss",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2026-12-31T01:01:59.000Z",
+   "firstSeenAt": "2026-12-31T01:01:59.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
