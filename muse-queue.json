@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T12:46:49.000Z",
+ "updatedAt": "2027-01-01T13:01:48.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7558,6 +7558,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/4/d/4db43_1815_740371cd_3c19af7b.jpg",
    "enqueuedAt": "2027-01-01T12:46:49.000Z",
    "firstSeenAt": "2027-01-01T12:46:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-f0ea266f89b1",
+   "link": "https://www.jiji.com/jc/article?k=2027010100268&g=soc&m=rss",
+   "title": "記憶を次代へ、誓い新た 能登地震３年で追悼式―石川",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202701/20270101at39S_o.jpg",
+   "enqueuedAt": "2027-01-01T13:01:48.000Z",
+   "firstSeenAt": "2027-01-01T13:01:48.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
