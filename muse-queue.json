@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T07:01:53.000Z",
+ "updatedAt": "2027-01-01T07:16:54.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7617,6 +7617,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/24/20261224k0000m200085000p/0c10.jpg?1",
    "enqueuedAt": "2027-01-01T07:01:53.000Z",
    "firstSeenAt": "2027-01-01T07:01:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-e7e93a4a0f92",
+   "link": "https://mainichi.jp/articles/20270101/k00/00m/050/046000c",
+   "title": "天理が8強決める 中部大春日丘に勝利 全国高校ラグビー",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/01/20270101k0000m050106000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-01T07:16:54.000Z",
+   "firstSeenAt": "2027-01-01T07:16:54.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
