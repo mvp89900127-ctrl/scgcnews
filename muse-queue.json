@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T08:07:03.000Z",
+ "updatedAt": "2027-01-01T08:01:50.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7588,24 +7588,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-3022d1ed6055",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9nQjdJMmNMQjFBTXVYa3NlUUtjbTc4UFVlZDB1cFpBSGR4MEhJVlRqQ1RkdDgwY3R4NHcyM2ZDbkF3R2NhdWg1aWxfSnVhcjNSR1dtU0o0a1hPUTE3N3pCdlpONEZQVk5fcU1Rak5R?oc=5",
-   "title": "兵庫県教育委員会人事 1日付|社会 - 神戸新聞",
-   "summary": "兵庫県教育委員会人事 1日付|社会 神戸新聞",
+   "qid": "muse-e0aded301fbb",
+   "link": "https://news.livedoor.com/article/detail/33199973/",
+   "title": "映画「ちいかわ」トクマルシューゴが明かす“音楽のひみつ”「机さする」ノンクレジットエンディング＆ほっこりする姿の場面カットも公開",
+   "summary": "【モデルプレス＝2027/01/01】イラストレーターのナガノ氏が描くX（旧Twitter）発の漫画作品「ちいかわ」の長編エピソード・通称「セイレーン編」が描かれる「映画ちいかわ 人魚の島のひみつ」（7月24日公開）。このたび、トクマルシューゴによる“『映画ちいかわ』音楽のひみつ”が解禁された。【写真】ファンと交流する「ちいかわ」キャラ◆「映画ちいかわ」音楽のひみつ解禁オープニング曲「くつずれ」のひみつとして教えてくれたのは制作のひみつ。 全文 モデルプレス 01月01日12時58分",
    "category": "society",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2027-01-01T08:07:03.000Z",
-   "firstSeenAt": "2027-01-01T08:07:03.000Z",
-   "overflowSource": "rss",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/b/3/b331d_749_8ba325e2_f66a18e4.jpg",
+   "enqueuedAt": "2027-01-01T08:01:50.000Z",
+   "firstSeenAt": "2027-01-01T08:01:50.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-ec76fa3cb960",
@@ -7615,37 +7614,16 @@
    "category": "world",
    "source": "Yahoo!ニュース国際",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/27b2ee07ae1d640f64961fdb10764f052058754dd89e03d3f6daff883f4aaa8b.jpg",
-   "enqueuedAt": "2027-01-01T08:07:03.000Z",
-   "firstSeenAt": "2027-01-01T08:07:03.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T08:01:50.000Z",
+   "firstSeenAt": "2027-01-01T08:01:50.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-d4b36c1d4658",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XSm9BU1JfSEpUWEltT1VRc1hfbEp4NjBFdDk4Sm1CNzBnVXdRX21CcTRWODBZUGNzZ3F1a2ZrbzJmNFlFcTZFSWJOd0FzYlBXUWRKZk8yeXNJQnp1TVVjYldVNWhxekt3clVKUA?oc=5",
-   "title": "27年相場を読む 株「AIバブル崩壊で日経平均5万円割れ」 慶応大・小幡氏 - 日本経済新聞",
-   "summary": "27年相場を読む 株「AIバブル崩壊で日経平均5万円割れ」 慶応大・小幡氏 日本経済新聞",
-   "category": "economy",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2027-01-01T08:07:03.000Z",
-   "firstSeenAt": "2027-01-01T08:07:03.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
