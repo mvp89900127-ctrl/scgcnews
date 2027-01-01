@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T23:36:40.000Z",
+ "updatedAt": "2027-01-01T23:39:09.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -7936,6 +7936,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-305c8cdd47fe",
+   "link": "https://toyokeizai.net/articles/-/968107?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "【中学受験直前】土壇場でも使える！｢難しい文章が頭に入らない子｣を助ける『ドラえもん』読解法 | キャリア・教育 | 東洋経済オンライン",
+   "summary": "東京大学合格者の5人に1人を輩出した市野瀬早織氏が提唱する｢読み方スキル｣。実はこの力こそ､難解な国語問題を突破し､社会でも活躍するカギです。 中学受験直前､効果的な復習法と\"物語で整理する読解力…",
+   "category": "finance",
+   "source": "東洋経済",
+   "image": "https://tk.ismcdn.jp/mwimgs/9/9/1200w/img_996a11e3982fe883e0bf5c30d77159ba129234.jpg?nextgen=false",
+   "enqueuedAt": "2027-01-01T23:39:09.000Z",
+   "firstSeenAt": "2027-01-01T23:39:09.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
