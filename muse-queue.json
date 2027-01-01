@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T16:40:56.000Z",
+ "updatedAt": "2027-01-01T17:03:43.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 22,
@@ -7602,6 +7602,44 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-2a69fd273442",
+   "link": "https://www.jiji.com/jc/article?k=2026123100344&g=soc&m=rss",
+   "title": "災害公営住宅、無償の先に課題 ４年目以降の家賃負担に不安―空き部屋増懸念も・能登地震被災地",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202612/20261231at20S_o.jpg",
+   "enqueuedAt": "2027-01-01T17:03:43.000Z",
+   "firstSeenAt": "2027-01-01T17:03:43.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-4d1def2d360c",
+   "link": "https://news.livedoor.com/article/detail/33202726/",
+   "title": "『スター・ウォーズ』50周年イヤー開幕！ ユアン・マクレガー＆森川智之がナレーション務める特別映像が公開",
+   "summary": "1977年、全世界・全銀河を熱狂させ、映画史にその名を刻んだ劇場映画『スター・ウォーズ』。後に『スター・ウォーズ／新たなる希望（エピソード4）』と呼ばれることになる伝説の作品が、アメリカで公開されてから50周年を迎える2027年、《THE 50TH ANNIVERSARY OF STAR WARS》が始まる。この記念すべき50周年のスタートを記念し、本日1月1日、『スター・ウォーズ』50年の軌跡を祝う特別映像が全世界で公開された。 全文 クランクイン！ 01月01日23時46分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/e/6/e6a3d_203_819f0528_66d54c8f.jpg",
+   "enqueuedAt": "2027-01-01T17:03:43.000Z",
+   "firstSeenAt": "2027-01-01T17:03:43.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
