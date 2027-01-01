@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T12:07:02.000Z",
+ "updatedAt": "2027-01-01T12:01:52.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7556,17 +7556,16 @@
    "category": "world",
    "source": "Google News",
    "image": "",
-   "enqueuedAt": "2027-01-01T12:07:02.000Z",
-   "firstSeenAt": "2027-01-01T12:07:02.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T12:01:52.000Z",
+   "firstSeenAt": "2027-01-01T12:01:52.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
