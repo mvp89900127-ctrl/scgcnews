@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T03:07:01.000Z",
+ "updatedAt": "2027-01-01T03:01:51.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7614,37 +7614,35 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202701/20270101ds40_o.jpg",
-   "enqueuedAt": "2027-01-01T03:07:01.000Z",
-   "firstSeenAt": "2027-01-01T01:05:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T03:01:51.000Z",
+   "firstSeenAt": "2027-01-01T03:01:51.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-888c19692d89",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1kYmtlbWxKR2M2RVFFaHNVWVZ5SDlPb1dTRXU4YkVKLXhtQ3luaWFwOEMwU0JrQ2tKUWxzQi1wS0d5bFZHTTNvWV9VMlcxV19udTQyVkk4VlNjQzR2bHJXUlpWLVFQUFVqcHZDR3NzVQ?oc=5",
-   "title": "兵庫県教育委員会人事 1日付|社会 - 神戸新聞",
-   "summary": "兵庫県教育委員会人事 1日付|社会 神戸新聞",
+   "qid": "muse-bbcd83e0d90e",
+   "link": "https://news.livedoor.com/article/detail/33198827/",
+   "title": "SFパニック映画の未知の菌、一般公募で愛称は「菌太郎」に決定＆自己PR動画も公開",
+   "summary": "映画『ジュラシック・パーク』『ミッション：インポッシブル』などを手がけた脚本家デヴィッド・コープが、自身の小説を初めて映画化したSFパニック映画『アンダー・ストレージ／未知なる脅威』（1月15日公開）。本作に登場する人類を滅亡に導きかねない未知の菌に、日本独自の愛称が付けられた。その名も「菌太郎（きんたろう）」。命名の発表にあわせて、菌自らがその生態を紹介する自己PR動画も公開された。 全文 オリコンニュース 01月01日10時00分",
    "category": "society",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2027-01-01T03:07:01.000Z",
-   "firstSeenAt": "2027-01-01T03:07:01.000Z",
-   "overflowSource": "rss",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/2/2/22d02_760_2503704_20270101_095716_size640wh_61714449.jpg",
+   "enqueuedAt": "2027-01-01T03:01:51.000Z",
+   "firstSeenAt": "2027-01-01T03:01:51.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
