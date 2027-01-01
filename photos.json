@@ -5994,5 +5994,45 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/968.jpg"
+ },
+ "977": {
+  "url": "https://live.staticflickr.com/3106/2630519149_2559dc24c0_b.jpg",
+  "credit": "撮影: stevoarnold / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/13420717@N05/2630519149",
+  "query": "semiconductor chip technology",
+  "photo_title": "New York Miniature",
+  "width": 1024,
+  "height": 683,
+  "hd": false,
+  "local": "images/cc/977.jpg"
+ },
+ "976": {
+  "url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/2cf94e09bff4e24913e497d06fb1217dbad0fc15072dce789977555420fed9f6.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://news.yahoo.co.jp/pickup/6608186?source=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/976.jpg"
+ },
+ "974": {
+  "url": "https://www.jiji.com/news2/kiji_photos/202612/20261230at54S_o.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.jiji.com/jc/article?k=2026123000815&g=soc&m=rss",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/974.jpg"
  }
 }
