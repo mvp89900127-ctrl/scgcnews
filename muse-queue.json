@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T23:06:50.000Z",
+ "updatedAt": "2027-01-01T22:59:57.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -7864,40 +7864,19 @@
    "link": "https://news.yahoo.co.jp/pickup/6608503?source=rss",
    "title": "第103回箱根駅伝 往路を速報",
    "summary": "",
-   "category": "weather",
-   "source": "Yahoo!ニュース トピックス",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/16/25dadf54377229d33374b6dd7ca6eecf83463dffa13ba31f886b0c8b01a35cf4.jpg",
-   "enqueuedAt": "2027-01-01T23:06:50.000Z",
-   "firstSeenAt": "2027-01-01T23:06:50.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T22:59:57.000Z",
+   "firstSeenAt": "2027-01-01T22:59:57.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-b3fafb7a3b1e",
-   "link": "https://toyokeizai.net/articles/-/966535?utm_source=rss&utm_medium=http&utm_campaign=link_back",
-   "title": "｢この前､話してたことだけど…｣で関係が深まる！今年こそ成婚したい人に植草美幸さんが贈る《婚活成功者のLINE習慣》 | ライフ | 東洋経済オンライン",
-   "summary": "今年こそはと婚活に踏み出す人もいれば､お相手とのゴールインを目指す人もいるでしょう。ただ､デートの回数を重ねても関係が深まるとは限りません。カギは会っていないときのLINEのやりとり。成婚につながる…",
-   "category": "finance",
-   "source": "東洋経済",
-   "image": "https://tk.ismcdn.jp/mwimgs/b/1/1200w/img_b1ed7780be29924872b4888ec2dc683e204115.jpg?nextgen=false",
-   "enqueuedAt": "2027-01-01T23:06:50.000Z",
-   "firstSeenAt": "2027-01-01T23:00:00.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
