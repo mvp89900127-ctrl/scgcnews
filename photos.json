@@ -5876,5 +5876,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/962.jpg"
+ },
+ "963": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Worcester_Lunch_Car_Company_factory_manufacturing_building_in_Worcester_Massachusetts_MA_USA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "credit": "撮影: Swampyank / CC BY-SA 3.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22882823",
+  "query": "factory manufacturing",
+  "photo_title": "Worcester Lunch Car Company factory manufacturing building in Worcester Massachusetts MA USA",
+  "width": 2560,
+  "height": 1920,
+  "hd": true,
+  "local": "images/cc/963.jpg"
  }
 }
