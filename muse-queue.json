@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T05:06:33.000Z",
+ "updatedAt": "2027-01-01T05:02:08.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7521,6 +7521,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/7339455a2595e43316e740be44b85e078d04f8154f2286a4b23e8f8e0585819a.jpg",
    "enqueuedAt": "2027-01-01T04:31:46.000Z",
    "firstSeenAt": "2027-01-01T04:31:46.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-b9b0efc06398",
+   "link": "https://news.livedoor.com/article/detail/33199784/",
+   "title": "『映画ちいかわ』トクマルシューゴが語る“音楽のひみつ”が公開 「机さする」ノンクレジットエンディングも解禁に",
+   "summary": "公開中の『映画ちいかわ 人魚の島のひみつ』より、音楽を担当したトクマルシューゴによる“音楽のひみつ”が解禁に。あわせて、エンディング「机さする」のノンクレジットエンディング映像も公開された。【動画】『映画ちいかわ』エンディング「机さする」ノンクレジットverナガノの人気漫画『ちいかわ』の初映画化である本作は、シリーズ屈指の人気エピソード“セイレーン編”の映像化。 全文 クランクイン！ 01月01日12時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/9/1/912e1_203_3778bdf6_979caf5e.jpg",
+   "enqueuedAt": "2027-01-01T05:02:08.000Z",
+   "firstSeenAt": "2027-01-01T05:02:08.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
