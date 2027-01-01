@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T21:16:49.000Z",
+ "updatedAt": "2027-01-01T21:37:26.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4303,25 +4303,6 @@
    "lastError": ""
   },
   {
-   "qid": "muse-11768ed0c832",
-   "link": "https://mainichi.jp/articles/20261230/k00/00m/200/225000c",
-   "title": "Mrs.GREEN APPLEがレコード大賞4連覇 史上初",
-   "summary": "",
-   "category": "domestic",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m200336000p/0c10.jpg?2",
-   "enqueuedAt": "2026-12-30T18:01:59.000Z",
-   "firstSeenAt": "2026-12-30T18:01:59.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-e2d8852d1bfd",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJREhoVkdnd3pZZVk5QlFHSjFXVENMSFgtcnlfdHdySXJiN2RuVVpjcjRoV25RMTZPdWlLeEJuRkV0Mk1FOHdDSl9hT0U5YzlMN0VxSjFSTjZ1MWN4OTV4V3dzZw?oc=5",
    "title": "内閣・党人事、１６日にも 高市首相、総裁選へ基盤固め―臨時国会１０月初旬召集案 - 時事ドットコム",
@@ -6884,13 +6865,13 @@
    "enqueuedAt": "2027-01-01T06:37:07.000Z",
    "firstSeenAt": "2027-01-01T05:46:00.000Z",
    "overflowSource": "rss",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "sentAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 999,
+   "finishedAt": "2027-01-01T21:37:26.000Z",
    "lastError": ""
   },
   {
@@ -7781,6 +7762,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-2051275f11c9",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA0QzFQMnJCMk9uVlJDWUhMWWlQVVJHZEdPX1F6U2ljYjNFR1RpeDh5NlphNGF3R3h6ekI3YzUzRlFGR3QtcTRZSHpLdi1BZGhaR3ZDdW5haFppbTBPZFE?oc=5",
+   "title": "国内十大ニュース 2026年1位は「自民党の衆院選大勝」 - 沖縄タイムス社",
+   "summary": "国内十大ニュース 2026年1位は「自民党の衆院選大勝」 沖縄タイムス社",
+   "category": "domestic",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2027-01-01T21:37:26.000Z",
+   "firstSeenAt": "2027-01-01T21:37:26.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
