@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T21:37:26.000Z",
+ "updatedAt": "2027-01-01T22:01:49.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -7782,6 +7782,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-bf1200f04674",
+   "link": "https://news.livedoor.com/article/detail/33200475/",
+   "title": "『スター・ウォーズ：アソーカ』シーズン2本予告が公開、アナキン＆アソーカが師弟共闘 ─ スローン大提督との新たな戦いへ",
+   "summary": "『スター・ウォーズ』の実写ドラマシリーズ『スター・ウォーズ：アソーカ』シーズン2より、ライトセーバーアクション満載の本予告映像とポスタービジュアルが全世界同時解禁となった。2027年1月20日（水）より、ディズニープラスにて初回2話が日米同時独占配信される。 「マンダロリアン」と同じく、帝国崩壊後の銀河を舞台とする本シリーズ。かつてアナキン・スカイウォーカーの唯一のパダワン（弟子）であったアソーカ・タノ（ロザリオ・ドーソン）が、銀河に迫る新たな脅威に立ち 全文 THE RIVER 01月01日22時52分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/e/4/e49a7_1815_533087fa_de2bcef6.jpg",
+   "enqueuedAt": "2027-01-01T22:01:49.000Z",
+   "firstSeenAt": "2027-01-01T22:01:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
