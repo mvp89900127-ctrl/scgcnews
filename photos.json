@@ -6293,5 +6293,19 @@
   "height": 683,
   "hd": false,
   "local": "images/cc/998.jpg"
+ },
+ "999": {
+  "url": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2027/01/kyd_4059899_img_654931_2-scaled-e1797818009856-430x304.jpg",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://www.kyodo.co.jp/culture/2027-01-01_4059899/",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/999.jpg"
  }
 }

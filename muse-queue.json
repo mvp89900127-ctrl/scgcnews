@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T21:06:43.000Z",
+ "updatedAt": "2027-01-01T21:01:49.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -7733,37 +7733,16 @@
    "category": "weather",
    "source": "Yahoo!ニュース科学",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/29cc2bee7b27635688cc6e8145bf1419caaa3e66b3a56471e7224b79d16dd262.jpg",
-   "enqueuedAt": "2027-01-01T21:06:43.000Z",
-   "firstSeenAt": "2027-01-01T21:06:43.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T21:01:49.000Z",
+   "firstSeenAt": "2027-01-01T21:01:49.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-2051275f11c9",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA0QzFQMnJCMk9uVlJDWUhMWWlQVVJHZEdPX1F6U2ljYjNFR1RpeDh5NlphNGF3R3h6ekI3YzUzRlFGR3QtcTRZSHpLdi1BZGhaR3ZDdW5haFppbTBPZFE?oc=5",
-   "title": "国内十大ニュース 2026年1位は「自民党の衆院選大勝」 - 沖縄タイムス社",
-   "summary": "国内十大ニュース 2026年1位は「自民党の衆院選大勝」 沖縄タイムス社",
-   "category": "domestic",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2027-01-01T21:06:43.000Z",
-   "firstSeenAt": "2027-01-01T21:06:43.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
