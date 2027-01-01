@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T12:01:52.000Z",
+ "updatedAt": "2027-01-01T12:37:26.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -4103,25 +4103,6 @@
    "attempts": 0,
    "articleId": 871,
    "finishedAt": "2026-12-30T10:41:16.000Z",
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-94920adf8a54",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1rYnM5LUpZY21hZ2tNNHpUQVdKR283WGFELUJUZnRzTWM0dE5tVEN3ZVFmcmdXYzNQVmU2aDVFc1hRc1E5UWxOZlRkV21JMmNJTXI4Uk1pVElDREJzQ1Q4?oc=5",
-   "title": "「キューバ攻撃に法的根拠なし」 国際法専門家150人以上が声明 - NHKニュース",
-   "summary": "「キューバ攻撃に法的根拠なし」 国際法専門家150人以上が声明 NHKニュース",
-   "category": "world",
-   "source": "Google News",
-   "image": "",
-   "enqueuedAt": "2026-12-30T12:31:55.000Z",
-   "firstSeenAt": "2026-12-30T12:31:55.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
   },
   {
