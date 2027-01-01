@@ -6255,5 +6255,17 @@
   "height": 2587,
   "hd": true,
   "local": "images/cc/990.jpg"
+ },
+ "996": {
+  "url": "https://live.staticflickr.com/4139/4905273759_f8ca47f2b0_b.jpg",
+  "credit": "撮影: ralpe / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/29512613@N00/4905273759",
+  "query": "soccer stadium",
+  "photo_title": "Estadio Azteca - Soccer Stadium in Mexico City",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/996.jpg"
  }
 }
