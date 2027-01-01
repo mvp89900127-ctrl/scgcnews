@@ -5912,5 +5912,17 @@
   "height": 639,
   "hd": false,
   "local": "images/cc/966.jpg"
+ },
+ "967": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Rosa_Sunny_Sky_2018-09-21_1567.jpg",
+  "credit": "撮影: Salicyna / CC BY-SA 4.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=73023729",
+  "query": "sunny sky",
+  "photo_title": "Rosa Sunny Sky 2018-09-21 1567",
+  "width": 3443,
+  "height": 2582,
+  "hd": true,
+  "local": "images/cc/967.jpg"
  }
 }
