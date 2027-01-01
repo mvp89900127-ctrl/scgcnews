@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T17:32:43.000Z",
+ "updatedAt": "2027-01-01T18:09:47.000Z",
  "daily": {
   "date": "2027-01-02",
-  "done": 28,
+  "done": 29,
   "sent": 30,
   "cap": 30
  },
@@ -4830,12 +4830,12 @@
    "enqueuedAt": "2026-12-31T02:16:58.000Z",
    "firstSeenAt": "2026-12-31T02:16:58.000Z",
    "overflowSource": "api-overflow",
-   "status": "claimed",
-   "claimedBy": "lumei",
-   "claimedAt": "2027-01-01T17:10:01.000Z",
+   "status": "done",
+   "claimedBy": null,
+   "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 996,
+   "finishedAt": "2027-01-01T18:09:47.000Z",
    "lastError": "parse: all backends exhausted: None",
    "sentAt": "2027-01-01T17:38:58.000Z"
   },
@@ -7685,6 +7685,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-037cad5fe120",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB6enhSR0pkYUpTc3lhTWFiaUFrc0s5RGNVeWgxaTBwem45WGdIWDVHcFROcXdMeXNCZWQ0Vk9EMmZZU2RiTnNYbWpNZTE0ZWhnTGhQX0V0TzJmSmhHdkw4S2t4Vlh1YTVEUDZ6RzltMWpMS19ZR1JoWjhtLU1JSW8?oc=5",
+   "title": "高市首相、秋の内閣改造で目論む「麻生支配からの脱却」…茂木敏充氏も小林鷹之氏もクビ、衝撃の「解散総選挙」の可能性も - Yahoo!ニュース",
+   "summary": "高市首相、秋の内閣改造で目論む「麻生支配からの脱却」…茂木敏充氏も小林鷹之氏もクビ、衝撃の「解散総選挙」の可能性も Yahoo!ニュース",
+   "category": "politics",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2027-01-01T18:08:05.000Z",
+   "firstSeenAt": "2027-01-01T18:08:05.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
