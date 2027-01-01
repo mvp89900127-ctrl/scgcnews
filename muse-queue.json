@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T04:17:02.000Z",
+ "updatedAt": "2027-01-01T04:36:59.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7606,6 +7606,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-539143aac856",
+   "link": "https://news.yahoo.co.jp/pickup/6608439?source=rss",
+   "title": "黒田朝日「風の神」に 衝撃の走り",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/7339455a2595e43316e740be44b85e078d04f8154f2286a4b23e8f8e0585819a.jpg",
+   "enqueuedAt": "2027-01-01T04:36:59.000Z",
+   "firstSeenAt": "2027-01-01T04:36:59.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
