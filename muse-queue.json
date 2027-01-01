@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T09:01:54.000Z",
+ "updatedAt": "2027-01-01T09:16:53.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7613,6 +7613,25 @@
    "image": "https://www.jiji.com/news2/kiji_photos/202701/20270101at14S_ogp.jpg",
    "enqueuedAt": "2027-01-01T09:01:54.000Z",
    "firstSeenAt": "2027-01-01T09:01:54.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1b22ef8eb948",
+   "link": "https://www.jiji.com/jc/article?k=2027010100291&g=pol&m=rss",
+   "title": "「０７年参院選の再来を」 自由・小沢氏、新年会で",
+   "summary": "",
+   "category": "domestic",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202701/20270101at26S_ogp.jpg",
+   "enqueuedAt": "2027-01-01T09:16:53.000Z",
+   "firstSeenAt": "2027-01-01T09:16:53.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
