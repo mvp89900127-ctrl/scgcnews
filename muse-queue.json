@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T10:01:36.000Z",
+ "updatedAt": "2027-01-01T10:09:13.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7546,24 +7546,42 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-926014e9c798",
-   "link": "https://mainichi.jp/articles/20261224/k00/00m/050/206000c",
-   "title": "冬ごもり特選集:山本草太「初めて言うんですけど」 母との別れ、固まった決意",
-   "summary": "",
-   "category": "world",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/08/12/20260812k0000m050002000p/0c10.jpg?1",
-   "enqueuedAt": "2027-01-01T10:01:36.000Z",
-   "firstSeenAt": "2027-01-01T09:00:24.000Z",
-   "overflowSource": "rss",
+   "qid": "muse-627e76154aac",
+   "link": "https://news.livedoor.com/article/detail/33199502/",
+   "title": "ドニー・イェン、谷垣健治監督の新作『フュリアス』を絶賛 カンフー映画の原点と新たな表現の融合に太鼓判",
+   "summary": "香港のアクションスター、ドニー・イェンが、『トワイライト・ウォリアーズ 決戦！九龍城砦』などでアクションを手がけた谷垣健治が監督を務める映画『フュリアス 怒りの頂上決戦（バトルロワイヤル）』（1月29日公開）にビデオメッセージを寄せた。谷垣の師匠でもあるドニーは、カンフー映画の伝統を受け継ぎながら、新たな表現に挑んだ本作を高く評価している。 全文 オリコンニュース 01月01日12時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/7/0/70408_760_2503714_20270101_115645_size640wh_61968176.jpg",
+   "enqueuedAt": "2027-01-01T10:09:13.000Z",
+   "firstSeenAt": "2027-01-01T10:09:13.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-d29ec6bf27df",
+   "link": "https://mainichi.jp/articles/20270101/k00/00m/050/137000c",
+   "title": "「やってきたことは間違いない」 桐蔭学園に迫った常翔ラグビー",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/01/20270101mpj00m050190000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-01T10:09:13.000Z",
+   "firstSeenAt": "2027-01-01T10:09:13.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-51c38173e066",
@@ -7573,17 +7591,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/7a478d7d460c9b56d0ff27e4947d74bc61d9e18bb3262c5cc3a2a9074019b19b.jpg",
-   "enqueuedAt": "2027-01-01T10:01:36.000Z",
-   "firstSeenAt": "2027-01-01T10:01:36.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T10:09:13.000Z",
+   "firstSeenAt": "2027-01-01T10:09:13.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
