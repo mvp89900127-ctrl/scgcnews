@@ -6267,5 +6267,19 @@
   "height": 768,
   "hd": false,
   "local": "images/cc/996.jpg"
+ },
+ "997": {
+  "url": "https://cdn.mainichi.jp/vol1/2026/12/27/20261227k0000m310012000p/0c10.jpg?1",
+  "credit": "原新闻配图",
+  "license": "",
+  "foreign_landing_url": "",
+  "source": "original",
+  "sourcePage": "https://mainichi.jp/articles/20261226/k00/00m/310/225000c",
+  "query": "",
+  "photo_title": "",
+  "width": 1600,
+  "height": 1067,
+  "hd": true,
+  "local": "images/upscaled/997.jpg"
  }
 }
