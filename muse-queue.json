@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T04:07:11.000Z",
+ "updatedAt": "2027-01-01T04:01:44.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7577,37 +7577,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/18053a06cf01fed378b33a84a2260f17399f31ab035cfa839512ac63ddeb0a2c.jpg",
-   "enqueuedAt": "2027-01-01T04:07:11.000Z",
-   "firstSeenAt": "2027-01-01T04:07:11.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T04:01:44.000Z",
+   "firstSeenAt": "2027-01-01T04:01:44.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
-  },
-  {
-   "qid": "muse-687f1e7f3083",
-   "link": "https://news.yahoo.co.jp/pickup/6608132?source=rss",
-   "title": "世論ゆがめる? スマホ農場の実態",
-   "summary": "",
-   "category": "trend",
-   "source": "Yahoo!ニュース IT",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/ac88bf14709918de35c377b88edbc1b1dfd5b7cb9243025bdd9f0cbff5857073.jpg",
-   "enqueuedAt": "2027-01-01T04:07:11.000Z",
-   "firstSeenAt": "2027-01-01T04:07:11.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
