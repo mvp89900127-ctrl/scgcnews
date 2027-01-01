@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T14:06:26.000Z",
+ "updatedAt": "2027-01-01T14:02:49.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7521,17 +7521,16 @@
    "category": "world",
    "source": "Yahoo!ニュース国際",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/6a6391a20daa3519e7a2126d84fc6b857c4fe051543ff06e5fd2d28b2f99d7ae.jpg",
-   "enqueuedAt": "2027-01-01T14:06:26.000Z",
-   "firstSeenAt": "2027-01-01T14:06:26.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T14:02:49.000Z",
+   "firstSeenAt": "2027-01-01T14:02:49.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   },
   {
    "qid": "muse-f4e025f8a4f6",
@@ -7541,17 +7540,16 @@
    "category": "trend",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/5cd1f86eeaa0b3c2c4d308c49d35f710ac37080227fd6dfffe3b73d5602f1408.jpg",
-   "enqueuedAt": "2027-01-01T14:06:26.000Z",
-   "firstSeenAt": "2027-01-01T14:06:26.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T14:02:49.000Z",
+   "firstSeenAt": "2027-01-01T14:02:49.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
