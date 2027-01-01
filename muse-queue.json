@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T14:02:49.000Z",
+ "updatedAt": "2027-01-01T14:36:37.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7550,6 +7550,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0f42389afd33",
+   "link": "https://news.yahoo.co.jp/pickup/6608500?source=rss",
+   "title": "地震で店燃え「どん底」再起誓う",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/467c14c95ae545dad5036577c292d53a2f947874e1869b013c17ccb2436f456f.jpg",
+   "enqueuedAt": "2027-01-01T14:36:37.000Z",
+   "firstSeenAt": "2027-01-01T14:36:37.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
