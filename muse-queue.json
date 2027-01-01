@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T05:37:07.000Z",
+ "updatedAt": "2027-01-01T05:31:48.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7569,26 +7569,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-5e2103e6267f",
-   "link": "https://news.yahoo.co.jp/pickup/6608436?source=rss",
-   "title": "声優・Lynnが結婚 良縁に恵まれ",
-   "summary": "",
-   "category": "entertainment",
-   "source": "Yahoo!ニュースエンタメ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/d7dcf018c72cbea97866d4feea81eb1199562f0bbcd2e9157d0dfc95fb5d8cab.jpg",
-   "enqueuedAt": "2027-01-01T05:37:07.000Z",
-   "firstSeenAt": "2027-01-01T05:37:07.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-b5a5a83b631a",
    "link": "https://news.yahoo.co.jp/pickup/6608445?source=rss",
    "title": "経済3団体首脳 2027年の展望語る",
@@ -7596,17 +7576,16 @@
    "category": "finance",
    "source": "Yahoo!ファイナンス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/78415fdaed00214178124cbe05b0796b8cc52daf42f2c57c943f9525dd97d72b.jpg",
-   "enqueuedAt": "2027-01-01T05:37:07.000Z",
-   "firstSeenAt": "2027-01-01T05:37:07.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-01T05:31:48.000Z",
+   "firstSeenAt": "2027-01-01T05:31:48.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
