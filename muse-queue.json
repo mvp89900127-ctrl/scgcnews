@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T23:25:21.000Z",
+ "updatedAt": "2027-01-01T23:36:40.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -7904,17 +7904,18 @@
    "summary": "",
    "category": "weather",
    "source": "Yahoo!ニュース トピックス",
-   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
-   "enqueuedAt": "2027-01-01T23:25:21.000Z",
-   "firstSeenAt": "2027-01-01T23:25:21.000Z",
-   "overflowSource": "api-overflow",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/a521f32a92cbf3a800c1c6c1693e355af3fe57cc0b0bfa34d9e54fcf46d69cfc.jpg",
+   "enqueuedAt": "2027-01-01T23:36:40.000Z",
+   "firstSeenAt": "2027-01-01T23:36:40.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   },
   {
    "qid": "muse-1461c4c69b42",
@@ -7924,16 +7925,17 @@
    "category": "finance",
    "source": "東洋経済",
    "image": "https://tk.ismcdn.jp/mwimgs/a/4/1200w/img_a4b14fd388fa5f326d29ac8b00c22976272404.jpg?nextgen=false",
-   "enqueuedAt": "2027-01-01T23:25:21.000Z",
-   "firstSeenAt": "2027-01-01T23:25:21.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2027-01-01T23:36:40.000Z",
+   "firstSeenAt": "2027-01-01T23:15:00.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   }
  ]
 }
