@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T03:37:25.000Z",
+ "updatedAt": "2027-01-01T03:46:50.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7625,6 +7625,25 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": ""
+  },
+  {
+   "qid": "muse-063c6812d585",
+   "link": "https://www.kyodo.co.jp/pr/2026-12-31_4059869/",
+   "title": "子どもたちにボードスポーツ体験を提供するNPO法人CHILL、2027年のスノーボードプログラムを発表",
+   "summary": "児童養護施設、フリースクール、被災地児童、肢体不自由のある子どもたちを招待 特定非営利活動法人CHILL（以下、CHILL）は、全国の児童養護施設やフリースクールに通う子どもたちにボードスポーツの体験機会を届けています。…",
+   "category": "world",
+   "source": "共同通信",
+   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/prw_PI7im_fs9L3mbA-430x323.jpg",
+   "enqueuedAt": "2027-01-01T03:46:50.000Z",
+   "firstSeenAt": "2027-01-01T03:46:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
