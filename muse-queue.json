@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T00:31:53.000Z",
+ "updatedAt": "2027-01-01T00:46:50.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7632,6 +7632,25 @@
    "image": "",
    "enqueuedAt": "2027-01-01T00:31:53.000Z",
    "firstSeenAt": "2027-01-01T00:31:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-9efc255f3ac7",
+   "link": "https://news.livedoor.com/article/detail/33198448/",
+   "title": "松坂桃李、大河ドラマで“徳川埋蔵金”は描かれる？ 「何とも言えない」 小栗忠順役への思いも語る",
+   "summary": "明治維新という巨大な変革の陰で、勝者たちの歴史に塗りつぶされた幕臣・小栗忠順。優れた財政手腕と類まれな先見性で近代化を推し進めながらも、悲劇の最期を遂げた男の真実に迫る大河ドラマ『逆賊の幕臣』。謎に満ちた徳川埋蔵金伝説の首謀者という後世のイメージを覆し、敗者の側から見た幕末の熱量をいかに描き出すのか。複雑怪奇な人物像の構築、共演者との濃密なセッション、そして進化する時代劇の可能性を松坂が語った。 全文 クランクイン！ 01月01日08時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/0/d/0d160_203_abede06d_7b6141f3.jpg",
+   "enqueuedAt": "2027-01-01T00:46:50.000Z",
+   "firstSeenAt": "2027-01-01T00:46:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
