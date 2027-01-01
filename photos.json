@@ -5900,5 +5900,17 @@
   "height": 680,
   "hd": false,
   "local": "images/cc/964.jpg"
+ },
+ "966": {
+  "url": "https://live.staticflickr.com/2309/2218100020_0d41d94fe7_b.jpg",
+  "credit": "撮影: archer10 (Dennis) / CC BY-SA 2.0 via Openverse",
+  "license": "by-sa",
+  "foreign_landing_url": "https://www.flickr.com/photos/22490717@N02/2218100020",
+  "query": "soccer stadium",
+  "photo_title": "Bolivia-15 - Soccer Stadium",
+  "width": 1024,
+  "height": 639,
+  "hd": false,
+  "local": "images/cc/966.jpg"
  }
 }

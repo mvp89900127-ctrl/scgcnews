@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T13:51:38.000Z",
+ "updatedAt": "2027-01-01T13:49:18.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7511,7 +7511,45 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-77c2b601ba25",
+   "link": "https://news.yahoo.co.jp/pickup/6608490?source=rss",
+   "title": "人型ロボ量産モデル テスラが公開",
+   "summary": "",
+   "category": "tech",
+   "source": "Yahoo!ニュース IT",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/e2e80b76360f36b0bc98138583bcbc42f034adbe6fc2d3abbb09ca74eb5b1574.jpg",
+   "enqueuedAt": "2027-01-01T13:32:02.000Z",
+   "firstSeenAt": "2027-01-01T13:32:02.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-b8dc52d3f41a",
+   "link": "https://news.livedoor.com/article/detail/33199666/",
+   "title": "2027年の必見映画80本 SW50周年や人気シリーズ新作が続々",
+   "summary": "昨年（2026年）、北米では年間映画興収がコロナ禍以降はじめて100億ドルの大台を突破した。今年、2027年は果たしてどんな一年となるか──。 生誕50周年『スター・ウォーズ』は、第1作の再上映と完全新作をひっさげて劇場に再び登場。マーベル・シネマティック・ユニバースが『アベンジャーズ／シークレット・ウォーズ（原題）』を年末に控えるなか、ソニー発『スパイダーマン：スパイダーバース』シリーズも完結する。 全文 THE RIVER 01月01日21時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/7/b/7ba42_1815_cb99a28a_23ae3863.jpg",
+   "enqueuedAt": "2027-01-01T13:49:18.000Z",
+   "firstSeenAt": "2027-01-01T13:49:18.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
