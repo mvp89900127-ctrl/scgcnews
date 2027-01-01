@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T01:02:01.000Z",
+ "updatedAt": "2027-01-01T01:37:05.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -4009,44 +4009,6 @@
    "sentAt": "2026-12-31T17:38:43.000Z"
   },
   {
-   "qid": "muse-d67b98b45ebf",
-   "link": "http://www.asahi.com/articles/ASVDY3DB1VDYPIHB00DM.html?ref=rss",
-   "title": "物価高の冬、炊き出しに若者も 支援者「生活に困っていたら来て」",
-   "summary": "",
-   "category": "world",
-   "source": "朝日新聞",
-   "image": "",
-   "enqueuedAt": "2026-12-30T01:08:39.000Z",
-   "firstSeenAt": "2026-12-30T01:08:39.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-60a8e72d89c4",
-   "link": "https://www.kyodo.co.jp/entame/2026-12-30_4059844/",
-   "title": "林遣都＆須賀健太、家族は「ずっと健康で、幸せでいてほしいと一番思っている存在」 「セールスマンの死」で兄弟役に「うれしい」",
-   "summary": "林遣都と須賀健太が兄弟役で出演する舞台、PARCO PRODUCE 2027「セールスマンの死」が、2027年3月8日から上演される。本作は、戦後のアメリカを舞台に、かつては敏腕セールスマンだった主人公ウィリー・ローマ…",
-   "category": "politics",
-   "source": "共同通信",
-   "image": "https://d17gj49471obkc.cloudfront.net/kyodopress_cms/wp-content/uploads/2026/12/kyd_4059844_1675s-430x287.jpg",
-   "enqueuedAt": "2026-12-30T01:08:39.000Z",
-   "firstSeenAt": "2026-12-30T01:08:39.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-c14fbddebff8",
    "link": "https://www.itmedia.co.jp/news/article/2612/30/2000004456/",
    "title": "AIが進化しても残る難題 「リアルタイム翻訳」は会話に合う訳し方を選べるか",
@@ -7620,6 +7582,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0eb0a59fba2f",
+   "link": "https://news.yahoo.co.jp/pickup/6608418?source=rss",
+   "title": "年賀状の元日配達 3億通下回る",
+   "summary": "",
+   "category": "finance",
+   "source": "Yahoo!ファイナンス",
+   "image": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png",
+   "enqueuedAt": "2027-01-01T01:37:05.000Z",
+   "firstSeenAt": "2027-01-01T01:37:05.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
