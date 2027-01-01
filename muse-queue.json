@@ -1,17 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T17:17:33.000Z",
+ "updatedAt": "2027-01-01T17:38:58.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 28,
-  "sent": 29,
+  "sent": 30,
   "cap": 30
  },
  "backup": {
   "status": "ok",
   "checkedAt": "2026-12-28T06:38:19.000Z",
   "note": "种子：2026-12-28 14:40 建。最终设计两档谷歌 → 噜妹；噜噜 token 不进线。备用安排爸爸已去噜妹那边亲口确认，确认已完成。耗尽切换直接切，不用爸爸确认，切换时通知爸爸一声“已切到噜妹”。（2026-12-28 14:45 新定，两步启动作废）",
-  "lastSentAt": "2027-01-01T17:12:32.000Z"
+  "lastSentAt": "2027-01-01T17:38:58.000Z"
  },
  "items": [
   {
@@ -4836,7 +4836,8 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": "parse: all backends exhausted: None",
+   "sentAt": "2027-01-01T17:38:58.000Z"
   },
   {
    "qid": "muse-35ee3b3f743e",
@@ -4944,9 +4945,9 @@
    "enqueuedAt": "2026-12-31T04:01:54.000Z",
    "firstSeenAt": "2026-12-31T04:01:54.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
+   "status": "claimed",
+   "claimedBy": "lumei",
+   "claimedAt": "2027-01-01T17:38:23.000Z",
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
@@ -7665,6 +7666,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-0f02605e7bae",
+   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFB1c18yM2ZjRWt3RXhsanQ4QW1LZzJYZ2laWHM3eElnRE1ZSDBSVktqTVZYSU5ZV1NEOHd1ZTFmRU8taUE3Rk5V?oc=5",
+   "title": "高橋光成が元サッカー日本代表と再会！「群馬が誇るスーパースター」と絶賛 豪華ショットを公開 - スポーツブル",
+   "summary": "高橋光成が元サッカー日本代表と再会！「群馬が誇るスーパースター」と絶賛 豪華ショットを公開 スポーツブル",
+   "category": "sports",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2027-01-01T17:38:23.000Z",
+   "firstSeenAt": "2027-01-01T17:38:23.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
