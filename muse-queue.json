@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T12:37:26.000Z",
+ "updatedAt": "2027-01-01T12:46:49.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7539,6 +7539,25 @@
    "image": "",
    "enqueuedAt": "2027-01-01T12:01:52.000Z",
    "firstSeenAt": "2027-01-01T12:01:52.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-694ead9b9512",
+   "link": "https://news.livedoor.com/article/detail/33199668/",
+   "title": "ドゥーム対スターク RDJ同士の対決にルッソ兄弟が示唆",
+   "summary": "マーベル・シネマティック・ユニバース（MCU）映画『アベンジャーズ／シークレット・ウォーズ』では、ついに“あのふたり”の対決が実現するか──？ 『アベンジャーズ／ドゥームズデイ』のラストに待ち受けていたサプライズを受けて、アンソニー＆ジョー・ルッソ監督が思わせぶりな言葉を残している。勝負のヒントは、やはりあのキーワードにあるようで……。 この記事には、映画『アベンジャーズ／ドゥームズデイ』の重大なネタバレが含まれています。 全文 THE RIVER 01月01日20時00分",
+   "category": "domestic",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/4/d/4db43_1815_740371cd_3c19af7b.jpg",
+   "enqueuedAt": "2027-01-01T12:46:49.000Z",
+   "firstSeenAt": "2027-01-01T12:46:49.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
