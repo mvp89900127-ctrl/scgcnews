@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T10:09:13.000Z",
+ "updatedAt": "2027-01-01T10:37:16.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7593,6 +7593,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/7a478d7d460c9b56d0ff27e4947d74bc61d9e18bb3262c5cc3a2a9074019b19b.jpg",
    "enqueuedAt": "2027-01-01T10:09:13.000Z",
    "firstSeenAt": "2027-01-01T10:09:13.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6b4c8737f671",
+   "link": "https://mainichi.jp/articles/20270101/k00/00m/050/138000c",
+   "title": "24人ごぼう抜き SGホールディングス・溜池「自分の力出せた」",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/01/20270101k0000m050140000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-01T10:37:16.000Z",
+   "firstSeenAt": "2027-01-01T10:37:16.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
