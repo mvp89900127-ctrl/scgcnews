@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T02:36:41.000Z",
+ "updatedAt": "2027-01-01T02:47:55.000Z",
  "daily": {
   "date": "2027-01-01",
   "done": 29,
@@ -7616,6 +7616,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050236000p/0c10.jpg?1",
    "enqueuedAt": "2027-01-01T02:36:41.000Z",
    "firstSeenAt": "2027-01-01T02:36:41.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-6f9a9a1b2cde",
+   "link": "https://news.yahoo.co.jp/pickup/6608425?source=rss",
+   "title": "福岡県の議会会計 県がチェックへ",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/c0c1882309bebd11c436697d04cb06f36a43d82400f60a8d84c2a73bec1725b5.jpg",
+   "enqueuedAt": "2027-01-01T02:47:55.000Z",
+   "firstSeenAt": "2027-01-01T02:47:55.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
