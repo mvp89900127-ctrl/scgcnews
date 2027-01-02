@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T10:16:50.000Z",
+ "updatedAt": "2027-01-02T10:31:46.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8371,6 +8371,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2025/11/21/20251121k0000m010373000p/0c10.jpg?1",
    "enqueuedAt": "2027-01-02T10:16:50.000Z",
    "firstSeenAt": "2027-01-02T10:16:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-a9f2a2c2854d",
+   "link": "https://mainichi.jp/articles/20270102/k00/00m/030/137000c",
+   "title": "米イスラエル攻撃再開、イランは徹底抗戦の構え 周辺国にも被害",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/02/20270102k0000m030136000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-02T10:31:46.000Z",
+   "firstSeenAt": "2027-01-02T10:31:46.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
