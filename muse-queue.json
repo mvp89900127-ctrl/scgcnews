@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T10:02:03.000Z",
+ "updatedAt": "2027-01-02T10:16:50.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8352,6 +8352,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/d6be18e5db99bb4a6f01b971c7359d13ababaf453510db7164d60e2801df46d7.jpg",
    "enqueuedAt": "2027-01-02T10:02:03.000Z",
    "firstSeenAt": "2027-01-02T10:02:03.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-578046e49ea4",
+   "link": "https://mainichi.jp/articles/20270102/k00/00m/010/134000c",
+   "title": "高市首相「全ての当事者が国際法尊重を」 イラン攻撃再開受け",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2025/11/21/20251121k0000m010373000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-02T10:16:50.000Z",
+   "firstSeenAt": "2027-01-02T10:16:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
