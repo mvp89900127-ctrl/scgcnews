@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T04:37:44.000Z",
+ "updatedAt": "2027-01-02T04:34:47.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8266,17 +8266,16 @@
    "category": "sports",
    "source": "Yahoo!ニューススポーツ",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/16/25dadf54377229d33374b6dd7ca6eecf83463dffa13ba31f886b0c8b01a35cf4.jpg",
-   "enqueuedAt": "2027-01-02T04:37:44.000Z",
-   "firstSeenAt": "2027-01-02T04:37:44.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T04:34:47.000Z",
+   "firstSeenAt": "2027-01-02T04:34:47.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
