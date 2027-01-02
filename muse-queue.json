@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T02:17:09.000Z",
+ "updatedAt": "2027-01-02T02:36:56.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4801,25 +4801,6 @@
    "sentAt": "2027-01-01T17:38:58.000Z"
   },
   {
-   "qid": "muse-35ee3b3f743e",
-   "link": "https://mainichi.jp/articles/20261230/k00/00m/050/087000c",
-   "title": "駅伝365:箱根駅伝は「見ていない…」 早大・本田桜二郎がここにいる理由",
-   "summary": "",
-   "category": "world",
-   "source": "毎日新聞",
-   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m050111000p/0c10.jpg?1",
-   "enqueuedAt": "2026-12-31T02:32:06.000Z",
-   "firstSeenAt": "2026-12-31T02:32:06.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-880723d5899e",
    "link": "https://news.yahoo.co.jp/pickup/6608272?source=rss",
    "title": "細断した文書をAIが復元 対策は",
@@ -8201,6 +8182,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-dea6deab1ff5",
+   "link": "https://news.yahoo.co.jp/pickup/6608534?source=rss",
+   "title": "速報・箱根 中大がトップで4区に",
+   "summary": "",
+   "category": "trend",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/1dd3d0b572260bfdbbaa1d5bcdebb982e587294ffaff1d6e79deb05d0d184ba3.jpg",
+   "enqueuedAt": "2027-01-02T02:36:56.000Z",
+   "firstSeenAt": "2027-01-02T02:36:56.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
