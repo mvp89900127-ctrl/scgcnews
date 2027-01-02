@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T02:01:53.000Z",
+ "updatedAt": "2027-01-02T02:17:09.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8174,6 +8174,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/d229a98dc8a21713d1d089b1896543246c7fd6e1a15bd7ae8bb30682ea7976fc.jpg",
    "enqueuedAt": "2027-01-02T02:01:53.000Z",
    "firstSeenAt": "2027-01-02T02:01:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-a69052e3fe86",
+   "link": "https://mainichi.jp/articles/20261229/k00/00m/310/244000c",
+   "title": "身から香る「みかん鯛」 餌に搾りかすで、人気は右肩上がり",
+   "summary": "",
+   "category": "world",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2026/12/30/20261230k0000m310016000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-02T02:17:09.000Z",
+   "firstSeenAt": "2027-01-02T02:17:09.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
