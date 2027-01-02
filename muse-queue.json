@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T08:06:15.000Z",
+ "updatedAt": "2027-01-02T08:01:57.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8245,7 +8245,45 @@
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-3cab2074e5ec",
+   "link": "https://mainichi.jp/articles/20270102/k00/00m/030/094000c",
+   "title": "イラン攻撃で米軍使用のMOABとは 投下後に巨大な「キノコ雲」",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/02/20270102k0000m030074000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-02T07:46:49.000Z",
+   "firstSeenAt": "2027-01-02T07:46:49.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-578c9fa143df",
+   "link": "https://www.jiji.com/jc/article?k=2027010200394&g=int&m=rss",
+   "title": "米半導体規制法が成立 中国と対立先鋭化",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image.png",
+   "enqueuedAt": "2027-01-02T08:01:57.000Z",
+   "firstSeenAt": "2027-01-02T08:01:57.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
