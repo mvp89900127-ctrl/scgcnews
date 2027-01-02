@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T10:31:46.000Z",
+ "updatedAt": "2027-01-02T10:46:32.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8390,6 +8390,25 @@
    "image": "https://cdn.mainichi.jp/vol1/2027/01/02/20270102k0000m030136000p/0c10.jpg?1",
    "enqueuedAt": "2027-01-02T10:31:46.000Z",
    "firstSeenAt": "2027-01-02T10:31:46.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-34377c58d068",
+   "link": "https://news.livedoor.com/article/detail/33204459/",
+   "title": "『モータルコンバット3』まもなく新情報か ─ 新キャラも参戦、コール・ヤング役が示唆",
+   "summary": "人気格闘ゲームの実写映画版『モータルコンバット』シリーズ第3作について、2027年初頭にも新たな情報が届けられるかもしれない。過去2作でコール・ヤング役を演じたルイス・タンが、企画の進捗状況を語っている。 2026年11月にアイルランドで開催されたコミコンでの発言を、が紹介した。第3作についてファンから尋ねられたタンは、すでに脚本が存在するようだと明かし、『モータルコンバット／ネクストラウンド』（2026）の成功についてファンに感謝。 全文 THE RIVER 01月02日18時00分",
+   "category": "weather",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/6/0/60f59_1815_aa01695a_35c6120b.jpg",
+   "enqueuedAt": "2027-01-02T10:46:32.000Z",
+   "firstSeenAt": "2027-01-02T10:46:32.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
