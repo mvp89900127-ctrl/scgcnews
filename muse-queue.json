@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T04:08:43.000Z",
+ "updatedAt": "2027-01-02T04:09:40.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8248,17 +8248,16 @@
    "category": "weather",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/1a63670f3451d9bc7136c993b3952ba29b76ee38c94ea23126cdc5a303cb6e03.jpg",
-   "enqueuedAt": "2027-01-02T04:08:43.000Z",
-   "firstSeenAt": "2027-01-02T04:08:43.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T04:09:40.000Z",
+   "firstSeenAt": "2027-01-02T04:09:40.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
