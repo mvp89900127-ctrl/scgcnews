@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T04:34:47.000Z",
+ "updatedAt": "2027-01-02T04:47:50.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8268,6 +8268,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/16/25dadf54377229d33374b6dd7ca6eecf83463dffa13ba31f886b0c8b01a35cf4.jpg",
    "enqueuedAt": "2027-01-02T04:34:47.000Z",
    "firstSeenAt": "2027-01-02T04:34:47.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-723c321a410d",
+   "link": "https://news.yahoo.co.jp/pickup/6608546?source=rss",
+   "title": "箱根駅伝 早大が往路優勝",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/67b834e7b8f34a9e1ec91203d8c9bb0c365836c80289ffa761e0d84cd340175b.jpg",
+   "enqueuedAt": "2027-01-02T04:47:50.000Z",
+   "firstSeenAt": "2027-01-02T04:47:50.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
