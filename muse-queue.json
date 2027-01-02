@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T02:32:47.000Z",
+ "updatedAt": "2027-01-02T03:06:35.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4839,25 +4839,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-052e10e82687",
-   "link": "https://news.livedoor.com/article/detail/33192039/",
-   "title": "会わなくなっても、ふと思いだす人がいる――奈緒主演、唐田えりか共演の映画『あをの情』公開日決定",
-   "summary": "俳優の奈緒が主演を務める映画『あをの情』が、2027年4月23日よりテアトル新宿、ヒューマントラストシネマ渋谷ほか全国で公開されることが決定した。『好きだ、』『ペタル ダンス』などを手がけた石川寛監督の13年ぶりとなる長編映画で、唐田えりか、青木柚、中島歩が共演。特報映像とティザービジュアルが公開された。【動画】“だれか”のことを思い起させる特報映像本作は、学生時代に仲が良かったものの、数年間会っていない2人の女性を軸に、過去の記憶や新たな人との出会い 全文 オリコンニュース 12月31日09時00分",
-   "category": "society",
-   "source": "livedoorニュース国内",
-   "image": "https://image.news.livedoor.com/newsimage/stf/5/a/5a463_760_2503491_20261230_204913_size640wh_93820452.jpg",
-   "enqueuedAt": "2026-12-31T03:01:55.000Z",
-   "firstSeenAt": "2026-12-31T03:01:55.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-7608cd086450",
    "link": "https://news.yahoo.co.jp/pickup/6608273?source=rss",
    "title": "初日の出は見られる? 元日の天気",
@@ -8201,6 +8182,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-fa090f8a569c",
+   "link": "https://www.jiji.com/jc/article?k=2027010200114&g=int&m=rss",
+   "title": "米イスラエル、イランに大規模攻撃 首都や北東部で爆発音―こう着打開狙う",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/news2/kiji_photos/202701/20270102at08S_ogp.jpg",
+   "enqueuedAt": "2027-01-02T03:06:35.000Z",
+   "firstSeenAt": "2027-01-02T02:06:00.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
