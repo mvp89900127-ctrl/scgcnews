@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T05:06:38.000Z",
+ "updatedAt": "2027-01-02T05:01:50.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8259,24 +8259,23 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-25b2356881bc",
-   "link": "https://news.yahoo.co.jp/pickup/6608523?source=rss",
-   "title": "雪道で車がスタック NGの操作は",
-   "summary": "",
+   "qid": "muse-cbdd3b5779f5",
+   "link": "https://news.livedoor.com/article/detail/33205244/",
+   "title": "芹澤優×雨宮天×矢野妃菜喜、名前で呼んでほしいときどうする？ 『黒岩メダカ』キャストの恋愛作戦",
+   "summary": "1月5日より放送がスタートするテレビアニメ『黒岩メダカに私の可愛いが通じない Season2』。自分になびかない黒岩メダカを振り向かせようと奮闘してきた川井モナは、ついに自身の恋心に気づいた。「好き」を自覚したことで、声や表情はどう変わり、ヒロインたちの関係はどう深まっていくのか。川井モナ役の芹澤優、湘南旭役の雨宮天、難波朋役の矢野妃菜喜に話を聞いた。 全文 クランクイン！ 01月02日12時00分",
    "category": "weather",
-   "source": "Yahoo!ニュース科学",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/0d86ac7ff9127d7c4059675332e661830bbf86918630a27023c498ba0891fd81.jpg",
-   "enqueuedAt": "2027-01-02T05:06:38.000Z",
-   "firstSeenAt": "2027-01-02T05:06:38.000Z",
-   "overflowSource": "rss",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/5/1/512ba_203_42794c42_25fb4c8a.jpg",
+   "enqueuedAt": "2027-01-02T05:01:50.000Z",
+   "firstSeenAt": "2027-01-02T05:01:50.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
