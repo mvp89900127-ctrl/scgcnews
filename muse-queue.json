@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T03:57:08.000Z",
+ "updatedAt": "2027-01-02T04:08:43.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4839,44 +4839,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-e74fe69e3f95",
-   "link": "https://www.itmedia.co.jp/news/article/2612/31/2000004461/",
-   "title": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
-   "summary": "米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning」は、AIチャットbotと検索エンジンではどちらが学習効果が高いかを検証した研究報告だ。",
-   "category": "economy",
-   "source": "ITmedia",
-   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004461/830627/2048",
-   "enqueuedAt": "2026-12-31T04:01:54.000Z",
-   "firstSeenAt": "2026-12-31T04:01:54.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-59c054b31db3",
-   "link": "https://news.yahoo.co.jp/pickup/6608282?source=rss",
-   "title": "代表DF鈴木淳之介 結婚を発表",
-   "summary": "",
-   "category": "sports",
-   "source": "Yahoo!ニューススポーツ",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/85c1e87ba2e12db33002f1e0dc2156f151d8bec5e8a75fcbfa39fffd8efe063d.jpg",
-   "enqueuedAt": "2026-12-31T04:01:54.000Z",
-   "firstSeenAt": "2026-12-31T04:01:54.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-634f13f40bd8",
    "link": "https://news.yahoo.co.jp/pickup/6608285?source=rss",
    "title": "高校生の自殺増加 届かない支援",
@@ -8277,6 +8239,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-f7e4c0bbd563",
+   "link": "https://news.yahoo.co.jp/pickup/6608540?source=rss",
+   "title": "皇居で新年一般参賀 陛下のお言葉",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース トピックス",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/1a63670f3451d9bc7136c993b3952ba29b76ee38c94ea23126cdc5a303cb6e03.jpg",
+   "enqueuedAt": "2027-01-02T04:08:43.000Z",
+   "firstSeenAt": "2027-01-02T04:08:43.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
