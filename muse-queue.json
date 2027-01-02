@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T03:06:35.000Z",
+ "updatedAt": "2027-01-02T03:01:50.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8191,17 +8191,35 @@
    "category": "politics",
    "source": "時事通信",
    "image": "https://www.jiji.com/news2/kiji_photos/202701/20270102at08S_ogp.jpg",
-   "enqueuedAt": "2027-01-02T03:06:35.000Z",
-   "firstSeenAt": "2027-01-02T02:06:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T03:01:50.000Z",
+   "firstSeenAt": "2027-01-02T03:01:50.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-bd519f5931c2",
+   "link": "https://news.livedoor.com/article/detail/33204336/",
+   "title": "クリステン・スチュワート、長編初監督作『クロノロジー・オブ・ウォーター』先行上映会にオンライン登壇決定",
+   "summary": "「トワイライト」シリーズで世界的な人気を獲得し、『スペンサー ダイアナの決意』でアカデミー賞主演女優賞にノミネートされたクリステン・スチュワートの長編初監督作『クロノロジー・オブ・ウォーター』が、2027年2月5日よりBunkamuraル・シネマ 渋谷宮下、ヒューマントラストシネマ有楽町ほか全国で順次公開される。公開に先駆け、1月17日に東京・渋谷で開催される先行上映会に、スチュワートがオンラインで登壇することが決定した。 全文 オリコンニュース 01月02日10時00分",
+   "category": "society",
+   "source": "livedoorニュース国内",
+   "image": "https://image.news.livedoor.com/newsimage/stf/f/e/fe6dc_760_2503489_20261230_202255_size640wh_44660056.jpg",
+   "enqueuedAt": "2027-01-02T03:01:50.000Z",
+   "firstSeenAt": "2027-01-02T03:01:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
