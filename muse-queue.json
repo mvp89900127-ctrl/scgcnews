@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T06:01:57.000Z",
+ "updatedAt": "2027-01-02T06:06:37.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8285,16 +8285,17 @@
    "category": "finance",
    "source": "Yahoo!ファイナンス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/45c2751e94c7828447de3390710b656bf0c8ce0ddfca8c986346ca445dc251f0.jpg",
-   "enqueuedAt": "2027-01-02T06:01:57.000Z",
-   "firstSeenAt": "2027-01-02T06:01:57.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2027-01-02T06:06:37.000Z",
+   "firstSeenAt": "2027-01-02T06:06:37.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   },
   {
    "qid": "muse-30a318dc54b3",
@@ -8304,16 +8305,17 @@
    "category": "domestic",
    "source": "朝日新聞",
    "image": "",
-   "enqueuedAt": "2027-01-02T06:01:57.000Z",
-   "firstSeenAt": "2027-01-02T06:01:57.000Z",
-   "overflowSource": "api-overflow",
+   "enqueuedAt": "2027-01-02T06:06:37.000Z",
+   "firstSeenAt": "2027-01-02T03:00:00.000Z",
+   "overflowSource": "rss",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
+   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
+   "lastError": ""
   }
  ]
 }
