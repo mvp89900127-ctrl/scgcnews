@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T02:36:56.000Z",
+ "updatedAt": "2027-01-02T02:32:47.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8191,17 +8191,16 @@
    "category": "trend",
    "source": "Yahoo!ニュース トピックス",
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/1dd3d0b572260bfdbbaa1d5bcdebb982e587294ffaff1d6e79deb05d0d184ba3.jpg",
-   "enqueuedAt": "2027-01-02T02:36:56.000Z",
-   "firstSeenAt": "2027-01-02T02:36:56.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T02:32:47.000Z",
+   "firstSeenAt": "2027-01-02T02:32:47.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }

@@ -6331,5 +6331,17 @@
   "height": 1067,
   "hd": true,
   "local": "images/upscaled/1001.jpg"
+ },
+ "1002": {
+  "url": "https://live.staticflickr.com/8311/7943901492_40220b0a46_b.jpg",
+  "credit": "撮影: kevin dooley / CC BY 2.0 via Openverse",
+  "license": "by",
+  "foreign_landing_url": "https://www.flickr.com/photos/12836528@N00/7943901492",
+  "query": "ocean sea waves",
+  "photo_title": "Wave energy",
+  "width": 1024,
+  "height": 768,
+  "hd": false,
+  "local": "images/cc/1002.jpg"
  }
 }
