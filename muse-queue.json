@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T04:47:50.000Z",
+ "updatedAt": "2027-01-02T05:06:38.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4839,44 +4839,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-2efaa548d05d",
-   "link": "https://news.livedoor.com/article/detail/33193133/",
-   "title": "クリント・イーストウッドさん 90代でも映画を撮り続けた理由",
-   "summary": "現地時間12月22日に96歳で亡くなったクリント・イーストウッドさん。監督としての最後の作品は2024年公開の『陪審員2番』、俳優としての最後の出演作は2021年に自ら監督を務めた『クライ・マッチョ』となったが、90代になっても働き続ける理由を、生前に受けたインタビューで明かしていた。【写真】渡辺謙、クリント・イーストウッドさんを追悼スピルバーグやシュワルツェネッガーらもネオウェスタン映画『クライ・マッチョ』の公開に際し、Los Angeles Timesのインタビューに応 全文 クランクイン！ 12月31日12時00分",
-   "category": "weather",
-   "source": "livedoorニュース国内",
-   "image": "https://image.news.livedoor.com/newsimage/stf/1/7/17d43_203_3a821d3f_fedcc472.jpg",
-   "enqueuedAt": "2026-12-31T05:01:49.000Z",
-   "firstSeenAt": "2026-12-31T05:01:49.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-3ce1eeba5695",
-   "link": "https://news.yahoo.co.jp/pickup/6608291?source=rss",
-   "title": "中国車を2042年まで販売禁止 米国",
-   "summary": "",
-   "category": "finance",
-   "source": "Yahoo!ファイナンス",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/5be1f6cff7eac6ca396815656c4e3809e7fa67a7478106822e40e6bcbbe1cc0f.jpg",
-   "enqueuedAt": "2026-12-31T05:01:49.000Z",
-   "firstSeenAt": "2026-12-31T05:01:49.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
    "qid": "muse-f0d94edfc491",
    "link": "https://news.yahoo.co.jp/pickup/6608297?source=rss",
    "title": "山本彩結婚 慶事続くグループOG",
@@ -8295,6 +8257,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-25b2356881bc",
+   "link": "https://news.yahoo.co.jp/pickup/6608523?source=rss",
+   "title": "雪道で車がスタック NGの操作は",
+   "summary": "",
+   "category": "weather",
+   "source": "Yahoo!ニュース科学",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/0d86ac7ff9127d7c4059675332e661830bbf86918630a27023c498ba0891fd81.jpg",
+   "enqueuedAt": "2027-01-02T05:06:38.000Z",
+   "firstSeenAt": "2027-01-02T05:06:38.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
