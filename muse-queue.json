@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T00:08:10.000Z",
+ "updatedAt": "2027-01-02T00:08:01.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8014,6 +8014,25 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
+   "qid": "muse-70da7eaa899a",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPalRIaklUYzdrdldwczVBMXh2ZUdYNnNvQjYyb1F3WFd1MnRaaVc1ek1SVTZYd29EdWIxRUI4NnEyQ3QxaldMZHhYWDlEZWdsR1Jjb0xWb1VsRVNlUHFUcG1HYk56Mm9PanZYVmpidk5fNjZobHFqNzJ6VG9fWVBxNGJBLWw1TWhvWXd0RUxFcjVIVjVfbXc?oc=5",
+   "title": "坂本龍一さんに最優秀オリジナル映画音楽賞 香港のアカデミー賞「金像奨」で - スポニチ Sponichi Annex",
+   "summary": "坂本龍一さんに最優秀オリジナル映画音楽賞 香港のアカデミー賞「金像奨」で スポニチ Sponichi Annex",
+   "category": "entertainment",
+   "source": "Google News",
+   "image": "",
+   "enqueuedAt": "2027-01-02T00:08:01.000Z",
+   "firstSeenAt": "2027-01-02T00:08:01.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
    "qid": "muse-55546e00ed7a",
    "link": "https://www.itmedia.co.jp/news/article/2701/02/2000004289/",
    "title": "プログラミングも野球も未経験、それでもAIで戦略を立案 「東大野球部」学生アナリスト組織運営の工夫",
@@ -8021,17 +8040,16 @@
    "category": "trend",
    "source": "ITmedia",
    "image": "https://www.itmedia.co.jp/news/article/ogp/2701/02/2000004289/10015612/2048",
-   "enqueuedAt": "2027-01-02T00:08:10.000Z",
-   "firstSeenAt": "2027-01-01T23:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T00:08:01.000Z",
+   "firstSeenAt": "2027-01-02T00:08:01.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
