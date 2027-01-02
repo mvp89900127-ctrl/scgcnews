@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T03:01:50.000Z",
+ "updatedAt": "2027-01-02T03:15:42.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8212,6 +8212,25 @@
    "image": "https://image.news.livedoor.com/newsimage/stf/f/e/fe6dc_760_2503489_20261230_202255_size640wh_44660056.jpg",
    "enqueuedAt": "2027-01-02T03:01:50.000Z",
    "firstSeenAt": "2027-01-02T03:01:50.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-59bc64dfbba2",
+   "link": "https://www.jiji.com/jc/article?k=2027010200239&g=soc&m=rss",
+   "title": "交際女性の髪つかみ倒したか 傷害容疑で巡査部長逮捕―大阪府警",
+   "summary": "",
+   "category": "politics",
+   "source": "時事通信",
+   "image": "https://www.jiji.com/img/jijicom_og_image.png",
+   "enqueuedAt": "2027-01-02T03:15:42.000Z",
+   "firstSeenAt": "2027-01-02T03:15:42.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
