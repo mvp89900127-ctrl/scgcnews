@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T07:16:53.000Z",
+ "updatedAt": "2027-01-02T07:31:54.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8422,6 +8422,25 @@
    "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/2/dca26c9b1319fcbe7877072617e90b604457367bab0b3dc801c9ec33581e2fd9.jpg",
    "enqueuedAt": "2027-01-02T07:16:53.000Z",
    "firstSeenAt": "2027-01-02T07:16:53.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-f8ef1360aa5c",
+   "link": "https://mainichi.jp/articles/20270102/k00/00m/050/090000c",
+   "title": "駅伝365:「危機的状況で…」苦戦の駒大・藤田監督語る代役4年生への感謝",
+   "summary": "",
+   "category": "domestic",
+   "source": "毎日新聞",
+   "image": "https://cdn.mainichi.jp/vol1/2027/01/02/20270102k0000m050092000p/0c10.jpg?1",
+   "enqueuedAt": "2027-01-02T07:31:54.000Z",
+   "firstSeenAt": "2027-01-02T07:31:54.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
