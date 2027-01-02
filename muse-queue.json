@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T04:22:54.000Z",
+ "updatedAt": "2027-01-02T04:37:44.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -4839,45 +4839,6 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
-   "qid": "muse-634f13f40bd8",
-   "link": "https://news.yahoo.co.jp/pickup/6608285?source=rss",
-   "title": "高校生の自殺増加 届かない支援",
-   "summary": "",
-   "category": "weather",
-   "source": "Yahoo!ニュース トピックス",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/def18fbbaf8e87a8574c74983ff85b949030fd1ad0352038401f53f770813ce4.jpg",
-   "enqueuedAt": "2026-12-31T04:16:47.000Z",
-   "firstSeenAt": "2026-12-31T04:16:47.000Z",
-   "overflowSource": "api-overflow",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": "parse: all backends exhausted: None"
-  },
-  {
-   "qid": "muse-a234a1439ea6",
-   "link": "https://news.yahoo.co.jp/pickup/6608288?source=rss",
-   "title": "環境激変 倒産「過去最多」相次ぐ",
-   "summary": "",
-   "category": "weather",
-   "source": "Yahoo!ニュース トピックス",
-   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2023/10/4/4fece8d401783f49f753bedf1beca89da437a2f20f863b93e9d5c63414841076.jpg",
-   "enqueuedAt": "2026-12-31T04:36:46.000Z",
-   "firstSeenAt": "2026-12-31T04:36:46.000Z",
-   "overflowSource": "rss",
-   "status": "pending",
-   "claimedBy": null,
-   "claimedAt": null,
-   "sentAt": null,
-   "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
-   "lastError": ""
-  },
-  {
    "qid": "muse-2efaa548d05d",
    "link": "https://news.livedoor.com/article/detail/33193133/",
    "title": "クリント・イーストウッドさん 90代でも映画を撮り続けた理由",
@@ -7928,12 +7889,12 @@
    "enqueuedAt": "2027-01-02T00:08:01.000Z",
    "firstSeenAt": "2027-01-02T00:08:01.000Z",
    "overflowSource": "api-overflow",
-   "status": "pending",
+   "status": "done",
    "claimedBy": null,
    "claimedAt": null,
    "attempts": 0,
-   "articleId": null,
-   "finishedAt": null,
+   "articleId": 1003,
+   "finishedAt": "2027-01-02T04:37:44.000Z",
    "lastError": "parse: all backends exhausted: None"
   },
   {
@@ -8296,6 +8257,26 @@
    "articleId": null,
    "finishedAt": null,
    "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-1afcb8b45c62",
+   "link": "https://news.yahoo.co.jp/pickup/6608545?source=rss",
+   "title": "速報箱根 早大が最終5区で首位に",
+   "summary": "",
+   "category": "sports",
+   "source": "Yahoo!ニューススポーツ",
+   "image": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2026/12/16/25dadf54377229d33374b6dd7ca6eecf83463dffa13ba31f886b0c8b01a35cf4.jpg",
+   "enqueuedAt": "2027-01-02T04:37:44.000Z",
+   "firstSeenAt": "2027-01-02T04:37:44.000Z",
+   "overflowSource": "rss",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "sentAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": ""
   }
  ]
 }
