@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T01:08:47.000Z",
+ "updatedAt": "2027-01-02T01:02:04.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8090,6 +8090,25 @@
    "lastError": "parse: all backends exhausted: None"
   },
   {
+   "qid": "muse-9d42cb7faeb8",
+   "link": "http://www.asahi.com/articles/ASW117SKLW11PTIL001M.html?ref=rss",
+   "title": "交際女性の髪つかみ引き倒したか 大阪府警の警察官を傷害容疑で逮捕",
+   "summary": "",
+   "category": "domestic",
+   "source": "朝日新聞",
+   "image": "",
+   "enqueuedAt": "2027-01-02T01:02:04.000Z",
+   "firstSeenAt": "2027-01-02T01:02:04.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
    "qid": "muse-05ac21abfed2",
    "link": "http://www.asahi.com/articles/ASVDP2SXJVDPUTFL02KM.html?ref=rss",
    "title": "82歳弁護士が問い続ける「どう生きるか」 妻の介護と託された思い",
@@ -8097,17 +8116,16 @@
    "category": "world",
    "source": "朝日新聞",
    "image": "",
-   "enqueuedAt": "2027-01-02T01:06:50.000Z",
-   "firstSeenAt": "2027-01-01T21:00:00.000Z",
-   "overflowSource": "rss",
+   "enqueuedAt": "2027-01-02T01:02:04.000Z",
+   "firstSeenAt": "2027-01-02T01:02:04.000Z",
+   "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
    "claimedAt": null,
-   "sentAt": null,
    "attempts": 0,
    "articleId": null,
    "finishedAt": null,
-   "lastError": ""
+   "lastError": "parse: all backends exhausted: None"
   }
  ]
 }
