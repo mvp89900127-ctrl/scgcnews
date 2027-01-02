@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T09:02:00.000Z",
+ "updatedAt": "2027-01-02T09:31:57.000Z",
  "daily": {
   "date": "2027-01-02",
   "done": 29,
@@ -8333,6 +8333,25 @@
    "image": "",
    "enqueuedAt": "2027-01-02T09:02:00.000Z",
    "firstSeenAt": "2027-01-02T09:02:00.000Z",
+   "overflowSource": "api-overflow",
+   "status": "pending",
+   "claimedBy": null,
+   "claimedAt": null,
+   "attempts": 0,
+   "articleId": null,
+   "finishedAt": null,
+   "lastError": "parse: all backends exhausted: None"
+  },
+  {
+   "qid": "muse-a86829484ec5",
+   "link": "https://japan.cnet.com/article/35257211/",
+   "title": "Appleの初売り、きょう開始 最大4万8000円分のギフトカード",
+   "summary": "Appleは1月2日、対象製品の購入で最大4万8000円分のApple Gift Cardがもらえる初売りを始めた。1月5日までの4日間実施する。",
+   "category": "economy",
+   "source": "CNET Japan",
+   "image": "https://japan.cnet.com/storage/2027/01/02/1350ee9e74b2cd065554e68ce4483ea5/large.jpg",
+   "enqueuedAt": "2027-01-02T09:31:57.000Z",
+   "firstSeenAt": "2027-01-02T09:31:57.000Z",
    "overflowSource": "api-overflow",
    "status": "pending",
    "claimedBy": null,
